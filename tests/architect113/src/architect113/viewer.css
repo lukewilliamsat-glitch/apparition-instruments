@@ -18,3 +18,4 @@
 @media(max-width:1279px){[data-architect-mode=both]{display:none}}
 @media(max-width:760px){.architect-stage{height:310px}.architect-panel{padding:8px}.architect-modes{gap:6px}.architect-modes button{flex:1}.architect-controls button{flex:1;padding-inline:5px}.architect-products>div{grid-template-columns:90px minmax(0,1fr)}}
 @media(max-height:500px) and (orientation:landscape){.architect-stage{height:250px}}
+.circuit-card :is(.kit-view-controls,#kit-view-note,.diagram-tools,.diagram-selection,.diagram-specs,.diagram-note)[hidden]{display:none!important}

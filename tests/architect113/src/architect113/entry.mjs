@@ -11,6 +11,9 @@ if(form&&card&&diagram){
 }
 function mount(){
  let viewer=null,pending=null,selection=null,mode='2d',visible=false,failed=false,rendererFailed=false;
+ const diagramTools=[...card.querySelectorAll('.kit-view-controls,#kit-view-note,.diagram-tools,.diagram-selection,.diagram-specs,.diagram-note')];
+ function showDiagram(value){diagram.hidden=!value;for(const tool of diagramTools)tool.hidden=!value;}
+
  const tools=document.createElement('div');tools.className='architect-modes';tools.setAttribute('role','group');tools.setAttribute('aria-label','Harness visualisation');
  const buttons=new Map();
  for(const [value,label] of [['2d','2D diagram'],['3d','3D harness'],['both','Both views']]){
@@ -65,21 +68,21 @@ function mount(){
    }catch(error){
      selection=null;failed=true;products.replaceChildren();status.textContent=error.message;
      viewer?.setVisible(false);
-     if(mode!=='2d'){diagram.hidden=false;panel.hidden=false;stage.hidden=true;}
+     if(mode!=='2d'){showDiagram(true);panel.hidden=false;stage.hidden=true;}
    }
  }
  async function start(){
    if(viewer||pending||!selection)return;
    status.textContent='Loading the 3D harness…';
    pending=import('./viewer.bundle.mjs').then(async({createViewer})=>{
-     viewer=await createViewer(canvas,{onError:()=>{failed=true;rendererFailed=true;status.textContent='3D is unavailable on this device. The 2D diagram remains available.';diagram.hidden=false;stage.hidden=true;}});
+     viewer=await createViewer(canvas,{onError:()=>{failed=true;rendererFailed=true;status.textContent='3D is unavailable on this device. The 2D diagram remains available.';showDiagram(true);stage.hidden=true;}});
      refresh();
-   }).catch(()=>{failed=true;diagram.hidden=false;stage.hidden=true;status.textContent='3D is unavailable. Continue with the 2D diagram.';}).finally(()=>pending=null);
+   }).catch(()=>{failed=true;showDiagram(true);stage.hidden=true;status.textContent='3D is unavailable. Continue with the 2D diagram.';}).finally(()=>pending=null);
  }
  function sync(){
    views.dataset.mode=mode;
    for(const [value,button] of buttons)button.setAttribute('aria-pressed',String(value===mode));
-   diagram.hidden=mode==='3d'&&!failed;
+   showDiagram(mode!=='3d'||failed);
    panel.hidden=mode==='2d';
    stage.hidden=failed;
    viewer?.setVisible(mode!=='2d'&&visible&&!document.hidden&&!failed);

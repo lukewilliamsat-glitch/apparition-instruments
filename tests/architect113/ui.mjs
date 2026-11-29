@@ -35,6 +35,7 @@ try{
  await page.setViewportSize({width:390,height:844});
  await page.waitForTimeout(150);
  assert.equal(await page.locator('[data-architect-mode="both"]').isVisible(),false);
+ assert.equal(await page.locator('.kit-view-controls').isVisible(),false);
  const before=await page.locator('canvas').getAttribute('data-camera');
  await page.getByRole('button',{name:'Zoom in',exact:true}).click();
  await page.waitForTimeout(150);
@@ -45,6 +46,7 @@ try{
  await page.selectOption('[name=pots]','Alpha');
  await page.waitForFunction(()=>!document.querySelector('#diagram-scroll').hidden);
  assert.equal(await page.locator('#purchase').textContent(),'Add to basket · £59.99');
+ assert.equal(await page.locator('.kit-view-controls').isVisible(),true);
  await page.selectOption('[name=pots]','CTS');
  await page.waitForFunction(()=>!document.querySelector('.architect-stage').hidden);
  await page.locator('canvas').evaluate(canvas=>canvas.dispatchEvent(new Event('webglcontextlost',{cancelable:true})));
