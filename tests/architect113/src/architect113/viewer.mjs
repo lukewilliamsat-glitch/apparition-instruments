@@ -100,20 +100,26 @@ export async function createViewer(canvas,{onError}){
    if(old){scene.remove(old.rig);discard(old.rig);}
    if(!hasCamera)reset();
  }
+ function capacitorSurfaces(id){
+   const surfaces=[];
+   assembly.objects[id].getObjectByName('SV-002_epoxy_body')?.traverse(node=>{if(node.isMesh)surfaces.push(node);});
+   if(!surfaces.length)throw Error('The capacitor specimen is unavailable.');
+   return surfaces;
+ }
  function update(selection){
    current=selection;
    const next=JSON.stringify({capLeads:selection.topology.capLeads,groundEdges:selection.topology.groundEdges});
    if(next!==topologyKey){build(selection.topology);topologyKey=next;}
    for(const [id,key] of [['cap0','neckCap'],['cap1','bridgeCap']]){
-     const body=assembly.objects[id].getObjectByName('SV-002_epoxy_body');
-     if(!body)throw Error('The capacitor specimen is unavailable.');
-     if(!body.userData.architectLabel){body.material=body.material.clone();body.userData.architectLabel=true;}
-     labelers[key].update(selection.capacitors[key].markings,body.material.map);
-     body.material.map=labelers[key].texture;body.material.needsUpdate=true;
+     for(const body of capacitorSurfaces(id)){
+       if(!body.userData.architectLabel){body.material=body.material.clone();body.userData.architectLabel=true;}
+       labelers[key].update(selection.capacitors[key].markings,body.material.map);
+       body.material.map=labelers[key].texture;body.material.needsUpdate=true;
+     }
    }
    canvas.dataset.wiring=selection.topology.wiring;
    canvas.dataset.connections=JSON.stringify(selection.topology);
-   canvas.dataset.capMaps=JSON.stringify(['cap0','cap1'].map(id=>assembly.objects[id].getObjectByName('SV-002_epoxy_body').material.map.uuid));
+   canvas.dataset.capMaps=JSON.stringify(['cap0','cap1'].map(id=>capacitorSurfaces(id)[0].material.map.uuid));
    canvas.dataset.products=JSON.stringify({pot:selection.pot.productId,neckCap:selection.capacitors.neckCap.productId,bridgeCap:selection.capacitors.bridgeCap.productId});
    canvas.dataset.markings=JSON.stringify({neck:selection.capacitors.neckCap.markings,bridge:selection.capacitors.bridgeCap.markings});
    request();

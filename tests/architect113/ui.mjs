@@ -12,7 +12,12 @@ try{
  await page.waitForSelector('[data-architect-mode="3d"]');
  assert.equal(heavy,0,'3D stays lazy');
  await page.locator('[data-architect-mode="both"]').click();
+ try{
  await page.waitForFunction(()=>document.querySelector('canvas')?.dataset.rendered==='true',null,{timeout:60000,polling:100});
+ }catch(error){
+   console.error(JSON.stringify({errors,state:await page.evaluate(()=>({status:document.querySelector('.architect-status')?.textContent,canvas:document.querySelector('canvas')?.dataset,mode:document.querySelector('.architect-views')?.dataset.mode}))}));
+   throw error;
+ }
  assert.equal(heavy,1);
  for(const wiring of ['50s','modern','60s']){
    await page.selectOption('[name=wiring]',wiring);
