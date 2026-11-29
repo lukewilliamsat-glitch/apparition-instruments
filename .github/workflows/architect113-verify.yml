@@ -1,0 +1,54 @@
+name: ARCHITECT 113 integration and seal
+on:
+  push:
+    branches: [engineering/architect113]
+    paths: [tests/architect113/**, .github/workflows/architect113-verify.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build the lazy presentation layer and seal commercial preservation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/architect113"
+          mkdir -p "$work/src"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15310756901/zip" > "$work/base.zip"
+          unset GH_TOKEN
+          unzip -q "$work/base.zip" -d "$work"
+          npm install --prefix "$work" --ignore-scripts --no-audit --no-fund --package-lock=false --no-save three@0.180.0 esbuild@0.25.10 playwright@1.56.1
+          cp -R tests/specimen102/src/phantasm "$work/src/architect113"
+          cp tests/phantasm104/src/phantasm/* "$work/src/architect113/"
+          cp tests/phantasm108/src/phantasm/* "$work/src/architect113/"
+          cp tests/phantasm112/src/phantasm/* "$work/src/architect113/"
+          cp tests/architect113/src/architect113/* "$work/src/architect113/"
+          sed -i 's@/phantasm/assets/sv-00@/assets/phantasm-home109/sv-00@g' "$work/src/architect113/specimen.mjs" "$work/src/architect113/orange-drop.mjs"
+          "$work/node_modules/.bin/esbuild" "$work/src/architect113/viewer.mjs" --bundle --minify --format=esm --outfile="$work/src/architect113/viewer.bundle.mjs"
+          python3 tests/architect113/seal.py "$work/phantasm112-static.zip" "$work/src/architect113" "$work"
+      - name: Electrical contract and fixture-only viewer acceptance
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/architect113"
+          unzip -q "$work/architect113-static.zip" -d "$work/site"
+          python3 tests/architect113/fixture.py "$work/site"
+          cp tests/architect113/verify.mjs "$work/verify.mjs"
+          node "$work/verify.mjs" | tee "$work/architect113-electrical.txt"
+          "$work/node_modules/.bin/playwright" install --with-deps chromium > "$work/browser-install.log" 2>&1
+          python3 -m http.server 8793 --directory "$work/site" > "$work/server.log" 2>&1 &
+          cp tests/architect113/ui.mjs "$work/ui.mjs"
+          node "$work/ui.mjs" | tee "$work/architect113-fixture.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: architect113-sealed
+          path: ${{ runner.temp }}/architect113/architect113-*
+          if-no-files-found: error
+          retention-days: 90

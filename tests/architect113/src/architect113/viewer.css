@@ -1,0 +1,20 @@
+.architect-modes,.architect-controls{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.architect-modes button,.architect-controls button{min-height:44px;border:1px solid #716247;background:#171915;color:#ece7dc;font:inherit;font-size:12px;padding:9px 13px;cursor:pointer}
+.architect-modes button[aria-pressed=true]{background:#d5b678;color:#111;border-color:#d5b678}
+.architect-modes button:focus-visible,.architect-controls button:focus-visible,.architect-stage canvas:focus-visible{outline:2px solid #ddbd80;outline-offset:3px}
+.architect-views{min-width:0}
+.architect-panel{border:1px solid #4d4535;background:#090a09;color:#eee8da;padding:12px;min-width:0}
+.architect-panel[hidden],.architect-views [hidden]{display:none!important}
+.architect-stage{height:clamp(270px,38vw,430px);position:relative;min-width:0}
+.architect-stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.architect-controls{justify-content:center;margin:8px 0}
+.architect-controls button{font-size:11px;padding-inline:12px}
+.architect-status,.architect-caption{font-size:12px;line-height:1.65;margin:12px 0;color:#c2bcaf}
+.architect-status{color:#ddbd80}
+.architect-products{font-size:11px;margin:12px 0;border-top:1px solid #453e31}
+.architect-products>div{display:grid;grid-template-columns:100px minmax(0,1fr);gap:8px;padding-top:8px}
+.architect-products dt{color:#c2bcaf}.architect-products dd{margin:0;overflow-wrap:anywhere;color:#eee8da}
+@media(min-width:1280px){.architect-views[data-mode=both]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}.architect-views[data-mode=both] .architect-stage{height:300px}.architect-views[data-mode=both] .diagram-scroll{width:100%;min-width:0}}
+@media(max-width:1279px){[data-architect-mode=both]{display:none}}
+@media(max-width:760px){.architect-stage{height:310px}.architect-panel{padding:8px}.architect-modes{gap:6px}.architect-modes button{flex:1}.architect-controls button{flex:1;padding-inline:5px}.architect-products>div{grid-template-columns:90px minmax(0,1fr)}}
+@media(max-height:500px) and (orientation:landscape){.architect-stage{height:250px}}
