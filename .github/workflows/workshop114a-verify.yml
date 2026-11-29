@@ -1,0 +1,68 @@
+name: WORKSHOP 114A catalogue acceptance and seal
+on:
+  push:
+    branches: [engineering/workshop114a]
+    paths: [tests/workshop114a/**, .github/workflows/workshop114a-verify.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17.6
+        env:
+          POSTGRES_PASSWORD: fixture-only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      PGHOST: localhost
+      PGPORT: '5432'
+      PGUSER: postgres
+      PGPASSWORD: fixture-only
+      PGDATABASE: postgres
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Isolated database security and save lifecycle
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/workshop114a"
+          psql -X -v ON_ERROR_STOP=1 -f tests/workshop114a/fixture.sql
+          psql -X -v ON_ERROR_STOP=1 -f tests/workshop114a/catalogue.sql
+          psql -X -v ON_ERROR_STOP=1 -f tests/workshop114a/acceptance.sql | tee "$RUNNER_TEMP/workshop114a/workshop114a-database.txt"
+          python3 tests/workshop114a/concurrency.py | tee "$RUNNER_TEMP/workshop114a/workshop114a-concurrency.txt"
+      - name: Build the cumulative static application and preserve business files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/workshop114a"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15328552634/zip" > "$work/base.zip"
+          unset GH_TOKEN
+          unzip -q "$work/base.zip" -d "$work"
+          python3 tests/workshop114a/compose.py "$work/workshop114-static.zip" tests/workshop114a/src "$work"
+      - name: Service management and public integration fixtures
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/workshop114a"
+          unzip -q "$work/workshop114a-static.zip" -d "$work/site"
+          cp tests/workshop114a/seed.json "$work/seed.json"
+          cp tests/workshop114a/verify.mjs "$work/verify.mjs"
+          node "$work/verify.mjs" | tee "$work/workshop114a-contract.txt"
+          npm install --prefix "$work" --ignore-scripts --no-audit --no-fund --package-lock=false --no-save playwright@1.56.1
+          "$work/node_modules/.bin/playwright" install --with-deps chromium > "$work/browser-install.log" 2>&1
+          python3 -m http.server 8795 --directory "$work/site" > "$work/server.log" 2>&1 &
+          cp tests/workshop114a/ui.mjs "$work/ui.mjs"
+          node "$work/ui.mjs" | tee "$work/workshop114a-fixture.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: workshop114a-sealed
+          path: ${{ runner.temp }}/workshop114a/workshop114a-*
+          if-no-files-found: error
+          retention-days: 90

@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {priceLabel,parsePounds,validateCatalogue,composeServiceEnquiry} from './site/services/catalogue.mjs';
+const seed=JSON.parse(fs.readFileSync(new URL('./seed.json',import.meta.url),'utf8'));
+assert.equal(seed.length,16);
+assert.deepEqual(seed.filter(s=>s.pricing==='fixed').map(s=>s.price_pence),[4500,6000,12000,6500,9500,10000,11500,17000]);
+for(const [input,result] of [['0',0],['45',4500],['45.5',4550],['45.67',4567],['100000.00',10000000]])assert.equal(parsePounds(input),result);
+for(const input of ['-1','1.234','1e2','Infinity','100000.01',''])assert.throws(()=>parsePounds(input));
+assert.equal(priceLabel({...seed[0],pricing:'from',price_pence:4567}),'From £45.67');
+assert.equal(priceLabel({...seed[0],pricing:'quote',price_pence:null}),'By quotation');
+validateCatalogue({schema:1,services:seed});
+assert.throws(()=>validateCatalogue({schema:1,services:[...seed,seed[0]]}));
+assert.throws(()=>composeServiceEnquiry({service:'unknown',guitar:'Guitar'},seed));
+const message=composeServiceEnquiry({service:'setup',guitar:'Example guitar',issues:'Buzzing',electronics:'Pickup model',additional:'Polish',timescale:'Flexible'},seed);
+for(const value of ['£45','Example guitar','Buzzing','Pickup model','Polish','Flexible'])assert(message.includes(value));
+const page=fs.readFileSync(new URL('./site/services/index.html',import.meta.url),'utf8');
+assert(!page.includes('data-service="setup"'));assert(page.includes('data-service-category="setup"'));assert(!page.includes('type="file"'));
+console.log('PASS exact seed, decimal GBP, fixed/from/quotation, catalogue validation and structured enquiry');

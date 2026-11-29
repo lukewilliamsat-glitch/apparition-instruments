@@ -1,0 +1,10 @@
+create role anon nologin;
+create role authenticated nologin;
+create role service_role nologin bypassrls;
+create schema auth;
+create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;
+grant usage on schema auth to anon,authenticated,service_role;
+grant execute on function auth.uid() to anon,authenticated,service_role;
+create table public.admin_members(user_id uuid primary key);
+insert into public.admin_members values('00000000-0000-4000-8000-000000000001');
+alter table public.admin_members enable row level security;
