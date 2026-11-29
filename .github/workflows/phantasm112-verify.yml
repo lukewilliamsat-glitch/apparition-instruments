@@ -1,0 +1,50 @@
+name: PHANTASM 112 homepage build and preservation
+on:
+  push:
+    branches: [engineering/phantasm112]
+    paths: [tests/phantasm112/**, .github/workflows/phantasm112-verify.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build the independently adopted homepage experience
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/phantasm112"
+          mkdir -p "$work"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15308323233/zip" > "$work/base.zip"
+          unset GH_TOKEN
+          unzip -q "$work/base.zip" -d "$work"
+          npm install --prefix "$work/client" --ignore-scripts --no-audit --no-fund --package-lock=false --no-save three@0.180.0 esbuild@0.25.10
+          cp -R tests/specimen102/src "$work/src"
+          cp tests/phantasm104/src/phantasm/* "$work/src/phantasm/"
+          cp tests/phantasm105/src/phantasm/* "$work/src/phantasm/"
+          cp tests/phantasm106/src/phantasm/* "$work/src/phantasm/"
+          cp tests/phantasm107/src/phantasm/* "$work/src/phantasm/"
+          cp tests/phantasm108/src/phantasm/* "$work/src/phantasm/"
+          cp tests/phantasm109/src/phantasm/* "$work/src/phantasm/"
+          cp tests/phantasm110/src/phantasm/* "$work/src/phantasm/"
+          cp tests/phantasm111/src/phantasm/* "$work/src/phantasm/"
+          cp tests/phantasm112/src/phantasm/* "$work/src/phantasm/"
+          sed -i 's@/phantasm/assets/sv-00@/assets/phantasm-home109/sv-00@g' "$work/src/phantasm/specimen.mjs" "$work/src/phantasm/orange-drop.mjs"
+          NODE_PATH="$work/client/node_modules" "$work/client/node_modules/.bin/esbuild" "$work/src/phantasm/scene.mjs" --bundle --minify --format=esm --outfile="$work/src/phantasm/scene.bundle.mjs"
+          python3 tests/phantasm112/seal.py "$work/phantasm111-static.zip" "$work/src/phantasm" "$work"
+      - name: Check the three-chapter driver syntax
+        run: |
+          node --check tests/phantasm112/src/phantasm/alchemy108.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: phantasm112-sealed
+          path: ${{ runner.temp }}/phantasm112/phantasm112-*
+          if-no-files-found: error
+          retention-days: 90
