@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 const browser=await chromium.launch({headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 const results=[];
 try{
-for(const viewport of [{width:1440,height:900},{width:390,height:844},{width:844,height:390}]){
+for(const viewport of [{width:1440,height:900},{width:390,height:844},{width:320,height:568},{width:844,height:390}]){
  const context=await browser.newContext({viewport});
  await context.route('**/*',route=>new URL(route.request().url()).hostname==='127.0.0.1'?route.continue():route.abort());
  const page=await context.newPage(), errors=[];
- page.on('pageerror',error=>errors.push(error.message));
+ page.on('pageerror',error=>errors.push(error.stack||error.message));
  page.on('console',msg=>{if(msg.type()==='error'&&/THREE|Shader|WebGLProgram|GL_INVALID/.test(msg.text()))errors.push(msg.text().slice(0,350));});
  await page.goto('http://127.0.0.1:8789/',{waitUntil:'domcontentloaded'});
  await page.waitForFunction(()=>document.querySelector('#ph-world').dataset.frame>0,{timeout:60000});
@@ -33,7 +33,7 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844},{width:844
    assert(state.copy.x>=0&&state.copy.right<=viewport.width+1,'copy horizontal fit '+JSON.stringify(state));
    assert(state.copy.y>=state.header-1,'copy above header '+JSON.stringify(state));
    assert(state.copy.bottom<=viewport.height+1,'copy vertical fit '+JSON.stringify(state));
-   if(viewport.width===390)assert(state.stage.bottom<=state.copy.y+1,'portrait hardware/copy overlap '+JSON.stringify(state));
+   if(viewport.width<760&&viewport.height>viewport.width)assert(state.stage.bottom<=state.copy.y+1,'portrait hardware/copy overlap '+JSON.stringify(state));
  }
  await page.locator('.ph-chapter-nav a').nth(2).click();
  await page.waitForTimeout(1200);
@@ -42,7 +42,10 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844},{width:844
  await page.locator('#ph-cap').selectOption('47');
  await page.waitForTimeout(100);
  assert.notEqual(await page.locator('#ph-response-line').getAttribute('d'),before);
- assert.equal(errors.length,0,errors.join('\n'));
+ // Existing public storefront reads are intentionally blocked by isolation.
+ // Never suppress an exception originating in the adopted homepage modules.
+ const relevant=errors.filter(error=>!(/Failed to fetch/.test(error)&&!error.includes('/assets/phantasm-home109/')));
+ assert.equal(relevant.length,0,relevant.join('\n'));
  await page.locator('[data-ph-skip]').click();
  await page.waitForTimeout(100);
  const frozen=await page.locator('#ph-world').getAttribute('data-frame');
