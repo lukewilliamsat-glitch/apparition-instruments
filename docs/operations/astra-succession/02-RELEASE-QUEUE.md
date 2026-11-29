@@ -1,5 +1,22 @@
 # HOMECOMING release queue
 
+## AUTHORISATION 113 · THE ARCHITECT / MANIFESTATION LIVE · 29 November 2026
+
+The Les Paul kit builder retains its 2D diagram and adds an optional 3D harness, wide-screen simultaneous views, phone toggles, orbit/touch rotation, zoom and camera reset. The heavy renderer loads only after selection and draws on demand. Hidden/off-screen viewers suspend drawing. Rendering failure restores the original diagram and controls.
+
+Both modes call the accepted `circuitForKit` factory. The 3D contract derives capacitor, tone-ground and case-ground endpoints from its graph and verifies the displayed diagram's edge titles before rendering. 50s, 60s and Modern physical lead endpoints are tested against that graph. Existing formed leads, sleeves, solder, ground routing and specimens are reused.
+
+Public product IDs resolve to reusable specimen associations using structured catalogue fields. Only whitelisted public specifications enter the presentation layer. Separate capacitor materials/textures display manufacturer, series, calculated capacitance code, recorded tolerance and voltage where available. Unknown fields remain absent, and the original specimen batch code is removed from the displayed surface. Capacitors use representative SV-002 geometry. CTS selections use the short-shaft SV-001 specimen, so dimensions/shaft variants remain illustrative. Non-CTS pots use the 2D fallback.
+
+Treble-bleed attachment ports and optional component identities are derived from the existing graph. Bleed models remain unavailable and are explicitly described as omitted from the base harness. Pickups, selectors and output jacks remain in the full 2D diagram. All purchasing choices remain available under their existing rules.
+
+- Source `3bb66807f0f4b13f49d6ffe44e07ca15ae82a8a3`; accepted electrical/fixture run `46266552187`; artifact `15311922681`.
+- ZIP SHA-256 `4163855ced549e5f22077355c812c6ebc8bcfd056a552f6e89cdd74793a1bf37`; inventory `ac0477a250fe99dd103a0a29c8a3bd0214c9eb869958bd67047eafa6f61ce8f3`.
+- Protected [publication 46266715912](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46266715912) passed once, including exact served-byte comparisons. Canonical deployment `6c9d01be-f85d-4afe-af03-b22d14ddcb64` independently confirmed.
+- Recovery `1a1e685d-5e14-446d-b4e2-715b3d4540c8`; prior static package retained privately as `architect113-recovery.zip`.
+- Evidence comprises source inspection, physical connection/metadata assertions and isolated fixture browser acceptance for lazy loading, all wiring styles, independent markings, mobile mode changes, zoom/reset, partial-bleed notice and unsupported/WebGL fallback. No production transactions or owner visual acceptance were performed.
+- The only modified existing file is `les-paul-kits/index.html`, with two presentation tags added in its head. Existing commercial JavaScript, diagram implementation, pricing, stock, BOM, basket, checkout, homepage and PHANTASM files are byte-identical. No production database or provider configuration changed.
+
 ## PHANTASM 112 · SHADEBREAK LIVE · 29 November 2026
 
 Targeted rear-shell investigation found 163 unique rear triangles, consistent winding and normals, no additional coplanar rear geometry in the other eight CAD bodies, and the previously decoded consistent tangent basis. No defective or mirrored rear mesh was identified. The remaining rear lighting path contained hard-edged studio-card reflections and direct rectangular-light highlights.
