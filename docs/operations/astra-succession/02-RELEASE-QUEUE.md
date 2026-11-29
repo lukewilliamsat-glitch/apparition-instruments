@@ -1,5 +1,18 @@
 # HOMECOMING release queue
 
+## PHANTASM 109 · HOMECOMING LIVE · 29 November 2026
+
+PHANTASM replaces the original upper hero. All markup after that hero remains identical, including the Enter PHANTASM CTA. Header navigation, basket controls and the standalone experience are retained. A homepage-specific bundle and identical component asset copies are frozen at `/assets/phantasm-home109/` for independent adoption control.
+
+Native scrolling drives all four chapters and reverses the assembly. The embedded stage is sticky within its section, with a skip-to-shop link. Phone framing fits the visible CAD bounds. Portrait reserves separate hardware and text regions, landscape uses a compact side-by-side composition, and short screens receive explicit control spacing. Loading is deferred, phone pixel ratio is capped, and rendering suspends outside the experience and in hidden tabs. Reduced motion and fallback shopping access remain available.
+
+- Source `56bcc3b3e20d5b1d970bb3a04bd239f39aeb85ad`; successful focused build `46251490935`; artifact `15306073952`.
+- ZIP SHA-256 `1dfc53761cca4136ffaebee8993286676d950be1aa5dccfaeb47f527511aafca`; inventory `402a83cad7591f09880fe63b202449029a7a8afcf9b38f4691c8b4a6256aa498`.
+- The successful final run covers 320×568, 844×390, forward/reverse rendered progress, Signal Forge, skip/menu, render suspension, reduced motion and context-loss fallback. Desktop 1440×900 and portrait 390×844 completed in preceding run 46251092891 before its short-phone spacing failure. The final correction changes only short-phone CSS. External storefront reads were blocked during isolated tests.
+- Protected [publication 46251896592](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46251896592) succeeded once, including exact served-byte checks. Canonical deployment `3ff81c22-0be8-422b-8f2a-8c1195ed1a4b` independently confirmed.
+- Full-site recovery `f461f242-b42e-430d-a1ac-d885f1f29fb4`; reference `recovery/phantasm109-homepage`. Private original homepage and full static recovery package are retained in the build artifact. Homepage-only restoration is recorded in `tests/phantasm109/RECOVERY.md`. Earlier LEGACY arrangements remain valid.
+- Only `index.html` changes among pre-existing files. Both original specimen GLBs, all standalone PHANTASM files, retained styles/assets and the commercial application remain identical. No production backend mutation was performed. Physical-device performance and aesthetic review remain owner assessment through live use.
+
 ## PHANTASM 108 · ALCHEMY LIVE · 29 November 2026
 
 Two finite rectangular lights illuminate the assembly alongside a graded CTS reflection environment. Per-part finishes follow the GLB texture transforms and retain the original recessed identification. The camera moves closer during assembly and rises for the completed harness. Only the scene bundle differs from 107.
