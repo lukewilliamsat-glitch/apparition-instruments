@@ -1,0 +1,39 @@
+.workshop-main{max-width:1440px;margin:auto;padding:58px max(24px,5vw) 96px}
+.workshop-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,76px);align-items:center;margin-bottom:62px}
+.workshop-hero h1{font:500 clamp(46px,5.4vw,86px)/1.04 var(--serif);letter-spacing:-.05em;margin:22px 0 26px;max-width:12ch}
+.workshop-hero h1 em{font-style:normal;color:var(--gold)}
+.workshop-hero .lead{font-size:clamp(17px,1.5vw,21px);line-height:1.6;color:var(--ink);max-width:36ch}
+.workshop-hero figure{margin:0;border:1px solid #4d4535;background:#0b0c0b}
+.workshop-hero img{display:block;width:100%;height:440px;object-fit:cover}
+.workshop-hero figcaption{font-size:11px;letter-spacing:.09em;padding:14px 18px;color:var(--gold)}
+.workshop-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:28px}
+.workshop-actions .button{background:var(--gold);border-color:var(--gold);color:#10110f}
+.workshop-main .eyebrow{color:var(--gold)}
+.workshop-sections{display:flex;gap:24px;flex-wrap:wrap;padding:20px 0;margin-bottom:50px;border-block:1px solid var(--line);font-size:13px}
+.workshop-sections a{padding-block:8px;min-height:40px}
+.workshop-category{scroll-margin-top:115px;margin-bottom:68px}
+.workshop-category>h2,.workshop-packages>h2,.workshop-arrangements h2{font:500 clamp(30px,3.5vw,48px)/1.12 var(--serif);letter-spacing:-.03em;margin-bottom:18px}
+.workshop-category>p{max-width:80ch;color:var(--technical);margin-bottom:26px}
+.workshop-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.workshop-card{border:1px solid var(--line);background:var(--panel);padding:26px;display:flex;flex-direction:column;align-items:flex-start}
+.workshop-card h3{font:500 clamp(20px,2vw,27px)/1.25 var(--serif);margin:0 0 12px;max-width:30ch}
+.workshop-card .service-price{font:400 30px/1.2 var(--mono);color:var(--gold);margin:0 0 18px}
+.workshop-card p:not(.service-price){font-size:14px;line-height:1.7;color:var(--technical);max-width:65ch}
+.workshop-card a{margin-top:auto;padding:10px 0;min-height:44px;color:var(--gold);font-size:13px}
+.workshop-quote{border-left:2px solid var(--gold);padding:12px 20px;margin-top:24px;font-size:14px;line-height:1.8;color:var(--technical)}
+.workshop-packages{margin-bottom:40px}
+.workshop-pricing-note{border:1px solid #645436;padding:24px;margin-bottom:64px;background:#1d1b15}
+.workshop-pricing-note p{max-width:95ch;margin-bottom:10px;font-size:14px;line-height:1.75}
+.workshop-pricing-note p:last-child{margin-bottom:0}
+.workshop-arrangements{display:grid;grid-template-columns:1fr 1fr;gap:38px;margin-bottom:64px;padding-top:26px;border-top:1px solid var(--line)}
+.workshop-arrangements p{line-height:1.8;color:var(--technical)}
+.workshop-product-links{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:18px}
+.workshop-product-links a{padding:10px 0;min-height:44px;font-size:13px;color:var(--gold)}
+#request-service{scroll-margin-top:115px}
+.workshop-main .contact-panel{max-width:1040px;margin:auto}
+.workshop-main .contact-fields textarea{min-height:110px}
+.workshop-main .contact-fields label small{font-weight:400}
+.workshop-main :is(a,button,input,select,textarea):focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+@media(max-width:900px){.workshop-hero{grid-template-columns:1fr}.workshop-hero h1{max-width:16ch}.workshop-hero img{height:340px}.workshop-arrangements{grid-template-columns:1fr;gap:22px}}
+@media(max-width:600px){.workshop-main{padding:34px 20px 64px}.workshop-hero{gap:30px;margin-bottom:36px}.workshop-hero img{height:270px}.workshop-hero h1{font-size:clamp(42px,11vw,62px)}.workshop-grid{grid-template-columns:1fr}.workshop-sections{gap:8px 20px;margin-bottom:36px}.workshop-category{margin-bottom:42px}.workshop-card{padding:23px}.workshop-arrangements{margin-bottom:40px}.workshop-actions .button{width:100%;justify-content:center}.workshop-pricing-note{padding:20px;margin-bottom:42px}}
+@media(prefers-reduced-motion:reduce){.workshop-main *{scroll-behavior:auto;transition:none!important}}

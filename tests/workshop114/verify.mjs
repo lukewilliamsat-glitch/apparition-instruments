@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {composeServiceEnquiry} from './site/services/message.mjs';
+import {services,quotedServices} from './site/services/options.mjs';
+assert.deepEqual(services.map(item=>item.pence),[4500,6000,12000,6500,9500,10000,11500,17000]);
+assert.equal(services.length,8);
+const page=fs.readFileSync(new URL('./site/services/index.html',import.meta.url),'utf8');
+for(const service of services)assert(page.includes('data-service="'+service.id+'"'),'priced card '+service.id);
+assert(!page.includes('type="file"'));
+assert(!/mates.? rates|hours? turnaround/i.test(page));
+const message=composeServiceEnquiry({service:'setup-rewire',guitar:'Guitar make and model',issues:'<script>alert(1)</script>',electronics:'Neck pickup and phase switch',additional:'Discuss another component',timescale:'To discuss'});
+for(const value of ['£100','Guitar make and model','Neck pickup','Discuss another','To discuss','Parts and strings'])assert(message.includes(value));
+assert(message.length<=5000);
+assert.throws(()=>composeServiceEnquiry({service:'unknown',guitar:'Guitar'}));
+assert.throws(()=>composeServiceEnquiry({service:'setup',guitar:'Guitar',issues:'x'.repeat(5100)}));
+for(const service of [...services,...quotedServices])assert(composeServiceEnquiry({service:service.id,guitar:'Example instrument'}).length>=10);
+console.log('PASS · eight exact labour prices, complete service cards, bounded structured message, quotations and no upload/deposit functionality');

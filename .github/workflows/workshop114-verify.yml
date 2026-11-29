@@ -1,0 +1,50 @@
+name: WORKSHOP 114 build and seal
+on:
+  push:
+    branches: [engineering/workshop114]
+    paths: [tests/workshop114/**, .github/workflows/workshop114-verify.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build Services and prove preservation of the existing storefront
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/workshop114"
+          mkdir -p "$work/src/services"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15311922681/zip" > "$work/base.zip"
+          unset GH_TOKEN
+          unzip -q "$work/base.zip" -d "$work"
+          unzip -q "$work/architect113-static.zip" -d "$work/base"
+          cp tests/workshop114/src/services/* "$work/src/services/"
+          python3 tests/workshop114/page.py "$work/base" "$work/src/services"
+          python3 tests/workshop114/seal.py "$work/architect113-static.zip" "$work/src/services" "$work"
+      - name: Exact pricing, structured enquiries and navigation fixtures
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/workshop114"
+          unzip -q "$work/workshop114-static.zip" -d "$work/site"
+          cp tests/workshop114/verify.mjs "$work/verify.mjs"
+          node "$work/verify.mjs" | tee "$work/workshop114-contract.txt"
+          npm install --prefix "$work" --ignore-scripts --no-audit --no-fund --package-lock=false --no-save playwright@1.56.1
+          "$work/node_modules/.bin/playwright" install --with-deps chromium > "$work/browser-install.log" 2>&1
+          python3 -m http.server 8794 --directory "$work/site" > "$work/server.log" 2>&1 &
+          cp tests/workshop114/ui.mjs "$work/ui.mjs"
+          node "$work/ui.mjs" | tee "$work/workshop114-fixture.json"
+          cp tests/workshop114/delivery.mjs "$work/workshop114-delivery.mjs"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: workshop114-sealed
+          path: ${{ runner.temp }}/workshop114/workshop114-*
+          if-no-files-found: error
+          retention-days: 90

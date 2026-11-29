@@ -1,0 +1,94 @@
+{
+  "priced": [
+    {
+      "id": "setup",
+      "name": "Standard setup",
+      "pence": 4500,
+      "category": "setup",
+      "description": "Neck relief, action and intonation adjustments, restringing and routine setup checks."
+    },
+    {
+      "id": "setup-polish",
+      "name": "Setup and fret polish",
+      "pence": 6000,
+      "category": "setup",
+      "description": "A standard setup with polishing of the existing fret surfaces."
+    },
+    {
+      "id": "fretwork-setup",
+      "name": "Full fret level, crown, polish and setup",
+      "pence": 12000,
+      "category": "fretwork",
+      "description": "Assessed fret levelling, recrowning and polishing, followed by a complete setup."
+    },
+    {
+      "id": "standard-rewire",
+      "name": "Full standard passive rewire",
+      "pence": 6500,
+      "category": "electronics",
+      "description": "Rebuild a conventional passive circuit with the agreed controls and connections. Replacement parts are additional."
+    },
+    {
+      "id": "advanced-rewire",
+      "name": "Advanced rewire",
+      "pence": 9500,
+      "category": "electronics",
+      "description": "More involved wiring and switching to an agreed specification, including suitable coil-split, phase or series/parallel arrangements."
+    },
+    {
+      "id": "setup-rewire",
+      "name": "Setup and full standard rewire",
+      "pence": 10000,
+      "category": "packages",
+      "description": "Combine a standard setup with a full standard passive rewire."
+    },
+    {
+      "id": "setup-polish-rewire",
+      "name": "Setup, fret polish and full standard rewire",
+      "pence": 11500,
+      "category": "packages",
+      "description": "A standard setup, fret polishing and a complete standard passive rewire."
+    },
+    {
+      "id": "full-service",
+      "name": "Full fret level, crown, polish, setup and standard rewire",
+      "pence": 17000,
+      "category": "packages",
+      "description": "The full fretwork and setup package, together with a standard passive rewire."
+    }
+  ],
+  "quoted": [
+    {
+      "id": "maintenance",
+      "name": "Restringing or individual maintenance"
+    },
+    {
+      "id": "pickup-replacement",
+      "name": "Pickup replacement"
+    },
+    {
+      "id": "fret-polish",
+      "name": "Standalone fret polishing"
+    },
+    {
+      "id": "fret-level-crown",
+      "name": "Standalone fret levelling or crowning"
+    },
+    {
+      "id": "component-replacement",
+      "name": "Individual component replacement"
+    },
+    {
+      "id": "treble-bleed",
+      "name": "Treble bleed installation"
+    },
+    {
+      "id": "harness-installation",
+      "name": "Apparition wiring harness installation"
+    },
+    {
+      "id": "specialist",
+      "name": "Specialist modification or a combination of services"
+    }
+  ]
+}
