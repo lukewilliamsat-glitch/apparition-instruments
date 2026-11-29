@@ -18,7 +18,13 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844},{width:320
      const span=root.offsetHeight-root.querySelector('.ph-viewport').offsetHeight;
      scrollTo({top:start+p*span,behavior:'instant'});
    },progress);
+   try{
    await page.waitForFunction(p=>Math.abs(Number(document.querySelector('#ph-world').dataset.progress)-p)<.04,progress,{timeout:20000});
+   }catch(error){
+     console.error(JSON.stringify({viewport,requested:progress,errors,
+       state:await page.evaluate(()=>{const root=document.querySelector('#ph-home');return {scroll:scrollY,root:root.getBoundingClientRect().toJSON(),header:document.querySelector('.site-header').getBoundingClientRect().toJSON(),canvas:{...document.querySelector('#ph-world').dataset},visibility:document.visibilityState};})}));
+     throw error;
+   }
    await page.waitForTimeout(100);
    const state=await page.evaluate(()=>{
      const root=document.querySelector('#ph-home'),canvas=root.querySelector('canvas');
