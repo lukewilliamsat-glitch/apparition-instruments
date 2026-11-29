@@ -1,5 +1,17 @@
 # HOMECOMING release queue
 
+## PHANTASM 112 · SHADEBREAK LIVE · 29 November 2026
+
+Targeted rear-shell investigation found 163 unique rear triangles, consistent winding and normals, no additional coplanar rear geometry in the other eight CAD bodies, and the previously decoded consistent tangent basis. No defective or mirrored rear mesh was identified. The remaining rear lighting path contained hard-edged studio-card reflections and direct rectangular-light highlights.
+
+The homepage CTS rear material now uses a direction-based, continuous linear-HDR reflection field processed by PMREM. Direct rectangular-light contribution is disabled for that material, removing the remaining finite-emitter edge source. Other CTS surfaces retain their accepted lighting, and the stamped normal/finish remain unchanged. This is an analytical isolation and correction of the remaining reflection path; reproduction and visual confirmation of the owner's exact mobile wedge remain unverified under the requested build-only procedure.
+
+- Source `cc08ab9e38062fb0fa196374ddd7449ffb286b83`; build `46262767353`; artifact `15310756901`.
+- ZIP SHA-256 `022a3cb9974dd0ba192368a4b026970a70a203b7611b3f1431783aa4a58d88ed`; inventory `c30c7fa93445687d4997540beb818e69a0c40f3f19ae928c603e110737802bec`.
+- Protected [publication 46262891613](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46262891613) succeeded once, including exact served-byte comparisons. Canonical deployment `1a1e685d-5e14-446d-b4e2-715b3d4540c8` independently confirmed.
+- Immediate recovery `012bb31a-a367-4e31-990f-aa3bd743d979`; prior complete static package privately retained as `phantasm112-homepage-recovery.zip`.
+- The homepage body is byte-identical, including narrative, chapters, controls, buttons and retained content. Only its module URL changes. All pre-existing assets and standalone files remain byte-identical. No new browser acceptance or backend operation was performed.
+
 ## PHANTASM 111 · SIGNATURE LIVE · 29 November 2026
 
 Approved homepage headlines are The anatomy / of tone, Precision in / every connection and Make your / presence heard, with the approved supporting copy and explicit word spacing. The final chapter retains only wiring kits and components. Necessary technical clarification is collapsed on desktop and suppressed in compact layouts.
