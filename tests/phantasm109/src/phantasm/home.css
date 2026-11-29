@@ -96,9 +96,9 @@
 }
 @media(max-width:759px) and (orientation:portrait) and (max-height:700px){
  #ph-home .ph-stage{height:36%}
- #ph-home .chapter{top:46%}
+ #ph-home .chapter{top:calc(36% + 60px)}
  #ph-home[data-chapter="2"] .ph-stage{height:25%}
- #ph-home #ph-signal{top:34%}
+ #ph-home #ph-signal{top:calc(25% + 60px)}
  #ph-home :is(h1,h2){font-size:28px}
  #ph-home .response{height:45px}
  #ph-home .forge-controls label{font-size:9px}
