@@ -1,5 +1,13 @@
 # HOMECOMING release queue
 
+## PHANTASM 108 · ALCHEMY LIVE · 29 November 2026
+
+Two finite rectangular lights illuminate the assembly alongside a graded CTS reflection environment. Per-part finishes follow the GLB texture transforms and retain the original recessed identification. The camera moves closer during assembly and rises for the completed harness. Only the scene bundle differs from 107.
+
+- Source `00442cd8d377d8f80d53e0a92accf1f660efa508`, build `46204832798`, artifact `15287326703`.
+- Protected [publication 46204940873](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46204940873) passed including served-byte comparison. Canonical deployment `f461f242-b42e-430d-a1ac-d885f1f29fb4`.
+- Immediate recovery `5641a0d9-7488-428b-9a17-85077c1c309c`. Visual assessment remains with the owner.
+
 ## PHANTASM 107 · SPECULAR LIVE · 28 November 2026
 
 Rear-face recessed-identification material receives a dedicated asymmetric gradient softbox PMREM field, reduced roughness and stronger original stamp normal. Flat rear normals otherwise sample a uniform region of the sidewall environment; this change isolates their reflection field. Existing sidewall environment, secondary metals, capacitors and global lighting retained.
