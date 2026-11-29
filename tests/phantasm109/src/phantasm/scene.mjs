@@ -14,7 +14,7 @@ let target=0,progress=0,paused=false,reduced=false,visible=true,selected='pot',d
 function draw(t=0){raf=0;if(!visible||!activeViewport)return;const dt=Math.min(.12,(t-last)/1000||.016);last=t;progress=reduced?target:T.MathUtils.damp(progress,target,7,dt);const chapter=Math.min(3,Math.floor(progress)),u=progress-chapter,mobile=isCompact();const inspect=chapter===1,signalPhase=chapter===2;const time=paused||reduced?0:t/1000;
 const p=Math.max(0,Math.min(1,progress/3));rig.position.set(mobile?0:T.MathUtils.lerp(2.1,4.2,T.MathUtils.smoothstep(p,.15,.65)),mobile?0:0,0);rig.visible=true;rig.scale.setScalar(1);
 const smooth=(lo,hi)=>T.MathUtils.smoothstep(p,lo,hi);
-for(const item of parts){const raw=smooth(item.lo,item.hi),f=raw>.9999?1:raw;item.obj.position.copy(item.start).lerp(item.end,f);if(item.openingRotation){item.obj.rotation.set(T.MathUtils.lerp(item.openingRotation.x,item.rotation.x,f),T.MathUtils.lerp(item.openingRotation.y,item.rotation.y,f),0);item.obj.traverse(o=>{if(o.userData.straightLead)o.visible=false;if(o.userData.formedLead&&o.userData.lastMorph!==f){const d=o.userData,pos=o.geometry.attributes.position,n=o.geometry.attributes.normal;for(let k=0;k<pos.array.length;k++){pos.array[k]=T.MathUtils.lerp(d.startPositions[k],d.endPositions[k],f);n.array[k]=T.MathUtils.lerp(d.startNormals[k],d.endNormals[k],f);}pos.needsUpdate=n.needsUpdate=true;o.geometry.setDrawRange(0,o.geometry.index.count);o.frustumCulled=false;if(d.sleeve){o.material.opacity=f;o.visible=f>0;}d.lastMorph=f;}});}else item.obj.rotation.set(item.rotation.x+(1-f)*.9,item.rotation.y+(1-f)*1.4,item.rotation.z+(1-f)*.6);item.obj.scale.setScalar(1);}
+for(const item of parts){const raw=smooth(item.lo,item.hi),f=raw>.9999?1:raw;item.obj.position.copy(item.start).lerp(item.end,f);if(item.openingRotation){item.obj.rotation.set(T.MathUtils.lerp(item.openingRotation.x,item.rotation.x,f),T.MathUtils.lerp(item.openingRotation.y,item.rotation.y,f),0);item.obj.traverse(o=>{if(o.userData.straightLead)o.visible=false;if(o.userData.formedLead&&o.userData.lastMorph!==f){const d=o.userData,pos=o.geometry.attributes.position,n=o.geometry.attributes.normal;for(let k=0;k<pos.array.length;k++){pos.array[k]=T.MathUtils.lerp(d.startPositions[k],d.endPositions[k],f);n.array[k]=T.MathUtils.lerp(d.startNormals[k],d.endNormals[k],f);}pos.needsUpdate=n.needsUpdate=true;o.geometry.computeBoundingBox();o.geometry.setDrawRange(0,o.geometry.index.count);o.frustumCulled=false;if(d.sleeve){o.material.opacity=f;o.visible=f>0;}d.lastMorph=f;}});}else item.obj.rotation.set(item.rotation.x+(1-f)*.9,item.rotation.y+(1-f)*1.4,item.rotation.z+(1-f)*.6);item.obj.scale.setScalar(1);}
 const binding=smooth(.6,.8);wires.forEach((w,i)=>{if(!w.persistent){w.mesh.visible=binding>0;w.mesh.geometry.setDrawRange(0,Math.floor(w.count*Math.max(0,Math.min(1,binding*1.4-i/wires.length*.4))/3)*3);}});anchors.forEach(o=>{o.visible=binding>0;o.scale.copy(o.userData.restScale).multiplyScalar(binding);});
 for(let i=0;i<pulses.length;i++){const pulse=pulses[i];pulse.visible=signal&&p>=.8;const signalWires=wires.filter(w=>w.role==='capacitor-lead');const curve=signalWires[i%signalWires.length].curve;pulse.position.copy(curve.getPoint((time*.15+i/12)%1));pulse.scale.setScalar(.6+volume/10);}
 
@@ -25,15 +25,19 @@ camera.fov=mobile?40:37;
 look.set(mobile?0:1,T.MathUtils.lerp(3.8,1,smooth(.15,.45)),0);
 camera.aspect=view.width/view.height;
 if(mobile){
- // Fit the persistent assembly to the reserved hardware area, including its
- // exploded start. Constant physical dimensions avoid per-frame mesh scans.
- const bounds=new T.Box3();
- for(const item of parts){
-   const r=item.id.startsWith('pot')?1.75:2.45;
-   const c=item.obj.position.clone().add(rig.position);
-   bounds.expandByPoint(c.clone().addScalar(r));
-   bounds.expandByPoint(c.clone().addScalar(-r));
- }
+ // Fit the actual visible CAD bounds, including shafts and forming leads.
+ // Geometry boxes are cached; only the animated lead boxes need refreshing.
+ rig.updateMatrixWorld(true);
+ const bounds=new T.Box3(), meshBounds=new T.Box3();
+ const include=object=>object.traverseVisible(node=>{
+   if(!node.isMesh)return;
+   if(!node.geometry.boundingBox)node.geometry.computeBoundingBox();
+   meshBounds.copy(node.geometry.boundingBox).applyMatrix4(node.matrixWorld);
+   bounds.union(meshBounds);
+ });
+ for(const item of parts)include(item.obj);
+ for(const wire of wires)if(wire.mesh.visible)include(wire.mesh);
+ for(const anchor of anchors)if(anchor.visible)include(anchor);
  const center=bounds.getCenter(new T.Vector3());
  const direction=camera.position.clone().sub(look).normalize();
  const right=new T.Vector3().crossVectors(new T.Vector3(0,1,0),direction).normalize();
