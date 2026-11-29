@@ -1,5 +1,17 @@
 # HOMECOMING release queue
 
+## PHANTASM 110 · REFINEMENT LIVE · 29 November 2026
+
+The embedded homepage now uses I / The Void, II / The Assembly and III / The Revelation. The embedded Signal Forge chapter and its calculation imports are removed. Revelation takes the former signal interval and proceeds continuously into the accepted final camera reveal. Scroll distance is reduced. The dedicated lower Signal Forge section, entire retained homepage suffix, commercial header and standalone four-chapter experience remain unchanged.
+
+Phone framing now fits individual component boxes in camera coordinates, avoiding the excess empty corners introduced by a union world-space box. The fit targets 88% horizontal and 90% vertical bounds, constrained by full visibility. Portrait reserves more hardware space and restrained controls. The mobile pixel-ratio cap rises from 1.15 to 2.25 (1.8 on lower-core devices), with a sustained-frame-time governor and a 1.5 floor where supported. Antialiasing remains enabled; texture filtering uses supported anisotropy. Mobile exposure is 0.88. Materials and geometry are retained. Heading whitespace is explicit across hidden responsive line breaks.
+
+- Source `274deba18202da14d251f2779b0fbb25179dda18`; successful build `46253966543`; artifact `15306804268`.
+- ZIP SHA-256 `e4a79acbed9b96a6ef2efc440c4ce1654901af72677c6aa6ae9ea727b66fa00f`; inventory `23a84b2e4a86ea10db2e6f24084f5c26e5c006acc5d9e1a411606e14ac6741ae`.
+- Protected [publication 46254063336](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46254063336) passed once, including served-byte comparisons. Canonical deployment `2cb91a8b-4af8-43e2-8474-91e2635c9cc6` independently confirmed.
+- Immediate recovery `3ff81c22-0be8-422b-8f2a-8c1195ed1a4b`. The private build artifact retains the prior static package as `phantasm110-homepage-recovery.zip`. Previous LEGACY and standalone recovery arrangements are preserved.
+- Build/syntax and preservation safeguards completed. No additional visual acceptance, screenshot comparison or production backend operations were performed. Live appearance and physical-device performance remain owner assessment.
+
 ## PHANTASM 109 · HOMECOMING LIVE · 29 November 2026
 
 PHANTASM replaces the original upper hero. All markup after that hero remains identical, including the Enter PHANTASM CTA. Header navigation, basket controls and the standalone experience are retained. A homepage-specific bundle and identical component asset copies are frozen at `/assets/phantasm-home109/` for independent adoption control.
