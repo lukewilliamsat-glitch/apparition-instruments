@@ -1,5 +1,18 @@
 # Engineering workstreams
 
+## THE WORKSHOP service management · Authorisation 114A CLOSED · 29 November 2026
+
+Admin [THE WORKSHOP → Services & pricing](https://apparitioninstruments.co.uk/admin/workshop/) manages the persistent catalogue. [Public Services](https://apparitioninstruments.co.uk/services/) reads saved published entries directly, without deployments for routine changes.
+
+| Task | Status | Evidence |
+| --- | --- | --- |
+| WS-CATALOGUE-001 | Complete / live | Central bounded service catalogue, 16 accepted initial services, fixed/from/quotation GBP prices and current public/enquiry reads. |
+| WS-ADMIN-001 | Complete / live | Names, descriptions, categories, prices, order, new services, visibility and archive; explicit Save; existing Admin gate. |
+| WS-SECURITY-001 | Complete | Closed private tables, RLS, server-side Admin membership, immutable change receipts, stale/idempotent/concurrent-save acceptance and production denial checks. |
+| WS-OPS-FUTURE | Separate future scope | Enquiry handling, quotations, bookings, job cards and optional secure photograph uploads. |
+
+Production `a07988f6-e9cd-4f28-84bc-40e31e62f337`; migration `20261129233142`. [Release receipt and recovery](02-RELEASE-QUEUE.md#authorisation-114a--the-workshop--services--pricing-live--29-november-2026). Ordinary owner use supplies business acceptance. Do not repeat completed 3D or operational backend programmes for this catalogue release.
+
 ## Current storefront programme · Authorisation 114 CLOSED · 29 November 2026
 
 THE WORKSHOP public Services release is live at [Services](https://apparitioninstruments.co.uk/services/). Production `bf0f0c30-6260-4522-8298-9625cd50e01c` retains the accepted ARCHITECT 113 and PHANTASM application with scoped Services navigation additions. Existing commercial scripts, component/media assets and operational backends are unchanged. [Exact acceptance, publication and recovery receipt](02-RELEASE-QUEUE.md#authorisation-114--the-workshop--public-services-live--29-november-2026).
@@ -10,7 +23,7 @@ THE WORKSHOP public Services release is live at [Services](https://apparitionins
 | WS-NAV-001 | Complete / live | Services in existing desktop and mobile storefront menus; canonical sitemap route. |
 | WS-ENQUIRY-001 | Complete / live | Structured guitar/service enquiry through existing bounded, rate-limited, idempotent contact transport; fixture acceptance and one internal SMTP-accepted delivery. |
 | WS-MEDIA-001 | Complete | Existing genuine workbench photograph reused; no paid generation or facilities claims. |
-| WS-OPS-FUTURE | Separate future scope | Service booking/administration and secure photograph uploads; no new storage or operations engine introduced. |
+| WS-OPS-FUTURE | Separate future scope | Enquiry handling, bookings, quotations, job cards and secure photograph uploads remain future scope; catalogue administration is now delivered under 114A. |
 
 Use ordinary customer enquiries for ongoing business feedback. Do not reopen completed 3D/backend programmes or repeat historical acceptance for this public release.
 
