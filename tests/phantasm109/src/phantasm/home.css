@@ -136,3 +136,13 @@
  #ph-home .exits a{font-size:10px;padding:5px 9px;min-height:34px}
 }
 @media(prefers-reduced-motion:reduce){#ph-home *{animation:none!important;transition:none!important}}
+
+/* Keep the compact reveal above the chapter controls on the shortest phones. */
+@media(max-width:759px) and (orientation:portrait) and (max-height:700px){
+ .home-page:has(#ph-home)>.site-header{min-height:76px;padding-block:10px}
+ #ph-home .exits a{font-size:10px;padding:7px 8px;min-height:36px}
+}
+@media(max-width:1099px) and (orientation:landscape) and (max-height:600px){
+ .home-page:has(#ph-home)>.site-header{min-height:64px;padding-block:8px}
+ .home-page:has(#ph-home)>.site-header .brand-logo{width:138px}
+}

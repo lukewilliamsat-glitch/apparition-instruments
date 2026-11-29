@@ -18,7 +18,8 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844},{width:320
      const span=root.offsetHeight-root.querySelector('.ph-viewport').offsetHeight;
      scrollTo({top:start+p*span,behavior:'instant'});
    },progress);
-   await page.waitForTimeout(450);
+   await page.waitForFunction(p=>Math.abs(Number(document.querySelector('#ph-world').dataset.progress)-p)<.04,progress,{timeout:20000});
+   await page.waitForTimeout(100);
    const state=await page.evaluate(()=>{
      const root=document.querySelector('#ph-home'),canvas=root.querySelector('canvas');
      const copy=root.querySelector('.chapter.active .copy').getBoundingClientRect();
@@ -26,7 +27,7 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844},{width:320
      return {status:root.dataset.state,chapter:root.dataset.chapter,p:Number(canvas.dataset.progress),
        overflow:document.documentElement.scrollWidth>innerWidth+1,
        copy:{x:copy.x,y:copy.y,right:copy.right,bottom:copy.bottom},stage:{x:stage.x,y:stage.y,right:stage.right,bottom:stage.bottom},
-       header:document.querySelector('.site-header').getBoundingClientRect().bottom,height:innerHeight};
+       header:document.querySelector('.site-header').getBoundingClientRect().bottom,height:innerHeight,frame:canvas.dataset.frame};
    });
    assert.equal(state.status,'ready');
    assert.equal(state.overflow,false);
