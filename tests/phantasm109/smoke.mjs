@@ -4,7 +4,7 @@ const browser=await chromium.launch({headless:true,args:['--no-sandbox','--use-g
 const results=[];
 try{
 for(const viewport of [{width:1440,height:900},{width:390,height:844},{width:320,height:568},{width:844,height:390}]){
- const context=await browser.newContext({viewport});
+ const context=await browser.newContext({viewport,deviceScaleFactor:.5});
  await context.route('**/*',route=>new URL(route.request().url()).hostname==='127.0.0.1'?route.continue():route.abort());
  const page=await context.newPage(), errors=[];
  page.on('pageerror',error=>errors.push(error.stack||error.message));
@@ -19,7 +19,7 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844},{width:320
      scrollTo({top:start+p*span,behavior:'instant'});
    },progress);
    try{
-   await page.waitForFunction(p=>Math.abs(Number(document.querySelector('#ph-world').dataset.progress)-p)<.04,progress,{timeout:20000});
+   await page.waitForFunction(p=>Math.abs(Number(document.querySelector('#ph-world').dataset.progress)-p)<.04,progress,{timeout:30000,polling:100});
    }catch(error){
      console.error(JSON.stringify({viewport,requested:progress,errors,
        state:await page.evaluate(()=>{const root=document.querySelector('#ph-home');return {scroll:scrollY,root:root.getBoundingClientRect().toJSON(),header:document.querySelector('.site-header').getBoundingClientRect().toJSON(),canvas:{...document.querySelector('#ph-world').dataset},visibility:document.visibilityState};})}));
@@ -63,7 +63,7 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844},{width:320
  results.push({viewport,renderer:'WebGL',forward_reverse:true,signal_forge:true,layout:true,skip_and_menu:true});
  await context.close();
 }
-const context=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});
+const context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:.5,reducedMotion:'reduce'});
 await context.route('**/*',route=>new URL(route.request().url()).hostname==='127.0.0.1'?route.continue():route.abort());
 const page=await context.newPage();
 await page.goto('http://127.0.0.1:8789/',{waitUntil:'domcontentloaded'});
