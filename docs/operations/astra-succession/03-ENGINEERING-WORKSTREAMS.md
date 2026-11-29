@@ -1,5 +1,19 @@
 # Engineering workstreams
 
+## Current storefront programme · Authorisation 114 CLOSED · 29 November 2026
+
+THE WORKSHOP public Services release is live at [Services](https://apparitioninstruments.co.uk/services/). Production `bf0f0c30-6260-4522-8298-9625cd50e01c` retains the accepted ARCHITECT 113 and PHANTASM application with scoped Services navigation additions. Existing commercial scripts, component/media assets and operational backends are unchanged. [Exact acceptance, publication and recovery receipt](02-RELEASE-QUEUE.md#authorisation-114--the-workshop--public-services-live--29-november-2026).
+
+| Task | Status | Delivered evidence |
+| --- | --- | --- |
+| WS-PUBLIC-001 | Complete / live | Three service categories, eight owner-approved labour prices and combined packages; quotations, parts/strings and agreed scope explained. |
+| WS-NAV-001 | Complete / live | Services in existing desktop and mobile storefront menus; canonical sitemap route. |
+| WS-ENQUIRY-001 | Complete / live | Structured guitar/service enquiry through existing bounded, rate-limited, idempotent contact transport; fixture acceptance and one internal SMTP-accepted delivery. |
+| WS-MEDIA-001 | Complete | Existing genuine workbench photograph reused; no paid generation or facilities claims. |
+| WS-OPS-FUTURE | Separate future scope | Service booking/administration and secure photograph uploads; no new storage or operations engine introduced. |
+
+Use ordinary customer enquiries for ongoing business feedback. Do not reopen completed 3D/backend programmes or repeat historical acceptance for this public release.
+
 ## Current baseline · Authorisation 94 CLOSED · 27 November 2026
 
 UNITY is live and **accepting** reservations through checkout v18; signed receiver v1 and legacy-compatible webhook v16 are ACTIVE. QUARTERMASTER remains in workshop. ECLIPSE/IRONCLAD/OMNISCIENCE and static deployment `14a0af2b-9ddf-4b64-9690-dc490ddbf476` are preserved. Six UNITY migrations installed once. No artificial live transactions were performed. [Exact production receipt, verification and recovery](02-RELEASE-QUEUE.md#authorisation-94--closed--27-november-2026).

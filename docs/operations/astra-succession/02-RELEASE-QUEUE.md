@@ -1,5 +1,23 @@
 # HOMECOMING release queue
 
+## AUTHORISATION 114 · THE WORKSHOP / PUBLIC SERVICES LIVE · 29 November 2026
+
+The public `/services/` page introduces Setup & Maintenance, Fretwork, Electronics & Upgrades and combined packages. The eight approved labour prices are £45, £60, £120, £65, £95, £100, £115 and £170. Other individual services are by quotation. Parts/strings and scope, condition, specialist work, arrangements and turnaround are explicitly agreed separately. No mates' rates or guaranteed labour-time turnaround is published.
+
+Structured service enquiries reuse the unchanged public contact controller and existing bounded contact-enquiry v3 transport, fixed authorised recipient, honeypot, rate limiting and submission idempotency. Guitar, requested service, issues, electronics, additional requirements and preferred timescale enter one bounded message under the existing `other` category. No new mail provider, database, upload storage or booking/payment system is introduced. Photograph uploads remain unavailable. Genuine existing workbench photography is reused.
+
+Services appears in the established desktop and mobile storefront menus. The sealer proves every existing script and asset unchanged and every previous HTML body unchanged after removing only the Services navigation link. The sitemap adds the canonical Services route. Homepage PHANTASM, standalone PHANTASM, ARCHITECT 113, customer accounts, checkout and operational systems retain their existing implementation.
+
+- Accepted source `273bafe3daa0ad882730c50e7df5c86baec24380`; build/fixture [run 46307389842](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46307389842); artifact `15328552634`.
+- Static ZIP SHA-256 `f3005693d20fc7a3acefa746aa7180c9f607f831329aeda268cb2d40406557c9`; inventory SHA-256 `1f60e950b26f6fb63f8ee90a7a70c1024d9fb73da6847cdd19a6319ea066780d`.
+- Protected [publication 46307613318](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46307613318) succeeded once; publisher commit `6462c18f25fd2a89caefe831eeb5329048fdfbdf`.
+- Canonical production deployment `bf0f0c30-6260-4522-8298-9625cd50e01c`, source `273bafe3daa0ad882730c50e7df5c86baec24380`, independently confirmed with Cloudflare.
+- Served-byte comparisons passed for every new Services file and the homepage, builder, contact, account, checkout, basket, wiring kits, components and QUARTERMASTER routes.
+- One labelled internal contact delivery check returned HTTP 200, state `sent`, submission `a4824803-5125-4df0-aee9-10ae2617b709`. Existing transport confirms SMTP acceptance; inbox reading and owner business feedback are separate evidence.
+- Fixture acceptance verified all eight exact prices, complete cards, bounded message composition, service selection, successful confirmation, uncertain-delivery retention, desktop/mobile menus and mobile page width. No visual walkthrough or production purchasing/packing/payment test was performed.
+- Immediate recovery `6c9d01be-f85d-4afe-af03-b22d14ddcb64`, prior source `3bb66807f0f4b13f49d6ffe44e07ca15ae82a8a3`. Private accepted artifact includes `workshop114-recovery.zip`, byte-identical to the previous sealed static ZIP. Existing protected recovery procedures apply; backend records are not rewound.
+- Authorisation 114 public release **CLOSED**. Optional photographs require later secure-upload scope; bookings and quotations remain direct arrangements. Service administration remains a separate future requirement.
+
 ## AUTHORISATION 113 · THE ARCHITECT / MANIFESTATION LIVE · 29 November 2026
 
 The Les Paul kit builder retains its 2D diagram and adds an optional 3D harness, wide-screen simultaneous views, phone toggles, orbit/touch rotation, zoom and camera reset. The heavy renderer loads only after selection and draws on demand. Hidden/off-screen viewers suspend drawing. Rendering failure restores the original diagram and controls.
