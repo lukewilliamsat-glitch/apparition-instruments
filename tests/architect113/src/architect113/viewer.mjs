@@ -48,14 +48,14 @@ export async function createViewer(canvas,{onError}){
  scene.add(new T.HemisphereLight(0xb8b4a5,0x080908,.13));
  const lib=library(),palette=new Map(),labelers={neckCap:markingTexture(),bridgeCap:markingTexture()};
  for(const material of Object.values(lib.materials))sharedMaterials.add(material);
- let assembly=null,topologyKey='',active=false,queued=0,hasCamera=false,current=null,failed=false;
+ let assembly=null,topologyKey='',active=false,queued=0,hasCamera=false,framedAspect=0,current=null,failed=false;
  function draw(){queued=0;if(!active||failed)return;try{renderer.render(scene,camera);}catch{failed=true;active=false;onError();return;}canvas.dataset.rendered='true';canvas.dataset.camera=JSON.stringify(camera.position.toArray());canvas.dataset.frame=String((Number(canvas.dataset.frame)||0)+1);}
  function request(){if(active&&!queued&&!failed)queued=requestAnimationFrame(draw);}
  controls.addEventListener('change',request);
  function resize(){
    const host=canvas.parentElement,width=Math.max(1,host.clientWidth),height=Math.max(1,host.clientHeight);
    renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<760?1.8:1.6));renderer.setSize(width,height,false);
-   camera.aspect=width/height;camera.updateProjectionMatrix();request();
+   camera.aspect=width/height;camera.updateProjectionMatrix();if(hasCamera&&Math.abs(Math.log(camera.aspect/framedAspect))>.10)reset();else request();
  }
  function reset(){
    if(!assembly)return;
@@ -74,7 +74,7 @@ export async function createViewer(canvas,{onError}){
    const tan=Math.tan(T.MathUtils.degToRad(camera.fov/2));
    let distance=10;
    for(const point of points){const p=point.clone().sub(center);distance=Math.max(distance,p.dot(direction)+Math.max(Math.abs(p.dot(right))/(tan*camera.aspect*.86),Math.abs(p.dot(up))/(tan*.88)));}
-   controls.target.copy(center);camera.position.copy(center).addScaledVector(direction,distance);controls.update();hasCamera=true;request();
+   controls.target.copy(center);camera.position.copy(center).addScaledVector(direction,distance);controls.update();hasCamera=true;framedAspect=camera.aspect;request();
  }
  function discard(group){
    const geometries=new Set(),materials=new Set();
