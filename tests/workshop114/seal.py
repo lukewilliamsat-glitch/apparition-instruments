@@ -16,10 +16,10 @@ for name,value in list(files.items()):
  def insert(match):
   block=match.group()
   assert 'href="/services/"' not in block
-  anchor='<a href="/wiring-kits/">Wiring Kits</a>'
-  assert block.count(anchor)==1,(name,'unrecognised storefront navigation')
+  anchor=re.compile(r'<a href="/wiring-kits/"[^>]*>Wiring Kits</a>')
+  assert len(anchor.findall(block))==1,(name,'unrecognised storefront navigation')
   item=link if name!='services/index.html' else '<a href="/services/" aria-current="page">Services</a>'
-  return block.replace(anchor,anchor+item)
+  return anchor.sub(lambda found:found.group()+item,block)
  updated,count=nav.subn(insert,text)
  if count:
   files[name]=updated.encode();navigation.append(name)
