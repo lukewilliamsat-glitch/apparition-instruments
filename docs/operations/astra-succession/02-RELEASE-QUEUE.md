@@ -1,5 +1,17 @@
 # HOMECOMING release queue
 
+## PHANTASM 111 · SIGNATURE LIVE · 29 November 2026
+
+Approved homepage headlines are The anatomy / of tone, Precision in / every connection and Make your / presence heard, with the approved supporting copy and explicit word spacing. The final chapter retains only wiring kits and components. Necessary technical clarification is collapsed on desktop and suppressed in compact layouts.
+
+The inspected CAD rear normals are uniformly (0,-1,0), and all decoded rear tangents are (1,0,0,-1). No normal or tangent discontinuity was found. The rear face previously combined a sharper finish, direct rectangular emitters and directional shadow reception. The homepage-specific correction aligns rear roughness/colour with the case, disables shadow reception only on the stamped rear meshes, and scales their direct rectangular-light contribution to 55%. The graded reflection environment, stamped normal and all physical geometry remain intact. The material cache applies the correction across all four CTS instances. This is a targeted treatment of the shadow/highlight discontinuity; the owner's exact screenshot artefact has not been visually rechecked.
+
+- Source `58dc2596acf32835c1d6786e09cb1a3159175013`; build `46257134453`; artifact `15308323233`.
+- ZIP SHA-256 `a1218b493f20b70c486fd692bcd98a824e3f4158ff973b50168c38a79e319919`; inventory `410066df56a06478f3717b0bff88b59cd4dbf991b5a8907a8ad4735d78c0836d`.
+- Protected [publication 46257249221](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46257249221) passed once, including exact served-byte checks. Canonical deployment `012bb31a-a367-4e31-990f-aa3bd743d979` independently confirmed.
+- Immediate recovery `2cb91a8b-4af8-43e2-8474-91e2635c9cc6`; private prior static package retained as `phantasm111-homepage-recovery.zip`. Earlier LEGACY recovery remains valid.
+- All pre-existing files except the homepage match the prior application, including both specimen GLBs, the standalone experience, commercial routes and dedicated lower Signal Forge. The homepage suffix after the embedded experience is identical. No additional browser or visual acceptance was performed. Owner live review remains pending.
+
 ## PHANTASM 110 · REFINEMENT LIVE · 29 November 2026
 
 The embedded homepage now uses I / The Void, II / The Assembly and III / The Revelation. The embedded Signal Forge chapter and its calculation imports are removed. Revelation takes the former signal interval and proceeds continuously into the accepted final camera reveal. Scroll distance is reduced. The dedicated lower Signal Forge section, entire retained homepage suffix, commercial header and standalone four-chapter experience remain unchanged.
