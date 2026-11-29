@@ -13,10 +13,19 @@ try{
  assert.equal(heavy,0,'3D stays lazy');
  await page.locator('[data-architect-mode="both"]').click();
  try{
- await page.waitForFunction(()=>document.querySelector('canvas')?.dataset.rendered==='true',null,{timeout:60000,polling:100});
+ await page.waitForFunction(()=>document.querySelector('canvas')?.dataset.rendered==='true'||document.querySelector('.architect-status')?.textContent.includes('This saved circuit'),null,{timeout:60000,polling:100});
  }catch(error){
-   console.error(JSON.stringify({errors,state:await page.evaluate(()=>({status:document.querySelector('.architect-status')?.textContent,canvas:document.querySelector('canvas')?.dataset,mode:document.querySelector('.architect-views')?.dataset.mode}))}));
+   console.error(JSON.stringify({errors,state:await page.evaluate(()=>({form:Object.fromEntries(new FormData(document.querySelector('form'))),wires:[...document.querySelectorAll('#live-diagram [data-wire]')].slice(0,12).map(node=>[node.dataset.wire,node.querySelector('title')?.textContent]),status:document.querySelector('.architect-status')?.textContent,canvas:document.querySelector('canvas')?.dataset,mode:document.querySelector('.architect-views')?.dataset.mode}))}));
    throw error;
+ }
+ if(await page.locator('canvas').getAttribute('data-rendered')!=='true'){
+   throw Error(JSON.stringify(await page.evaluate(async()=>{
+     const state=Object.fromEntries(new FormData(document.querySelector('form')));
+     const {circuitForKit}=await import('/les-paul-kits/diagram.mjs');
+     const {normaliseKit}=await import('/les-paul-kits/config.mjs');
+     const circuit=circuitForKit(normaliseKit(state));
+     return {state,edges:circuit.connections.map(edge=>[edge.id,edge.from+' → '+edge.to,document.querySelector('[data-wire="'+edge.id+'"] title')?.textContent]).filter(x=>x[1]!==x[2])};
+   })));
  }
  assert.equal(heavy,1);
  for(const wiring of ['50s','modern','60s']){
