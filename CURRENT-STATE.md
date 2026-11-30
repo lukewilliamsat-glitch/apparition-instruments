@@ -4,7 +4,7 @@ The authoritative rolling engineering state is maintained on the active engineer
 
 [CURRENT-STATE.md — engineering/refinement114c](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/refinement114c/CURRENT-STATE.md)
 
-Active 114C engineering checkpoint: `346a7ed8d56f763e9e72771f7f94822c70715c34`.
+Published 114C continuity checkpoint: `8d428b28add8d790c8c34e69c8baeb8e9c5f2e51`.
 Updated 30 November 2026 under the owner's permanent CURRENT-STATE directive.
 
 Read that document before resuming work. It distinguishes verified production from unpublished
