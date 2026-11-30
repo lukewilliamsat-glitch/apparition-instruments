@@ -1,0 +1,11 @@
+import fs from 'node:fs/promises';import assert from 'node:assert/strict';import {transform} from 'esbuild';import crypto from 'node:crypto';
+const source=await fs.readFile(process.argv[2],'utf8');let handler;const fake={auth:{getUser:async token=>token==='fixture-admin'?{data:{user:{id:'11111111-1111-4111-8111-111111111111'}}}:{error:{message:'denied'},data:{}}},rpc:async name=>name==='specimen115b_read'?{data:{}}:{error:{message:'denied'}},storage:{from:()=>({upload:async()=>({error:null})})}};
+const code=(await transform(source.replace(/^import .*?;\n/,''),{loader:'ts',format:'iife',target:'node22'})).code;
+new Function('Deno','createClient','crypto',code)({env:{get:()=> 'fixture-only'},serve:fn=>handler=fn},()=>fake,crypto.webcrypto);
+assert.equal((await handler(new Request('http://fixture.test',{method:'POST',body:'x'}))).status,401);
+assert.equal((await handler(new Request('http://fixture.test',{method:'POST',headers:{'x-specimen-ticket':'abc'},body:'x'}))).status,401);
+assert.equal((await handler(new Request('http://fixture.test',{method:'POST',headers:{'x-specimen-ticket':'a'.repeat(64)},body:'x'}))).status,403);
+assert.equal((await handler(new Request('http://fixture.test',{method:'POST',headers:{Authorization:'Bearer fixture-admin','x-specimen-id':'SV-017','x-specimen-kind':'model'},body:'not a GLB'}))).status,400);
+assert.equal((await handler(new Request('http://fixture.test',{method:'OPTIONS',headers:{Origin:'https://attacker.test'}}))).status,403);
+assert.equal((await handler(new Request('http://fixture.test',{method:'OPTIONS',headers:{Origin:'https://apparitioninstruments.co.uk'}}))).status,204);
+console.log('PASS authenticated upload entry, invalid/replayed ticket denial, GLB validation and explicit CORS origins');

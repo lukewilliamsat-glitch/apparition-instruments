@@ -65,11 +65,12 @@ begin
    if p_data->>'id' in ('SV-003','SV-004','SV-005','SV-006','SV-014','SV-015','SV-016') then raise exception 'Reserved specimen reference';end if;
    insert into specimen115b.specimen(id,name,category) values(p_data->>'id',p_data->>'name',p_data->>'category') returning * into s;
   end if;
+  if not coalesce((p_data->>'representative')::boolean,true) and nullif(coalesce(p_data->>'verified_mpn',s.metadata->>'verified_mpn'),'') is null then raise exception 'Verified MPN required for an exact specimen';end if;
   if p_data->>'state'='archived' and exists(select from specimen115b.association where specimen_id=s.id) then raise exception 'Remove referenced associations before archiving';end if;
   if p_data->>'permissions'='public_reuse_confirmed' and s.permissions<>'public_reuse_confirmed' then raise exception 'New public redistribution requires separately verified clearance; approve private inspection instead';end if;
   update specimen115b.specimen set name=left(p_data->>'name',160),description=left(coalesce(p_data->>'description',''),10000),manufacturer=left(coalesce(p_data->>'manufacturer',''),100),
    representative=coalesce((p_data->>'representative')::boolean,true),state=coalesce(p_data->>'state','draft'),
-   permissions=coalesce(p_data->>'permissions',permissions),revision=revision+1,updated_at=now() where id=s.id returning * into s;result=to_jsonb(s);
+   permissions=coalesce(p_data->>'permissions',permissions),metadata=case when p_data ? 'verified_mpn' then jsonb_set(metadata,'{verified_mpn}',to_jsonb(left(coalesce(p_data->>'verified_mpn',''),160))) else metadata end,revision=revision+1,updated_at=now() where id=s.id returning * into s;result=to_jsonb(s);
  elsif p_action='associate' then
   if jsonb_typeof(p_data->'items')<>'array' or jsonb_array_length(p_data->'items') not between 1 and 200 then raise exception 'Select 1–200 products';end if;
   if (select count(distinct x->>'component_id') from jsonb_array_elements(p_data->'items') x)<>jsonb_array_length(p_data->'items') then raise exception 'Duplicate product';end if;
@@ -81,7 +82,7 @@ begin
    if nullif(item->>'specimen_id','') is null then delete from specimen115b.association where component_id=pid;result=result||jsonb_build_array(jsonb_build_object('component_id',pid,'removed',true));continue;end if;
    select * into s from specimen115b.specimen where id=item->>'specimen_id';
    if s.id is null or s.state='archived' or not exists(select from public.components c where c.id=pid and c.category=s.category) then raise exception 'Incompatible category or unavailable specimen';end if;
-   if coalesce((item->>'exact')::boolean,false) and s.representative then raise exception 'Representative geometry cannot establish exact compatibility';end if;
+   if coalesce((item->>'exact')::boolean,false) and (s.representative or nullif(s.metadata->>'verified_mpn','') is null or not exists(select from public.components c where c.id=pid and c.specs->>'Reference'=s.metadata->>'verified_mpn' and c.manufacturer=s.manufacturer)) then raise exception 'Exact compatibility requires matching verified manufacturer and MPN';end if;
    insert into specimen115b.association(component_id,specimen_id,exact,note,actor) values(pid,s.id,coalesce((item->>'exact')::boolean,false),left(coalesce(item->>'note',''),1000),actor_id)
    on conflict(component_id) do update set specimen_id=excluded.specimen_id,exact=excluded.exact,note=excluded.note,revision=specimen115b.association.revision+1,actor=actor_id,updated_at=now() returning * into a;
    result=result||jsonb_build_array(to_jsonb(a));
@@ -99,9 +100,9 @@ end $$;
 create function public.specimen115b_public(p_product_ids text[] default null) returns jsonb language sql stable security definer set search_path='' as $$
  select jsonb_build_object('schema',1,'assignments',coalesce((select jsonb_agg(jsonb_build_object('productId',a.component_id,'assetId',s.id,'geometryId',s.geometry,'url',s.public_url,'illustrative',not a.exact,'note',a.note,'revision',a.revision))
  from specimen115b.association a join specimen115b.specimen s on s.id=a.specimen_id join public.components c on c.id=a.component_id
- where s.state='approved' and s.permissions='public_reuse_confirmed' and s.public_url is not null and s.geometry in ('SV-001','SV-002','SV-007')
+ where c.active and s.state='approved' and s.permissions='public_reuse_confirmed' and s.public_url is not null and s.geometry in ('SV-001','SV-002','SV-007')
  and (p_product_ids is null or a.component_id=any(p_product_ids)) and (s.category='capacitors' or coalesce(c.specs->>'Type','Standard')='Standard')),'[]'::jsonb),
- 'managedProducts',coalesce((select jsonb_agg(c.id) from public.components c where c.category in ('potentiometers','capacitors') and (p_product_ids is null or c.id=any(p_product_ids))),'[]'::jsonb));
+ 'managedProducts',coalesce((select jsonb_agg(c.id) from public.components c where c.active and c.category in ('potentiometers','capacitors') and (p_product_ids is null or c.id=any(p_product_ids))),'[]'::jsonb));
 $$;
 create function public.specimen115b_ticket(p_hash text) returns jsonb language plpgsql security definer set search_path='' as $$
 declare t specimen115b.ticket;

@@ -1,0 +1,73 @@
+name: GRAND ARCHIVE 115B acceptance and seal
+on:
+  push:
+    branches: [engineering/grandarchive115b]
+    paths: [tests/grandarchive115b/**, .github/workflows/grandarchive115b-verify.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17.6
+        env:
+          POSTGRES_PASSWORD: fixture-only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      PGHOST: localhost
+      PGPORT: '5432'
+      PGUSER: postgres
+      PGPASSWORD: fixture-only
+      PGDATABASE: postgres
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.11.1'
+      - name: Database integrity and access control
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/grandarchive115b"
+          psql -X -v ON_ERROR_STOP=1 -f tests/grandarchive115b/fixture.sql
+          psql -X -v ON_ERROR_STOP=1 -f tests/grandarchive115b/vault.sql
+          psql -X -v ON_ERROR_STOP=1 -f tests/grandarchive115b/acceptance.sql | tee "$RUNNER_TEMP/grandarchive115b/grandarchive115b-database.txt"
+      - name: Sealed build, retirement dependency proof and preserved production contracts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/grandarchive115b"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15385257256/zip" > "$work/base.zip"
+          unset GH_TOKEN
+          unzip -q "$work/base.zip" -d "$work/base"
+          npm install --prefix "$work" --ignore-scripts --no-audit --no-fund --package-lock=false --no-save three@0.180.0 esbuild@0.25.10 playwright@1.56.1
+          python3 tests/grandarchive115b/compose.py "$work/base/trinity115a-static.zip" "$GITHUB_WORKSPACE" "$work" "$work" | tee "$work/grandarchive115b-digests.txt"
+          node tests/grandarchive115b/verify.mjs "$GITHUB_WORKSPACE" "$work" | tee "$work/grandarchive115b-preservation.txt"
+          cp tests/grandarchive115b/edge-test.mjs "$work/edge-test.mjs"
+          node "$work/edge-test.mjs" tests/grandarchive115b/edge/index.ts | tee "$work/grandarchive115b-upload-validation.txt"
+      - name: Isolated viewer and builder regression
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/grandarchive115b"
+          unzip -q "$work/grandarchive115b-static.zip" -d "$work/site"
+          python3 tests/grandarchive115b/ci-fixture.py "$work/site" "$work/fixtures"
+          "$work/node_modules/.bin/playwright" install --with-deps chromium > "$work/browser-install.log" 2>&1
+          cp tests/grandarchive115b/local-ui.mjs "$work/ui.mjs"
+          node "$work/ui.mjs" "$work/site" "$work/fixtures" "$work/thumbnails" fixture | tee "$work/grandarchive115b-ui.txt"
+          cp tests/grandarchive115b/builder-test.mjs "$work/builder-test.mjs"
+          python3 tests/architect113/fixture.py "$work/site"
+          node "$work/builder-test.mjs" "$work/site" | tee "$work/grandarchive115b-builder.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: grandarchive115b-sealed
+          path: ${{ runner.temp }}/grandarchive115b/grandarchive115b-*
+          if-no-files-found: error
+          retention-days: 90

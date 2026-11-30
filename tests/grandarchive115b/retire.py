@@ -27,7 +27,7 @@ def retire(before):
  removed=[{'path':n,'bytes':len(files[n]),'sha256':sha256(files[n]).hexdigest()} for n in sorted(candidates)]
  for n in candidates:del files[n]
  # Permanent redirect handles both exact path spellings; no new route retains a static page.
- files['_redirects']=files.get('_redirects',b'')+b'\n/phantasm / 301\n/phantasm/ / 301\n'
+ files['_redirects']=files.get('_redirects',b'')+b'\n/phantasm / 301\n/phantasm/ / 301\n/phantasm/index.html / 301\n'
  assert 'phantasm/index.html' not in files
  for n,b in files.items():
   if n.endswith(('.html','.xml')):assert not re.search(r'(?:href=[\"\']/phantasm/?[\"\']|<loc>[^<]*/phantasm/|Enter PHANTASM)',b.decode(),re.I),n

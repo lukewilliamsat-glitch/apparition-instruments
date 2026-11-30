@@ -36,7 +36,10 @@ Installed SQL SHA-256: `d353b9503108d2a4047090e7dad309253c6edafad3f0d5725f68c8fd
 - Continuity branch: `engineering/grandarchive115b`; published source `f84680a8ddc418b3ecde7d5134f1115c71dea5c5`.
 - 115A implementation and protected publication complete. Closure documentation is newer than application bytes.
 - 115B unpublished: private register/RPC/storage policy and validated upload endpoint drafted; private viewer/admin and inventory association UI in progress.
-- New CAD: SV-010/011/012/013 converted; SV-017 hierarchy retained (334 source solids), conversion running.
+- All five new CAD conversions complete. SV-017: 334 source solids, 144 reusable meshes; 10,151,088-byte GLB / 2,118,724 triangles after bounded optimisation.
+- Private converted asset checkpoint: Library `libfile_2f9cb24e945c819183f62991f1ba34b7` (15,240,340 bytes; SHA-256 `590af97c29810a165933cdc15514e0f5ebd7b8ef8353c711e357f74113aa0ee7`).
+- All ten actual models rendered in isolated local fixture; geometry thumbnails, hierarchy, camera/visibility, assignment and logout concealment checked.
+- Local database and upload-auth checks pass; full PostgreSQL/isolated UI protected acceptance is next.
 - Addendum A dependency scan: 13 legacy-only files / 10,680,557 payload bytes identified; no production deletion.
 - No 115B migration installed or production publication.
 - CAD integrity manifest verified; existing five GLBs will be reused without reconversion.

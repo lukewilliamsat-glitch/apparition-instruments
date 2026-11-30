@@ -36,6 +36,12 @@ Deno.serve(async req=>{
    if((gltf.nodes?.length||0)>10000||!gltf.meshes?.length||!gltf.scenes?.length)return fail('Invalid model hierarchy');
    if([...(gltf.buffers||[]),...(gltf.images||[])].some(x=>x.uri))return fail('External or embedded URI assets are unsupported; use GLB buffer views');
    if((gltf.extensionsRequired||[]).some((x:string)=>!['EXT_meshopt_compression','KHR_mesh_quantization','KHR_materials_clearcoat','KHR_materials_transmission','KHR_materials_ior','KHR_texture_transform'].includes(x)))return fail('Unsupported GLB extension');
+   const buffers=gltf.buffers||[],views=gltf.bufferViews||[],accessors=gltf.accessors||[];
+   if(buffers.length>2||!buffers.length||buffers.some((b:any)=>!Number.isSafeInteger(b.byteLength)||b.byteLength<0||b.byteLength>134217728)||views.length>50000||accessors.length>100000)return fail('Model resource limits exceeded');
+   const binOffset=20+size;if(binOffset+8>length||view.getUint32(binOffset+4,true)!==0x004e4942||view.getUint32(binOffset,true)+binOffset+8!==length)return fail('Invalid embedded binary chunk');
+   if(buffers[0].byteLength>view.getUint32(binOffset,true))return fail('Invalid binary buffer length');
+   for(const v of views){const compressed=v.extensions?.EXT_meshopt_compression;if(!Number.isSafeInteger(v.byteLength)||v.byteLength<0||!buffers[v.buffer]||(v.byteOffset||0)+v.byteLength>buffers[v.buffer].byteLength)return fail('Invalid buffer view');if(compressed&&(!Number.isSafeInteger(compressed.count)||compressed.count>12000000||!buffers[compressed.buffer]||(compressed.byteOffset||0)+compressed.byteLength>buffers[compressed.buffer].byteLength))return fail('Invalid compressed geometry');}
+   if(accessors.some((a:any)=>!Number.isSafeInteger(a.count)||a.count<0||a.count>12000000))return fail('Geometry accessor limit exceeded');
    metadata={nodes:gltf.nodes.map((n:any,i:number)=>({index:i,name:String(n.name||'Part '+i).slice(0,200),children:n.children||[]})),meshes:gltf.meshes.length,source:gltf.extras||{},validated:true};format='glb';mime='model/gltf-binary';
   }else if(kind==='master'){
    if(!new TextDecoder().decode(data.slice(0,256)).includes('ISO-10303-21'))return fail('Original STEP/STP required');format='step';mime='application/octet-stream';
@@ -44,7 +50,7 @@ Deno.serve(async req=>{
   else if(kind==='datasheet'&&new TextDecoder().decode(data.slice(0,5))==='%PDF-'){format='pdf';mime='application/pdf';}
   else return fail('Supported formats: GLB, STEP/STP, PNG, JPEG and PDF');
   const path=id+'/'+kind+'/'+sha+'.'+format;
-  const result=await admin.storage.from('specimen-vault-private').upload(path,data,{contentType:mime,upsert:false,cacheControl:'private,max-age=0'});
+  const result=await admin.storage.from('specimen-vault-private').upload(path,data,{contentType:mime,upsert:false,cacheControl:'0'});
   if(result.error&&!/already exists|duplicate/i.test(result.error.message))return fail('Private storage upload failed',503);
   const registered=await admin.rpc('specimen115b_ingest',{p_specimen:id,p_kind:kind,p_path:path,p_sha:sha,p_bytes:length,p_format:format,p_metadata:metadata,p_actor:actor});
   if(registered.error)return fail('Upload retained privately; registration failed. Reload and retry.',409);

@@ -1,0 +1,15 @@
+create role anon;
+create role authenticated;
+create role service_role;
+create schema auth;
+create schema storage;
+create function auth.uid() returns uuid language sql as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;
+create table public.admin_members(user_id uuid primary key);
+create table public.components(id text primary key,name text,category text,manufacturer text,specs jsonb,active boolean default true);
+create table storage.buckets(id text primary key,name text,public boolean,file_size_limit bigint,allowed_mime_types text[]);
+create table storage.objects(id uuid primary key default gen_random_uuid(),bucket_id text,name text);
+alter table storage.objects enable row level security;
+grant usage on schema public,auth,storage to anon,authenticated,service_role;
+grant select on public.admin_members,storage.objects to authenticated;
+insert into public.admin_members values('11111111-1111-4111-8111-111111111111');
+insert into public.components values('fixture-alpha','Fixture Alpha','potentiometers','Alpha','{"Type":"Standard"}',true),('fixture-cts','Fixture CTS','potentiometers','CTS','{"Type":"Standard","Reference":"450GT36K504B2S"}',true),('fixture-cap','Fixture capacitor','capacitors','CDE','{}',true);
