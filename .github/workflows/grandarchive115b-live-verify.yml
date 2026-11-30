@@ -1,0 +1,59 @@
+name: GRAND ARCHIVE 115B remaining live verification (read only)
+on:
+  push:
+    branches: [engineering/grandarchive115b]
+    paths: [.github/workflows/grandarchive115b-live-verify.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  readback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Retrieve the accepted seal without rebuilding or uploading
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/live115b"
+          cd "$RUNNER_TEMP/live115b"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15393785358/zip" > sealed.zip
+          unset GH_TOKEN
+          unzip -q sealed.zip
+          echo '61cd940df38a8613a00947e88cd1f8271889f3d4ebfcc3d0ba7f33beb9c46596  grandarchive115b-static.zip' | sha256sum --check
+          echo 'a664483143e9183a99596f57336581063301a70dfe827234b93a73d0614dfa79  grandarchive115b-inventory.json' | sha256sum --check
+          unzip -q grandarchive115b-static.zip -d static
+      - name: Diagnose the first difference and verify only the remaining files
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/live115b"
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,subprocess,hashlib
+          manifest=json.loads(Path('grandarchive115b-inventory.json').read_text());changed=manifest['changed'];paths=changed[changed.index('privacy/index.html'):]+manifest['added']
+          retained=['phantasm/THREE-LICENSE.txt','phantasm/MESHOPT-LICENSE.txt','assets/phantasm-home109/sv-001.glb','assets/phantasm-home109/sv-002.glb','assets/trinity115a/sv-007.glb','assets/trinity115a/sv-008.glb','assets/trinity115a/sv-009.glb']
+          result={'source':'6b37c7f0774f243f8acde198ddeffeb7f8e1cecd','deployment':'144f19b1-99c4-4a43-b5ee-46ee1a47796d','matches':[],'differences':[],'redirects':[]}
+          for name in paths+retained:
+           if name=='_redirects':continue
+           route='/'+(name[:-10] if name.endswith('index.html') else name)
+           run=subprocess.run(['curl','--silent','--show-error','--max-time','15','--output','served','--write-out','%{http_code}','https://apparitioninstruments.co.uk'+route],capture_output=True,text=True)
+           actual=Path('served').read_bytes();expected=(Path('static')/name).read_bytes()
+           if run.stdout=='200' and actual==expected:
+            result['matches'].append(route);print('MATCH',route,flush=True);continue
+           first=next((i for i,(a,b) in enumerate(zip(expected,actual)) if a!=b),min(len(expected),len(actual)))
+           item={'route':route,'http':run.stdout,'expectedBytes':len(expected),'actualBytes':len(actual),'firstDifference':first,'expectedContext':expected[max(0,first-100):first+500].decode(errors='replace'),'actualContext':actual[max(0,first-100):first+500].decode(errors='replace')}
+           result['differences'].append(item);print('DIFFERENCE',json.dumps(item),flush=True)
+           safe=name.replace('/','_');Path('grandarchive115b-expected-'+safe).write_bytes(expected);Path('grandarchive115b-served-'+safe).write_bytes(actual)
+          for route in ['/phantasm','/phantasm/','/phantasm/index.html']:
+           proc=subprocess.run(['curl','--silent','--show-error','--max-time','15','--dump-header','headers','--output','/dev/null','--write-out','%{http_code}','https://apparitioninstruments.co.uk'+route],capture_output=True,text=True)
+           location=next((line.split(':',1)[1].strip() for line in Path('headers').read_text().splitlines() if line.lower().startswith('location:')),'')
+           item={'route':route,'http':proc.stdout,'location':location};result['redirects'].append(item);print('REDIRECT',json.dumps(item),flush=True)
+          Path('grandarchive115b-live-diagnostic.json').write_text(json.dumps(result,indent=2))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: grandarchive115b-live-verification
+          path: ${{ runner.temp }}/live115b/grandarchive115b-*.json
+          retention-days: 90
