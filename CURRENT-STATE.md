@@ -8,7 +8,7 @@ Production facts below were independently verified during V9 continuity; no repe
 - Engineering starting commit: `a2ed1d78cfdeab5c3c7e02a4552c828336c7023e` (114A closure).
 - Current documentation commit: use this file's Git history and the active branch head.
 - Implementation status: 114B implementation underway; detailed authorisation received.
-- Exact next action: seal the final candidate; install the accepted additive SQL, deploy the scoped contact adapter, publish through the protected runner and verify independently.
+- Exact next action: register and execute the sealed 114B protected publication, then independent deployment/served-byte checks and closure records.
 - Then implement its confirmed scope on this branch using the existing workshop catalogue and Admin gate.
 - Do not repeat continuity acceptance, completed programmes or historical acceptance exercises.
 
@@ -25,7 +25,7 @@ Production facts below were independently verified during V9 continuity; no repe
 | Accepted build run / artifact | `46323604207` / `15334813619` |
 | Immediate static recovery | `bf0f0c30-6260-4522-8298-9625cd50e01c` |
 | Production Supabase project | `acdxpxvksvdwfajntzfx` |
-| Latest installed migration | `20261129233142` / `workshop114a_service_catalogue` |
+| Latest installed migration | `20261130092650` / `workshop114b_operations` (114B static publication pending) |
 | Staging Supabase project | `prwmowexhonguvtiywsy` |
 
 No subsequent publication or 114B branch existed at the continuity check.
@@ -36,10 +36,12 @@ These observations are dated evidence, not a substitute for a targeted release p
 ## Unpublished engineering
 - Branch `engineering/workshop114b` was created by V9 for this authorisation.
 - Private operational SQL, six-section workspace, contact capture and isolated verification are implemented.
-- Candidate source checkpoint `76b7e88b9d8d664f78b76fc68bd6bf6cf58662eb`; final focused fixes pending commit.
-- SQL candidate: `tests/workshop114b/operations.sql`; not installed in production.
-- Native PostgreSQL lifecycle/concurrency and contact fixtures passed run `46389771144`; UI select-label fix verified locally, next seal pending.
-- No database changes, provider configuration changes or production business transactions performed.
+- Accepted source `62eebc24d8f0ae3747ecf794e0865a6814d98efd`.
+- Accepted SQL `tests/workshop114b/operations.sql` installed successfully in production; migration `20261130092650` / `workshop114b_operations`.
+- SQL SHA-256 `90c8995e140a7860e5c57e525c95137a101e232dbc2b4eca2a3127980620665a`.
+- Final acceptance `46390252422` passed; sealed artifact `15363181669`.
+- Static ZIP `479958993f18c2056e4b43ae5cef8f03f699d53da27c338316a57788c7c4fa29`; inventory `8227e0426e035d41fbc5446e0dd0989a619cc6ce9951fe85998a58563476af63`.
+- Additive operations schema installed. Contact-enquiry v4 ACTIVE with scoped Services capture. Static publication pending. No production business transactions created.
 - Main-branch root document is a discovery pointer to this working copy.
 - Keep implementation and documentation on the isolated engineering branch.
 - The publication branch is a protected registration/dispatch surface, not a feature-development branch.
