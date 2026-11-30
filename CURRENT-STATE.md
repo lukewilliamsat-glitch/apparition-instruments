@@ -1,11 +1,11 @@
 # CURRENT STATE — Apparition Instruments
-Updated: 30 November 2026 · Astra V9 · 114B published; owner practical review pending.
+Updated: 30 November 2026 · Astra V9 · Authorisation 114C active.
 Primary entry point for future Astra conversations. Read this before historical handover documents.
 
 ## Exact next action
-- Owner practical review of THE WORKSHOP on 1 December 2026 using genuine business records.
+- Implement 114C: Chapter II component inspection; representative Alpha geometry and original-style dynamic capacitor markings; compact service management, saved ordering/deletion; public location and optional-issues wording.
 - Address material owner feedback on the existing engineering branch, preserving the release baseline below.
-- No further PHANTASM, THE ARCHITECT or SPECIMEN VAULT development before the relevant owner direction.
+- Owner accepted all three PHANTASM chapters, Modern/60s/50s builder wiring and initial workshop operations. Preserve accepted electrical/configuration/asset definitions.
 - Do not repeat continuity acceptance, completed development or historical acceptance exercises.
 
 ## Verified production
@@ -33,11 +33,13 @@ Inventory SHA-256: `8227e0426e035d41fbc5446e0dd0989a619cc6ce9951fe85998a58563476
 Installed SQL SHA-256: `90c8995e140a7860e5c57e525c95137a101e232dbc2b4eca2a3127980620665a`.
 
 ## Engineering and unpublished state
-- Active engineering branch: `engineering/workshop114b`.
+- Active engineering branch: `engineering/refinement114c`.
 - Application/SQL/contact source: accepted commit `62eebc24d8f0ae3747ecf794e0865a6814d98efd`.
 - Pre-publication migration/contact checkpoint: `09cb6b00da1179717dcda53b97772642b7ae2c09`.
 - Latest continuity/closure commit: use this file's Git history; documentation can be newer than application bytes.
-- No remaining unpublished 114B migration or release candidate at closure.
+- 114C implementation prepared in `tests/refinement114c/`: inspection camera/emphasis, representative Alpha, original-grid dot markings, compact table/order/delete and public copy.
+- SQL `tests/refinement114c/catalogue.sql` is unpublished. Local lifecycle/preservation checks passed; combined desktop/mobile gate in progress.
+- Exact next release step: complete isolated acceptance and seal, install accepted SQL, then protected publication.
 - Main root CURRENT-STATE is the discovery pointer to this engineering copy.
 - Publication branch is protected registration/dispatch infrastructure, not the feature-development branch.
 - No production demonstration customers, instruments, quotations, jobs or financial/stock transactions created.
@@ -73,9 +75,9 @@ Installed SQL SHA-256: `90c8995e140a7860e5c57e525c95137a101e232dbc2b4eca2a312798
 ## Operational module status
 | Programme | Status / authority |
 | --- | --- |
-| THE WORKSHOP 114B | Published; engineering complete; owner practical review due 1 December |
+| THE WORKSHOP 114B | Initial owner presentation accepted; 114C Services & Pricing usability refinement active |
 | THE WORKSHOP 114 / 114A | Closed/live; public Services, original prices and catalogue management preserved |
-| THE ARCHITECT 113 | Published; desktop owner review pending; no further 3D work authorised here |
+| THE ARCHITECT 113 | Owner accepted all three wiring styles; 114C presentation refinement authorised |
 | PHANTASM 112 | Published and owner accepted for initial storefront; refinement deferred |
 | UNITY | Release 94 records live/accepting reservations; older paused restart instructions superseded |
 | QUARTERMASTER | Existing workshop mode and operational controls preserved |
@@ -95,7 +97,7 @@ Non-workshop runtime statuses above are inherited from accepted release records,
 - Timer is manually started/stopped and saved; no background polling, automatic historical times or billing.
 - Accepted quotes are immutable. Revised agreed scope uses a new quote; extra job work has explicit notes/approval.
 - Application rollback preserves all legitimate workshop/catalogue/audit records.
-- No unresolved publication blocker. Owner practical review remains open; not a release gate to repeat.
+- No continuity blocker. 114C implementation and protected production publication authorised.
 
 ## Recovery
 - Immediate application fallback is 114A deployment `a07988f6-e9cd-4f28-84bc-40e31e62f337`.
