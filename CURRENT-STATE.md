@@ -3,6 +3,7 @@ Updated: 30 November 2026 · Astra V9 · Authorisation 115A active; 114C owner a
 Primary entry point for future Astra conversations. Read this before historical handover documents.
 
 ## Exact next action
+- Complete focused acceptance, protected publication and served-byte checks; retain 114C immediate recovery.
 - 115A TRINITY: convert owner CAD into SV-007/008/009; preserve original STEP masters.
 - Measure independent anchors, integrate supported Alpha standard geometry, reuse the inspection viewer.
 - Verify unchanged electrical/commercial/homepage bytes; seal and publish through protected production.
@@ -34,7 +35,9 @@ Installed SQL SHA-256: `d353b9503108d2a4047090e7dad309253c6edafad3f0d5725f68c8fd
 ## Engineering and unpublished state
 - Active engineering branch: `engineering/trinity115a`; forked at `8d428b28add8d790c8c34e69c8baeb8e9c5f2e51`.
 - 115A unpublished: three CAD assets converted/sealed locally; supported Alpha standard integration and reused inspector implemented.
-- Isolated geometry/byte-preservation checks pass locally; protected-runner rendering acceptance next.
+- Isolated geometry/byte-preservation checks pass locally; protected-runner geometry and interaction acceptance passed (`46423991758`).
+- Final focused correction preserves unnamed wire/sleeve/solder materials on geometry swaps; candidate `f84680a8ddc418b3ecde7d5134f1115c71dea5c5`, acceptance `46433231831` running.
+- Production is still verified 114C; publication has not occurred.
 - New assets: SV-007 1,590,924 B; SV-008 844,448 B; SV-009 1,248,852 B.
 - Original STEP ZIP retained privately; no schema migration, commercial, stock, payment or homepage changes.
 - Final published source: `18a5a28f72a9fe656442ceb51bf6ed7be0d5499e`.
