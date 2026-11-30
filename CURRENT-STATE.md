@@ -2,27 +2,16 @@
 Updated: 30 November 2026 · Astra V9 · 115B closed; 115C THE ARCHITECT: EVOLUTION active, unpublished.
 Primary entry point for future Astra conversations. Read this before historical handover documents.
 
-## Exact next action — 115C execution blocked by automatic approval review
-- 115C owner-supplied attachment is retained in [AUTHORISATION.md](docs/operations/evolution115c/AUTHORISATION.md).
-- Automatic review twice rejected the six-model activation/metadata/audit transaction because it did not recognise the uploaded authorisation as trusted user approval in the chat transcript.
-- Obtain explicit owner confirmation in chat for 115C private model activation and protected production publication. Do not bypass the rejection.
-- No explicit six-model activation committed: audited action count is zero. Recheck before any retry.
-- Public application remains 115B; no 115C production deployment or release intent has been dispatched.
-- Accepted source `e048efcc72f617a21105ab139d5b8d5670029277`; successful acceptance `46491974715`; artifact `15412862129`.
-- Static SHA-256 `c2dc2fef22be912fb317f17c0c84633677b2621697bd971c2ce27a01627966a9`.
-- Inventory SHA-256 `6f0188ba253c793f0f749dd385f33f7d2ff7e4bfda19066f212e347c8314585a`.
-- Do not rebuild, repeat completed acceptance or reinstall migration.
-- Migration `20261130191005` / `evolution115c_cts_register` installed; validated uploader v2 ACTIVE.
-- Nineteen private transfers completed and SHA/byte verified; source masters unchanged.
-- Thirteen specimens, sixty-one private files, 101,843,890 bytes. Both old optional custody copies are now complete.
-- SV-009 and three new CTS models received their first private active assets through the existing ingest rule.
-  Corrected SV-012 and SV-017 files are registered revisions; their old active pointers remain pending approved activation.
-- All current push/pull products are inactive; no resistor inventory records. Commercial upgrades remain disabled drafts.
-- Existing switch/jack catalogue prices, stock checks and authoritative diagrams retained; no private CAD publicly exposed.
-- Protected publisher registered on main at `03a57103ca3dd57c4552c2d528087eab4c9d3900`.
-  Publish only the accepted artifact through existing protected environments after the approval issue is resolved.
-- Isolated execution disconnected during closure. Excel workbooks were materialised unchanged (versions 2/8);
-  synchronisation remains deferred. Do not restore the environment solely for those workbooks.
+## Exact next action — protected publication in progress
+- Owner explicitly authorised private revision activation and protected publication in chat.
+- Six-model activation committed atomically; six audit receipts verified.
+- Protected publication run `46499660649`, commit `584b1a41ebc6ecab5271533fda2ce4e1e4859539` dispatched once.
+- Await this run and inspect canonical deployment before any retry. Do not deploy again if upload succeeded.
+- Accepted source `e048efcc72f617a21105ab139d5b8d5670029277`; artifact `15412862129`.
+- No rebuild, repeated acceptance or migration reinstall.
+- Complete live readbacks and update release/task/roadmap records and closure receipt.
+- Current public baseline below remains 115B until successful publication is verified.
+- Private restrictions and disabled commercial drafts remain in force. Excel sync remains deferred.
 
 ## Verified production
 | Item | Reference |
