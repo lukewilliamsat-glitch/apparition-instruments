@@ -1,0 +1,9 @@
+{
+  "authorisation": "115A",
+  "publish": true,
+  "source": "f84680a8ddc418b3ecde7d5134f1115c71dea5c5",
+  "artifact": 15385257256,
+  "rollback": "ad381695-3d45-4db6-b402-5bc6e99d6a60",
+  "migration": "20261130112528",
+  "contact_version": 4
+}
