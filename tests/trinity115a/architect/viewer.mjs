@@ -93,7 +93,7 @@ export async function createViewer(canvas,{onError}){
  }
  function finish(rig){
    const fresh=[];
-   rig.traverse(node=>{if(!node.isMesh)return;const cached=palette.get(node.material.name);if(cached){if(cached!==node.material)node.material.dispose();node.material=cached;}else fresh.push([node,node.material.name]);});
+   rig.traverse(node=>{if(!node.isMesh||!node.material.name)return;const cached=palette.get(node.material.name);if(cached){if(cached!==node.material)node.material.dispose();node.material=cached;}else fresh.push([node,node.material.name]);});
    if(!fresh.length)return;
    // Only new material categories are treated; shared accepted palettes are retained.
    const group=new T.Group();
