@@ -1,12 +1,12 @@
 # CURRENT STATE — Apparition Instruments
-Updated: 30 November 2026 · Astra V9 · Authorisation 115A published and closed; owner inspection pending.
+Updated: 30 November 2026 · Astra V9 · 115A owner accepted; 115B THE GRAND ARCHIVE with Addendum A active.
 Primary entry point for future Astra conversations. Read this before historical handover documents.
 
 ## Exact next action
-- Owner inspects SV-007/008/009 in THE ARCHITECT → 3D harness → Inspect specimen through ordinary use.
-- Respond to genuine model/builder feedback; preserve accepted electrical definitions and commercial behaviour.
-- Deferred by owner: sync the two Excel roadmap/task workbooks when the isolated environment is available.
-  Record 115A live, 114C accepted and 115A normal-use owner review pending; do not rebuild or republish.
+- Implement consolidated 115B asset library/private viewer, persistent inventory associations and five new CAD conversions.
+- Addendum A: retire standalone /phantasm/, navigation and legacy-exclusive resources in the SAME 115B publication.
+- Preserve accepted homepage bytes except removing the obsolete Enter PHANTASM navigation/button.
+- Measure dependency-safe removed files/bytes; retain shared renderer/GLB URLs and protected recovery.
 
 ## Verified production
 | Item | Reference |
@@ -33,9 +33,11 @@ Inventory SHA-256: `6ab4e95d6512645e74257233a766efbc6615baae3a1fe6a616ecce9db2e5
 Installed SQL SHA-256: `d353b9503108d2a4047090e7dad309253c6edafad3f0d5725f68c8fd9834bc2e`.
 
 ## Engineering and unpublished state
-- Continuity branch: `engineering/trinity115a`; published source `f84680a8ddc418b3ecde7d5134f1115c71dea5c5`.
+- Continuity branch: `engineering/grandarchive115b`; published source `f84680a8ddc418b3ecde7d5134f1115c71dea5c5`.
 - 115A implementation and protected publication complete. Closure documentation is newer than application bytes.
-- No unpublished 115A migration or release candidate; no schema/contact/runtime operational changes.
+- 115B unpublished: implementation starting from accepted 115A closure; no 115B migration installed or publication.
+- CAD integrity manifest verified; existing five GLBs will be reused without reconversion.
+- New CAD provenance/redistribution unverified: private-only inspection; no newly acquired assets published publicly.
 - Main root document points here; production registration branch remains the protected publication surface.
 - Excel synchronization only is deferred by explicit owner direction: environment unavailable during closure.
   Roadmap `libfile_e3d96a3b7d248191a386b68ac3db5787` last observed version 2;
@@ -105,7 +107,8 @@ Installed SQL SHA-256: `d353b9503108d2a4047090e7dad309253c6edafad3f0d5725f68c8fd
 | THE WORKSHOP | 114B operations and 114C service management owner accepted / live |
 | THE WORKSHOP 114 / 114A | Closed/live; public Services, original prices and catalogue management preserved |
 | THE ARCHITECT | Three electrical styles accepted; 115A automatic CTS/Alpha geometry, original capacitor labels retained |
-| PHANTASM | 114C owner accepted; homepage and inspection bytes unchanged by 115A |\n| SPECIMEN VAULT | SV-001/002 retained; SV-007/008/009 registered/inspectable; full administration remains future scope |
+| PHANTASM | 114C owner accepted; homepage and inspection bytes unchanged by 115A |
+| SPECIMEN VAULT | SV-001/002 retained; SV-007/008/009 registered/inspectable; full administration remains future scope |
 | UNITY | Release 94 records live/accepting reservations; older paused restart instructions superseded |
 | QUARTERMASTER | Existing workshop mode and operational controls preserved |
 | IRONCLAD / ECLIPSE / OMNISCIENCE | Existing procurement, finance/reporting authorities preserved |
@@ -124,7 +127,8 @@ Non-workshop runtime statuses above are inherited from accepted release records,
 - Timer is manually started/stopped and saved; no background polling, automatic historical times or billing.
 - Accepted quotes are immutable. Revised agreed scope uses a new quote; extra job work has explicit notes/approval.
 - Application rollback preserves all legitimate workshop/catalogue/audit records.
-- No unresolved application release blocker. Owner reviews 115A through normal use; Excel sync remains deferred.\n- Exact new potentiometer MPNs/shaft variants remain unverified; geometric DPDT anchors do not define switching behaviour.
+- No unresolved application release blocker. Owner reviews 115A through normal use; Excel sync remains deferred.
+- Exact new potentiometer MPNs/shaft variants remain unverified; geometric DPDT anchors do not define switching behaviour.
 
 ## Recovery
 - Immediate application fallback: final 114C `ad381695-3d45-4db6-b402-5bc6e99d6a60`,
@@ -137,7 +141,8 @@ Non-workshop runtime statuses above are inherited from accepted release records,
 - Contact v4 and catalogue save compatibility are unchanged.
 
 ## Upcoming scope
-- 114C owner accepted. 115A TRINITY published/closed; owner inspection pending.\n- Deferred administrative task: synchronise the two Excel master workbooks when isolated execution returns.
+- 114C owner accepted. 115A TRINITY published/closed; owner inspection pending.
+- Deferred administrative task: synchronise the two Excel master workbooks when isolated execution returns.
 - 115 THE BLEED: upcoming reusable 3D treble-bleed components; not active authorisation.
 - 116 SPECIMEN VAULT: upcoming central asset management and associations; not active authorisation.
 - Future proposed scope: workshop inventory, UNITY service payments, ECLIPSE service profitability,
