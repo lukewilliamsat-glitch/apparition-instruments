@@ -1,0 +1,65 @@
+begin;
+set local request.jwt.claim.sub='00000000-0000-4000-8000-000000000001';
+do $$
+declare c jsonb;i jsonb;e jsonb;q jsonb;j jsonb;r jsonb;b jsonb;request uuid:=gen_random_uuid(); denied boolean:=false;catalogue jsonb;
+begin
+ if has_schema_privilege('authenticated','workshop114b','usage') or has_function_privilege('anon','public.workshop114b_write(uuid,integer,text,jsonb,uuid,text)','execute') or has_function_privilege('service_role','public.workshop114b_write(uuid,integer,text,jsonb,uuid,text)','execute') or has_function_privilege('authenticated','public.workshop114b_capture(uuid,text,text,text)','execute') then raise exception 'ACL leak';end if;
+ catalogue:=public.workshop114a_catalogue();
+ c:=public.workshop114b_write('10000000-0000-4000-8000-000000000001',0,'save','{"kind":"customer","status":"active","data":{"name":"Fixture customer","email":"fixture@example.invalid","phone":"","notes":"private"}}',request);
+ r:=public.workshop114b_write('10000000-0000-4000-8000-000000000001',0,'save','{"kind":"customer","status":"active","data":{"name":"Fixture customer","email":"fixture@example.invalid","phone":"","notes":"private"}}',request);
+ if r<>c then raise exception 'Idempotency failed';end if;
+ begin perform public.workshop114b_write('10000000-0000-4000-8000-000000000001',0,'save','{"kind":"customer","status":"active","data":{"name":"Overwrite"}}',gen_random_uuid());raise exception 'Stale save accepted';exception when serialization_failure then null;end;
+ i:=public.workshop114b_write('10000000-0000-4000-8000-000000000002',0,'save',jsonb_build_object('kind','instrument','status','active','customer_id',c->>'id','data',jsonb_build_object('manufacturer','Epiphone','model','Les Paul','notes','Condition retained')),gen_random_uuid());
+ e:=public.workshop114b_write('10000000-0000-4000-8000-000000000003',0,'save',jsonb_build_object('kind','enquiry','status','new','customer_id',c->>'id','instrument_id',i->>'id','data',jsonb_build_object('message','Please rewire my guitar','notes','Internal only')),gen_random_uuid());
+ b:=jsonb_build_object('customer_id',c->>'id','instrument_id',i->>'id','data',jsonb_build_object('lines',jsonb_build_array(jsonb_build_object('id','one','description','Approved standard rewire snapshot','kind','labour','quantity',1,'unit_pence',6500,'discount_pence',500,'minutes',90,'service_id','standard-rewire','category','electronics','cost_pence',0,'component_id','')),'notes','PRIVATE NEVER EXPORT','pricing_note','Mates rates','customer_notes','Customer note','valid_until',(current_date+7)::text,'acceptance',''));
+ q:=public.workshop114b_write((e->>'id')::uuid,1,'convert',b,gen_random_uuid());
+ r:=public.workshop114b_write((e->>'id')::uuid,2,'convert',b,gen_random_uuid());
+ if r->>'id'<>q->>'id' then raise exception 'Duplicate quotation conversion';end if;
+ b:=jsonb_build_object('kind','quotation','status','accepted','customer_id',c->>'id','instrument_id',i->>'id','data',(q->'data')||'{"acceptance":"Customer accepted by telephone, fixture only"}');
+ q:=public.workshop114b_write((q->>'id')::uuid,1,'save',b,gen_random_uuid());
+ j:=public.workshop114b_write((q->>'id')::uuid,2,'convert','{}',gen_random_uuid());
+ r:=public.workshop114b_write((q->>'id')::uuid,2,'convert','{}',gen_random_uuid());
+ if r->>'id'<>j->>'id' or j->'data'->>'labour_pence'<>'6000' or j->'data'->>'estimated_minutes'<>'90' or jsonb_array_length(j->'data'->'tasks')<>8 then raise exception 'Job snapshot/tasks/once-only conversion';end if;
+ begin perform public.workshop114b_write((q->>'id')::uuid,2,'save',b,gen_random_uuid());raise exception 'Accepted quote modified';exception when invalid_parameter_value then null;end;
+ update workshop114a.service set price_pence=9999,description='Later catalogue description' where id='standard-rewire';
+ if (select data->'lines'->0->>'unit_pence' from workshop114b.record where id=(q->>'id')::uuid)<>'6500' then raise exception 'Quote snapshot changed';end if;
+ b:=jsonb_build_object('kind','job','status','completed','customer_id',c->>'id','instrument_id',i->>'id','data',j->'data');
+ begin perform public.workshop114b_write((j->>'id')::uuid,1,'save',b,gen_random_uuid());raise exception 'Premature completion';exception when invalid_parameter_value then null;end;
+ b:=jsonb_set(b,'{status}','"in_progress"');b:=jsonb_set(b,'{data,intake}','{"received_date":"2026-11-30","damage":"Existing scratch","accessories":"Case"}');
+ b:=jsonb_set(b,'{data,time}','[{"id":"time-one","minutes":60,"note":"Rewire bench work","date":"2026-11-30"}]');
+ j:=public.workshop114b_write((j->>'id')::uuid,1,'save',b,gen_random_uuid());
+ r:=jsonb_set(b,'{data,time,0,minutes}','45');
+ begin perform public.workshop114b_write((j->>'id')::uuid,2,'save',r,gen_random_uuid());raise exception 'Silent time correction';exception when invalid_parameter_value then null;end;
+ j:=public.workshop114b_write((j->>'id')::uuid,2,'save',r,gen_random_uuid(),'Correct timer overrun');
+ b:=r;b:=jsonb_set(b,'{status}','"completed"');b:=jsonb_set(b,'{data,qc}','"Continuity and all controls tested"');b:=jsonb_set(b,'{data,collection}','"Customer collected 30 November"');
+ b:=jsonb_set(b,'{data,tasks}',(select jsonb_agg(x||'{"done":true}') from jsonb_array_elements(b->'data'->'tasks') x));
+ j:=public.workshop114b_write((j->>'id')::uuid,3,'save',b,gen_random_uuid());
+ begin perform public.workshop114b_write((j->>'id')::uuid,4,'save',b,gen_random_uuid());raise exception 'Silent closed-job edit';exception when invalid_parameter_value then null;end;
+ j:=public.workshop114b_write((j->>'id')::uuid,4,'correct',jsonb_set(b,'{data,notes}','"Recorded correction"'),gen_random_uuid(),'Clarify handover record');
+ if jsonb_array_length(public.workshop114b_read('history',(i->>'id')::uuid)->'records')<>1 then raise exception 'Instrument history missing';end if;
+ if (select count(*) from workshop114b.audit where record_id=(j->>'id')::uuid)<>5 then raise exception 'Audit evidence missing';end if;
+ if exists(select from pg_class pc join pg_namespace pn on pn.oid=pc.relnamespace where pn.nspname='workshop114b' and pc.relkind='r' and not pc.relrowsecurity) then raise exception 'RLS missing';end if;
+ raise notice 'PASS snapshots, discounts, conversion uniqueness, checklist scope, intake/QC, manual time, corrections, history, audit, RLS/ACL and catalogue preservation';
+end $$;
+set local request.jwt.claim.sub='00000000-0000-4000-8000-000000000002';
+set local role authenticated;
+do $$begin
+ begin perform public.workshop114b_read('overview');raise exception 'Non-admin read permitted';exception when insufficient_privilege then null;end;
+ begin perform public.workshop114b_write(gen_random_uuid(),0,'save','{}',gen_random_uuid());raise exception 'Non-admin write permitted';exception when insufficient_privilege then null;end;
+end $$;
+reset role;
+set local request.jwt.claim.sub='';
+set local role anon;
+do $$begin
+ begin perform public.workshop114b_read('overview');raise exception 'Anonymous read permitted';exception when insufficient_privilege then null;end;
+end $$;
+reset role;
+insert into public.contact_enquiry_attempts(submission_id,outcome) values('20000000-0000-4000-8000-000000000001','accepted');
+set local role service_role;
+select public.workshop114b_capture('20000000-0000-4000-8000-000000000001','Fixture enquiry','fixture@example.invalid','THE WORKSHOP — SERVICE ENQUIRY Fixture');
+select public.workshop114b_capture('20000000-0000-4000-8000-000000000001','Fixture enquiry','fixture@example.invalid','THE WORKSHOP — SERVICE ENQUIRY Fixture');
+reset role;
+do $$begin
+ if (select count(*) from workshop114b.record where submission_id='20000000-0000-4000-8000-000000000001')<>1 then raise exception 'Duplicate public capture';end if;
+end $$;
+rollback;

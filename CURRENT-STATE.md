@@ -7,8 +7,8 @@ Production facts below were independently verified during V9 continuity; no repe
 - Active engineering branch: `engineering/workshop114b`.
 - Engineering starting commit: `a2ed1d78cfdeab5c3c7e02a4552c828336c7023e` (114A closure).
 - Current documentation commit: use this file's Git history and the active branch head.
-- Implementation status: continuity documentation established; 114B application implementation not started.
-- Exact next action: obtain the complete 114B authorisation omitted after “the following” in the owner's latest message.
+- Implementation status: 114B implementation underway; detailed authorisation received.
+- Exact next action: implement and verify private operational records, enquiry capture and workshop UI, then protected publication.
 - Then implement its confirmed scope on this branch using the existing workshop catalogue and Admin gate.
 - Do not repeat continuity acceptance, completed programmes or historical acceptance exercises.
 
@@ -43,8 +43,8 @@ These observations are dated evidence, not a substitute for a targeted release p
 - The publication branch is a protected registration/dispatch surface, not a feature-development branch.
 
 ## Active authorisation
-114B — THE WORKSHOP: OPERATIONS is authorised in principle.
-The owner says the complete text follows, but it was not included in the latest message.
+114B — THE WORKSHOP: OPERATIONS is fully authorised, including protected production publication.
+Complete 16-section authorisation received 30 November 2026; owner practical review tomorrow.
 The supplied succession summary confirms:
 - Workshop overview and service enquiry management.
 - Customer instrument register.
@@ -55,7 +55,7 @@ The supplied succession summary confirms:
 - Independent operation from ecommerce sales orders.
 - Live inventory consumption, payments, financial posting and revenue recognition excluded.
 
-The full authorisation is required to resolve detailed workflow and delivery requirements.
+Deliver overview, enquiries, reusable instruments/customers, quotation snapshots, intake, job cards, task templates, labour and QC/history.
 Do not infer unprovided requirements or claim implementation/publication complete.
 The permanent CURRENT-STATE directive is explicit and is being completed independently.
 
@@ -81,12 +81,12 @@ release records, not newly re-tested runtime claims.
 - 113 desktop owner review pending; no further 3D development until feedback.
 - PHANTASM graphical refinement deferred.
 - Existing structured enquiries are operational; enquiry/quotation/job-card administration was not part of 114A.
-- No detailed 114B authorisation text received in V9 yet.
+- Private photographs deferred; written intake reports planned.
 - No additional infrastructure or production deployment for documentation alone.
 - No other genuine continuity blocker identified.
 
 ## Upcoming scope
-- 114B operations: active; complete detailed authorisation pending receipt.
+- 114B operations: active implementation and protected publication authorised.
 - 115 THE BLEED: upcoming reusable 3D treble-bleed models/assemblies; not active scope.
 - 116 SPECIMEN VAULT: upcoming central asset management/inventory associations; not active scope.
 - Future proposed work: workshop inventory integration, service payments, ECLIPSE service profitability,

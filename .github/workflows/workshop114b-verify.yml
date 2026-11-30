@@ -1,0 +1,72 @@
+name: WORKSHOP 114B operations acceptance and seal
+on:
+  push:
+    branches: [engineering/workshop114b]
+    paths: [tests/workshop114b/**, .github/workflows/workshop114b-verify.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    services:
+      postgres:
+        image: postgres:17.6
+        env:
+          POSTGRES_PASSWORD: fixture-only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      PGHOST: localhost
+      PGPORT: '5432'
+      PGUSER: postgres
+      PGPASSWORD: fixture-only
+      PGDATABASE: postgres
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.11.1'
+      - name: Private database lifecycle and concurrent saves
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/workshop114b"
+          psql -X -v ON_ERROR_STOP=1 -f tests/workshop114a/fixture.sql
+          psql -X -v ON_ERROR_STOP=1 -c 'create table public.contact_enquiry_attempts(submission_id uuid primary key,outcome text);'
+          psql -X -v ON_ERROR_STOP=1 -f tests/workshop114a/catalogue.sql
+          psql -X -v ON_ERROR_STOP=1 -f tests/workshop114b/operations.sql
+          psql -X -v ON_ERROR_STOP=1 -f tests/workshop114b/acceptance.sql | tee "$RUNNER_TEMP/workshop114b/workshop114b-database.txt"
+          python3 tests/workshop114b/concurrency.py | tee "$RUNNER_TEMP/workshop114b/workshop114b-concurrency.txt"
+          node tests/workshop114b/contact-test.mjs | tee "$RUNNER_TEMP/workshop114b/workshop114b-contact.txt"
+      - name: Compose cumulative static package with exact preservation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/workshop114b"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15334813619/zip" > "$work/base.zip"
+          unset GH_TOKEN
+          unzip -q "$work/base.zip" -d "$work/base"
+          python3 tests/workshop114b/compose.py "$work/base/workshop114a-static.zip" tests/workshop114b/src "$work" | tee "$work/workshop114b-digests.txt"
+          unzip -q "$work/workshop114b-static.zip" -d "$work/site"
+          cp tests/workshop114b/operations.sql "$work/workshop114b-operations.sql"
+      - name: Isolated workshop interface and quotation privacy
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/workshop114b"
+          npm install --prefix "$work" --ignore-scripts --no-audit --no-fund --package-lock=false --no-save playwright@1.56.1
+          "$work/node_modules/.bin/playwright" install --with-deps chromium > "$work/browser-install.log" 2>&1
+          python3 -m http.server 8796 --directory "$work/site" > "$work/server.log" 2>&1 &
+          cp tests/workshop114b/ui.mjs "$work/ui.mjs"
+          node "$work/ui.mjs" | tee "$work/workshop114b-ui.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: workshop114b-sealed
+          path: ${{ runner.temp }}/workshop114b/workshop114b-*
+          if-no-files-found: error
+          retention-days: 90

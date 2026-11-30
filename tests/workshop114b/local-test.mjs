@@ -1,0 +1,10 @@
+const {PGlite}=await import(process.env.PGLITE_MODULE||'@electric-sql/pglite');
+import fs from 'node:fs/promises';
+const db=new PGlite();
+await db.exec(await fs.readFile('tests/workshop114a/fixture.sql','utf8'));
+await db.exec('create table public.contact_enquiry_attempts(submission_id uuid primary key,outcome text);');
+await db.exec(await fs.readFile('tests/workshop114a/catalogue.sql','utf8'));
+await db.exec(await fs.readFile('tests/workshop114b/operations.sql','utf8'));
+await db.exec(await fs.readFile('tests/workshop114b/acceptance.sql','utf8'));
+console.log('Private workshop database acceptance passed');
+await db.close();
