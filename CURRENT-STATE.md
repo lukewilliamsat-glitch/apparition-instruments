@@ -21,7 +21,7 @@ Primary entry point for future Astra conversations. Read this before historical 
 | Accepted build run / artifact | `46433231831` / `15385257256` · geometry and desktop/mobile behaviour passed |
 | Immediate static recovery | `ad381695-3d45-4db6-b402-5bc6e99d6a60` (accepted 114C) |
 | Production Supabase project | `acdxpxvksvdwfajntzfx` |
-| Latest installed migration | `20261130112528` / `refinement114c_service_ordering_and_deletion` |
+| Latest installed migration | `20261130151051` / `grandarchive115b_specimen_vault` |
 | Prior catalogue migration retained | `20261129233142` / `workshop114a_service_catalogue` |
 | Contact handler | `contact-enquiry` v4 ACTIVE; original JWT-gateway setting retained |
 | Staging project | `prwmowexhonguvtiywsy`; no 114B install performed there |
@@ -30,7 +30,7 @@ Cloudflare canonical source was independently read back. Protected runner verifi
 Protected runner unsigned HTTP comparisons verify every changed/new asset and critical preserved route against the final seal.
 Static ZIP SHA-256: `426995b53905679c5d4cd96a39e05c95df82869423e1ce75eb227d1e56e01b8e`.
 Inventory SHA-256: `6ab4e95d6512645e74257233a766efbc6615baae3a1fe6a616ecce9db2e512a1`.
-Installed SQL SHA-256: `d353b9503108d2a4047090e7dad309253c6edafad3f0d5725f68c8fd9834bc2e`.
+Installed SQL SHA-256: `e9ef8a6ce7c7f48468d1cb1f294c74739d25e94a45906f59dada7819d42ce27b`.
 
 ## Engineering and unpublished state
 - Continuity branch: `engineering/grandarchive115b`; published source `f84680a8ddc418b3ecde7d5134f1115c71dea5c5`.
@@ -41,7 +41,9 @@ Installed SQL SHA-256: `d353b9503108d2a4047090e7dad309253c6edafad3f0d5725f68c8fd
 - All ten actual models rendered in isolated local fixture; geometry thumbnails, hierarchy, camera/visibility, assignment and logout concealment checked.
 - Local database and upload-auth checks pass; full PostgreSQL/isolated UI protected acceptance is next.
 - Addendum A dependency scan: 13 legacy-only files / 10,680,557 payload bytes identified; no production deletion.
-- No 115B migration installed or production publication.
+- Database migration `20261130151051` installed and verified; private register (10 real specimens), default associations and private-only bucket seeded.
+- `specimen-vault-upload` v1 ACTIVE, SHA-256 `b2e4dc490c488b4614a311e02e4432d75d7d06ea60d6f9a64a6c18f185c75ecd`; JWT/Admin membership or scoped single-use engineering upload capability enforced in body.
+- Private original/derived asset upload in progress. Public website remains 115A until the SAME combined 115B protected publication.
 - CAD integrity manifest verified; existing five GLBs will be reused without reconversion.
 - New CAD provenance/redistribution unverified: private-only inspection; no newly acquired assets published publicly.
 - Main root document points here; production registration branch remains the protected publication surface.
