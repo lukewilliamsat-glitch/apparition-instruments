@@ -1,5 +1,14 @@
 # HOMECOMING release queue
 
+## 115C — EVOLUTION · accepted candidate / publication blocked · 30 November 2026
+
+[Checkpoint](../evolution115c/CHECKPOINT.md). Acceptance `46491974715` passed, source `e048efcc72f617a21105ab139d5b8d5670029277`, artifact `15412862129`.
+Migration `20261130191005` and uploader v2 installed; nineteen real private files ingested.
+Automatic review rejected six-model activation because attached authorisation was not treated as trusted chat approval.
+Explicit owner chat confirmation is required before activation/publication. No 115C deployment or release intent.
+Public application remains 115B; preserve its immediate recovery. Do not rebuild/retest/reinstall completed work.
+
+
 ## 115B — THE GRAND ARCHIVE + Addendum A · LIVE / CLOSED · 30 November 2026
 
 [Full receipt](../grandarchive115b/README.md), [current state](../../../CURRENT-STATE.md), [roadmap delta](../grandarchive115b/ROADMAP.md).

@@ -2,19 +2,27 @@
 Updated: 30 November 2026 · Astra V9 · 115B closed; 115C THE ARCHITECT: EVOLUTION active, unpublished.
 Primary entry point for future Astra conversations. Read this before historical handover documents.
 
-## Exact next action
-- Active authorisation: [115C EVOLUTION](docs/operations/evolution115c/AUTHORISATION.md), owner authorised direct protected publication.
-- Engineering branch: `engineering/evolution115c`, based on 115B closure `be1f33ac5b1ca24ae1058707ec1a0de8bc53813b`.
-- CTS SV-019 / SV-018A / SV-018B converted locally; references verified free; private registration migration drafted.
-- Shared inspection lighting presets, source-scale-aware explode, customer inspection-menu removal, direct ground jumpers and approved thumbnail fallback implemented, unpublished.
-- Toggle missing source cone isolated to mesher status 132; exact source parametric/trim fallback restores the missing surface.
-- Guitar tuner lids contain invalid toroidal faces; CAD healing removes the spurious large forms. Guitar conversion/review remains in progress.
-- Execute final geometry review and 115C acceptance workflow, then migration/private ingestion and protected publication.
-- Commercial options require verified stock, pricing, electrical identities and server-side order/BOM integration; otherwise disabled drafts.
-- Migration `20261130191005` / `evolution115c_cts_register` installed; isolated database/guard tests passed.\n- Application remains 115B; acceptance run `46491974715` source `e048efcc72f617a21105ab139d5b8d5670029277` in progress.\n- Private model ingestion and final geometry/restore checks are next, followed by protected application publication.
-- All recorded Alpha/CTS push/pull products inactive; no resistor records. New push/pull and partial-split commerce remains disabled draft; central provisional pricing is Admin-editable in existing Kit Definition metadata.
-- Existing optional switch/jack catalogue prices and stock authority retained. No private switch/jack CAD may be exposed publicly.
-- Isolated execution restored for 115C. Workbook sync remains outstanding until completed; no repeated 115B checks.
+## Exact next action — 115C execution blocked by automatic approval review
+- 115C owner-supplied attachment is retained in [AUTHORISATION.md](docs/operations/evolution115c/AUTHORISATION.md).
+- Automatic review twice rejected the six-model activation/metadata/audit transaction because it did not recognise the uploaded authorisation as trusted user approval in the chat transcript.
+- Obtain explicit owner confirmation in chat for 115C private model activation and protected production publication. Do not bypass the rejection.
+- No explicit six-model activation committed: audited action count is zero. Recheck before any retry.
+- Public application remains 115B; no 115C production deployment or release intent has been dispatched.
+- Accepted source `e048efcc72f617a21105ab139d5b8d5670029277`; successful acceptance `46491974715`; artifact `15412862129`.
+- Static SHA-256 `c2dc2fef22be912fb317f17c0c84633677b2621697bd971c2ce27a01627966a9`.
+- Inventory SHA-256 `6f0188ba253c793f0f749dd385f33f7d2ff7e4bfda19066f212e347c8314585a`.
+- Do not rebuild, repeat completed acceptance or reinstall migration.
+- Migration `20261130191005` / `evolution115c_cts_register` installed; validated uploader v2 ACTIVE.
+- Nineteen private transfers completed and SHA/byte verified; source masters unchanged.
+- Thirteen specimens, sixty-one private files, 101,843,890 bytes. Both old optional custody copies are now complete.
+- SV-009 and three new CTS models received their first private active assets through the existing ingest rule.
+  Corrected SV-012 and SV-017 files are registered revisions; their old active pointers remain pending approved activation.
+- All current push/pull products are inactive; no resistor inventory records. Commercial upgrades remain disabled drafts.
+- Existing switch/jack catalogue prices, stock checks and authoritative diagrams retained; no private CAD publicly exposed.
+- Protected publisher registered on main at `03a57103ca3dd57c4552c2d528087eab4c9d3900`.
+  Publish only the accepted artifact through existing protected environments after the approval issue is resolved.
+- Isolated execution disconnected during closure. Excel workbooks were materialised unchanged (versions 2/8);
+  synchronisation remains deferred. Do not restore the environment solely for those workbooks.
 
 ## Verified production
 | Item | Reference |
@@ -54,10 +62,8 @@ Installed SQL SHA-256: `e9ef8a6ce7c7f48468d1cb1f294c74739d25e94a45906f59dada7819
 - Original source ZIP: `libfile_2caa72eebfa481918ebe0366ff302273`, 23,149,402 bytes,
   SHA-256 `83fc254c58de902d5bd486a899bfb70ec97388876e636023e0c84beb484a2020`.
 - Original CAD masters remain unmodified/private; no newly acquired private geometry in public Git/static package.
-- Private bucket contains 42 real objects / 73,741,765 bytes: five new models, ten actual-geometry thumbnails,
-  eight master copies and nineteen references. Ten real specimens and nineteen initial catalogue associations.
-- Two optional web-custody copies deferred after environment disconnection: SV-010 STEP (432,200 bytes),
-  one SV-012 reference image (340,497 bytes). Both originals remain in the private source package.
+- Current private bucket contains 61 objects / 101,843,890 bytes and thirteen registered specimens. Nineteen new 115C transfers are retained; previous revisions remain intact.
+- Previously deferred SV-010 STEP (432,200 bytes) and SV-012 reference (340,497 bytes) were privately ingested successfully in 115C.
 - Unused one-time engineering upload capabilities were expired; do not reuse old tickets.
 - No artificial production customers, instruments, workshop jobs, products or financial transactions created.
 
@@ -145,7 +151,7 @@ Inherited non-vault statuses are accepted release records, not a repeated histor
   task workbook `libfile_de3688448b9c819185e6a98dd0d9dbf7` last observed version 8.
   Refresh versions before replacement; include accepted 115A, live 115B and Addendum A closure.
 - Repository release/task registers and [roadmap delta](docs/operations/grandarchive115b/ROADMAP.md) updated.
-- Two optional private web-custody copies listed above; no source data lost.
+- Both optional private web-custody copies are now complete; no source data lost.
 - New CAD public redistribution/licensing and exact electrical configurations require supporting evidence.
 - Planned 116 central administration/associations substantially delivered early through 115B; avoid duplication.
 - THE BLEED remains upcoming separately authorised work; no active scope.

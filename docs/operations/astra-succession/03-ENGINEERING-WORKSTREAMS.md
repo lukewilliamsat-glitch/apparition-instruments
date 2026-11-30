@@ -1,5 +1,23 @@
 # Engineering workstreams
 
+## 115C — EVOLUTION · implementation / activation checkpoint · 30 November 2026
+
+[Checkpoint and next action](../evolution115c/CHECKPOINT.md).
+
+| Task | State |
+| --- | --- |
+| EVOLUTION-CAD | Three CTS models converted; toggle missing surface restored; Bourns board separated; guitar tuner/source materials corrected; private files retained |
+| EVOLUTION-VIEWER | Candidate validated: Studio/Detail, scaled-parent explode, customer specimen-menu removal, direct grounding, approved thumbnail fallback |
+| EVOLUTION-COMMERCE | Disabled drafts: all recorded push/pull products inactive, resistor stock absent, actual switch definitions unverified; provisional prices centrally editable |
+| EVOLUTION-ACCEPTANCE | Passed `46491974715`; preserve exact accepted source/artifact |
+| EVOLUTION-MIGRATION | Installed `20261130191005`; uploader v2 ACTIVE; thirteen specimens and sixty-one private files |
+| EVOLUTION-ACTIVATION | Blocked by automatic approval review; explicit six-model transaction not committed |
+| EVOLUTION-PUBLISH | Not dispatched; requires resolution of approval review, then existing protected publication |
+| EVOLUTION-OWNER | Normal-use review after successful publication |
+| ASTRA-EXCEL-SYNC | Deferred; current source versions 2/8 unchanged after execution transport disconnected |
+| SV-GRAND-CUSTODY | Complete: both previously optional source/reference web copies ingested |
+
+
 ## 115B — THE GRAND ARCHIVE + Addendum A · published and closed · 30 November 2026
 
 [Receipt](../grandarchive115b/README.md), [current state](../../../CURRENT-STATE.md), [roadmap delta](../grandarchive115b/ROADMAP.md).
