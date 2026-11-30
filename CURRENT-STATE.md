@@ -11,7 +11,7 @@ Primary entry point for future Astra conversations. Read this before historical 
 - Guitar tuner lids contain invalid toroidal faces; CAD healing removes the spurious large forms. Guitar conversion/review remains in progress.
 - Execute final geometry review and 115C acceptance workflow, then migration/private ingestion and protected publication.
 - Commercial options require verified stock, pricing, electrical identities and server-side order/BOM integration; otherwise disabled drafts.
-- No 115C migration or production change yet. Acceptance candidate source is being sealed; verified live state below remains 115B.
+- Migration `20261130191005` / `evolution115c_cts_register` installed; isolated database/guard tests passed.\n- Application remains 115B; acceptance run `46491974715` source `e048efcc72f617a21105ab139d5b8d5670029277` in progress.\n- Private model ingestion and final geometry/restore checks are next, followed by protected application publication.
 - All recorded Alpha/CTS push/pull products inactive; no resistor records. New push/pull and partial-split commerce remains disabled draft; central provisional pricing is Admin-editable in existing Kit Definition metadata.
 - Existing optional switch/jack catalogue prices and stock authority retained. No private switch/jack CAD may be exposed publicly.
 - Isolated execution restored for 115C. Workbook sync remains outstanding until completed; no repeated 115B checks.
@@ -30,7 +30,7 @@ Primary entry point for future Astra conversations. Read this before historical 
 | Completed read-only live verification | `46450609946` and `46451223656`, both successful |
 | Immediate static recovery | `dc033e38-c546-4df0-bc85-1e242c1508d7` (accepted 115A) |
 | Production Supabase | `acdxpxvksvdwfajntzfx` |
-| Latest installed migration | `20261130151051` / `grandarchive115b_specimen_vault` |
+| Latest installed migration | `20261130191005` / `evolution115c_cts_register` (115C schema installed; application still 115B) |
 | Upload handler | `specimen-vault-upload` v1 ACTIVE |
 | Contact handler | `contact-enquiry` v4 ACTIVE, unchanged |
 
