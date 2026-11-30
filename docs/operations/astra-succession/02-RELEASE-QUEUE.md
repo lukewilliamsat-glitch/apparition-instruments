@@ -1,5 +1,10 @@
 # HOMECOMING release queue
 
+## AUTHORISATION 114B · THE WORKSHOP OPERATIONS LIVE · 30 November 2026
+
+Operational workshop published at `412ca041-016b-47be-86c5-0c606953ee9c`; protected run `46391042089`, source `62eebc24d8f0ae3747ecf794e0865a6814d98efd`. Migration `20261130092650` installed; contact handler v4 captures new Services enquiries. Immediate recovery `a07988f6-e9cd-4f28-84bc-40e31e62f337`. [Exact receipt, architecture, verification and recovery](../workshop114b.md). [Primary restart](../../../CURRENT-STATE.md). Owner practical review 1 December remains open. No stock/payment/financial integration or artificial business records.
+
+
 ## AUTHORISATION 114A · THE WORKSHOP / SERVICES & PRICING LIVE · 29 November 2026
 
 THE WORKSHOP → Services & pricing is available at `/admin/workshop/` through the existing authenticated Admin shell. Existing Admin membership is the server-side authority. Names, descriptions, categories, GBP prices, fixed/from/quotation modes, display order and published/hidden/archived state are editable. An explicit Save performs one guarded update. New services default to hidden. IDs remain stable, archived records are retained and private actor/before/after history is append-only through the guarded API. Existing accounts and memberships were not provisioned or broadened.

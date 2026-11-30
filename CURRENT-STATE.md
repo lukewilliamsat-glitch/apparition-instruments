@@ -1,128 +1,135 @@
 # CURRENT STATE — Apparition Instruments
-Updated: 30 November 2026 · Astra V9 · Authorisation 114B.
-Primary engineering entry point. This replaces superseded restart instructions, not release evidence.
-Production facts below were independently verified during V9 continuity; no repeated audit performed.
+Updated: 30 November 2026 · Astra V9 · 114B published; owner practical review pending.
+Primary entry point for future Astra conversations. Read this before historical handover documents.
 
-## Where to resume
-- Active engineering branch: `engineering/workshop114b`.
-- Engineering starting commit: `a2ed1d78cfdeab5c3c7e02a4552c828336c7023e` (114A closure).
-- Current documentation commit: use this file's Git history and the active branch head.
-- Implementation status: 114B implementation underway; detailed authorisation received.
-- Exact next action: register and execute the sealed 114B protected publication, then independent deployment/served-byte checks and closure records.
-- Then implement its confirmed scope on this branch using the existing workshop catalogue and Admin gate.
-- Do not repeat continuity acceptance, completed programmes or historical acceptance exercises.
+## Exact next action
+- Owner practical review of THE WORKSHOP on 1 December 2026 using genuine business records.
+- Address material owner feedback on the existing engineering branch, preserving the release baseline below.
+- No further PHANTASM, THE ARCHITECT or SPECIMEN VAULT development before the relevant owner direction.
+- Do not repeat continuity acceptance, completed development or historical acceptance exercises.
 
-## Verified production — 114A, unchanged by this documentation
-| Item | Verified reference |
+## Verified production
+| Item | Reference |
 | --- | --- |
 | Website | https://apparitioninstruments.co.uk/ |
-| Production deployment | `a07988f6-e9cd-4f28-84bc-40e31e62f337` |
-| Deployment result | Successful, 29 November 2026, 23:34 UTC |
+| Latest release | 114B — THE WORKSHOP: OPERATIONS |
+| Canonical Cloudflare deployment | `412ca041-016b-47be-86c5-0c606953ee9c` · successful |
 | Publication branch | `engineering/phoenix66-preview` |
-| Publication commit | `23230c4ef2cf03e97dc79f74fa39a7c23f45a13e` |
-| Published application source | `8ab472700c5a8bd04f70d98598b820b8ef8f358f` |
-| Protected publication workflow run | `46323931786` |
-| Accepted build run / artifact | `46323604207` / `15334813619` |
-| Immediate static recovery | `bf0f0c30-6260-4522-8298-9625cd50e01c` |
+| Publication commit | `b892fd9ad7cd65104ff0185a08f8444cade2eeb8` |
+| Published application source | `62eebc24d8f0ae3747ecf794e0865a6814d98efd` |
+| Protected publication run | `46391042089` · succeeded once |
+| Accepted build run / artifact | `46390252422` / `15363181669` |
+| Immediate static recovery | `a07988f6-e9cd-4f28-84bc-40e31e62f337` (114A) |
 | Production Supabase project | `acdxpxvksvdwfajntzfx` |
-| Latest installed migration | `20261130092650` / `workshop114b_operations` (114B static publication pending) |
-| Staging Supabase project | `prwmowexhonguvtiywsy` |
+| Latest installed migration | `20261130092650` / `workshop114b_operations` |
+| Prior catalogue migration retained | `20261129233142` / `workshop114a_service_catalogue` |
+| Contact handler | `contact-enquiry` v4 ACTIVE; original JWT-gateway setting retained |
+| Staging project | `prwmowexhonguvtiywsy`; no 114B install performed there |
 
-No subsequent publication or 114B branch existed at the continuity check.
-Production schema metadata showed only `workshop114a.service` and `workshop114a.change` for workshop relations.
-Staging had no workshop relations; its latest migration was `20261126152615`.
-These observations are dated evidence, not a substitute for a targeted release preflight.
+Cloudflare canonical source was independently read back. Protected runner verified served bytes.
+Independent unsigned HTTP comparison also matched 15 changed/new and critical preserved files.
+Static ZIP SHA-256: `479958993f18c2056e4b43ae5cef8f03f699d53da27c338316a57788c7c4fa29`.
+Inventory SHA-256: `8227e0426e035d41fbc5446e0dd0989a619cc6ce9951fe85998a58563476af63`.
+Installed SQL SHA-256: `90c8995e140a7860e5c57e525c95137a101e232dbc2b4eca2a3127980620665a`.
 
-## Unpublished engineering
-- Branch `engineering/workshop114b` was created by V9 for this authorisation.
-- Private operational SQL, six-section workspace, contact capture and isolated verification are implemented.
-- Accepted source `62eebc24d8f0ae3747ecf794e0865a6814d98efd`.
-- Accepted SQL `tests/workshop114b/operations.sql` installed successfully in production; migration `20261130092650` / `workshop114b_operations`.
-- SQL SHA-256 `90c8995e140a7860e5c57e525c95137a101e232dbc2b4eca2a3127980620665a`.
-- Final acceptance `46390252422` passed; sealed artifact `15363181669`.
-- Static ZIP `479958993f18c2056e4b43ae5cef8f03f699d53da27c338316a57788c7c4fa29`; inventory `8227e0426e035d41fbc5446e0dd0989a619cc6ce9951fe85998a58563476af63`.
-- Additive operations schema installed. Contact-enquiry v4 ACTIVE with scoped Services capture. Static publication pending. No production business transactions created.
-- Main-branch root document is a discovery pointer to this working copy.
-- Keep implementation and documentation on the isolated engineering branch.
-- The publication branch is a protected registration/dispatch surface, not a feature-development branch.
+## Engineering and unpublished state
+- Active engineering branch: `engineering/workshop114b`.
+- Application/SQL/contact source: accepted commit `62eebc24d8f0ae3747ecf794e0865a6814d98efd`.
+- Pre-publication migration/contact checkpoint: `09cb6b00da1179717dcda53b97772642b7ae2c09`.
+- Latest continuity/closure commit: use this file's Git history; documentation can be newer than application bytes.
+- No remaining unpublished 114B migration or release candidate at closure.
+- Main root CURRENT-STATE is the discovery pointer to this engineering copy.
+- Publication branch is protected registration/dispatch infrastructure, not the feature-development branch.
+- No production demonstration customers, instruments, quotations, jobs or financial/stock transactions created.
+- Migration seeds four reusable checklist definitions only; they are operational configuration.
 
-## Active authorisation
-114B — THE WORKSHOP: OPERATIONS is fully authorised, including protected production publication.
-Complete 16-section authorisation received 30 November 2026; owner practical review tomorrow.
-The supplied succession summary confirms:
-- Workshop overview and service enquiry management.
-- Customer instrument register.
-- Quotations.
-- Instrument intake and condition reports.
-- Workshop job cards and service task templates.
-- Labour tracking, quality control and instrument service history.
-- Independent operation from ecommerce sales orders.
-- Live inventory consumption, payments, financial posting and revenue recognition excluded.
+## 114B delivered scope
+- Overview of genuine enquiry/quotation/job counts, outstanding jobs and recent completions.
+- Private enquiries: automatic capture of new public Services submissions, manual creation, communications,
+  notes, status, archive and once-only quotation conversion.
+- Independent workshop customer register and reusable instrument records with history.
+- Multi-line quotations with catalogue description/price snapshots, custom lines, discounts, customer-specific
+  prices, estimated minutes, private notes/costs, validity and manually recorded acceptance.
+- Customer quotation copy/print/browser Save as PDF excludes private notes, pricing rationale and costs.
+- Unique job references; accepted-quote conversion and standalone jobs; auditable statuses.
+- Written intake/condition reports, accessories, authorised scope and additional-work approval evidence.
+- Service-scoped checklists, reusable editable templates, task additions/corrections and reasoned waivers.
+- Manual bench time and start/stop capture; estimates, actual minutes and effective labour revenue/hour.
+- QC and collection requirements, persistent instrument job history and reasoned completed-job corrections.
+- Stable planning references for future component, wiring, payment, costing and reporting integration.
+- No automatic customer quotation messages, payment, stock, ecommerce-order or accounting effects.
 
-Deliver overview, enquiries, reusable instruments/customers, quotation snapshots, intake, job cards, task templates, labour and QC/history.
-Do not infer unprovided requirements or claim implementation/publication complete.
-The permanent CURRENT-STATE directive is explicit and is being completed independently.
-
-## Operational modules
-| Programme | Current recorded status / boundary |
+## Routes
+| Destination | Route |
 | --- | --- |
-| 114A THE WORKSHOP | Closed/live: persistent service catalogue, Admin Services & pricing, public published service reads |
-| 114 Public Services | Closed/live: service categories/prices and structured enquiries through existing contact transport |
-| 113 THE ARCHITECT | Published; 3D wiring builder alongside retained 2D diagram; desktop owner review pending |
-| 112 PHANTASM | Published and owner accepted for initial storefront; further refinement deferred |
-| UNITY | Latest release register records 94 closed/live, accepting reservations; older paused instructions superseded |
-| QUARTERMASTER | Workshop mode; preserve existing operational controls |
-| IRONCLAD / ECLIPSE / OMNISCIENCE | Existing live procurement, finance and reporting; preserve their authorities |
-| COMMAND / NOCTURNE | Existing catalogue and shared authenticated Admin shell |
-| CONJURE / FORGE | Retain established content and electrical-tool architecture |
+| Overview / customer and template quick actions | `/admin/workshop/` |
+| Enquiries | `/admin/workshop/enquiries/` |
+| Instruments | `/admin/workshop/instruments/` |
+| Quotations | `/admin/workshop/quotations/` |
+| Job cards | `/admin/workshop/jobs/` |
+| Existing catalogue management | `/admin/workshop/pricing/` |
+| Preserved public Services | `/services/` |
 
-Module statuses other than the verified 114A deployment/migration are inherited from authoritative
-release records, not newly re-tested runtime claims.
+## Operational module status
+| Programme | Status / authority |
+| --- | --- |
+| THE WORKSHOP 114B | Published; engineering complete; owner practical review due 1 December |
+| THE WORKSHOP 114 / 114A | Closed/live; public Services, original prices and catalogue management preserved |
+| THE ARCHITECT 113 | Published; desktop owner review pending; no further 3D work authorised here |
+| PHANTASM 112 | Published and owner accepted for initial storefront; refinement deferred |
+| UNITY | Release 94 records live/accepting reservations; older paused restart instructions superseded |
+| QUARTERMASTER | Existing workshop mode and operational controls preserved |
+| IRONCLAD / ECLIPSE / OMNISCIENCE | Existing procurement, finance/reporting authorities preserved |
+| COMMAND / NOCTURNE / CONJURE / FORGE | Existing catalogue, Admin, content and electrical tools retained |
 
-## Owner reviews and limitations
-- Owner accepted V9 continuity.
-- 114 and 114A accepted/closed; do not repeat walkthroughs.
-- 113 desktop owner review pending; no further 3D development until feedback.
-- PHANTASM graphical refinement deferred.
-- Existing structured enquiries are operational; enquiry/quotation/job-card administration was not part of 114A.
-- Private photographs deferred; written intake reports planned.
-- No additional infrastructure or production deployment for documentation alone.
-- No other genuine continuity blocker identified.
+Non-workshop runtime statuses above are inherited from accepted release records, not a new broad audit.
+
+## Limitations and reviews
+- Private condition photography deferred; written reports delivered.
+- Historical Services emails are not backfilled: legacy contact metadata did not store their messages.
+  Enter earlier enquiries manually where needed; new Services messages are captured by v4.
+- Acceptance and customer communications are recorded manually; no automatic quotation emails or portal.
+- Lists page 50 records; customer/instrument/template selectors load up to 1,000 each.
+- Instrument history returns up to 200 jobs; on-record audit view shows latest 60 receipts.
+  Full private audit evidence remains retained; larger-history UI is future work.
+- Timer is manually started/stopped and saved; no background polling, automatic historical times or billing.
+- Accepted quotes are immutable. Revised agreed scope uses a new quote; extra job work has explicit notes/approval.
+- Application rollback preserves all legitimate workshop/catalogue/audit records.
+- No unresolved publication blocker. Owner practical review remains open; not a release gate to repeat.
+
+## Recovery
+- Immediate application fallback is 114A deployment `a07988f6-e9cd-4f28-84bc-40e31e62f337`.
+- Exact prior static ZIP retained as `workshop114b-recovery.zip` in accepted artifact `15363181669`.
+- Original contact v3 source retained in `tests/workshop114b/contact-recovery/` at the accepted source.
+- Prefer keeping v4 capture during a static-only fallback so incoming enquiries remain retained.
+- If contact regression requires restoring v3, use preserved bytes; existing captured records must remain.
+- Additive migration remains installed through static rollback; never rewind genuine business/audit data.
 
 ## Upcoming scope
-- 114B operations: active implementation and protected publication authorised.
-- 115 THE BLEED: upcoming reusable 3D treble-bleed models/assemblies; not active scope.
-- 116 SPECIMEN VAULT: upcoming central asset management/inventory associations; not active scope.
-- Future proposed work: workshop inventory integration, service payments, ECLIPSE service profitability,
-  OMNISCIENCE service reporting and owner-led usability improvements.
-- Upcoming proposals are not authority to implement or activate them.
+- 114B owner feedback and routine maintenance: next practical work.
+- 115 THE BLEED: upcoming reusable 3D treble-bleed components; not active authorisation.
+- 116 SPECIMEN VAULT: upcoming central asset management and associations; not active authorisation.
+- Future proposed scope: workshop inventory, UNITY service payments, ECLIPSE service profitability,
+  OMNISCIENCE reporting and private photographs. Separate live integration authority required.
 
-## Authoritative references
-Read these on this engineering branch; older branch copies can be historical.
-- [Release register and recovery receipts](docs/operations/astra-succession/02-RELEASE-QUEUE.md).
-- [Task register and engineering workstreams](docs/operations/astra-succession/03-ENGINEERING-WORKSTREAMS.md).
-- [Architecture and historical master baseline](docs/operations/astra-succession/01-MASTER-STATE.md).
+## Authoritative references and permanent directives
+- [114B release receipt and architecture](docs/operations/workshop114b.md).
+- [Release register](docs/operations/astra-succession/02-RELEASE-QUEUE.md).
+- [Task register / engineering workstreams](docs/operations/astra-succession/03-ENGINEERING-WORKSTREAMS.md).
+- [Historical master architecture](docs/operations/astra-succession/01-MASTER-STATE.md).
 - [Safety and authority](docs/operations/astra-succession/04-SAFETY-AND-AUTHORITY.md).
 - [Evidence index](docs/operations/astra-succession/06-EVIDENCE-INDEX.md).
-- [Permanent operating policy and Resource Efficiency Directive](docs/operations/astra-succession/07-OPERATING-POLICY.md).
-- [Shared electrical/platform architecture](docs/platform-consolidation-efficiency-v1.md).
+- [Resource Efficiency Directive and mandatory CURRENT-STATE policy](docs/operations/astra-succession/07-OPERATING-POLICY.md).
+- [Shared platform/electrical architecture](docs/platform-consolidation-efficiency-v1.md).
 - [Admin architecture](docs/admin-v2/ARCHITECTURE.md).
-- [Signal Forge architecture](docs/signal-forge/ARCHITECTURE.md).
-- [Signal Forge module roadmap](docs/signal-forge/ROADMAP.md).
-- Programme roadmap: active and upcoming scope above, linked release/task registers, and owner authorisations.
-- No separate current master-roadmap workbook was retrieved in V9; do not describe a module roadmap as its replacement.
-- 114A catalogue source: `tests/workshop114a/catalogue.sql`, compose/verification workflow and accepted source above.
-- 83H historical foundation: `engineering/astra-succession-83h`; current release records supersede historical states.
+- [Master roadmap](https://chatgpt.com/library?file_id=libfile_e3d96a3b7d248191a386b68ac3db5787&account_id=personal).
+- [Master task workbook](https://chatgpt.com/library?file_id=libfile_de3688448b9c819185e6a98dd0d9dbf7&account_id=personal).
+- 83H historical foundation: `engineering/astra-succession-83h`; current receipts supersede historical modes.
 
-## Permanent execution rules
-- Delivery first; enter once, reuse everywhere; proportionate tests and concise evidence.
-- Mandatory CURRENT-STATE updates at authorisation start, meaningful milestones, migrations, publication,
-  rollback, closure and material owner feedback. Replace superseded state and keep this file concise.
-- Preserve authentication, server-side authorisation, customer privacy, payment, financial and inventory integrity.
-- `public.inventory` remains the sole physical stock authority.
-- Use connected plugins, isolated execution and protected publication runners.
-- Never access the owner's personal browser, tabs or authenticated sessions.
-- Never manufacture production orders, payments, stock, finance or customer transactions.
-- Pin source, artifact, migrations, workflow inputs and recovery before production changes.
-- Application rollback must preserve legitimate database and audit history.
-- On branch handoff, carry this document and update the root discovery pointer on main.
+Maintain this document at authorisation start, meaningful checkpoints, migrations, publication, rollback,
+closure and material owner feedback. Replace superseded state; link existing evidence rather than duplicate it.
+Carry it into new engineering branches and update main's discovery pointer when continuity ownership moves.
+Delivery first; enter once, reuse everywhere; proportionate tests and concise evidence.
+Preserve server-side authorisation, customer privacy, payment/financial integrity and `public.inventory` stock authority.
+Use plugins, isolated execution and protected runners. Never access the owner's personal browser or sessions.
+Never manufacture production business transactions. Documentation-only updates do not trigger publication.

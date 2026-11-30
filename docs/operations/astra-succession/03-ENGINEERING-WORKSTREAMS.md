@@ -1,17 +1,17 @@
 # Engineering workstreams
 
-## 114B — THE WORKSHOP Operations · active · 30 November 2026
+## 114B — THE WORKSHOP Operations · published · 30 November 2026
 
-Primary restart: [CURRENT-STATE.md](../../../CURRENT-STATE.md). Private operational records, enquiry capture, quotation snapshots, job/intake/tasks/time/QC/history implemented on `engineering/workshop114b`. Native database lifecycle/concurrency and contact fixtures passed; focused desktop/mobile fixture also passed locally after accessible-select fix. Final seal and protected production publication pending. No live stock, payment or finance effects.
+Primary restart: [CURRENT-STATE.md](../../../CURRENT-STATE.md). Private operational records, enquiry capture, quotation snapshots, job/intake/tasks/time/QC/history implemented on `engineering/workshop114b`. Final acceptance `46390252422` and protected publication `46391042089` passed. Migration `20261130092650`, production `412ca041-016b-47be-86c5-0c606953ee9c`. [Receipt](../workshop114b.md). Owner practical review due 1 December. No live stock, payment or finance effects.
 
 | Task | State |
 | --- | --- |
-| WS-OPS-001 | Operational records/API implemented, final gate pending |
-| WS-ENQUIRY-002 | Existing rate-limited contact adapter prepared |
-| WS-QUOTE-001 | Snapshots, discounts, acceptance and private export implemented |
-| WS-JOB-001 | Intake, checklists, time, QC and auditable history implemented |
+| WS-OPS-001 | Operational records/API complete / live |
+| WS-ENQUIRY-002 | Complete / live, contact v4 |
+| WS-QUOTE-001 | Complete / live: snapshots, discounts, manual acceptance and privacy-safe customer export |
+| WS-JOB-001 | Complete / live: intake, checklists/templates, time, QC and auditable history |
 | WS-PHOTO-001 | Deferred: written private condition report delivered instead |
-| WS-RELEASE-114B | Final seal/migration/protected publication pending |
+| WS-RELEASE-114B | Complete / live; owner practical review pending |
 
 
 ## THE WORKSHOP service management · Authorisation 114A CLOSED · 29 November 2026
