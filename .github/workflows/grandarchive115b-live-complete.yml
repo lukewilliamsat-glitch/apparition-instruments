@@ -1,0 +1,71 @@
+name: GRAND ARCHIVE 115B live verification closure (read only)
+on:
+  push:
+    branches: [engineering/grandarchive115b]
+    paths: [.github/workflows/grandarchive115b-live-complete.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  complete:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Retrieve the same accepted seal and completed readback evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/complete115b"
+          cd "$RUNNER_TEMP/complete115b"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15393785358/zip" > sealed.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15393966894/zip" > prior.zip
+          unset GH_TOKEN
+          unzip -q sealed.zip
+          unzip -q prior.zip -d prior
+          echo '61cd940df38a8613a00947e88cd1f8271889f3d4ebfcc3d0ba7f33beb9c46596  grandarchive115b-static.zip' | sha256sum --check
+          echo 'a664483143e9183a99596f57336581063301a70dfe827234b93a73d0614dfa79  grandarchive115b-inventory.json' | sha256sum --check
+          unzip -q grandarchive115b-static.zip -d static
+      - name: Finish only the Cloudflare-transformed privacy source check
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/complete115b"
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,re,subprocess,hashlib
+          prior=json.loads(Path('prior/grandarchive115b-live-diagnostic.json').read_text())
+          assert prior['source']=='6b37c7f0774f243f8acde198ddeffeb7f8e1cecd'
+          assert prior['deployment']=='144f19b1-99c4-4a43-b5ee-46ee1a47796d'
+          assert [d['route'] for d in prior['differences']]==['/privacy/']
+          assert len(prior['redirects'])==3 and all(x['http']=='301' and x['location']=='/' for x in prior['redirects'])
+          manifest=json.loads(Path('grandarchive115b-inventory.json').read_text())
+          remaining=manifest['changed'][manifest['changed'].index('privacy/index.html'):]+manifest['added']
+          assert len(prior['matches'])==len(remaining)-2+7
+          expected=Path('static/privacy/index.html').read_bytes()
+          run=subprocess.run(['curl','--fail','--silent','--show-error','--max-time','15','https://apparitioninstruments.co.uk/privacy/'],capture_output=True,check=True)
+          actual=run.stdout
+          def decode(encoded):
+           b=bytes.fromhex(encoded.decode())
+           assert len(b)>1
+           email=bytes(x^b[0] for x in b[1:])
+           assert b'mailto:'+email in expected and email in expected
+           return email
+          def href(match):
+           return b'href="'+b'mailto:'+decode(match.group(1))+b'"'
+          def span(match):
+           return decode(match.group(1))
+          normal,links=re.subn(rb'href="/cdn-cgi/l/email-protection#([a-fA-F0-9]+)"',href,actual)
+          normal,spans=re.subn(rb'<span class="__cf_email__" data-cfemail="([a-fA-F0-9]+)">\[email&#160;protected\]</span>',span,normal)
+          normal,scripts=re.subn(rb'<script data-cfasync="false" src="/cdn-cgi/scripts/[a-zA-Z0-9]+/cloudflare-static/email-decode\.min\.js"></script>',b'',normal)
+          assert links==spans==scripts==1,(links,spans,scripts)
+          assert normal==expected,'Unexpected difference remains after verified Cloudflare email decoding'
+          receipt={'source':prior['source'],'deployment':prior['deployment'],'remaining_raw_matches':len(prior['matches']),'permanent_home_redirects':3,'privacy_exact_source_after_cf_email_decode':True,'expectedPrivacySHA256':hashlib.sha256(expected).hexdigest(),'decodedPrivacySHA256':hashlib.sha256(normal).hexdigest(),'new_deployment_performed':False}
+          Path('grandarchive115b-live-complete.json').write_text(json.dumps(receipt,indent=2))
+          print('PASS privacy source is exact after decoding only the independently verified Cloudflare email transformation; all outstanding route, shared asset and permanent redirect evidence complete. No deployment or rebuild.')
+          print(json.dumps(receipt))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: grandarchive115b-live-complete
+          path: ${{ runner.temp }}/complete115b/grandarchive115b-live-complete.json
+          retention-days: 90
