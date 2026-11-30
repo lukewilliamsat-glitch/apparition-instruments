@@ -3,7 +3,7 @@ Updated: 30 November 2026 · Astra V9 · 115A owner accepted; 115B THE GRAND ARC
 Primary entry point for future Astra conversations. Read this before historical handover documents.
 
 ## Exact next action
-- Complete protected combined 115B/Addendum A publication `46449594128`; verify canonical source, served bytes and permanent legacy redirects.
+- 115B deployment is LIVE: `144f19b1-99c4-4a43-b5ee-46ee1a47796d`, source `6b37c7f0774f243f8acde198ddeffeb7f8e1cecd` (independent Cloudflare readback success).\n- DO NOT republish. Run read-only verification from /privacy/ onward and permanent redirects/shared retained assets.\n- Publication upload `46449594128` succeeded, but its final check stopped at a /privacy/ byte difference after earlier routes matched.
 - Accepted source `6b37c7f0774f243f8acde198ddeffeb7f8e1cecd`, acceptance `46447903754`, artifact `15393785358`; do not repeat CAD conversion or completed checks.
 - Close repository release/task/roadmap records after successful publication.
 - Environment disconnected: defer Excel sync and two optional web-custody copies (SV-010 STEP / one SV-012 reference).
@@ -44,7 +44,7 @@ Installed SQL SHA-256: `e9ef8a6ce7c7f48468d1cb1f294c74739d25e94a45906f59dada7819
 - Addendum A dependency scan: 13 legacy-only files / 10,680,557 payload bytes identified; no production deletion.
 - Database migration `20261130151051` installed and verified; private register (10 real specimens), default associations and private-only bucket seeded.
 - `specimen-vault-upload` v1 ACTIVE, SHA-256 `b2e4dc490c488b4614a311e02e4432d75d7d06ea60d6f9a64a6c18f185c75ecd`; JWT/Admin membership or scoped single-use engineering upload capability enforced in body.
-- Private ingestion: 42 verified objects (5 new models, 10 geometry thumbnails, 8 masters, 19 references). All five new active models remain private drafts.\n- Two remaining optional web-custody copies deferred after environment disconnect; unused one-time upload capabilities revoked. Originals retained privately in the supplied package.\n- Effective authenticated Admin read verified against all 10 live records; private bucket/RLS/grants and source integrity verified.\n- Protected combined publication `46449594128`, commit `b7a8c5dc84e8006f655482f108f330b36dd07789`, is running. Public website remains verified 115A until success/readback.
+- Private ingestion: 42 verified objects (5 new models, 10 geometry thumbnails, 8 masters, 19 references). All five new active models remain private drafts.\n- Two remaining optional web-custody copies deferred after environment disconnect; unused one-time upload capabilities revoked. Originals retained privately in the supplied package.\n- Effective authenticated Admin read verified against all 10 live records; private bucket/RLS/grants and source integrity verified.\n- Protected publication `46449594128` uploaded once; commit `b7a8c5dc84e8006f655482f108f330b36dd07789`. Live 115B canonical/source confirmed; read-only final verification pending. Immediate recovery is prior 115A `dc033e38-c546-4df0-bc85-1e242c1508d7`.
 - CAD integrity manifest verified; existing five GLBs will be reused without reconversion.
 - New CAD provenance/redistribution unverified: private-only inspection; no newly acquired assets published publicly.
 - Main root document points here; production registration branch remains the protected publication surface.
