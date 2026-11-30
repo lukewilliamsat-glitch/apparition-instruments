@@ -4,3 +4,6 @@ const {assetForProduct}=await import(work+'/site/architect113/contract.mjs');con
 for(const [value,code]of [['0.022 µF','223'],['0.047 µF','473']]){const cap=assetForProduct({id:'cap-'+code,category:'capacitors',manufacturer:'CDE',specs:{Value:value,Series:'225P',Voltage:'200V',Tolerance:'±5%'}});assert.deepEqual(cap.markings,['CDE225P200V',code+'J']);}
 const {glyphs}=await import(root+'/tests/refinement114c/architect/dot-glyphs.mjs');for(const c of 'CDE225P200V473J')assert(glyphs[c]?.some(row=>row.includes('0'))&&glyphs[c].some(row=>row.includes('1')),'non-block original-style glyph '+c);
 console.log('PASS representative identity, verified two-line codes, original glyph structure and byte-identical electrical derivation');
+
+for(const maker of ['CDE','NISSEI','Sprague / SBE']){const value=assetForProduct({id:maker,category:'capacitors',manufacturer:maker,specs:{Series:'715P',Value:'0.022µF',Voltage:'600V',Tolerance:'5%'}});for(const char of value.markings.join('').toUpperCase())assert(glyphs[char],'Missing catalogue glyph '+char);}
+console.log('PASS all current catalogue manufacturer glyphs');

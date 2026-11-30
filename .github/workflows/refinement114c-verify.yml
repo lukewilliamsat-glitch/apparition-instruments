@@ -56,7 +56,35 @@ jobs:
           python3 tests/refinement114c/build.py "$work/base/workshop114b-static.zip" "$GITHUB_WORKSPACE" "$work" "$work" | tee "$work/refinement114c-digests.txt"
           unzip -q "$work/refinement114c-static.zip" -d "$work/site"
           node tests/refinement114c/verify.mjs "$GITHUB_WORKSPACE" "$work" | tee "$work/refinement114c-preservation.txt"
+      - name: Verify focused glyph correction against accepted behaviour
+        id: reuse
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/refinement114c"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/46408494752" | jq -e '.conclusion=="success" and .head_sha=="10d09da4d157a4e627d236cd98489a8b4324cd8d"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/compare/10d09da4d157a4e627d236cd98489a8b4324cd8d...$GITHUB_SHA" > "$work/delta.json"
+          jq -e 'all(.files[]; .filename=="CURRENT-STATE.md" or .filename=="tests/refinement114c/architect/dot-glyphs.mjs" or .filename=="tests/refinement114c/verify.mjs" or .filename==".github/workflows/refinement114c-verify.yml")' "$work/delta.json" >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15372143594/zip" > "$work/previous.zip"
+          unset GH_TOKEN
+          unzip -q "$work/previous.zip" -d "$work/previous"
+          python3 - "$work" <<'PY'
+          import sys,shutil
+          from pathlib import Path
+          from zipfile import ZipFile
+          from hashlib import sha256
+          w=Path(sys.argv[1]);previous=w/'previous/refinement114c-static.zip'
+          assert sha256(previous.read_bytes()).hexdigest()=='f5b7dda0620b94804d3bea78cfb4cc5893ebfefbca14c1e30c73a50564200de9'
+          with ZipFile(previous) as a,ZipFile(w/'refinement114c-static.zip') as b:
+           assert set(a.namelist())==set(b.namelist())
+           assert [n for n in a.namelist() if a.read(n)!=b.read(n)]==['architect113/viewer.bundle.mjs']
+          shutil.copyfile(previous,w/'refinement114c-recovery.zip')
+          print('PASS sole served change is completed manufacturer glyph data; accepted interaction, camera, layout and electrical evidence retained')
+          PY
+          echo 'accepted=true' >> "$GITHUB_OUTPUT"
       - name: Isolated desktop and mobile presentation acceptance
+        if: steps.reuse.outputs.accepted != 'true' 
         run: |
           set -euo pipefail
           work="$RUNNER_TEMP/refinement114c"

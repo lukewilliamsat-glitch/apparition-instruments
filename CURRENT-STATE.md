@@ -40,7 +40,9 @@ Installed SQL SHA-256: `90c8995e140a7860e5c57e525c95137a101e232dbc2b4eca2a312798
 - 114C implementation prepared in `tests/refinement114c/`: inspection camera/emphasis, representative Alpha, original-grid dot markings, compact table/order/delete and public copy.
 - SQL `tests/refinement114c/catalogue.sql` installed as `20261130112528` / `refinement114c_service_ordering_and_deletion`. Final acceptance `46408494752` passed at source `10d09da4d157a4e627d236cd98489a8b4324cd8d`; sealed artifact `15372143594`.
 - SQL SHA-256 `d353b9503108d2a4047090e7dad309253c6edafad3f0d5725f68c8fd9834bc2e`; private grants and read-only non-admin denial verified in production.
-- Exact next release step: register and execute the accepted 114C protected publication; verify served bytes/canonical source and update closure records.
+- Initial 114C published successfully: `4f5139c4-fae8-4d73-9d6a-3493c6a87a8f`, run `46409516996`.
+- Final catalogue verification found NISSEI / Sprague-SBE manufacturer glyph gaps. A glyph-data-only correction is being sealed; behavioural UI evidence remains accepted.
+- Exact next action: complete focused correction gate, publish against initial 114C recovery, then closure records.
 - Main root CURRENT-STATE is the discovery pointer to this engineering copy.
 - Publication branch is protected registration/dispatch infrastructure, not the feature-development branch.
 - No production demonstration customers, instruments, quotations, jobs or financial/stock transactions created.
