@@ -1,5 +1,21 @@
 # HOMECOMING release queue
 
+## 115B — THE GRAND ARCHIVE + Addendum A · LIVE / CLOSED · 30 November 2026
+
+[Full receipt](../grandarchive115b/README.md), [current state](../../../CURRENT-STATE.md), [roadmap delta](../grandarchive115b/ROADMAP.md).
+Private ten-specimen library/admin and hierarchy viewer, validated private uploads/revisions, inventory associations,
+CTS/Alpha assembly reuse and selective legacy PHANTASM retirement delivered.
+Source `6b37c7f0774f243f8acde198ddeffeb7f8e1cecd`; acceptance `46447903754`, sealed artifact `15393785358`.
+Migration `20261130151051`; private uploader v1 ACTIVE. Production `144f19b1-99c4-4a43-b5ee-46ee1a47796d`.
+Protected publication `46449594128` uploaded once; overall run stopped on Cloudflare email-obfuscated privacy bytes.
+Read-only `46450609946` and `46451223656` passed, closing exact source/redirect/shared-asset verification without redeployment.
+Publication commit `b7a8c5dc84e8006f655482f108f330b36dd07789`; immediate recovery `dc033e38-c546-4df0-bc85-1e242c1508d7`.
+Thirteen redundant files removed (10,680,557 payload bytes); net sealed ZIP reduction 10,021,261 bytes.
+Accepted homepage/shared active assets preserved; three legacy URLs 301 to homepage.
+New CAD remains private/representative; no stock/financial effects or artificial business records.
+115A owner accepted. 115B ordinary owner review pending; Excel synchronisation and two optional web-custody copies deferred.
+The earlier entries below are historical release receipts.
+
 ## AUTHORISATION 115A · SPECIMEN VAULT: TRINITY LIVE · 30 November 2026
 
 Production `dc033e38-c546-4df0-bc85-1e242c1508d7`; source `f84680a8ddc418b3ecde7d5134f1115c71dea5c5`; protected [publication 46433834278](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46433834278) succeeded once, publication commit `1fec23141cd547c8e64a326b7081b94ecf207336`. Immediate recovery: accepted final 114C `ad381695-3d45-4db6-b402-5bc6e99d6a60`.

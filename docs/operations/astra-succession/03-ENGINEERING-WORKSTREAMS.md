@@ -1,5 +1,31 @@
 # Engineering workstreams
 
+## 115B — THE GRAND ARCHIVE + Addendum A · published and closed · 30 November 2026
+
+[Receipt](../grandarchive115b/README.md), [current state](../../../CURRENT-STATE.md), [roadmap delta](../grandarchive115b/ROADMAP.md).
+Production `144f19b1-99c4-4a43-b5ee-46ee1a47796d`; migration `20261130151051`;
+protected upload `46449594128`, final read-only verification `46451223656` successful.
+No stock, payment or accounting effects.
+
+| Task | State |
+| --- | --- |
+| SV-GRAND-CAD | Complete: five new private representative models; original masters unmodified; existing five GLBs reused |
+| SV-GRAND-LIBRARY | Complete/live: ten specimens, search/list/cards, actual geometry thumbnails, private provenance |
+| SV-GRAND-ADMIN | Complete/live: validated private files/revisions/restore/archive; guarded API and RLS |
+| SV-GRAND-ASSOCIATIONS | Complete/live: nineteen real stable product associations; inventory and IRONCLAD editor links; conflict/audit safeguards |
+| SV-GRAND-VIEWER | Complete/live: hierarchy, hide/isolate/focus, presets, inspection modes, dimensions/anchors, illustrative explode |
+| ARCHITECT-SWAP-115B | Complete/live: bounded compatible assembly caching, camera preservation; electrical definitions unchanged |
+| PHANTASM-RETIRE-115B | Complete/live: page/CTA removed, three 301 redirects, thirteen redundant files removed; shared homepage assets retained |
+| SV-GRAND-PUBLISH | Complete: protected gates/upload, independent canonical readback and successful read-only verification closure |
+| SV-GRAND-OWNER | Pending: practical normal-use review; no further publication gate |
+| SV-GRAND-RIGHTS | Deferred: new public redistribution and exact electrical identities/configurations require evidence |
+| SV-GRAND-CUSTODY | Deferred: two optional private web copies; originals retained safely |
+| ASTRA-EXCEL-SYNC | Deferred: 115A accepted + 115B/retirement closure into latest roadmap/task workbooks when execution returns |
+| BLEED | Future separately authorised modelling; not implemented |
+
+115A owner accepted. Planned 116 central administration/associations substantially delivered early by 115B;
+do not repeat it. Historical sections below retain their original release evidence.
+
 ## 115A — SPECIMEN VAULT: TRINITY · published · 30 November 2026
 
 [Current state](../../../CURRENT-STATE.md) and [receipt](../trinity115a/README.md). Acceptance `46433231831`, protected publication `46433834278`, production `dc033e38-c546-4df0-bc85-1e242c1508d7`. 114C owner accepted. No database migration, stock, financial or public homepage changes.
@@ -13,10 +39,10 @@
 | SV-115A-ARCHITECT | Complete/live: Alpha standard replaces CTS fallback; actual physical endpoints; electrical definitions unchanged |
 | SV-115A-INSPECT | Complete/live: all three specimens in existing rotation/zoom/reset/keyboard viewer |
 | SV-115A-PUBLISH | Complete: protected publication, live served-byte verification and independent canonical source readback |
-| SV-115A-OWNER | Pending: normal-use model and builder inspection; no additional acceptance gate |
+| SV-115A-OWNER | Accepted by owner in 115B authorisation |
 | SV-115A-EXCEL | Deferred by owner: sync roadmap/task XLSX files when isolated environment is available; see CURRENT-STATE |
 
-THE BLEED and full SPECIMEN VAULT administration remain future scope. Bourns builder and push/pull electrical configurations require validated support; inspection is delivered.
+THE BLEED remains future scope; central SPECIMEN VAULT administration is delivered by 115B. Bourns builder and push/pull electrical configurations require validated support; inspection is delivered.
 
 
 ## 115A — SPECIMEN VAULT: TRINITY · published and closed · 30 November 2026
@@ -31,9 +57,9 @@ THE BLEED and full SPECIMEN VAULT administration remain future scope. Bourns bui
 | ARCHITECT-ALPHA-115A | Complete/live: automatic standard CTS/Alpha geometry with measured lead/solder/ground endpoints |
 | SV-TRINITY-INSPECT | Complete/live: all three specimens through existing 3D controls; Bourns/push-pull inspection only |
 | SV-TRINITY-PRESERVATION | Complete: electrical graphs, original assets, homepage and business behaviour preserved |
-| SV-TRINITY-OWNER | Pending: normal-use owner inspection; no publication gate |
+| SV-TRINITY-OWNER | Accepted by owner in 115B authorisation |
 | ASTRA-EXCEL-SYNC-115A | Deferred by owner: update roadmap/task Excel workbooks when isolated execution returns; recheck versions 2/8 |
-| BLEED / FULL-VAULT | Future separately scoped work; not implemented by 115A |
+| BLEED / FULL-VAULT | Historical 115A position: BLEED remains future; central vault delivered subsequently by 115B |
 
 ## 114C — REFINEMENT · published · 30 November 2026
 
