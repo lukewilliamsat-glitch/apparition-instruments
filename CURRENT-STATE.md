@@ -3,10 +3,11 @@ Updated: 30 November 2026 · Astra V9 · 115A owner accepted; 115B THE GRAND ARC
 Primary entry point for future Astra conversations. Read this before historical handover documents.
 
 ## Exact next action
-- Implement consolidated 115B asset library/private viewer, persistent inventory associations and five new CAD conversions.
-- Addendum A: retire standalone /phantasm/, navigation and legacy-exclusive resources in the SAME 115B publication.
-- Preserve accepted homepage bytes except removing the obsolete Enter PHANTASM navigation/button.
-- Measure dependency-safe removed files/bytes; retain shared renderer/GLB URLs and protected recovery.
+- Complete protected combined 115B/Addendum A publication `46449594128`; verify canonical source, served bytes and permanent legacy redirects.
+- Accepted source `6b37c7f0774f243f8acde198ddeffeb7f8e1cecd`, acceptance `46447903754`, artifact `15393785358`; do not repeat CAD conversion or completed checks.
+- Close repository release/task/roadmap records after successful publication.
+- Environment disconnected: defer Excel sync and two optional web-custody copies (SV-010 STEP / one SV-012 reference).
+  All originals remain unmodified in the owner's private source package; all ten models are usable.
 
 ## Verified production
 | Item | Reference |
@@ -43,7 +44,7 @@ Installed SQL SHA-256: `e9ef8a6ce7c7f48468d1cb1f294c74739d25e94a45906f59dada7819
 - Addendum A dependency scan: 13 legacy-only files / 10,680,557 payload bytes identified; no production deletion.
 - Database migration `20261130151051` installed and verified; private register (10 real specimens), default associations and private-only bucket seeded.
 - `specimen-vault-upload` v1 ACTIVE, SHA-256 `b2e4dc490c488b4614a311e02e4432d75d7d06ea60d6f9a64a6c18f185c75ecd`; JWT/Admin membership or scoped single-use engineering upload capability enforced in body.
-- Private original/derived asset upload in progress. Public website remains 115A until the SAME combined 115B protected publication.
+- Private ingestion: 42 verified objects (5 new models, 10 geometry thumbnails, 8 masters, 19 references). All five new active models remain private drafts.\n- Two remaining optional web-custody copies deferred after environment disconnect; unused one-time upload capabilities revoked. Originals retained privately in the supplied package.\n- Effective authenticated Admin read verified against all 10 live records; private bucket/RLS/grants and source integrity verified.\n- Protected combined publication `46449594128`, commit `b7a8c5dc84e8006f655482f108f330b36dd07789`, is running. Public website remains verified 115A until success/readback.
 - CAD integrity manifest verified; existing five GLBs will be reused without reconversion.
 - New CAD provenance/redistribution unverified: private-only inspection; no newly acquired assets published publicly.
 - Main root document points here; production registration branch remains the protected publication surface.
