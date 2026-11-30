@@ -4,7 +4,7 @@ The authoritative rolling engineering state is maintained on the active engineer
 
 [CURRENT-STATE.md — engineering/trinity115a](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/trinity115a/CURRENT-STATE.md)
 
-Active 115A start checkpoint: `cd98056adbd3d9a5aa02021e8e3101547055e1c9`; verified production remains 114C.
+Published 115A closure checkpoint: `aadb37af00d1bf3bec0f6616546bdb9df506f38b`; verified production `dc033e38-c546-4df0-bc85-1e242c1508d7`.
 Updated 30 November 2026 under the owner's permanent CURRENT-STATE directive.
 
 Read that document before resuming work. It distinguishes verified production from unpublished
