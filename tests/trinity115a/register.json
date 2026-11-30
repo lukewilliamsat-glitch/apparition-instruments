@@ -1,0 +1,862 @@
+{
+  "schema": 1,
+  "reserved": [
+    "SV-003",
+    "SV-004",
+    "SV-005",
+    "SV-006"
+  ],
+  "preserved": [
+    "SV-001",
+    "SV-002"
+  ],
+  "note": "003\u2013006 left unassigned and untouched for planned components; no new treble bleed modelling.",
+  "specimens": {
+    "SV-007": {
+      "id": "SV-007",
+      "title": "Alpha standard",
+      "sourceFile": "User Library-Pot-4.STEP",
+      "sourceSHA256": "e5f7b328a7b57a9b2fefd4a42c91c084e157e7d8c0433c9d1b7aa3dc596e3e35",
+      "sourceBytes": 2794820,
+      "sourceBodies": 12,
+      "sourceFaceCount": 771,
+      "sourceColors": [
+        "COLOUR_RGB ( '',0.1098039215686274495, 0.1098039215686274495, 0.1098039215686274495 ) ",
+        "COLOUR_RGB ( '',0.3176470588235293935, 0.2470588235294117752, 0.2078431372549019440 ) ",
+        "COLOUR_RGB ( '',0.5372549019607842924, 0.3490196078431372362, 0.3372549019607843368 ) ",
+        "COLOUR_RGB ( '',0.6470588235294117974, 0.5176470588235293491, 0.000000000000000000 ) ",
+        "COLOUR_RGB ( '',0.6470588235294117974, 0.6196078431372549211, 0.5882352941176470784 ) ",
+        "COLOUR_RGB ( '',0.7921568627450980005, 0.8196078431372548767, 0.9333333333333333481 ) ",
+        "COLOUR_RGB ( '',0.8313725490196077761, 0.6705882352941175961, 0.1294117647058823373 ) ",
+        "COLOUR_RGB ( '',1.000000000000000000, 1.000000000000000000, 1.000000000000000000 ) "
+      ],
+      "triangles": 303410,
+      "minMM": [
+        -12.0,
+        -1.95,
+        -12.0004
+      ],
+      "maxMM": [
+        12.0,
+        25.0804,
+        18.6518
+      ],
+      "dimensionsMM": [
+        24.0,
+        27.0305,
+        30.6522
+      ],
+      "sourceTransform": {
+        "rotation": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "translationMM": [
+          -4.5921,
+          7.4125,
+          -26.9865
+        ]
+      },
+      "bodies": [
+        {
+          "body": 0,
+          "volumeMM3": 412.4407,
+          "faces": 151,
+          "boundsMM": [
+            -7.4079255079254125,
+            -1.2243801906333383,
+            14.98412678753118,
+            16.592074692074593,
+            -0.35208299484137945,
+            44.96123814257821
+          ]
+        },
+        {
+          "body": 1,
+          "volumeMM3": 337.78565,
+          "faces": 64,
+          "boundsMM": [
+            -7.409705043155774,
+            -0.36514322705446084,
+            19.036448941915562,
+            16.592739389458448,
+            6.638289793123873,
+            34.935269374987854
+          ]
+        },
+        {
+          "body": 2,
+          "volumeMM3": 8.45927,
+          "faces": 22,
+          "boundsMM": [
+            -5.103653233252885,
+            -9.362890570715113,
+            39.0340315643541,
+            0.04152042867022368,
+            0.08844489812555541,
+            44.736325355714285
+          ]
+        },
+        {
+          "body": 3,
+          "volumeMM3": 8.45927,
+          "faces": 22,
+          "boundsMM": [
+            2.5917248139000373,
+            -9.362890570715113,
+            40.486142133966254,
+            6.592424370249107,
+            0.08844489812555541,
+            45.63865519939674
+          ]
+        },
+        {
+          "body": 4,
+          "volumeMM3": 8.45927,
+          "faces": 22,
+          "boundsMM": [
+            9.142628755479073,
+            -9.362890570715113,
+            39.034031564354066,
+            14.287802417402235,
+            0.08844489812555541,
+            44.736325355714236
+          ]
+        },
+        {
+          "body": 5,
+          "volumeMM3": 2.32052,
+          "faces": 20,
+          "boundsMM": [
+            3.0917860192518796,
+            -1.6628293653632908,
+            40.98620333931807,
+            6.092363164897297,
+            -0.16225221971787282,
+            43.98678048496349
+          ]
+        },
+        {
+          "body": 6,
+          "volumeMM3": 2.32052,
+          "faces": 20,
+          "boundsMM": [
+            -3.45896250728897,
+            -1.6628293653632908,
+            39.53393735466788,
+            -0.4583853616435518,
+            -0.16225221971787282,
+            42.5345145003133
+          ]
+        },
+        {
+          "body": 7,
+          "volumeMM3": 2.32052,
+          "faces": 20,
+          "boundsMM": [
+            9.642534545792849,
+            -1.6628293653632908,
+            39.53393735466783,
+            12.643111691438268,
+            -0.16225221971787282,
+            42.53451450031325
+          ]
+        },
+        {
+          "body": 8,
+          "volumeMM3": 13.72881,
+          "faces": 59,
+          "boundsMM": [
+            -5.908114553811939,
+            -3.050488494042416,
+            16.48591123191919,
+            15.092263737961122,
+            -1.2116818447720628,
+            37.48628952369225
+          ]
+        },
+        {
+          "body": 9,
+          "volumeMM3": 411.26245,
+          "faces": 24,
+          "boundsMM": [
+            -6.661176831018736,
+            -5.535395859183432,
+            15.732848954712404,
+            15.84398063119169,
+            -2.6287710117677476,
+            38.23800641692283
+          ]
+        },
+        {
+          "body": 10,
+          "volumeMM3": 1139.59749,
+          "faces": 173,
+          "boundsMM": [
+            -0.1588176187450327,
+            -5.633371356526899,
+            22.23520816698611,
+            9.342966802894207,
+            17.673978547856425,
+            31.736992588625345
+          ]
+        },
+        {
+          "body": 11,
+          "volumeMM3": 248.73835,
+          "faces": 174,
+          "boundsMM": [
+            -7.4129199741412215,
+            -7.417535570423085,
+            14.983501971512446,
+            16.596471207283024,
+            0.3947440355723881,
+            38.98837309432752
+          ]
+        }
+      ],
+      "url": "/assets/trinity115a/sv-007.glb",
+      "glbBytes": 1590924,
+      "glbSHA256": "14e98ff52507ce447ee708c1b25ae98bee84ea77cf99aa138b0f127f12e0f04f",
+      "identity": "representative; exact manufacturer part number unverified",
+      "sourceProvenance": "Owner-supplied original STEP, retained unmodified in Apparition_SPECIMEN_VAULT_Potentiometers.zip",
+      "units": "metres",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "origin": "Shaft axis / rear potentiometer casing plane",
+      "electricalSwitching": "not defined",
+      "inventoryIds": [
+        "pot-short-alpha-a",
+        "pot-short-alpha-b",
+        "pot-long-alpha-a",
+        "pot-long-alpha-b"
+      ],
+      "nominalCaseDiameterMM": 24,
+      "mountingYMM": 7.05,
+      "shaftDiameterMM": 6,
+      "limitations": [
+        "Short CAD shaft represents both catalogue shaft lengths and tapers; no resistance or taper marking invented.",
+        "Alpha Mini and push/pull excluded."
+      ],
+      "anchorsMM": {
+        "lug1": [
+          -7.82995,
+          0.05,
+          16.79095
+        ],
+        "lug2": [
+          0,
+          0.05,
+          18.5268
+        ],
+        "lug3": [
+          7.82995,
+          0.05,
+          16.79095
+        ],
+        "case": [
+          0,
+          0,
+          0
+        ],
+        "ground": [
+          -6,
+          0,
+          -5
+        ],
+        "mounting": [
+          0,
+          7.05,
+          0
+        ]
+      },
+      "terminalNormal": [
+        0,
+        -1,
+        0
+      ],
+      "sourceTerminalBodies": [
+        2,
+        3,
+        4
+      ]
+    },
+    "SV-008": {
+      "id": "SV-008",
+      "title": "Alpha push/pull",
+      "sourceFile": "User Library-Switch_Pot_Small_Shaft.STEP",
+      "sourceSHA256": "eb64428ed4b3cff1200431a4ebdb7b22be6525f33932b6d7a7435462532a237b",
+      "sourceBytes": 1323069,
+      "sourceBodies": 20,
+      "sourceFaceCount": 538,
+      "sourceColors": [
+        "COLOUR_RGB ( '',0.6470588235294117974, 0.5176470588235293491, 0.000000000000000000 ) ",
+        "COLOUR_RGB ( '',0.7921568627450980005, 0.8196078431372548767, 0.9333333333333333481 ) ",
+        "COLOUR_RGB ( '',0.9098039215686274384, 0.4431372549019607643, 0.03137254901960784270 ) "
+      ],
+      "triangles": 144370,
+      "minMM": [
+        -8.89,
+        -16.891,
+        -8.3185
+      ],
+      "maxMM": [
+        8.89,
+        29.591,
+        16.0211
+      ],
+      "dimensionsMM": [
+        17.78,
+        46.482,
+        24.3396
+      ],
+      "sourceTransform": {
+        "rotation": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ],
+          [
+            0,
+            -1,
+            0
+          ]
+        ],
+        "translationMM": [
+          8.89,
+          -0.508,
+          5.08
+        ]
+      },
+      "bodies": [
+        {
+          "body": 0,
+          "volumeMM3": 481.84667,
+          "faces": 76,
+          "boundsMM": [
+            -1.051771437719399e-07,
+            -10.941284124512652,
+            -0.5081777365144866,
+            17.780000105177148,
+            11.68417773651449,
+            16.38317773651268
+          ]
+        },
+        {
+          "body": 1,
+          "volumeMM3": 119.21589,
+          "faces": 6,
+          "boundsMM": [
+            2.7304999000000474,
+            -2.8850355659882947,
+            0.5079998999999475,
+            15.049500100000053,
+            -2.2500353659882912,
+            15.748000099999954
+          ]
+        },
+        {
+          "body": 2,
+          "volumeMM3": 6.2913,
+          "faces": 16,
+          "boundsMM": [
+            6.0323888771796295,
+            -9.870146588808666,
+            10.985388877179554,
+            6.667611122820475,
+            -2.88503536459477,
+            12.890611122820372
+          ]
+        },
+        {
+          "body": 3,
+          "volumeMM3": 6.2913,
+          "faces": 16,
+          "boundsMM": [
+            11.112388877179631,
+            -9.870146588808693,
+            10.985388877179554,
+            11.747611122820476,
+            -2.885035364594796,
+            12.890611122820372
+          ]
+        },
+        {
+          "body": 4,
+          "volumeMM3": 6.2913,
+          "faces": 16,
+          "boundsMM": [
+            6.0323888771796295,
+            -9.870146588808641,
+            7.175388877179558,
+            6.667611122820475,
+            -2.885035364594745,
+            9.080611122820375
+          ]
+        },
+        {
+          "body": 5,
+          "volumeMM3": 6.2913,
+          "faces": 16,
+          "boundsMM": [
+            11.112388877179631,
+            -9.870146588808666,
+            7.175388877179558,
+            11.747611122820476,
+            -2.88503536459477,
+            9.080611122820375
+          ]
+        },
+        {
+          "body": 6,
+          "volumeMM3": 6.2913,
+          "faces": 16,
+          "boundsMM": [
+            6.0323888771796295,
+            -9.870146588808616,
+            3.365388877179556,
+            6.667611122820475,
+            -2.8850353645947195,
+            5.270611122820373
+          ]
+        },
+        {
+          "body": 7,
+          "volumeMM3": 6.2913,
+          "faces": 16,
+          "boundsMM": [
+            11.112388877179631,
+            -9.870146588808641,
+            3.365388877179556,
+            11.747611122820476,
+            -2.885035364594745,
+            5.270611122820373
+          ]
+        },
+        {
+          "body": 8,
+          "volumeMM3": 278.35137,
+          "faces": 14,
+          "boundsMM": [
+            0.5655135881590573,
+            -3.244486414011161,
+            -6.605454500008285,
+            17.214486411840994,
+            13.404486414006474,
+            -0.5020135911972657
+          ]
+        },
+        {
+          "body": 9,
+          "volumeMM3": 348.42545,
+          "faces": 28,
+          "boundsMM": [
+            0.5700455010527014,
+            -6.5407776570510405,
+            -7.875454498947325,
+            17.20995449894735,
+            13.399954498947302,
+            -6.6025455010526795
+          ]
+        },
+        {
+          "body": 10,
+          "volumeMM3": 109.33155,
+          "faces": 7,
+          "boundsMM": [
+            0.37956927866708834,
+            -0.3824307226210191,
+            -8.51043072133479,
+            17.400430721334818,
+            10.542430721332279,
+            -7.872569278665213
+          ]
+        },
+        {
+          "body": 11,
+          "volumeMM3": 448.09809,
+          "faces": 93,
+          "boundsMM": [
+            3.364534001462492,
+            -0.445465998537558,
+            -19.9428065310038,
+            14.415465998537563,
+            10.605465998537513,
+            -8.50803400146247
+          ]
+        },
+        {
+          "body": 12,
+          "volumeMM3": 509.21094,
+          "faces": 62,
+          "boundsMM": [
+            5.897438742327958,
+            2.087404793673574,
+            -30.10293215301429,
+            11.88259520632643,
+            8.072561257672046,
+            -8.508478092744049
+          ]
+        },
+        {
+          "body": 13,
+          "volumeMM3": 14.82786,
+          "faces": 36,
+          "boundsMM": [
+            12.064666831538702,
+            -8.442716081040919,
+            -7.874111122820438,
+            15.875333168461223,
+            -1.4601668315387448,
+            -3.4298094245591293
+          ]
+        },
+        {
+          "body": 14,
+          "volumeMM3": 14.82786,
+          "faces": 36,
+          "boundsMM": [
+            6.9846668315387,
+            -8.442716081040901,
+            -7.874111122820438,
+            10.795333168461221,
+            -1.460166831538727,
+            -3.4298094245591293
+          ]
+        },
+        {
+          "body": 15,
+          "volumeMM3": 14.82786,
+          "faces": 36,
+          "boundsMM": [
+            1.9046668315386914,
+            -8.442716081040883,
+            -7.874111122820438,
+            5.715333168461212,
+            -1.4601668315387095,
+            -3.4298094245591293
+          ]
+        },
+        {
+          "body": 16,
+          "volumeMM3": 4.14126,
+          "faces": 11,
+          "boundsMM": [
+            12.735794627484742,
+            -4.62082361924332,
+            -8.19201082780272,
+            15.276383165873874,
+            -2.080235080854191,
+            -5.968833365769388
+          ]
+        },
+        {
+          "body": 17,
+          "volumeMM3": 4.14126,
+          "faces": 11,
+          "boundsMM": [
+            7.655794627484743,
+            -4.620823619243296,
+            -8.19201082780272,
+            10.196383165873874,
+            -2.080235080854166,
+            -5.968833365769388
+          ]
+        },
+        {
+          "body": 18,
+          "volumeMM3": 4.14126,
+          "faces": 11,
+          "boundsMM": [
+            2.5757946274847394,
+            -4.620823619243296,
+            -8.19201082780272,
+            5.116383165873871,
+            -2.080235080854167,
+            -5.968833365769388
+          ]
+        },
+        {
+          "body": 19,
+          "volumeMM3": 166.74746,
+          "faces": 15,
+          "boundsMM": [
+            4.126667228846979,
+            0.3166672288469295,
+            -18.042368428250743,
+            13.653332771153075,
+            9.843332771153024,
+            -8.508167228846958
+          ]
+        }
+      ],
+      "url": "/assets/trinity115a/sv-008.glb",
+      "glbBytes": 844448,
+      "glbSHA256": "f0c07b86f40762cb2c65b7c825a6b4905c87658869eb53c2ecaf057d34ab3264",
+      "identity": "representative; exact manufacturer part number unverified",
+      "sourceProvenance": "Owner-supplied original STEP, retained unmodified in Apparition_SPECIMEN_VAULT_Potentiometers.zip",
+      "units": "metres",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "origin": "Shaft axis / rear potentiometer casing plane",
+      "electricalSwitching": "not defined",
+      "inventoryIds": [
+        "pot-short-alpha-a-push",
+        "pot-short-alpha-b-push",
+        "pot-long-alpha-a-push",
+        "pot-long-alpha-b-push"
+      ],
+      "nominalCaseDiameterMM": 16.637,
+      "mountingYMM": 8.001,
+      "shaftDiameterMM": 5.969,
+      "limitations": [
+        "DPDT pins are geometric row/column identifiers only; contact truth table and push/pull travel unverified.",
+        "Registered for inspection; no builder switching configuration enabled.",
+        "One short shaft geometry represents multiple catalogue shaft/taper variants."
+      ],
+      "anchorsMM": {
+        "lug1": [
+          -5.08,
+          5.75,
+          13.045
+        ],
+        "lug2": [
+          0,
+          5.75,
+          13.045
+        ],
+        "lug3": [
+          5.08,
+          5.75,
+          13.045
+        ],
+        "switch_r1_c1": [
+          -2.54,
+          -4.8255,
+          14.719
+        ],
+        "switch_r1_c2": [
+          2.54,
+          -4.8255,
+          14.719
+        ],
+        "switch_r2_c1": [
+          -2.54,
+          -8.6355,
+          14.719
+        ],
+        "switch_r2_c2": [
+          2.54,
+          -8.6355,
+          14.719
+        ],
+        "switch_r3_c1": [
+          -2.54,
+          -12.4455,
+          14.719
+        ],
+        "switch_r3_c2": [
+          2.54,
+          -12.4455,
+          14.719
+        ],
+        "case": [
+          0,
+          0,
+          0
+        ],
+        "ground": [
+          -7,
+          0,
+          0
+        ],
+        "mounting": [
+          0,
+          8.001,
+          0
+        ]
+      },
+      "terminalNormal": [
+        0,
+        0,
+        1
+      ],
+      "sourceTerminalBodies": [
+        13,
+        14,
+        15,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "shaftNodes": "SV-008_shaft_shaft"
+    },
+    "SV-009": {
+      "id": "SV-009",
+      "title": "Bourns 24 mm",
+      "sourceFile": "1675173.stp",
+      "sourceSHA256": "6b2a832ccdf79f65d2248a561c42e43e87d063020683a409d1d2179173f576e4",
+      "sourceBytes": 1347386,
+      "sourceBodies": 2,
+      "sourceFaceCount": 524,
+      "sourceColors": [],
+      "triangles": 228840,
+      "minMM": [
+        -12.1,
+        0.0,
+        -12.1
+      ],
+      "maxMM": [
+        12.1,
+        31.8,
+        23.0022
+      ],
+      "dimensionsMM": [
+        24.2,
+        31.8,
+        35.1022
+      ],
+      "sourceTransform": {
+        "rotation": [
+          [
+            0.5,
+            0.0,
+            0.8660254037844386
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            -0.8660254037844386,
+            0.0,
+            0.5
+          ]
+        ],
+        "translationMM": [
+          0.0,
+          22.3,
+          0.0
+        ]
+      },
+      "bodies": [
+        {
+          "body": 0,
+          "volumeMM3": 55.83452,
+          "faces": 31,
+          "boundsMM": [
+            -4.020702953130952,
+            -17.35015745517853,
+            -4.020702953130952,
+            4.020702953130952,
+            0.0040433463259568455,
+            4.020702953130952
+          ]
+        },
+        {
+          "body": 1,
+          "volumeMM3": 2280.46563,
+          "faces": 493,
+          "boundsMM": [
+            -23.50420622269973,
+            -22.305169529001283,
+            -12.104891639239375,
+            12.105125066496418,
+            9.504789979535579,
+            18.247727775547933
+          ]
+        }
+      ],
+      "url": "/assets/trinity115a/sv-009.glb",
+      "glbBytes": 1248852,
+      "glbSHA256": "4e24c44d072f24f5ac1d51e0f5b3d52682a6e098729c1f965c3b6c2970ee15d0",
+      "identity": "representative; exact manufacturer part number unverified",
+      "sourceProvenance": "Owner-supplied original STEP, retained unmodified in Apparition_SPECIMEN_VAULT_Potentiometers.zip",
+      "units": "metres",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "origin": "Shaft axis / rear potentiometer casing plane",
+      "electricalSwitching": "not defined",
+      "inventoryIds": [
+        "AI-PotS-Bourns-A500K"
+      ],
+      "nominalCaseDiameterMM": 24,
+      "measuredCaseDiameterMM": 24.2,
+      "mountingYMM": 11,
+      "limitations": [
+        "Owner identifies a 24 mm 500K Bourns; CAD contains no verified resistance or exact part-number metadata.",
+        "31.8 mm axial envelope; original assembly contains one fused exterior body plus an internal body.",
+        "Registered for inspection; existing builder offers CTS/Alpha only."
+      ],
+      "anchorsMM": {
+        "lug1": [
+          -6.39994,
+          2.0217,
+          21.33382
+        ],
+        "lug2": [
+          1e-05,
+          2.0217,
+          21.33379
+        ],
+        "lug3": [
+          6.40004,
+          2.0217,
+          21.33381
+        ],
+        "case": [
+          0,
+          0,
+          0
+        ],
+        "ground": [
+          -6,
+          0,
+          -5
+        ],
+        "mounting": [
+          0,
+          11,
+          0
+        ]
+      },
+      "terminalNormal": [
+        0,
+        0.642788,
+        0.766044
+      ]
+    }
+  }
+}

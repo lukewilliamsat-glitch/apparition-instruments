@@ -1,0 +1,54 @@
+name: TRINITY 115A geometry acceptance and seal
+on:
+  push:
+    branches: [engineering/trinity115a]
+    paths: [tests/trinity115a/**, .github/workflows/trinity115a-verify.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.11.1'
+      - name: Rebuild from verified 114C and verify exact preservation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/trinity115a"
+          mkdir -p "$work"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15372144796/zip" > "$work/base.zip"
+          unset GH_TOKEN
+          unzip -q "$work/base.zip" -d "$work/base"
+          npm install --prefix "$work" --ignore-scripts --no-audit --no-fund --package-lock=false --no-save three@0.180.0 esbuild@0.25.10 playwright@1.56.1
+          python3 tests/trinity115a/build.py "$work/base/refinement114c-static.zip" "$GITHUB_WORKSPACE" "$work" "$work" | tee "$work/trinity115a-digests.txt"
+          node tests/trinity115a/verify.mjs "$GITHUB_WORKSPACE" "$work" | tee "$work/trinity115a-integrity.txt"
+      - name: Isolated rendering, connections and interaction
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/trinity115a"
+          unzip -q "$work/trinity115a-static.zip" -d "$work/site"
+          python3 tests/architect113/fixture.py "$work/site"
+          python3 - "$work/site/les-paul-kits/config.mjs" <<'PY'
+          from pathlib import Path
+          import sys
+          p=Path(sys.argv[1]);p.write_text(p.read_text().replace('manufacturer:state.pots',"manufacturer:state.pots,id:state.pots==='Alpha'?'pot-short-alpha-a':'pot-short-cts-a'"))
+          PY
+          "$work/node_modules/.bin/playwright" install --with-deps chromium > "$work/browser-install.log" 2>&1
+          python3 -m http.server 8798 --directory "$work/site" > "$work/server.log" 2>&1 &
+          cp tests/trinity115a/ui.mjs "$work/ui.mjs"
+          node "$work/ui.mjs" "$work" | tee "$work/trinity115a-ui.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: trinity115a-sealed
+          path: ${{ runner.temp }}/trinity115a/trinity115a-*
+          if-no-files-found: error
+          retention-days: 90

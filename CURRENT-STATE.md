@@ -33,7 +33,10 @@ Installed SQL SHA-256: `d353b9503108d2a4047090e7dad309253c6edafad3f0d5725f68c8fd
 
 ## Engineering and unpublished state
 - Active engineering branch: `engineering/trinity115a`; forked at `8d428b28add8d790c8c34e69c8baeb8e9c5f2e51`.
-- 115A unpublished: CAD inspection/conversion in progress; no migration or production change.
+- 115A unpublished: three CAD assets converted/sealed locally; supported Alpha standard integration and reused inspector implemented.
+- Isolated geometry/byte-preservation checks pass locally; protected-runner rendering acceptance next.
+- New assets: SV-007 1,590,924 B; SV-008 844,448 B; SV-009 1,248,852 B.
+- Original STEP ZIP retained privately; no schema migration, commercial, stock, payment or homepage changes.
 - Final published source: `18a5a28f72a9fe656442ceb51bf6ed7be0d5499e`.
 - Full behavioural source: `10d09da4d157a4e627d236cd98489a8b4324cd8d`; final served delta is only manufacturer glyph coverage in the builder bundle.
 - Migration checkpoint: `498edbaf83eb23300e2945f3638e71f5668d16ba`.
