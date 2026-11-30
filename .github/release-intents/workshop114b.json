@@ -1,0 +1,11 @@
+{
+  "authorisation": "114B",
+  "publish": true,
+  "source": "62eebc24d8f0ae3747ecf794e0865a6814d98efd",
+  "artifact": 15363181669,
+  "acceptance": 46390252422,
+  "rollback": "a07988f6-e9cd-4f28-84bc-40e31e62f337",
+  "migration": "20261130092650",
+  "sql_sha256": "90c8995e140a7860e5c57e525c95137a101e232dbc2b4eca2a3127980620665a",
+  "contact_version": 4
+}
