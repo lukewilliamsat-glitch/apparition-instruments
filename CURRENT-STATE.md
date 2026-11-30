@@ -5,9 +5,15 @@ Primary entry point for future Astra conversations. Read this before historical 
 ## Exact next action
 - Active authorisation: [115C EVOLUTION](docs/operations/evolution115c/AUTHORISATION.md), owner authorised direct protected publication.
 - Engineering branch: `engineering/evolution115c`, based on 115B closure `be1f33ac5b1ca24ae1058707ec1a0de8bc53813b`.
-- Inspect targeted geometry defects, convert three supplied CTS masters and implement validated viewer/builder improvements.
+- CTS SV-019 / SV-018A / SV-018B converted locally; references verified free; private registration migration drafted.
+- Shared inspection lighting presets, source-scale-aware explode, customer inspection-menu removal, direct ground jumpers and approved thumbnail fallback implemented, unpublished.
+- Toggle missing source cone isolated to mesher status 132; exact source parametric/trim fallback restores the missing surface.
+- Guitar tuner lids contain invalid toroidal faces; CAD healing removes the spurious large forms. Guitar conversion/review remains in progress.
+- Execute final geometry review and 115C acceptance workflow, then migration/private ingestion and protected publication.
 - Commercial options require verified stock, pricing, electrical identities and server-side order/BOM integration; otherwise disabled drafts.
-- No 115C database migration, candidate or production change yet. Verified live state below remains 115B.
+- No 115C migration or production change yet. Acceptance candidate source is being sealed; verified live state below remains 115B.
+- All recorded Alpha/CTS push/pull products inactive; no resistor records. New push/pull and partial-split commerce remains disabled draft; central provisional pricing is Admin-editable in existing Kit Definition metadata.
+- Existing optional switch/jack catalogue prices and stock authority retained. No private switch/jack CAD may be exposed publicly.
 - Isolated execution restored for 115C. Workbook sync remains outstanding until completed; no repeated 115B checks.
 
 ## Verified production
@@ -40,7 +46,7 @@ Installed SQL SHA-256: `e9ef8a6ce7c7f48468d1cb1f294c74739d25e94a45906f59dada7819
 ## Engineering and unpublished state
 - Continuity/source branch: `engineering/grandarchive115b`; accepted application source is the SHA above.
 - Later commits contain continuity documentation and read-only verification workflows, not new live application bytes.
-- No pending application build, migration, publication or financial activation.
+- 115C application, private registration migration and protected publication are pending; no financial activation. Verified live application remains 115B.
 - Main root CURRENT-STATE points here; main/publication trees are registration surfaces, not feature source.
 - Five new CAD conversions complete; existing five GLBs reused unchanged.
 - Private converted checkpoint: `libfile_2f9cb24e945c819183f62991f1ba34b7`, 15,240,340 bytes,
@@ -131,7 +137,7 @@ Installed SQL SHA-256: `e9ef8a6ce7c7f48468d1cb1f294c74739d25e94a45906f59dada7819
 | IRONCLAD / ECLIPSE / OMNISCIENCE | Existing procurement, financial/reporting authorities preserved |
 | COMMAND / NOCTURNE / CONJURE / FORGE | Existing catalogue/Admin/content/electrical tools preserved |
 Inherited non-vault statuses are accepted release records, not a repeated historical audit.
-115A and 114C owner accepted. 115B practical review is pending and does not block safe publication.
+115A and 114C accepted. 115B practical review identified visual defects now explicitly authorised for correction in 115C.
 
 ## Deferred work and roadmap
 - Excel master roadmap/task synchronisation deferred while isolated execution is unavailable.

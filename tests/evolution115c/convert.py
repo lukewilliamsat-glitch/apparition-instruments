@@ -7,7 +7,10 @@ from OCP.BRep import BRep_Tool
 from OCP.BRepMesh import BRepMesh_IncrementalMesh
 from OCP.BRepLib import BRepLib_ToolTriangulatedShape
 from OCP.TopLoc import TopLoc_Location
-from OCP.TopAbs import TopAbs_REVERSED
+from OCP.TopAbs import TopAbs_REVERSED,TopAbs_IN,TopAbs_ON
+from OCP.BRepTools import BRepTools
+from OCP.BRepClass import BRepClass_FaceClassifier
+from OCP.gp import gp_Pnt,gp_Pnt2d,gp_Vec
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"grandarchive115b"))
 from cad_tree import load
@@ -33,7 +36,7 @@ for folder in sorted(root.glob('SV-0*')):
   if e.strip().startswith('NEXT_ASSEMBLY_USAGE_OCCURRENCE'):
    strings=re.findall("'((?:[^']|'')*)'",e);refs=re.findall(r'#(\d+)',e)
    if strings and len(refs)>1:names[strings[0]]=product(refs[1])
- binary=bytearray();views=[];accessors=[];meshes=[];nodes=[];materials=[];cache={};mcache={};parts=[];allbounds=[];triangles=0
+ binary=bytearray();views=[];accessors=[];meshes=[];nodes=[];materials=[];cache={};mcache={};repairs=[];parts=[];allbounds=[];triangles=0
  def accessor(values,kind,component):
   width={'VEC3':3,'VEC4':4,'SCALAR':1}[kind];a=np.asarray(values,dtype='<f4' if component==5126 else '<u4').reshape((-1,width)) if width>1 else np.asarray(values,dtype='<u4').reshape(-1)
   binary.extend(b'\0'*((-len(binary))%4));start=len(binary);binary.extend(a.tobytes());views.append({'buffer':0,'byteOffset':start,'byteLength':a.nbytes});v={'bufferView':len(views)-1,'componentType':component,'count':len(a),'type':kind}
@@ -42,12 +45,20 @@ for folder in sorted(root.glob('SV-0*')):
  def material(name,color=None):
   n=name.lower();kind='metal';rgb=[.58,.61,.63];metal=.9;rough=.32
   if any(x in n for x in ['bobbin','plastic','cover','pick_guard','pickguard','button','tip','partition','insulat','nut_nylon']):kind='plastic';rgb=[.065,.06,.052];metal=0;rough=.42
+  if 'phenolic' in n:kind='phenolic';rgb=[.29,.12,.025];metal=0;rough=.66
   if any(x in n for x in ['coil','wire_coil']):kind='copper';rgb=[.36,.11,.035];metal=.82;rough=.44
   if any(x in n for x in ['fingerboard','träskiva']):kind='fingerboard';rgb=[.095,.045,.021];metal=0;rough=.63
   elif 'neck_klar' in n:kind='mahogany';rgb=[.23,.07,.027];metal=0;rough=.38
-  if sid=='SV-017' and 'body_shell' in n:kind='sunburst';rgb=[1,1,1];metal=0;rough=.32
+  if sid=='SV-017':
+   if any(x in n for x in ['pickguard','pick_guard','pickup_ring','binding']):kind='cream';rgb=[.78,.66,.44];metal=0;rough=.38
+   if n=='button':kind='chrome';rgb=[.65,.69,.73];metal=1;rough=.24
+   if 'knob' in n:kind='amber';rgb=[.52,.22,.025];metal=0;rough=.28
+   if 'neck_klar' in n:kind='mahogany';rgb=[.16,.025,.012];metal=0;rough=.37
+   if 'body_shell' in n:kind='sunburst';rgb=[1,1,1];metal=0;rough=.34
+  if sid=='SV-019' and '450 element' in n:kind='phenolic';rgb=[.27,.12,.04];metal=0;rough=.65
+  if sid=='SV-019' and ('450s-' in n or '450-e-e' in n):kind='shaft';rgb=[.72,.74,.75];metal=1;rough=.31
   if any(x in n for x in ['magnet','iron_bar']):kind='magnet';rgb=[.11,.105,.10];metal=.5;rough=.62
-  if sid in ['SV-012','SV-019','SV-018A','SV-018B'] and color:
+  if sid in ['SV-012','SV-018A','SV-018B'] and color:
    r,g,b=color
    if max(color)<.08:kind='insulator';rgb=[.035,.03,.026];metal=0;rough=.65
    elif r>.4 and b<.04:kind='phenolic';rgb=[.29,.12,.025];metal=0;rough=.66
@@ -60,22 +71,47 @@ for folder in sorted(root.glob('SV-0*')):
   global triangles
   key=(shape,material(name,color)[0])
   if key in cache:return cache[key]
+  if name=='Lid' and not shape.isValid():
+   before=shape.BoundingBox();fixed=shape.fix();after=fixed.BoundingBox()
+   repairs.append({'part':name,'validBefore':False,'validAfter':fixed.isValid(),'beforeMM':[before.xlen,before.ylen,before.zlen],'afterMM':[after.xlen,after.ylen,after.zlen]})
+   shape=fixed
+   print('repaired',name,repairs[-1],flush=True)
+  print('tessellating',sid,name,flush=True)
   BRepMesh_IncrementalMesh(shape.wrapped,.035 if sid=='SV-017' else .018,False,.1 if sid=='SV-017' else .075,True).Perform()
-  v=[];n=[];indices=[]
+  v=[];n=[];indices=[];facegroups={}
   for face in shape.Faces():
+   if sid in ['SV-018A','SV-018B']:
+    x,y,z=face.Center().toTuple()
+    faceName='switch_housing plastic' if z>19 and y>-8.1 else 'phenolic' if 13.4<z<16.1 and y>-10.1 else name
+    faceColor=[.29,.12,.025] if faceName=='phenolic' else None
+    fmat,_=material(faceName,faceColor);indices=facegroups.setdefault(fmat,[])
    loc=TopLoc_Location();t=BRep_Tool.Triangulation_s(face.wrapped,loc)
-   if t is None:continue
+   if t is None:
+    if sid!='SV-012' or face.geomType()!='CONE':
+     raise RuntimeError('Source face has no triangulation: '+sid+' '+name+' '+face.geomType())
+    u0,u1,w0,w1=BRepTools.UVBounds_s(face.wrapped);surface=face._geomAdaptor();base=len(v);nu,nv=256,16;reverse=face.wrapped.Orientation()==TopAbs_REVERSED
+    for j in range(nv+1):
+     for i in range(nu+1):
+      u=u0+(u1-u0)*i/nu;w=w0+(w1-w0)*j/nv;pnt=gp_Pnt();du=gp_Vec();dv=gp_Vec();surface.D1(u,w,pnt,du,dv);normal=du.Crossed(dv).Normalized();sgn=-1 if reverse else 1
+      v.append([pnt.X()*.001,pnt.Y()*.001,pnt.Z()*.001]);n.append([sgn*normal.X(),sgn*normal.Y(),sgn*normal.Z()])
+    for j in range(nv):
+     for i in range(nu):
+      cls=BRepClass_FaceClassifier(face.wrapped,gp_Pnt2d(u0+(u1-u0)*(i+.5)/nu,w0+(w1-w0)*(j+.5)/nv),1e-7)
+      if cls.State() not in [TopAbs_IN,TopAbs_ON]:continue
+      a=base+j*(nu+1)+i;b=a+1;c=a+nu+1;d=c+1
+      indices.extend([a,c,b,b,c,d] if reverse else [a,b,c,b,d,c])
+    repairs.append({'part':name,'surface':'CONE','fallback':'Exact source parametric surface with face trim classification','segments':[nu,nv]});continue
    BRepLib_ToolTriangulatedShape.ComputeNormals_s(face.wrapped,t);tr=loc.Transformation();reverse=face.wrapped.Orientation()==TopAbs_REVERSED;base=len(v)
    for i in range(1,t.NbNodes()+1):
     pt=t.Node(i).Transformed(tr);nr=t.Normal(i).Transformed(tr);v.append([pt.X()*.001,pt.Y()*.001,pt.Z()*.001]);n.append([nr.X()*(-1 if reverse else 1),nr.Y()*(-1 if reverse else 1),nr.Z()*(-1 if reverse else 1)])
    for i in range(1,t.NbTriangles()+1):
     a,b,c=t.Triangle(i).Get();indices.extend([base+a-1,base+(c if reverse else b)-1,base+(b if reverse else c)-1])
-  if not indices:return None
+  if not indices and not facegroups:return None
   mat,kind=material(name,color);attrs={'POSITION':accessor(v,'VEC3',5126),'NORMAL':accessor(n,'VEC3',5126)}
   if kind=='sunburst':
    a=np.asarray(v);lo=a.min(axis=0);hi=a.max(axis=0);u=(a[:,0]-(lo[0]+hi[0])/2)/(hi[0]-lo[0])*2;w=(a[:,1]-(lo[1]+hi[1])/2)/(hi[1]-lo[1])*2;r=np.clip((u*u+w*w)**.5,0,1);edge=np.clip((r-.37)/.63,0,1)**1.35
-   bright=np.array([.82,.34,.055]);dark=np.array([.035,.008,.003]);colors=bright[None,:]*(1-edge[:,None])+dark[None,:]*edge[:,None];grain=(np.sin(a[:,0]*9000+a[:,1]*50)*.015)[:,None];colors=np.clip(colors+grain,0,1);attrs['COLOR_0']=accessor(colors,'VEC3',5126)
-  index=len(meshes);meshes.append({'name':name,'primitives':[{'attributes':attrs,'indices':accessor(indices,'SCALAR',5125),'material':mat}]});cache[key]=index;triangles+=len(indices)//3;return index
+   bright=np.array([.7,.27,.025]);dark=np.array([.16,.009,.004]);colors=bright[None,:]*(1-edge[:,None])+dark[None,:]*edge[:,None];grain=(np.sin(a[:,0]*420+np.sin(a[:,1]*55)*1.5)*.012)[:,None];colors=np.clip(colors+grain,0,1);attrs['COLOR_0']=accessor(colors,'VEC3',5126)
+  index=len(meshes);groups=facegroups or {mat:indices};meshes.append({'name':name,'primitives':[{'attributes':attrs,'indices':accessor(ids,'SCALAR',5125),'material':m} for m,ids in groups.items() if ids]});cache[key]=index;triangles+=sum(len(ids)//3 for ids in groups.values());return index
  def walk(obj,parentloc=cq.Location(),path=''):
   name=names.get(obj['name'],obj['part']) or obj['name'];path=path+'/'+obj['id'];loc=parentloc*obj['location'];idx=len(nodes);tr=obj['location'].wrapped.Transformation();matrix=[((1 if c==4 else 0) if r==4 else tr.Value(r,c)*(.001 if c==4 else 1)) for c in range(1,5) for r in range(1,5)]
   # gp_Trsf is affine; its implicit fourth row is not exposed through Value().
@@ -97,7 +133,7 @@ for folder in sorted(root.glob('SV-0*')):
   return idx
  rootids=[walk(r) for r in roots]
  bounds=np.array(allbounds);minimum=bounds[:,:3].min(axis=0);maximum=bounds[:,3:].max(axis=0)
- metadata={'id':sid,'sourceFile':p.name,'sourceSHA256':hashlib.sha256(p.read_bytes()).hexdigest(),'sourceBytes':p.stat().st_size,'parts':parts,'dimensionsMM':(maximum-minimum).round(4).tolist(),'minMM':minimum.tolist(),'maxMM':maximum.tolist(),'triangles':triangles,'uniqueMeshes':len(meshes),'leafParts':len(parts),'units':'metres','permission':'unverified_private_only','electrical':'unverified geometric anchors only','limitations':['No exact manufacturer compatibility or electrical conductor mapping verified.','Source geometry and meaningful hierarchy retained; names and duplicate instances are source-derived.']}
+ metadata={'sourceRepairs':repairs,'id':sid,'sourceFile':p.name,'sourceSHA256':hashlib.sha256(p.read_bytes()).hexdigest(),'sourceBytes':p.stat().st_size,'parts':parts,'dimensionsMM':(maximum-minimum).round(4).tolist(),'minMM':minimum.tolist(),'maxMM':maximum.tolist(),'triangles':triangles,'uniqueMeshes':len(meshes),'leafParts':len(parts),'units':'metres','permission':'unverified_private_only','electrical':'unverified geometric anchors only','limitations':['No exact manufacturer compatibility or electrical conductor mapping verified.','Source geometry and meaningful hierarchy retained; names and duplicate instances are source-derived.']}
  gltf={'asset':{'version':'2.0','generator':'GRAND ARCHIVE 115B CadQuery/OCP'},'scene':0,'scenes':[{'nodes':rootids}],'nodes':nodes,'meshes':meshes,'materials':materials,'buffers':[{'byteLength':len(binary)}],'bufferViews':views,'accessors':accessors,'extensionsUsed':['KHR_materials_clearcoat'],'extras':{'specimen':sid,'dimensionsMM':metadata['dimensionsMM'],'sourceSHA256':metadata['sourceSHA256'],'privateOnly':True}}
  js=json.dumps(gltf,separators=(',',':')).encode();js+=b' '*((-len(js))%4);binary+=b'\0'*((-len(binary))%4);glb=struct.pack('<III',0x46546c67,2,28+len(js)+len(binary))+struct.pack('<II',len(js),0x4e4f534a)+js+struct.pack('<II',len(binary),0x004e4942)+binary
  (out/(sid.lower()+'-raw.glb')).write_bytes(glb);(out/(sid.lower()+'.json')).write_text(json.dumps(metadata,indent=2));print(sid,'meshed',triangles,len(glb),metadata['dimensionsMM'],flush=True)

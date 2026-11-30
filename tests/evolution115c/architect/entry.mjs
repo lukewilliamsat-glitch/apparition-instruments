@@ -65,7 +65,7 @@ function mount(){
        dt.textContent=label;dd.textContent=asset.markings.join(' · ')||'Markings unavailable';
        row.append(dt,dd);products.append(row);
      }
-     caption.textContent=selection.pot.note+' Representative capacitor body; selected product specifications remain authoritative. Pickups, selector and jack remain in the 2D diagram.';
+     caption.textContent='Illustrative component shapes; selected product specifications remain authoritative. Use the 2D diagram for installation connections, selector and output jack.';
      status.textContent=pending&&!viewer?'Loading the 3D harness…':selection.topology.incomplete?'Base harness shown. The selected treble bleed is not modelled. Use the 2D diagram for the complete circuit.':'Rotate and zoom to inspect your selected wiring.';
      viewer?.update(selection);
      if(inspecting!=='harness'){const specimen=specimens[inspecting];caption.textContent=specimen.id+' · '+specimen.title+'. '+specimen.limitations.join(' ');status.textContent='Specimen inspection only. Product selections and the 2D installation circuit are unchanged.';}
