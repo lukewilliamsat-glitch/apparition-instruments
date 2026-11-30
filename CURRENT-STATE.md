@@ -36,8 +36,12 @@ Installed SQL SHA-256: `d353b9503108d2a4047090e7dad309253c6edafad3f0d5725f68c8fd
 - Active engineering branch: `engineering/trinity115a`; forked at `8d428b28add8d790c8c34e69c8baeb8e9c5f2e51`.
 - 115A unpublished: three CAD assets converted/sealed locally; supported Alpha standard integration and reused inspector implemented.
 - Isolated geometry/byte-preservation checks pass locally; protected-runner geometry and interaction acceptance passed (`46423991758`).
-- Final focused correction preserves unnamed wire/sleeve/solder materials on geometry swaps; candidate `f84680a8ddc418b3ecde7d5134f1115c71dea5c5`, acceptance `46433231831` running.
-- Production is still verified 114C; publication has not occurred.
+- Final focused correction preserves unnamed wire/sleeve/solder materials on geometry swaps; candidate `f84680a8ddc418b3ecde7d5134f1115c71dea5c5`, acceptance `46433231831` passed; sealed artifact `15385257256`.
+- Protected publication `46433834278`, commit `1fec23141cd547c8e64a326b7081b94ecf207336`, is running.
+- Production remains verified 114C until the protected publisher succeeds and canonical source is read back.
+- Sealed static ZIP SHA-256 `426995b53905679c5d4cd96a39e05c95df82869423e1ce75eb227d1e56e01b8e`.
+- Sealed inventory SHA-256 `6ab4e95d6512645e74257233a766efbc6615baae3a1fe6a616ecce9db2e512a1`.
+- Excel register sync pending: isolated execution environment unavailable; repository records continue through connectors.
 - New assets: SV-007 1,590,924 B; SV-008 844,448 B; SV-009 1,248,852 B.
 - Original STEP ZIP retained privately; no schema migration, commercial, stock, payment or homepage changes.
 - Final published source: `18a5a28f72a9fe656442ceb51bf6ed7be0d5499e`.
