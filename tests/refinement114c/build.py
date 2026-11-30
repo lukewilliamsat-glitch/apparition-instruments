@@ -20,12 +20,13 @@ for name,groups in [('home',[102,104,105,106,107,108,109,110,111,112]),('archite
  entry='scene' if name=='home' else 'viewer'
  subprocess.run([str(runtime/'node_modules/.bin/esbuild'),str(dest/(entry+'.mjs')),'--bundle','--minify','--format=esm','--outfile='+str(dest/(entry+'.bundle.mjs'))],env={**os.environ,'NODE_PATH':str(runtime/'node_modules')},check=True)
  if name=='home':
-  for n in ['home.mjs','scene.bundle.mjs']:files['assets/refinement114c/'+n]=(dest/n).read_bytes()
+  for n in ['home.mjs','scene.bundle.mjs','inspection.css']:files['assets/refinement114c/'+n]=(dest/n).read_bytes()
  else:
   for n in ['entry.mjs','contract.mjs','viewer.bundle.mjs']:files['architect113/'+n]=(dest/n).read_bytes()
 for p in (source/'src').rglob('*'):
  if p.is_file():files[str(p.relative_to(source/'src'))]=p.read_bytes()
 page=before['index.html'].decode();page=page.replace('/assets/phantasm-home112/home.mjs','/assets/refinement114c/home.mjs')
+page=page.replace('</head>','<link rel="stylesheet" href="/assets/refinement114c/inspection.css"></head>')
 start=page.index('<div class="inspect-controls"');end=page.index('</div>',start)+6
 page=page[:start]+'''<div class="inspect-controls" aria-label="Select component study"><button data-part="full" aria-pressed="true">Full Harness</button><button data-part="pot" aria-pressed="false">CTS 450G Pot</button><button data-part="715" aria-pressed="false">715P Capacitor</button></div>'''+page[end:]
 files['index.html']=page.encode()

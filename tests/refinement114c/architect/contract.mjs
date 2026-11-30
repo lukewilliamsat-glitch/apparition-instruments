@@ -3,6 +3,8 @@ export const specimenAssets=Object.freeze({
  'SV-001':Object.freeze({url:'/assets/phantasm-home109/sv-001.glb',part:'450GT36K504B2S'}),
  'SV-002':Object.freeze({url:'/assets/phantasm-home109/sv-002.glb',part:'715P22356KA3'})
 });
+// Stable manufacturer association: replace only the Alpha asset mapping when its genuine specimen is available.
+export const potentiometerAssociations=Object.freeze({CTS:{assetId:'SV-001',representative:false},Alpha:{assetId:'SV-001',representative:true}});
 const text=value=>typeof value==='string'?value.trim().slice(0,100):'';
 export function publicProduct(component){
  if(!component?.id)return null;
@@ -27,7 +29,8 @@ export function assetForProduct(component){
  const specs=product.specs,reference=text(specs.Reference);
  if(product.category==='potentiometers'){
    const alpha=/^Alpha(?:\s|$)/i.test(product.manufacturer);if(!alpha&&!/^CTS(?:\s|$)/i.test(product.manufacturer))return null;
-   return {productId:product.id,assetId:'SV-001',url:specimenAssets['SV-001'].url,
+   const association=potentiometerAssociations[alpha?'Alpha':'CTS'];
+   return {productId:product.id,assetId:association.assetId,url:specimenAssets[association.assetId].url,
      illustrative:alpha||!reference.includes(specimenAssets['SV-001'].part),representativeFor:alpha?'Alpha':'CTS',associationKey:alpha?'potentiometers:alpha':'potentiometers:cts',
      note:alpha?'Alpha selection shown with representative CTS geometry. Selected Alpha product, specifications and price remain authoritative.':'CTS short-shaft specimen. Selected shaft length and dimensions may differ.'};
  }

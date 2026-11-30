@@ -38,7 +38,7 @@ Installed SQL SHA-256: `90c8995e140a7860e5c57e525c95137a101e232dbc2b4eca2a312798
 - Pre-publication migration/contact checkpoint: `09cb6b00da1179717dcda53b97772642b7ae2c09`.
 - Latest continuity/closure commit: use this file's Git history; documentation can be newer than application bytes.
 - 114C implementation prepared in `tests/refinement114c/`: inspection camera/emphasis, representative Alpha, original-grid dot markings, compact table/order/delete and public copy.
-- SQL `tests/refinement114c/catalogue.sql` is unpublished. Local lifecycle/preservation checks passed; combined desktop/mobile gate in progress.
+- SQL `tests/refinement114c/catalogue.sql` is unpublished. Local lifecycle/preservation checks passed; native SQL/concurrency and desktop checks passed in initial gate; Chapter II mobile controls required a scoped CSS correction. Final gate pending.
 - Exact next release step: complete isolated acceptance and seal, install accepted SQL, then protected publication.
 - Main root CURRENT-STATE is the discovery pointer to this engineering copy.
 - Publication branch is protected registration/dispatch infrastructure, not the feature-development branch.

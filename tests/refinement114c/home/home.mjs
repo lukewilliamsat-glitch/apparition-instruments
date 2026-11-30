@@ -1,4 +1,5 @@
 const root=document.querySelector('#ph-home');
+root.dataset.inspection='full';
 const $=selector=>root.querySelector(selector);
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
 const chapters=[...root.querySelectorAll('.chapter')];
@@ -28,7 +29,7 @@ const notes={full:'Complete harness · CTS controls, Orange Drop capacitors and 
   wire:'Cloth-covered common ground · soldered case connections'};
 for(const button of root.querySelectorAll('[data-part]'))button.addEventListener('click',()=>{
   for(const other of root.querySelectorAll('[data-part]'))other.setAttribute('aria-pressed',String(other===button));
-  $('#ph-part-note').textContent=notes[button.dataset.part];
+  root.dataset.inspection=button.dataset.part;$('#ph-part-note').textContent=notes[button.dataset.part];
   scene?.inspect(button.dataset.part);
 });
 $('#ph-stage').addEventListener('keydown',event=>{
@@ -46,7 +47,7 @@ function progress(){
   scene?.setProgress(p*3);
   const index=p<.2?0:p<.8?1:2;
   if(index!==active){
-    active=index;
+    active=index;root.dataset.inspection='full';
     for(const button of root.querySelectorAll('[data-part]'))button.setAttribute('aria-pressed',String(button.dataset.part==='full'));
     $('#ph-part-note').textContent=notes.full;scene?.inspect('full');
     root.dataset.chapter=String(index);

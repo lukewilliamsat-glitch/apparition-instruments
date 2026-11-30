@@ -1,0 +1,11 @@
+/* Chapter II only: preserve the accepted I/III layout and shared scene styles. */
+#ph-home #ph-anatomy .inspect-controls{display:flex}
+@media(max-width:759px){
+ #ph-home #ph-anatomy .inspect-controls{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}
+ #ph-home #ph-anatomy .inspect-controls button{display:block;font-size:10px;min-height:36px;padding:5px 7px}
+ #ph-home #ph-anatomy .annotation{display:block;font-size:10px!important;line-height:1.4;max-height:42px;overflow:auto}
+}
+@media(max-width:759px) and (max-height:700px){
+ #ph-home #ph-anatomy .inspect-controls button{font-size:9px;min-height:32px;padding:4px}
+ #ph-home[data-inspection]:not([data-inspection=full]) #ph-anatomy .copy>p:not(.kicker):not(.annotation){display:none}
+}
