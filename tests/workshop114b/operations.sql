@@ -120,7 +120,7 @@ begin
  perform workshop114b.actor();
  if p_kind not in ('customer','instrument','enquiry','quotation','job','template','overview','history') or p_kind is null or p_offset is null or p_offset<0 or p_offset>1000000 or p_search is null or length(p_search)>160 then raise exception 'Invalid query' using errcode='22023';end if;
  if p_kind='overview' then
- return jsonb_build_object('schema',1,'counts',(select coalesce(jsonb_agg(x),'[]') from (select kind,status,count(*) from workshop114b.record where kind in ('enquiry','quotation','job') group by kind,status) x),'recent',(select coalesce(jsonb_agg(x),'[]') from (select id,reference,status,data->>'scope' as scope,updated_at from workshop114b.record where kind='job' and status='completed' order by updated_at desc limit 10) x));
+ return jsonb_build_object('schema',1,'counts',(select coalesce(jsonb_agg(x),'[]') from (select kind,status,count(*) from workshop114b.record where kind in ('enquiry','quotation','job') group by kind,status) x),'recent',(select coalesce(jsonb_agg(x),'[]') from (select id,reference,status,data->>'scope' as scope,updated_at from workshop114b.record where kind='job' and status='completed' order by updated_at desc limit 10) x),'outstanding',(select coalesce(jsonb_agg(x),'[]') from (select id,reference,status,(select count(*) from jsonb_array_elements(data->'tasks') t where not (t->>'done')::boolean and not (t->>'waived')::boolean) as remaining_tasks from workshop114b.record where kind='job' and status not in ('completed','cancelled') order by updated_at limit 20) x));
  end if;
  if p_kind='history' then
  return jsonb_build_object('schema',1,'records',(select coalesce(jsonb_agg(to_jsonb(x) order by x.created_at),'[]') from (select * from workshop114b.record where instrument_id=p_id and kind='job' order by created_at desc limit 200) x));
@@ -173,7 +173,7 @@ begin
  if not exists(select from jsonb_array_elements(tasks) t where t->>'label'=label) then tasks:=tasks||jsonb_build_array(jsonb_build_object('id',gen_random_uuid(),'label',label,'done',false,'waived',false,'reason',''));end if;
  end loop;
  end loop;
- d:=jsonb_build_object('scope',(select string_agg(x->>'description',E'\n') from jsonb_array_elements(old.data->'lines') x),'notes','','parts',old.data->'lines','tasks',tasks,'estimated_minutes',estimate,'labour_pence',labour,'time','[]'::jsonb,'intake','{}'::jsonb,'qc','','collection','','additional_work','','approval_note','','timer_started','','links','{}'::jsonb);
+ d:=jsonb_build_object('scope',(select string_agg(x->>'description',E'\n') from jsonb_array_elements(old.data->'lines') x),'notes','','parts',coalesce((select jsonb_agg(x) from jsonb_array_elements(old.data->'lines') x where x->>'kind'<>'labour'),'[]'::jsonb),'tasks',tasks,'estimated_minutes',estimate,'labour_pence',labour,'time','[]'::jsonb,'intake','{}'::jsonb,'qc','','collection','','additional_work','','approval_note','','timer_started','','links','{}'::jsonb);
  else raise exception 'Only enquiries or accepted quotations can convert' using errcode='22023';end if;
  perform workshop114b.validate(k,s,d,c,i);
  insert into workshop114b.record(id,kind,status,customer_id,instrument_id,source_id,data) values(gen_random_uuid(),k,s,c,i,old.id,d) returning * into r;

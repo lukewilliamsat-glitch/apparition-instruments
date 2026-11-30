@@ -8,7 +8,7 @@ Production facts below were independently verified during V9 continuity; no repe
 - Engineering starting commit: `a2ed1d78cfdeab5c3c7e02a4552c828336c7023e` (114A closure).
 - Current documentation commit: use this file's Git history and the active branch head.
 - Implementation status: 114B implementation underway; detailed authorisation received.
-- Exact next action: implement and verify private operational records, enquiry capture and workshop UI, then protected publication.
+- Exact next action: seal the final candidate; install the accepted additive SQL, deploy the scoped contact adapter, publish through the protected runner and verify independently.
 - Then implement its confirmed scope on this branch using the existing workshop catalogue and Admin gate.
 - Do not repeat continuity acceptance, completed programmes or historical acceptance exercises.
 
@@ -35,8 +35,10 @@ These observations are dated evidence, not a substitute for a targeted release p
 
 ## Unpublished engineering
 - Branch `engineering/workshop114b` was created by V9 for this authorisation.
-- Changes so far: root continuity document and mandatory continuity-maintenance policy.
-- No 114B application source, SQL migration, release candidate, sealed artifact or publication workflow yet.
+- Private operational SQL, six-section workspace, contact capture and isolated verification are implemented.
+- Candidate source checkpoint `76b7e88b9d8d664f78b76fc68bd6bf6cf58662eb`; final focused fixes pending commit.
+- SQL candidate: `tests/workshop114b/operations.sql`; not installed in production.
+- Native PostgreSQL lifecycle/concurrency and contact fixtures passed run `46389771144`; UI select-label fix verified locally, next seal pending.
 - No database changes, provider configuration changes or production business transactions performed.
 - Main-branch root document is a discovery pointer to this working copy.
 - Keep implementation and documentation on the isolated engineering branch.

@@ -1,5 +1,19 @@
 # Engineering workstreams
 
+## 114B — THE WORKSHOP Operations · active · 30 November 2026
+
+Primary restart: [CURRENT-STATE.md](../../../CURRENT-STATE.md). Private operational records, enquiry capture, quotation snapshots, job/intake/tasks/time/QC/history implemented on `engineering/workshop114b`. Native database lifecycle/concurrency and contact fixtures passed; focused desktop/mobile fixture also passed locally after accessible-select fix. Final seal and protected production publication pending. No live stock, payment or finance effects.
+
+| Task | State |
+| --- | --- |
+| WS-OPS-001 | Operational records/API implemented, final gate pending |
+| WS-ENQUIRY-002 | Existing rate-limited contact adapter prepared |
+| WS-QUOTE-001 | Snapshots, discounts, acceptance and private export implemented |
+| WS-JOB-001 | Intake, checklists, time, QC and auditable history implemented |
+| WS-PHOTO-001 | Deferred: written private condition report delivered instead |
+| WS-RELEASE-114B | Final seal/migration/protected publication pending |
+
+
 ## THE WORKSHOP service management · Authorisation 114A CLOSED · 29 November 2026
 
 Admin [THE WORKSHOP → Services & pricing](https://apparitioninstruments.co.uk/admin/workshop/) manages the persistent catalogue. [Public Services](https://apparitioninstruments.co.uk/services/) reads saved published entries directly, without deployments for routine changes.
