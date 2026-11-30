@@ -1,8 +1,24 @@
 # Engineering workstreams
 
+## 115A — SPECIMEN VAULT: TRINITY · published and closed · 30 November 2026
+
+[Current state](../../../CURRENT-STATE.md) and [full receipt](../trinity115a/README.md). Protected publication `46433834278`; production `dc033e38-c546-4df0-bc85-1e242c1508d7`; source `f84680a8ddc418b3ecde7d5134f1115c71dea5c5`; immediate recovery `ad381695-3d45-4db6-b402-5bc6e99d6a60`. No database or financial/stock integration changes.
+
+| Task | State |
+| --- | --- |
+| SV-TRINITY-CAD | Complete/live: SV-007/008/009; unmodified private STEP masters; optimised sealed GLBs |
+| SV-TRINITY-ANCHORS | Complete/live: independent pot eyelets, nine push/pull terminals, ground/axis/mounting datums |
+| SV-TRINITY-ASSOCIATIONS | Complete/live: existing stable inventory IDs; representative variant limitations |
+| ARCHITECT-ALPHA-115A | Complete/live: automatic standard CTS/Alpha geometry with measured lead/solder/ground endpoints |
+| SV-TRINITY-INSPECT | Complete/live: all three specimens through existing 3D controls; Bourns/push-pull inspection only |
+| SV-TRINITY-PRESERVATION | Complete: electrical graphs, original assets, homepage and business behaviour preserved |
+| SV-TRINITY-OWNER | Pending: normal-use owner inspection; no publication gate |
+| ASTRA-EXCEL-SYNC-115A | Deferred by owner: update roadmap/task Excel workbooks when isolated execution returns; recheck versions 2/8 |
+| BLEED / FULL-VAULT | Future separately scoped work; not implemented by 115A |
+
 ## 114C — REFINEMENT · published · 30 November 2026
 
-[Current state](../../../CURRENT-STATE.md) and [receipt](../refinement114c.md). Chapter II inspection, Alpha representative support, original-style two-line markings, compact service administration, explicit saved ordering and guarded deletion/archive, Mansfield location and optional issues wording are complete/live. Owner accepted prior electrical/presentation baseline; normal-use review of refinement remains. Migration `20261130112528`, publication `46410266422`; no stock or financial effects.
+[Current state](../../../CURRENT-STATE.md) and [receipt](../refinement114c.md). Chapter II inspection, Alpha representative support, original-style two-line markings, compact service administration, explicit saved ordering and guarded deletion/archive, Mansfield location and optional issues wording are complete/live. Owner accepted 114C; its initial Alpha fallback is superseded by 115A. Migration `20261130112528`, publication `46410266422`; no stock or financial effects.
 
 
 ## 114B — THE WORKSHOP Operations · published · 30 November 2026

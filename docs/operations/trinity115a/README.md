@@ -40,4 +40,13 @@ Protected publication retains the established actor/ref/attempt/target gates, pr
 
 Current release references and publication progress are maintained in [CURRENT-STATE.md](../../../CURRENT-STATE.md).
 
-Accepted source `f84680a8ddc418b3ecde7d5134f1115c71dea5c5`; acceptance [46433231831](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46433231831), artifact `15385257256`. Protected publication [46433834278](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46433834278) is in progress; immediate recovery is verified 114C `ad381695-3d45-4db6-b402-5bc6e99d6a60`.
+## Verified publication
+- Production: `dc033e38-c546-4df0-bc85-1e242c1508d7`, source `f84680a8ddc418b3ecde7d5134f1115c71dea5c5`, canonical Cloudflare source independently confirmed.
+- Accepted isolated run [46433231831](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46433231831), artifact `15385257256`, retained to 28 February 2027.
+- Protected publication [46433834278](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46433834278) succeeded once; publication commit `1fec23141cd547c8e64a326b7081b94ecf207336`.
+- Static SHA-256 `426995b53905679c5d4cd96a39e05c95df82869423e1ce75eb227d1e56e01b8e`; inventory `6ab4e95d6512645e74257233a766efbc6615baae3a1fe6a616ecce9db2e512a1`.
+- Every added/changed file and 11 critical public routes matched sealed served bytes. Existing anonymous private-workshop denial checks also passed.
+- Immediate recovery: accepted 114C `ad381695-3d45-4db6-b402-5bc6e99d6a60`, source `18a5a28f72a9fe656442ceb51bf6ed7be0d5499e`; exact previous static ZIP retained inside the sealed artifact.
+- No migration: latest installed remains `20261130112528`; contact handler v4 unchanged.
+- Owner inspection follows normal use. No discretionary acceptance gate remains.
+- Repository release/task records and CURRENT-STATE updated. Owner expressly deferred the two Excel workbook synchronisations until isolated execution is available; observed versions roadmap 2 / task register 8 must be rechecked before writeback.

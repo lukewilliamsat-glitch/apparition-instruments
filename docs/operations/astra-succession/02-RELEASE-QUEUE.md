@@ -1,8 +1,16 @@
 # HOMECOMING release queue
 
+## AUTHORISATION 115A · SPECIMEN VAULT: TRINITY LIVE · 30 November 2026
+
+Production `dc033e38-c546-4df0-bc85-1e242c1508d7`, source `f84680a8ddc418b3ecde7d5134f1115c71dea5c5`, protected publication [46433834278](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46433834278), publisher commit `1fec23141cd547c8e64a326b7081b94ecf207336`. Accepted build `46433231831` / artifact `15385257256`. Immediate recovery `ad381695-3d45-4db6-b402-5bc6e99d6a60`. No migration; latest remains `20261130112528`.
+
+SV-007 Alpha standard, SV-008 Alpha push/pull and SV-009 Bourns nominal 24 mm converted, optimised, registered and inspectable through THE ARCHITECT. Existing standard Alpha selections use the actual new geometry and independently measured terminal anchors. Electrical definitions, capacitor labels, homepage, original assets and commercial/stock/financial/operational behaviour remain preserved. Bourns/push-pull remain inspection-only; exact MPNs and variant geometry are representative. Original STEP masters unchanged and retained privately. [Complete conversion and publication receipt](../trinity115a/README.md). [Rolling state](../../../CURRENT-STATE.md).
+
+Owner accepted 114C. 115A closed; practical owner inspection pending. The owner expressly deferred Excel master roadmap/task workbook synchronisation until isolated execution returns. Repository registers are current; no accepted-asset rebuild or repeated historical checks required.
+
 ## AUTHORISATION 114C · REFINEMENT LIVE · 30 November 2026
 
-Production `ad381695-3d45-4db6-b402-5bc6e99d6a60`, source `18a5a28f72a9fe656442ceb51bf6ed7be0d5499e`, protected run `46410266422`. Migration `20261130112528`. Recovery `4f5139c4-fae8-4d73-9d6a-3493c6a87a8f`. [Exact receipt and preservation/recovery](../refinement114c.md). [Current engineering entry](../../../CURRENT-STATE.md). Owner accepted initial PHANTASM, all three builder wiring styles and workshop operations; 114C presentation review continues through normal use.
+Production `ad381695-3d45-4db6-b402-5bc6e99d6a60`, source `18a5a28f72a9fe656442ceb51bf6ed7be0d5499e`, protected run `46410266422`. Migration `20261130112528`. Recovery `4f5139c4-fae8-4d73-9d6a-3493c6a87a8f`. [Exact receipt and preservation/recovery](../refinement114c.md). [Current engineering entry](../../../CURRENT-STATE.md). Owner accepted initial PHANTASM, all three builder wiring styles and workshop operations; 114C owner accepted; 115A supersedes its Alpha geometry fallback.
 
 
 ## AUTHORISATION 114B · THE WORKSHOP OPERATIONS LIVE · 30 November 2026
