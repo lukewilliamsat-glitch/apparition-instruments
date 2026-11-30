@@ -40,6 +40,23 @@ Do not compromise security, payment integrity, financial accuracy or inventory i
 
 Prioritise completed, verified functionality over extensive analysis or documentation.
 
+## Mandatory rolling continuity · Authorisation 114B · 30 November 2026
+
+Repository-root `CURRENT-STATE.md` is the primary entry point for every future Astra conversation.
+Maintain it at the beginning of each authorisation, meaningful implementation checkpoints, migrations,
+publication, rollback, closure and material owner feedback. Distinguish verified production from
+unpublished engineering; record exact branches, commits, candidates, migration state, next action,
+module status, owner reviews, limitations, blockers and upcoming scope. Link authoritative architecture,
+roadmap, task/release registers and owner directives instead of duplicating them.
+Keep approximately 150–250 lines or fewer; replace superseded state rather than append history.
+Maintain a root discovery pointer on the default branch to the active engineering copy; update that
+pointer when continuity ownership moves. New engineering branches must carry the current document,
+and existing branches must consult the discovery pointer before resuming. Pin implementation commits;
+the document's own latest commit is available through Git history.
+Documentation updates alone must not trigger a production publication or create infrastructure.
+An interruption must leave an exact safe next action, including any missing authorisation text.
+Reuse verified continuity evidence rather than repeat historical audits.
+
 ## Authorisation 94 execution economy
 
 Connected GitHub, Stripe, Supabase and Cloudflare plugins are mandatory first choice for supported operations. Use isolated execution and existing protected runners for implementation and tests. Before browser use, record the exact missing plugin operation. Keep at most two active task-related independent cloud tabs, reuse them and close completed task tabs. Never inspect or close owner browser tabs. Avoid screenshots, repeated navigation and full-page dumps unless essential.
