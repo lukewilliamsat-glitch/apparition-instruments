@@ -2,9 +2,9 @@
 
 The authoritative rolling engineering state is maintained on the current engineering branch:
 
-[CURRENT-STATE.md — engineering/grandarchive115b](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/grandarchive115b/CURRENT-STATE.md)
+[CURRENT-STATE.md — engineering/evolution115c](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/evolution115c/CURRENT-STATE.md)
 
-115B THE GRAND ARCHIVE + Addendum A published and closed, 30 November 2026.
+115B closed; 115C THE ARCHITECT: EVOLUTION active and unpublished, 30 November 2026.
 Closure commit: `be1f33ac5b1ca24ae1058707ec1a0de8bc53813b`.
 Verified production: `144f19b1-99c4-4a43-b5ee-46ee1a47796d`.
 Published application source: `6b37c7f0774f243f8acde198ddeffeb7f8e1cecd`.
@@ -14,12 +14,12 @@ Latest migration: `20261130151051` / `grandarchive115b_specimen_vault`.
 
 Read the rolling document before resuming. It distinguishes production from newer documentation,
 records recovery and exact next actions, owner normal-use review, deferred Excel synchronisation
-and two optional private web-custody copies. No pending deployment or migration.
-Do not redeploy, rebuild accepted assets or repeat completed checks.
+and two optional private web-custody copies. 115C implementation checkpoint `3aece324822db98bdd8e1ba896e63340d9cd293b`; no 115C migration or deployment yet.
+Continue authorised 115C from the engineering document; do not repeat completed 115B checks.
 Main/publication registration trees are not the current application engineering source.
 
 Continuity maintenance is mandatory under the amended
-[Resource Efficiency Directive](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/grandarchive115b/docs/operations/astra-succession/07-OPERATING-POLICY.md#mandatory-rolling-continuity--authorisation-114b--30-november-2026).
+[Resource Efficiency Directive](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/evolution115c/docs/operations/astra-succession/07-OPERATING-POLICY.md#mandatory-rolling-continuity--authorisation-114b--30-november-2026).
 
 Carry the rolling document into new engineering branches and update this pointer when continuity
 ownership moves. Documentation-only changes do not require a production deployment.
