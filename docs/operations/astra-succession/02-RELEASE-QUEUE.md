@@ -1,5 +1,10 @@
 # HOMECOMING release queue
 
+## AUTHORISATION 114C · REFINEMENT LIVE · 30 November 2026
+
+Production `ad381695-3d45-4db6-b402-5bc6e99d6a60`, source `18a5a28f72a9fe656442ceb51bf6ed7be0d5499e`, protected run `46410266422`. Migration `20261130112528`. Recovery `4f5139c4-fae8-4d73-9d6a-3493c6a87a8f`. [Exact receipt and preservation/recovery](../refinement114c.md). [Current engineering entry](../../../CURRENT-STATE.md). Owner accepted initial PHANTASM, all three builder wiring styles and workshop operations; 114C presentation review continues through normal use.
+
+
 ## AUTHORISATION 114B · THE WORKSHOP OPERATIONS LIVE · 30 November 2026
 
 Operational workshop published at `412ca041-016b-47be-86c5-0c606953ee9c`; protected run `46391042089`, source `62eebc24d8f0ae3747ecf794e0865a6814d98efd`. Migration `20261130092650` installed; contact handler v4 captures new Services enquiries. Immediate recovery `a07988f6-e9cd-4f28-84bc-40e31e62f337`. [Exact receipt, architecture, verification and recovery](../workshop114b.md). [Primary restart](../../../CURRENT-STATE.md). Owner practical review 1 December remains open. No stock/payment/financial integration or artificial business records.

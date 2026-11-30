@@ -1,52 +1,57 @@
 # CURRENT STATE — Apparition Instruments
-Updated: 30 November 2026 · Astra V9 · Authorisation 114C active.
+Updated: 30 November 2026 · Astra V9 · Authorisation 114C published and closed.
 Primary entry point for future Astra conversations. Read this before historical handover documents.
 
 ## Exact next action
-- Implement 114C: Chapter II component inspection; representative Alpha geometry and original-style dynamic capacitor markings; compact service management, saved ordering/deletion; public location and optional-issues wording.
-- Address material owner feedback on the existing engineering branch, preserving the release baseline below.
-- Owner accepted all three PHANTASM chapters, Modern/60s/50s builder wiring and initial workshop operations. Preserve accepted electrical/configuration/asset definitions.
-- Do not repeat continuity acceptance, completed development or historical acceptance exercises.
+- Owner reviews the published 114C refinements through ordinary use; no additional acceptance gate.
+- Preserve accepted PHANTASM I/III and Modern/60s/50s electrical definitions.
+- Respond to material owner feedback; 115 THE BLEED and 116 SPECIMEN VAULT remain separately scoped.
 
 ## Verified production
 | Item | Reference |
 | --- | --- |
 | Website | https://apparitioninstruments.co.uk/ |
-| Latest release | 114B — THE WORKSHOP: OPERATIONS |
-| Canonical Cloudflare deployment | `412ca041-016b-47be-86c5-0c606953ee9c` · successful |
+| Latest release | 114C — PHANTASM × THE ARCHITECT × THE WORKSHOP refinement |
+| Canonical Cloudflare deployment | `ad381695-3d45-4db6-b402-5bc6e99d6a60` · successful |
 | Publication branch | `engineering/phoenix66-preview` |
-| Publication commit | `b892fd9ad7cd65104ff0185a08f8444cade2eeb8` |
-| Published application source | `62eebc24d8f0ae3747ecf794e0865a6814d98efd` |
-| Protected publication run | `46391042089` · succeeded once |
-| Accepted build run / artifact | `46390252422` / `15363181669` |
-| Immediate static recovery | `a07988f6-e9cd-4f28-84bc-40e31e62f337` (114A) |
+| Publication commit | `9f619a6c789057a90fc53895d95e1928847d3ff7` |
+| Published application source | `18a5a28f72a9fe656442ceb51bf6ed7be0d5499e` |
+| Protected publication run | `46410266422` · succeeded once |
+| Accepted build run / artifact | `46409972515` / `15372144796`; behavioural acceptance `46408494752` |
+| Immediate static recovery | `4f5139c4-fae8-4d73-9d6a-3493c6a87a8f` (initial 114C) |
 | Production Supabase project | `acdxpxvksvdwfajntzfx` |
-| Latest installed migration | `20261130112528` / `refinement114c_service_ordering_and_deletion` (114C static publication pending) |
+| Latest installed migration | `20261130112528` / `refinement114c_service_ordering_and_deletion` |
 | Prior catalogue migration retained | `20261129233142` / `workshop114a_service_catalogue` |
 | Contact handler | `contact-enquiry` v4 ACTIVE; original JWT-gateway setting retained |
 | Staging project | `prwmowexhonguvtiywsy`; no 114B install performed there |
 
 Cloudflare canonical source was independently read back. Protected runner verified served bytes.
-Independent unsigned HTTP comparison also matched 15 changed/new and critical preserved files.
-Static ZIP SHA-256: `479958993f18c2056e4b43ae5cef8f03f699d53da27c338316a57788c7c4fa29`.
-Inventory SHA-256: `8227e0426e035d41fbc5446e0dd0989a619cc6ce9951fe85998a58563476af63`.
-Installed SQL SHA-256: `90c8995e140a7860e5c57e525c95137a101e232dbc2b4eca2a3127980620665a`.
+Independent unsigned HTTP comparisons verify changed/new and critical preserved files against the final seal.
+Static ZIP SHA-256: `0c15a9dd195b8b645d10341d91fc77d7f278fcfba8d5f4c873d39df67ba40ba0`.
+Inventory SHA-256: `c4ced0e9ba53fc76f60eebac1a5b3bdcca002bc8bb07c4d3e7b3cab9c274afc7`.
+Installed SQL SHA-256: `d353b9503108d2a4047090e7dad309253c6edafad3f0d5725f68c8fd9834bc2e`.
 
 ## Engineering and unpublished state
 - Active engineering branch: `engineering/refinement114c`.
-- Application/SQL/contact source: accepted commit `62eebc24d8f0ae3747ecf794e0865a6814d98efd`.
-- Pre-publication migration/contact checkpoint: `09cb6b00da1179717dcda53b97772642b7ae2c09`.
-- Latest continuity/closure commit: use this file's Git history; documentation can be newer than application bytes.
-- 114C implementation prepared in `tests/refinement114c/`: inspection camera/emphasis, representative Alpha, original-grid dot markings, compact table/order/delete and public copy.
-- SQL `tests/refinement114c/catalogue.sql` installed as `20261130112528` / `refinement114c_service_ordering_and_deletion`. Final acceptance `46408494752` passed at source `10d09da4d157a4e627d236cd98489a8b4324cd8d`; sealed artifact `15372143594`.
-- SQL SHA-256 `d353b9503108d2a4047090e7dad309253c6edafad3f0d5725f68c8fd9834bc2e`; private grants and read-only non-admin denial verified in production.
-- Initial 114C published successfully: `4f5139c4-fae8-4d73-9d6a-3493c6a87a8f`, run `46409516996`.
-- Final catalogue verification found NISSEI / Sprague-SBE manufacturer glyph gaps. A glyph-data-only correction is being sealed; behavioural UI evidence remains accepted.
-- Exact next action: complete focused correction gate, publish against initial 114C recovery, then closure records.
-- Main root CURRENT-STATE is the discovery pointer to this engineering copy.
-- Publication branch is protected registration/dispatch infrastructure, not the feature-development branch.
-- No production demonstration customers, instruments, quotations, jobs or financial/stock transactions created.
-- Migration seeds four reusable checklist definitions only; they are operational configuration.
+- Final published source: `18a5a28f72a9fe656442ceb51bf6ed7be0d5499e`.
+- Full behavioural source: `10d09da4d157a4e627d236cd98489a8b4324cd8d`; final served delta is only manufacturer glyph coverage in the builder bundle.
+- Migration checkpoint: `498edbaf83eb23300e2945f3638e71f5668d16ba`.
+- Latest closure commit: this file's Git history. Documentation can be newer than application bytes.
+- No outstanding unpublished 114C migration or release candidate.
+- Main root document points here; production registration branch remains a protected dispatch surface.
+- No artificial production business transactions or service changes were performed.
+
+## 114C delivered scope
+- Chapter II Full Harness / CTS 450G Pot / 715P Capacitor camera inspection, smooth transitions and transient de-emphasis.
+- Mobile controls, component notes, automatic full-scene reset, pause/reduced-motion behaviour.
+- CTS SV-001 geometry fallback for Alpha with explicit clarification; genuine selected product identity/commercial logic retained.
+- Original SV-002 dot grid, texture placement, epoxy background and ink with two verified lines; no invented batch/date.
+- Current CDE, NISSEI and Sprague/SBE catalogue labels supported. Independent neck/bridge maps retained.
+- Compact service table, search/category/visibility filters, editing panel and correct Admin section highlight.
+- Drag/button ordering within categories, explicit atomic Save order and stale-conflict protection.
+- Confirmed unused-service deletion; operationally referenced services archive. Historical snapshots/audit survive.
+- Mansfield / Nottinghamshire public location, no private address; Existing Issues (If Applicable) remains optional.
+- Accepted electrical definitions, standalone PHANTASM, existing assets, commercial code and workshop operations preserved.
 
 ## 114B delivered scope
 - Overview of genuine enquiry/quotation/job counts, outstanding jobs and recent completions.
@@ -78,10 +83,10 @@ Installed SQL SHA-256: `90c8995e140a7860e5c57e525c95137a101e232dbc2b4eca2a312798
 ## Operational module status
 | Programme | Status / authority |
 | --- | --- |
-| THE WORKSHOP 114B | Initial owner presentation accepted; 114C Services & Pricing usability refinement active |
+| THE WORKSHOP | 114B initial operations owner accepted; 114C service management refinement live |
 | THE WORKSHOP 114 / 114A | Closed/live; public Services, original prices and catalogue management preserved |
-| THE ARCHITECT 113 | Owner accepted all three wiring styles; 114C presentation refinement authorised |
-| PHANTASM 112 | Published and owner accepted for initial storefront; refinement deferred |
+| THE ARCHITECT | All three electrical styles owner accepted; 114C Alpha fallback/marking refinement live |
+| PHANTASM | I/III owner accepted and retained; II inspection refinement live |
 | UNITY | Release 94 records live/accepting reservations; older paused restart instructions superseded |
 | QUARTERMASTER | Existing workshop mode and operational controls preserved |
 | IRONCLAD / ECLIPSE / OMNISCIENCE | Existing procurement, finance/reporting authorities preserved |
@@ -100,24 +105,26 @@ Non-workshop runtime statuses above are inherited from accepted release records,
 - Timer is manually started/stopped and saved; no background polling, automatic historical times or billing.
 - Accepted quotes are immutable. Revised agreed scope uses a new quote; extra job work has explicit notes/approval.
 - Application rollback preserves all legitimate workshop/catalogue/audit records.
-- No continuity blocker. 114C implementation and protected production publication authorised.
+- No unresolved release blocker. Owner reviews the final presentation through normal use.
 
 ## Recovery
-- Immediate application fallback is 114A deployment `a07988f6-e9cd-4f28-84bc-40e31e62f337`.
-- Exact prior static ZIP retained as `workshop114b-recovery.zip` in accepted artifact `15363181669`.
-- Original contact v3 source retained in `tests/workshop114b/contact-recovery/` at the accepted source.
-- Prefer keeping v4 capture during a static-only fallback so incoming enquiries remain retained.
-- If contact regression requires restoring v3, use preserved bytes; existing captured records must remain.
-- Additive migration remains installed through static rollback; never rewind genuine business/audit data.
+- Immediate application fallback: initial 114C `4f5139c4-fae8-4d73-9d6a-3493c6a87a8f`, source `10d09da4d157a4e627d236cd98489a8b4324cd8d`.
+- Exact package retained as `refinement114c-recovery.zip` in artifact `15372144796`.
+- Earlier complete 114B recovery: `412ca041-016b-47be-86c5-0c606953ee9c`.
+- Standalone PHANTASM and both original SV assets remain byte-identical and independently recoverable.
+- Keep additive schema, audit snapshots and legitimate records during static rollback; do not rewind data.
+- Catalogue save facade retains old API compatibility. Deleted IDs cannot be silently reused.
+- Contact v4 unchanged; original v3 recovery bytes remain at the accepted 114B source.
 
 ## Upcoming scope
-- 114B owner feedback and routine maintenance: next practical work.
+- 114C owner feedback and routine maintenance: next practical work.
 - 115 THE BLEED: upcoming reusable 3D treble-bleed components; not active authorisation.
 - 116 SPECIMEN VAULT: upcoming central asset management and associations; not active authorisation.
 - Future proposed scope: workshop inventory, UNITY service payments, ECLIPSE service profitability,
   OMNISCIENCE reporting and private photographs. Separate live integration authority required.
 
 ## Authoritative references and permanent directives
+- [114C release receipt](docs/operations/refinement114c.md).
 - [114B release receipt and architecture](docs/operations/workshop114b.md).
 - [Release register](docs/operations/astra-succession/02-RELEASE-QUEUE.md).
 - [Task register / engineering workstreams](docs/operations/astra-succession/03-ENGINEERING-WORKSTREAMS.md).

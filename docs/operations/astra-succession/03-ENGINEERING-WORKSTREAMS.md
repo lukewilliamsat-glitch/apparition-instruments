@@ -1,8 +1,13 @@
 # Engineering workstreams
 
+## 114C — REFINEMENT · published · 30 November 2026
+
+[Current state](../../../CURRENT-STATE.md) and [receipt](../refinement114c.md). Chapter II inspection, Alpha representative support, original-style two-line markings, compact service administration, explicit saved ordering and guarded deletion/archive, Mansfield location and optional issues wording are complete/live. Owner accepted prior electrical/presentation baseline; normal-use review of refinement remains. Migration `20261130112528`, publication `46410266422`; no stock or financial effects.
+
+
 ## 114B — THE WORKSHOP Operations · published · 30 November 2026
 
-Primary restart: [CURRENT-STATE.md](../../../CURRENT-STATE.md). Private operational records, enquiry capture, quotation snapshots, job/intake/tasks/time/QC/history implemented on `engineering/workshop114b`. Final acceptance `46390252422` and protected publication `46391042089` passed. Migration `20261130092650`, production `412ca041-016b-47be-86c5-0c606953ee9c`. [Receipt](../workshop114b.md). Owner practical review due 1 December. No live stock, payment or finance effects.
+Primary restart: [CURRENT-STATE.md](../../../CURRENT-STATE.md). Private operational records, enquiry capture, quotation snapshots, job/intake/tasks/time/QC/history implemented on `engineering/workshop114b`. Final acceptance `46390252422` and protected publication `46391042089` passed. Migration `20261130092650`, production `412ca041-016b-47be-86c5-0c606953ee9c`. [Receipt](../workshop114b.md). Owner completed initial desktop review 30 November; 114C refinements are live. No live stock, payment or finance effects.
 
 | Task | State |
 | --- | --- |
@@ -11,7 +16,7 @@ Primary restart: [CURRENT-STATE.md](../../../CURRENT-STATE.md). Private operatio
 | WS-QUOTE-001 | Complete / live: snapshots, discounts, manual acceptance and privacy-safe customer export |
 | WS-JOB-001 | Complete / live: intake, checklists/templates, time, QC and auditable history |
 | WS-PHOTO-001 | Deferred: written private condition report delivered instead |
-| WS-RELEASE-114B | Complete / live; owner practical review pending |
+| WS-RELEASE-114B | Complete / live; initial owner review complete; 114C refinements live |
 
 
 ## THE WORKSHOP service management · Authorisation 114A CLOSED · 29 November 2026
