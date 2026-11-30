@@ -4,7 +4,7 @@ The authoritative rolling engineering state is maintained on the active engineer
 
 [CURRENT-STATE.md — engineering/workshop114b](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/workshop114b/CURRENT-STATE.md)
 
-Active engineering checkpoint: `09cb6b00da1179717dcda53b97772642b7ae2c09`.
+Active engineering checkpoint: `f72baae3ef77ea8f872af12cd64feb2fe8a9a948`.
 Updated 30 November 2026 under the owner's permanent CURRENT-STATE directive.
 
 Read that document before resuming work. It distinguishes verified production from unpublished
