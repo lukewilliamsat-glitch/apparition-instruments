@@ -21,7 +21,7 @@ Primary entry point for future Astra conversations. Read this before historical 
 | Accepted build run / artifact | `46390252422` / `15363181669` |
 | Immediate static recovery | `a07988f6-e9cd-4f28-84bc-40e31e62f337` (114A) |
 | Production Supabase project | `acdxpxvksvdwfajntzfx` |
-| Latest installed migration | `20261130092650` / `workshop114b_operations` |
+| Latest installed migration | `20261130112528` / `refinement114c_service_ordering_and_deletion` (114C static publication pending) |
 | Prior catalogue migration retained | `20261129233142` / `workshop114a_service_catalogue` |
 | Contact handler | `contact-enquiry` v4 ACTIVE; original JWT-gateway setting retained |
 | Staging project | `prwmowexhonguvtiywsy`; no 114B install performed there |
@@ -38,8 +38,9 @@ Installed SQL SHA-256: `90c8995e140a7860e5c57e525c95137a101e232dbc2b4eca2a312798
 - Pre-publication migration/contact checkpoint: `09cb6b00da1179717dcda53b97772642b7ae2c09`.
 - Latest continuity/closure commit: use this file's Git history; documentation can be newer than application bytes.
 - 114C implementation prepared in `tests/refinement114c/`: inspection camera/emphasis, representative Alpha, original-grid dot markings, compact table/order/delete and public copy.
-- SQL `tests/refinement114c/catalogue.sql` is unpublished. Local lifecycle/preservation checks passed; native SQL/concurrency and desktop checks passed in initial gate; Chapter II mobile controls required a scoped CSS correction. Local combined desktop/mobile checks now pass, including pause/reduced-motion and full-scene reset. Final source adds smooth pot-to-cap framing; final seal pending.
-- Exact next release step: complete isolated acceptance and seal, install accepted SQL, then protected publication.
+- SQL `tests/refinement114c/catalogue.sql` installed as `20261130112528` / `refinement114c_service_ordering_and_deletion`. Final acceptance `46408494752` passed at source `10d09da4d157a4e627d236cd98489a8b4324cd8d`; sealed artifact `15372143594`.
+- SQL SHA-256 `d353b9503108d2a4047090e7dad309253c6edafad3f0d5725f68c8fd9834bc2e`; private grants and read-only non-admin denial verified in production.
+- Exact next release step: register and execute the accepted 114C protected publication; verify served bytes/canonical source and update closure records.
 - Main root CURRENT-STATE is the discovery pointer to this engineering copy.
 - Publication branch is protected registration/dispatch infrastructure, not the feature-development branch.
 - No production demonstration customers, instruments, quotations, jobs or financial/stock transactions created.
