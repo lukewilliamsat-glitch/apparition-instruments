@@ -1,13 +1,14 @@
 # CURRENT STATE — Apparition Instruments
-Updated: 30 November 2026 · Astra V9 · 115B THE GRAND ARCHIVE + Addendum A published and closed.
+Updated: 30 November 2026 · Astra V9 · 115B closed; 115C THE ARCHITECT: EVOLUTION active, unpublished.
 Primary entry point for future Astra conversations. Read this before historical handover documents.
 
 ## Exact next action
-- Owner normal-use review of the live vault/viewer and builder performance; no further publication gate.
-- No active engineering release candidate or unpublished migration remains.
-- Do not redeploy 115B, repeat completed checks or reconvert accepted CAD.
-- When isolated execution returns, synchronise the two Excel master workbooks and optionally finish two private web-custody copies.
-- Future development requires the next owner authorisation. THE BLEED remains upcoming.
+- Active authorisation: [115C EVOLUTION](docs/operations/evolution115c/AUTHORISATION.md), owner authorised direct protected publication.
+- Engineering branch: `engineering/evolution115c`, based on 115B closure `be1f33ac5b1ca24ae1058707ec1a0de8bc53813b`.
+- Inspect targeted geometry defects, convert three supplied CTS masters and implement validated viewer/builder improvements.
+- Commercial options require verified stock, pricing, electrical identities and server-side order/BOM integration; otherwise disabled drafts.
+- No 115C database migration, candidate or production change yet. Verified live state below remains 115B.
+- Isolated execution restored for 115C. Workbook sync remains outstanding until completed; no repeated 115B checks.
 
 ## Verified production
 | Item | Reference |
