@@ -1,11 +1,11 @@
 # CURRENT STATE — Apparition Instruments
-Updated: 30 November 2026 · Astra V9 · Authorisation 114C published and closed.
+Updated: 30 November 2026 · Astra V9 · Authorisation 115A active; 114C owner accepted.
 Primary entry point for future Astra conversations. Read this before historical handover documents.
 
 ## Exact next action
-- Owner reviews the published 114C refinements through ordinary use; no additional acceptance gate.
-- Preserve accepted PHANTASM I/III and Modern/60s/50s electrical definitions.
-- Respond to material owner feedback; 115 THE BLEED and 116 SPECIMEN VAULT remain separately scoped.
+- 115A TRINITY: convert owner CAD into SV-007/008/009; preserve original STEP masters.
+- Measure independent anchors, integrate supported Alpha standard geometry, reuse the inspection viewer.
+- Verify unchanged electrical/commercial/homepage bytes; seal and publish through protected production.
 
 ## Verified production
 | Item | Reference |
@@ -32,7 +32,8 @@ Inventory SHA-256: `c4ced0e9ba53fc76f60eebac1a5b3bdcca002bc8bb07c4d3e7b3cab9c274
 Installed SQL SHA-256: `d353b9503108d2a4047090e7dad309253c6edafad3f0d5725f68c8fd9834bc2e`.
 
 ## Engineering and unpublished state
-- Active engineering branch: `engineering/refinement114c`.
+- Active engineering branch: `engineering/trinity115a`; forked at `8d428b28add8d790c8c34e69c8baeb8e9c5f2e51`.
+- 115A unpublished: CAD inspection/conversion in progress; no migration or production change.
 - Final published source: `18a5a28f72a9fe656442ceb51bf6ed7be0d5499e`.
 - Full behavioural source: `10d09da4d157a4e627d236cd98489a8b4324cd8d`; final served delta is only manufacturer glyph coverage in the builder bundle.
 - Migration checkpoint: `498edbaf83eb23300e2945f3638e71f5668d16ba`.
@@ -117,7 +118,7 @@ Non-workshop runtime statuses above are inherited from accepted release records,
 - Contact v4 unchanged; original v3 recovery bytes remain at the accepted 114B source.
 
 ## Upcoming scope
-- 114C owner feedback and routine maintenance: next practical work.
+- 114C owner accepted. 115A TRINITY active, brought forward ahead of THE BLEED.
 - 115 THE BLEED: upcoming reusable 3D treble-bleed components; not active authorisation.
 - 116 SPECIMEN VAULT: upcoming central asset management and associations; not active authorisation.
 - Future proposed scope: workshop inventory, UNITY service payments, ECLIPSE service profitability,
