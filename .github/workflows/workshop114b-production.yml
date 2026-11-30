@@ -1,0 +1,123 @@
+name: WORKSHOP 114B protected publication
+on:
+  push:
+    branches: [engineering/phoenix66-preview]
+    paths: [.github/release-intents/workshop114b.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: phoenix66-pages-publisher
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: Validate release intent and exact acceptance receipt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          intent='.github/release-intents/workshop114b.json'
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/$intent?ref=$GITHUB_SHA" |
+            jq -e '.authorisation == "114B" and .publish == true and .source == "62eebc24d8f0ae3747ecf794e0865a6814d98efd" and .artifact == 15363181669 and .rollback == "a07988f6-e9cd-4f28-84bc-40e31e62f337" and .migration == "20261130092650" and .contact_version == 4' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/46390252422" |
+            jq -e '.conclusion == "success" and .head_sha == "62eebc24d8f0ae3747ecf794e0865a6814d98efd" and .head_branch == "engineering/workshop114b"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15363181669" |
+            jq -e '.expired == false and .workflow_run.id == 46390252422 and .workflow_run.head_sha == "62eebc24d8f0ae3747ecf794e0865a6814d98efd"' >/dev/null
+  production_gate:
+    needs: verify
+    environment: phoenix66-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Verify the protected production target
+        env:
+          APPROVED_TARGET: ${{ vars.PHOENIX66_APPROVED_TARGET }}
+        run: test "$APPROVED_TARGET" = 'apparition-instruments:production:43845328622'
+  publish:
+    needs: production_gate
+    environment: phoenix66-preview
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Download and verify the sealed acceptance artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/workshop114b"
+          mkdir -p "$work"
+          cd "$work"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15363181669/zip" > sealed.zip
+          unset GH_TOKEN
+          unzip -q sealed.zip
+          sha256sum --check <<'SUMS'
+          479958993f18c2056e4b43ae5cef8f03f699d53da27c338316a57788c7c4fa29  workshop114b-static.zip
+          8227e0426e035d41fbc5446e0dd0989a619cc6ce9951fe85998a58563476af63  workshop114b-inventory.json
+          SUMS
+          unzip -q workshop114b-static.zip -d static
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.20.0'
+      - name: Prepare the approved Pages uploader
+        run: npm install --prefix "$RUNNER_TEMP/cloudflare-uploader" --ignore-scripts --no-audit --no-fund --package-lock=false --save=false wrangler@4.162.0
+      - name: Verify rollback, publish once and compare the served bytes
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.PHOENIX66_PAGES_EDIT_TOKEN }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/workshop114b"
+          endpoint="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/apparition-instruments"
+          prior='a07988f6-e9cd-4f28-84bc-40e31e62f337'
+          prior_source='8ab472700c5a8bd04f70d98598b820b8ef8f358f'
+          candidate='62eebc24d8f0ae3747ecf794e0865a6814d98efd'
+          project() { curl -fsS --max-time 12 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint"; }
+          project | jq -e --arg id "$prior" --arg source "$prior_source" \
+            '.success and (.result.domains|index("apparitioninstruments.co.uk")!=null) and .result.production_branch=="production" and .result.canonical_deployment.id==$id and .result.canonical_deployment.environment=="production" and .result.canonical_deployment.latest_stage.status=="success" and .result.canonical_deployment.deployment_trigger.metadata.commit_hash==$source' >/dev/null
+          curl -fsS --max-time 12 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint/deployments/$prior" |
+            jq -e --arg id "$prior" '.success and .result.id==$id and .result.environment=="production" and .result.latest_stage.status=="success"' >/dev/null
+          cd "$work"
+          node --input-type=module <<'PROBE'
+          import assert from 'node:assert/strict';
+          import {pathToFileURL} from 'node:url';
+          const file=path=>pathToFileURL(process.cwd()+'/static/'+path).href;
+          const {publicBackendConfig:config}=await import(file('backend/public-config.mjs'));
+          const {loadCatalogue}=await import(file('services/catalogue.mjs'));
+          const rows=await loadCatalogue();
+          const receipts=[];
+          for(const [rpc,body] of [['workshop114b_read',{p_kind:'overview'}],['workshop114b_write',{p_id:'c5a6f663-431f-493a-9606-561943cfc4be',p_revision:0,p_action:'save',p_record:{},p_request_id:'c5a6f663-431f-493a-9606-561943cfc4be'}],['workshop114b_capture',{p_submission_id:'c5a6f663-431f-493a-9606-561943cfc4be',p_name:'',p_email:'',p_message:''}]]){
+            const response=await fetch(config.url+'/rest/v1/rpc/'+rpc,{method:body?'POST':'GET',headers:{apikey:config.publishableKey,'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout(12000)});
+            const result=await response.json();assert([401,403].includes(response.status));assert.equal(result.code,'42501');
+            receipts.push({rpc,http:response.status,code:result.code});
+          }
+          console.log(JSON.stringify({public_read_count:rows.length,existing_public_catalogue_read:true,anonymous_denial:receipts}));
+          PROBE
+          "$RUNNER_TEMP/cloudflare-uploader/node_modules/.bin/wrangler" pages deploy "$work/static" \
+            --project-name=apparition-instruments --branch=production --commit-hash="$candidate" \
+            --commit-dirty=true --commit-message="WORKSHOP 114B Workshop Operations"
+          project | jq -e --arg old "$prior" --arg source "$candidate" \
+            'select(.success) | .result.canonical_deployment | select(.id!=$old and .environment=="production" and .latest_stage.status=="success" and .deployment_trigger.metadata.commit_hash==$source) | {id,environment,source:.deployment_trigger.metadata.commit_hash}' >> "$GITHUB_STEP_SUMMARY"
+          readback() {
+            local route="$1" expected="$2" attempt status
+            for attempt in {1..6}; do
+              status=$(curl --silent --show-error --max-time 14 --max-filesize 3000000 --output served --write-out '%{http_code}' "https://apparitioninstruments.co.uk$route") || true
+              if [[ "$status" = "200" ]] && cmp -s "$work/static/$expected" served; then
+                printf 'MATCH %s\n' "$route"
+                return
+              fi
+              if [[ "$attempt" != 6 ]]; then sleep 6; fi
+            done
+            printf 'Readback differs for %s (HTTP %s)\n' "$route" "$status" >&2
+            return 1
+          }
+          for route in / /admin/workshop/ /services/ /les-paul-kits/ /contact/ /account/ /checkout/ /basket/ /wiring-kits/ /components/ /admin/quartermaster/; do
+            readback "$route" "${route#/}index.html"
+          done
+          jq -r '.changed[],.added[]' workshop114b-inventory.json | while IFS= read -r path; do
+            readback "/${path%index.html}" "$path"
+          done
+          echo 'THE WORKSHOP service management and live public catalogue verified; existing commercial files and homepage preserved.' >> "$GITHUB_STEP_SUMMARY"
