@@ -14,7 +14,7 @@ Latest migration: `20261130151051` / `grandarchive115b_specimen_vault`.
 
 Read the rolling document before resuming. It distinguishes production from newer documentation,
 records recovery and exact next actions, owner normal-use review, deferred Excel synchronisation
-and two optional private web-custody copies. 115C implementation checkpoint `3aece324822db98bdd8e1ba896e63340d9cd293b`; no 115C migration or deployment yet.
+and two optional private web-custody copies. 115C checkpoint `c2ee5d1642d003c1b26bd970854f86a533b902f6`: accepted candidate; migration `20261130191005` installed; no 115C application publication.
 Continue authorised 115C from the engineering document; do not repeat completed 115B checks.
 Main/publication registration trees are not the current application engineering source.
 
@@ -23,3 +23,8 @@ Continuity maintenance is mandatory under the amended
 
 Carry the rolling document into new engineering branches and update this pointer when continuity
 ownership moves. Documentation-only changes do not require a production deployment.
+
+Automatic approval review blocked explicit private model revision activation because the uploaded authorisation
+was not recognised as trusted chat approval. Obtain explicit owner confirmation for 115C activation/publication.
+[Exact checkpoint](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/evolution115c/docs/operations/evolution115c/CHECKPOINT.md).
+Acceptance `46491974715` passed; artifact `15412862129`. Do not rebuild or repeat completed checks.
