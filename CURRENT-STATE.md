@@ -3,10 +3,10 @@ Updated: 30 November 2026 · Astra V9 · Authorisation 115A published and closed
 Primary entry point for future Astra conversations. Read this before historical handover documents.
 
 ## Exact next action
-- Owner inspects the three new specimens and automatic CTS/Alpha geometry through ordinary use.
-- When isolated execution becomes available, synchronise the two Excel master workbooks from this receipt.
-  Owner expressly deferred that synchronisation; do not rebuild accepted assets or repeat completed checks.
-- 115A engineering/publication is complete. Await feedback or separately scoped THE BLEED / full VAULT authority.
+- Owner inspects SV-007/008/009 in THE ARCHITECT → 3D harness → Inspect specimen through ordinary use.
+- Respond to genuine model/builder feedback; preserve accepted electrical definitions and commercial behaviour.
+- Deferred by owner: sync the two Excel roadmap/task workbooks when the isolated environment is available.
+  Record 115A live, 114C accepted and 115A normal-use owner review pending; do not rebuild or republish.
 
 ## Verified production
 | Item | Reference |
@@ -27,35 +27,38 @@ Primary entry point for future Astra conversations. Read this before historical 
 | Staging project | `prwmowexhonguvtiywsy`; no 114B install performed there |
 
 Cloudflare canonical source was independently read back. Protected runner verified served bytes.
-Independent unsigned HTTP comparisons verify changed/new and critical preserved files against the final seal.
+Protected runner unsigned HTTP comparisons verify every changed/new asset and critical preserved route against the final seal.
 Static ZIP SHA-256: `426995b53905679c5d4cd96a39e05c95df82869423e1ce75eb227d1e56e01b8e`.
 Inventory SHA-256: `6ab4e95d6512645e74257233a766efbc6615baae3a1fe6a616ecce9db2e512a1`.
 Installed SQL SHA-256: `d353b9503108d2a4047090e7dad309253c6edafad3f0d5725f68c8fd9834bc2e`.
 
 ## Engineering and unpublished state
-- Active continuity branch: `engineering/trinity115a`; published application source is pinned above.
-- Closure documentation can be newer than application source; see this file's Git history.
-- No unpublished 115A migration or release candidate. Database/contact handler unchanged.
-- All protected target/actor/ref/attempt gates passed; canonical production source independently read back.
-- Served-byte comparisons passed for every new/changed asset and critical preserved routes.
-- Original STEP masters remain unchanged in the private owner ZIP; derived GLBs and conversion source are in git.
-- No artificial production business records or stock/payment/accounting changes.
-- Deferred Excel sync: `Apparition_Master_Roadmap_v02.xlsx` (observed version 2) and
-  `03-Master-Task-Register.xlsx` (observed version 8). Recheck latest versions before writeback.
-- Owner instructed continuation without the unavailable isolated environment; repository registers are updated.
-- Main's root discovery pointer follows this branch; publication branch is a protected dispatch surface.
+- Continuity branch: `engineering/trinity115a`; published source `f84680a8ddc418b3ecde7d5134f1115c71dea5c5`.
+- 115A implementation and protected publication complete. Closure documentation is newer than application bytes.
+- No unpublished 115A migration or release candidate; no schema/contact/runtime operational changes.
+- Main root document points here; production registration branch remains the protected publication surface.
+- Excel synchronization only is deferred by explicit owner direction: environment unavailable during closure.
+  Roadmap `libfile_e3d96a3b7d248191a386b68ac3db5787` last observed version 2;
+  tasks `libfile_de3688448b9c819185e6a98dd0d9dbf7` last observed version 8.
+  Refresh current versions before a future guarded replacement. Repository release/task registers are current.
+- No artificial production business transactions, customers, inventory or commercial products were created.
 
 ## 115A delivered scope
-- SV-007 Alpha standard: 1,590,924-byte GLB; silver casing with accepted CTS material treatment.
-- SV-008 Alpha push/pull: 844,448-byte GLB; independent shaft, three pot and six switch geometric anchors.
-- SV-009 Bourns nominal 24 mm: 1,248,852-byte GLB; casing measures 24.2 mm.
-- All three retain CAD geometry/markings, analytic normals, separate metal/insulator surfaces and mounting datums.
-- Stable existing inventory IDs; representative shaft/taper variants, no invented MPN or resistance markings.
-- Automatic standard CTS/Alpha geometry and measured physical lead/ground/solder endpoints in THE ARCHITECT.
-- Existing 3D harness controls now inspect all three specimens; no new purchasing or switching options.
-- Push/pull and Bourns are inspection-only until supported configurations are validated.
-- Homepage, SV-001/002, 50s/60s/Modern electrical definitions, capacitor labels and business modules preserved.
-- [Full conversion, association and release receipt](docs/operations/trinity115a/README.md).
+| Specimen | GLB bytes | Status |
+| --- | ---: | --- |
+| SV-007 Alpha standard | 1,590,924 | Four existing standard Alpha product IDs; builder geometry/anchors and inspection |
+| SV-008 Alpha push/pull | 844,448 | Eight existing push/pull IDs; inspection; three pot and six independent switch anchors |
+| SV-009 Bourns nominal 24 mm | 1,248,852 | Existing `AI-PotS-Bourns-A500K`; inspection, pot/ground/axis/mounting anchors |
+- Original STEP masters retained unmodified privately. Conversion, dimensions, source hashes/materials,
+  supported stable product IDs and limitations: [specimen register](tests/trinity115a/register.json).
+- All three new models are representative; exact MPN/resistance/taper identity is unverified.
+- Silver CTS material categories and continuous rear reflection reused; insulation/material distinctions retained.
+- Alpha leads, grounding and solder use measured Alpha eyelets. CTS/Alpha changes preserve all electrical styles.
+- Push/pull shaft is independently named; no unverified switching truth table, internal geometry or animation.
+- Bourns and push/pull are inspection-only; no unsupported builder/purchasing option added.
+- SV-001/002, 003–006 references, homepage, capacitor labels and all business modules preserved.
+- Use `/les-paul-kits/` → 3D harness → Inspect specimen. Existing orbit/zoom/keyboard/reset controls reused.
+- 2D installation diagram remains authoritative. No stock, payment, reservation or accounting integration.
 
 ## 114C delivered scope
 - Chapter II Full Harness / CTS 450G Pot / 715P Capacitor camera inspection, smooth transitions and transient de-emphasis.
@@ -99,7 +102,7 @@ Installed SQL SHA-256: `d353b9503108d2a4047090e7dad309253c6edafad3f0d5725f68c8fd
 ## Operational module status
 | Programme | Status / authority |
 | --- | --- |
-| THE WORKSHOP | 114B initial operations owner accepted; 114C service management refinement live |
+| THE WORKSHOP | 114B operations and 114C service management owner accepted / live |
 | THE WORKSHOP 114 / 114A | Closed/live; public Services, original prices and catalogue management preserved |
 | THE ARCHITECT | Three electrical styles accepted; 115A automatic CTS/Alpha geometry, original capacitor labels retained |
 | PHANTASM | 114C owner accepted; homepage and inspection bytes unchanged by 115A |\n| SPECIMEN VAULT | SV-001/002 retained; SV-007/008/009 registered/inspectable; full administration remains future scope |
@@ -124,14 +127,14 @@ Non-workshop runtime statuses above are inherited from accepted release records,
 - No unresolved application release blocker. Owner reviews 115A through normal use; Excel sync remains deferred.\n- Exact new potentiometer MPNs/shaft variants remain unverified; geometric DPDT anchors do not define switching behaviour.
 
 ## Recovery
-- Immediate static fallback: accepted 114C `ad381695-3d45-4db6-b402-5bc6e99d6a60`,
+- Immediate application fallback: final 114C `ad381695-3d45-4db6-b402-5bc6e99d6a60`,
   source `18a5a28f72a9fe656442ceb51bf6ed7be0d5499e`.
-- Exact prior package: `trinity115a-recovery.zip` in artifact `15385257256`.
+- Exact package `trinity115a-recovery.zip` in accepted artifact `15385257256` (retained to 28 February 2027).
   SHA-256 `0c15a9dd195b8b645d10341d91fc77d7f278fcfba8d5f4c873d39df67ba40ba0`.
-- Earlier 114C `4f5139c4-fae8-4d73-9d6a-3493c6a87a8f`; earlier 114B `412ca041-016b-47be-86c5-0c606953ee9c`.
-- Static rollback must preserve legitimate operational records, additive migrations and audit evidence.
-- No 115A database, contact handler, stock or financial rollback is necessary.
-- Original specimens and the accepted homepage remain byte-identical and independently recoverable.
+- Earlier 114B recovery `412ca041-016b-47be-86c5-0c606953ee9c` remains retained.
+- Original SV assets and homepage are byte-identical; no database rollback is required for 115A.
+- Keep all legitimate workshop/catalogue/audit records during application rollback; do not rewind data.
+- Contact v4 and catalogue save compatibility are unchanged.
 
 ## Upcoming scope
 - 114C owner accepted. 115A TRINITY published/closed; owner inspection pending.\n- Deferred administrative task: synchronise the two Excel master workbooks when isolated execution returns.
@@ -141,6 +144,7 @@ Non-workshop runtime statuses above are inherited from accepted release records,
   OMNISCIENCE reporting and private photographs. Separate live integration authority required.
 
 ## Authoritative references and permanent directives
+- [115A release receipt](docs/operations/trinity115a/README.md).
 - [114C release receipt](docs/operations/refinement114c.md).
 - [114B release receipt and architecture](docs/operations/workshop114b.md).
 - [Release register](docs/operations/astra-succession/02-RELEASE-QUEUE.md).

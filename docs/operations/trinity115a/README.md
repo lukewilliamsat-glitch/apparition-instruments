@@ -38,7 +38,7 @@ The isolated runner verifies source/GLB seals, materials, normals, dimensions, a
 
 Protected publication retains the established actor/ref/attempt/target gates, production environments, accepted source/artifact/digests, canonical predecessor check, immediate recovery and served-byte comparisons.
 
-Current release references and publication progress are maintained in [CURRENT-STATE.md](../../../CURRENT-STATE.md).
+Current verified release references are maintained in [CURRENT-STATE.md](../../../CURRENT-STATE.md).
 
 ## Verified publication
 - Production: `dc033e38-c546-4df0-bc85-1e242c1508d7`, source `f84680a8ddc418b3ecde7d5134f1115c71dea5c5`, canonical Cloudflare source independently confirmed.
@@ -50,3 +50,9 @@ Current release references and publication progress are maintained in [CURRENT-S
 - No migration: latest installed remains `20261130112528`; contact handler v4 unchanged.
 - Owner inspection follows normal use. No discretionary acceptance gate remains.
 - Repository release/task records and CURRENT-STATE updated. Owner expressly deferred the two Excel workbook synchronisations until isolated execution is available; observed versions roadmap 2 / task register 8 must be rechecked before writeback.
+
+Production deployment `dc033e38-c546-4df0-bc85-1e242c1508d7`, independently confirmed successful with accepted source. Publication commit `1fec23141cd547c8e64a326b7081b94ecf207336`. All changed/new files and critical preserved routes matched the sealed served bytes. Static ZIP SHA-256 `426995b53905679c5d4cd96a39e05c95df82869423e1ce75eb227d1e56e01b8e`; inventory `6ab4e95d6512645e74257233a766efbc6615baae3a1fe6a616ecce9db2e512a1`.
+
+Immediate recovery package `trinity115a-recovery.zip` is exact final 114C, retained in artifact `15385257256` to 28 February 2027. No migration; latest remains `20261130112528`. No stock, reservation, payment, ecommerce-order, accounting or reporting effects.
+
+115A is published and closed. Owner inspection proceeds through normal use. CURRENT-STATE and repository release/task registers are updated. The owner explicitly deferred synchronization of the two Excel workbooks until the isolated environment becomes available again; this is recorded as SV-115A-EXCEL and does not block release closure. No personal browser was accessed.

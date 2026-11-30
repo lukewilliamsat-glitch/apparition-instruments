@@ -1,5 +1,24 @@
 # Engineering workstreams
 
+## 115A — SPECIMEN VAULT: TRINITY · published · 30 November 2026
+
+[Current state](../../../CURRENT-STATE.md) and [receipt](../trinity115a/README.md). Acceptance `46433231831`, protected publication `46433834278`, production `dc033e38-c546-4df0-bc85-1e242c1508d7`. 114C owner accepted. No database migration, stock, financial or public homepage changes.
+
+| Task | State |
+| --- | --- |
+| SV-115A-CAD | Complete/live: original STEP masters retained; SV-007/008/009 compressed GLBs and geometry provenance |
+| SV-115A-MATERIAL | Complete/live: accepted silver/continuous rear field; metal, insulation and switch distinctions |
+| SV-115A-ANCHORS | Complete/live: independent model terminals, grounds, axes/datums; nine push/pull terminals; named shaft |
+| SV-115A-CATALOGUE | Complete/live: stable existing IDs; representative variant limitations; no artificial products |
+| SV-115A-ARCHITECT | Complete/live: Alpha standard replaces CTS fallback; actual physical endpoints; electrical definitions unchanged |
+| SV-115A-INSPECT | Complete/live: all three specimens in existing rotation/zoom/reset/keyboard viewer |
+| SV-115A-PUBLISH | Complete: protected publication, live served-byte verification and independent canonical source readback |
+| SV-115A-OWNER | Pending: normal-use model and builder inspection; no additional acceptance gate |
+| SV-115A-EXCEL | Deferred by owner: sync roadmap/task XLSX files when isolated environment is available; see CURRENT-STATE |
+
+THE BLEED and full SPECIMEN VAULT administration remain future scope. Bourns builder and push/pull electrical configurations require validated support; inspection is delivered.
+
+
 ## 115A — SPECIMEN VAULT: TRINITY · published and closed · 30 November 2026
 
 [Current state](../../../CURRENT-STATE.md) and [full receipt](../trinity115a/README.md). Protected publication `46433834278`; production `dc033e38-c546-4df0-bc85-1e242c1508d7`; source `f84680a8ddc418b3ecde7d5134f1115c71dea5c5`; immediate recovery `ad381695-3d45-4db6-b402-5bc6e99d6a60`. No database or financial/stock integration changes.

@@ -2,6 +2,15 @@
 
 ## AUTHORISATION 115A · SPECIMEN VAULT: TRINITY LIVE · 30 November 2026
 
+Production `dc033e38-c546-4df0-bc85-1e242c1508d7`; source `f84680a8ddc418b3ecde7d5134f1115c71dea5c5`; protected [publication 46433834278](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46433834278) succeeded once, publication commit `1fec23141cd547c8e64a326b7081b94ecf207336`. Immediate recovery: accepted final 114C `ad381695-3d45-4db6-b402-5bc6e99d6a60`.
+
+SV-007 Alpha standard, SV-008 Alpha push/pull and SV-009 Bourns CAD converted/registered with source seals, separate material surfaces, measured anchors and stable existing inventory IDs. Alpha standard geometry now replaces the CTS fallback. All three use the existing Architect inspector. Push/pull switching and Bourns builder purchasing remain unsupported; exact part numbers and shaft/taper variants remain representative. No new product, migration, stock, payment or accounting behaviour.
+
+Acceptance `46433231831`, artifact `15385257256`; source/geometry, unchanged electrical definitions, desktop/mobile and full static preservation passed. Protected publisher compared every changed/new served file and critical preserved routes; independent Cloudflare readback confirms accepted production source. [Receipt and geometry limitations](../trinity115a/README.md). [Primary continuity](../../../CURRENT-STATE.md). Owner practical inspection pending. Excel roadmap/task synchronization explicitly deferred by owner; repository registers updated.
+
+
+## AUTHORISATION 115A · SPECIMEN VAULT: TRINITY LIVE · 30 November 2026
+
 Production `dc033e38-c546-4df0-bc85-1e242c1508d7`, source `f84680a8ddc418b3ecde7d5134f1115c71dea5c5`, protected publication [46433834278](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46433834278), publisher commit `1fec23141cd547c8e64a326b7081b94ecf207336`. Accepted build `46433231831` / artifact `15385257256`. Immediate recovery `ad381695-3d45-4db6-b402-5bc6e99d6a60`. No migration; latest remains `20261130112528`.
 
 SV-007 Alpha standard, SV-008 Alpha push/pull and SV-009 Bourns nominal 24 mm converted, optimised, registered and inspectable through THE ARCHITECT. Existing standard Alpha selections use the actual new geometry and independently measured terminal anchors. Electrical definitions, capacitor labels, homepage, original assets and commercial/stock/financial/operational behaviour remain preserved. Bourns/push-pull remain inspection-only; exact MPNs and variant geometry are representative. Original STEP masters unchanged and retained privately. [Complete conversion and publication receipt](../trinity115a/README.md). [Rolling state](../../../CURRENT-STATE.md).
