@@ -22,11 +22,11 @@ jobs:
           set -euo pipefail
           intent='.github/release-intents/refinement114c.json'
           gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/$intent?ref=$GITHUB_SHA" |
-            jq -e '.authorisation == "114C" and .publish == true and .source == "10d09da4d157a4e627d236cd98489a8b4324cd8d" and .artifact == 15372143594 and .rollback == "412ca041-016b-47be-86c5-0c606953ee9c" and .migration == "20261130112528" and .contact_version == 4' >/dev/null
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs/46408494752" |
-            jq -e '.conclusion == "success" and .head_sha == "10d09da4d157a4e627d236cd98489a8b4324cd8d" and .head_branch == "engineering/refinement114c"' >/dev/null
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15372143594" |
-            jq -e '.expired == false and .workflow_run.id == 46408494752 and .workflow_run.head_sha == "10d09da4d157a4e627d236cd98489a8b4324cd8d"' >/dev/null
+            jq -e '.authorisation == "114C" and .publish == true and .source == "18a5a28f72a9fe656442ceb51bf6ed7be0d5499e" and .artifact == 15372144796 and .rollback == "4f5139c4-fae8-4d73-9d6a-3493c6a87a8f" and .migration == "20261130112528" and .contact_version == 4' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/46409972515" |
+            jq -e '.conclusion == "success" and .head_sha == "18a5a28f72a9fe656442ceb51bf6ed7be0d5499e" and .head_branch == "engineering/refinement114c"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15372144796" |
+            jq -e '.expired == false and .workflow_run.id == 46409972515 and .workflow_run.head_sha == "18a5a28f72a9fe656442ceb51bf6ed7be0d5499e"' >/dev/null
   production_gate:
     needs: verify
     environment: phoenix66-production
@@ -51,12 +51,12 @@ jobs:
           work="$RUNNER_TEMP/refinement114c"
           mkdir -p "$work"
           cd "$work"
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15372143594/zip" > sealed.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15372144796/zip" > sealed.zip
           unset GH_TOKEN
           unzip -q sealed.zip
           sha256sum --check <<'SUMS'
-          f5b7dda0620b94804d3bea78cfb4cc5893ebfefbca14c1e30c73a50564200de9  refinement114c-static.zip
-          7f4fc8399f76b4dd85b5df16623c80d0e2323119be3378687432c7d8476d64bf  refinement114c-inventory.json
+          0c15a9dd195b8b645d10341d91fc77d7f278fcfba8d5f4c873d39df67ba40ba0  refinement114c-static.zip
+          c4ced0e9ba53fc76f60eebac1a5b3bdcca002bc8bb07c4d3e7b3cab9c274afc7  refinement114c-inventory.json
           SUMS
           unzip -q refinement114c-static.zip -d static
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
@@ -72,9 +72,9 @@ jobs:
           set -euo pipefail
           work="$RUNNER_TEMP/refinement114c"
           endpoint="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/apparition-instruments"
-          prior='412ca041-016b-47be-86c5-0c606953ee9c'
-          prior_source='62eebc24d8f0ae3747ecf794e0865a6814d98efd'
-          candidate='10d09da4d157a4e627d236cd98489a8b4324cd8d'
+          prior='4f5139c4-fae8-4d73-9d6a-3493c6a87a8f'
+          prior_source='10d09da4d157a4e627d236cd98489a8b4324cd8d'
+          candidate='18a5a28f72a9fe656442ceb51bf6ed7be0d5499e'
           project() { curl -fsS --max-time 12 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint"; }
           project | jq -e --arg id "$prior" --arg source "$prior_source" \
             '.success and (.result.domains|index("apparitioninstruments.co.uk")!=null) and .result.production_branch=="production" and .result.canonical_deployment.id==$id and .result.canonical_deployment.environment=="production" and .result.canonical_deployment.latest_stage.status=="success" and .result.canonical_deployment.deployment_trigger.metadata.commit_hash==$source' >/dev/null
