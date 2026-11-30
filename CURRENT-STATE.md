@@ -35,7 +35,10 @@ Installed SQL SHA-256: `d353b9503108d2a4047090e7dad309253c6edafad3f0d5725f68c8fd
 ## Engineering and unpublished state
 - Continuity branch: `engineering/grandarchive115b`; published source `f84680a8ddc418b3ecde7d5134f1115c71dea5c5`.
 - 115A implementation and protected publication complete. Closure documentation is newer than application bytes.
-- 115B unpublished: implementation starting from accepted 115A closure; no 115B migration installed or publication.
+- 115B unpublished: private register/RPC/storage policy and validated upload endpoint drafted; private viewer/admin and inventory association UI in progress.
+- New CAD: SV-010/011/012/013 converted; SV-017 hierarchy retained (334 source solids), conversion running.
+- Addendum A dependency scan: 13 legacy-only files / 10,680,557 payload bytes identified; no production deletion.
+- No 115B migration installed or production publication.
 - CAD integrity manifest verified; existing five GLBs will be reused without reconversion.
 - New CAD provenance/redistribution unverified: private-only inspection; no newly acquired assets published publicly.
 - Main root document points here; production registration branch remains the protected publication surface.
