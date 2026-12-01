@@ -12,7 +12,7 @@ files = original.copy()
 with TemporaryDirectory() as temp:
     work = Path(temp)
     for name,data in original.items():
-        if name.startswith(('admin/orders/','admin/quartermaster/','admin/ironclad/')):
+        if name=='backend/providers.mjs' or name.startswith(('admin/orders/','admin/quartermaster/','admin/ironclad/')):
             path=work/name
             path.parent.mkdir(parents=True,exist_ok=True)
             path.write_bytes(data)
@@ -36,7 +36,7 @@ for section, entry, version in [('orders','app','eclipse115e'),('ironclad','entr
 
 changed = sorted(k for k in original if original[k]!=files[k])
 added = sorted(files.keys()-original.keys())
-assert changed and all(p.startswith(('admin/orders/','admin/quartermaster/','admin/ironclad/')) for p in changed+added)
+assert changed and all(p=='backend/providers.mjs' or p.startswith(('admin/orders/','admin/quartermaster/','admin/ironclad/')) for p in changed+added)
 output.mkdir(parents=True,exist_ok=True)
 with ZipFile(output/'eclipse115ea-static.zip','w',compression=ZIP_DEFLATED,compresslevel=9) as archive:
     for name,data in sorted(files.items()):

@@ -18,11 +18,17 @@ try{
   await page.goto('https://fixture.test/');
   await page.evaluate(async()=>{
    const {mountFinancialOrder}=await import('/admin/orders/financial-order.mjs');
+   const {createFinancialRepository}=await import('/admin/orders/financial-record.mjs');
    const id='11111111-1111-4111-8111-111111111144',hash='a'.repeat(64);
    const order={id,reference:'FIXTURE-44',channel:'EBAY',paymentStatus:'paid',createdAt:'2026-12-01T11:00:00Z',pricing:{total:1000,delivery:100},items:[{productId:'cap',name:'Cap',type:'component',quantity:1,unitPrice:900}]};
    let revision=0,saved=null;
+   const expected={version:1,orderId:id,orderBasisHash:hash,acquisition:[],weighted:[{line_index:0,component_id:'cap',quantity:1,unit_micro:480000}],estimate:[],packaging:{minor:10,state:'confirmed',source:'QUARTERMASTER packing fixture'},shipping:null};
+   const client=createFinancialRepository({auth:{accessToken:async()=> 'fixture-token'},request:async(url,options)=>{
+    if(!url.endsWith('/rpc/command63_financial_evidence')||options.method!=='POST')throw Error('Unexpected evidence transport');
+    return new Response(JSON.stringify(expected),{headers:{'Content-Type':'application/json'}});
+   }});
    const repository={read:async()=>({record:{version:1,revision,document:saved,orderId:id,orderBasisHash:hash,orderBasisMatches:true,history:[]},bytes:0}),
-     evidence:async()=>({version:1,orderId:id,orderBasisHash:hash,acquisition:[],weighted:[{line_index:0,component_id:'cap',quantity:1,unit_micro:480000}],estimate:[],packaging:{minor:10,state:'confirmed',source:'QUARTERMASTER packing fixture'},shipping:null}),
+     evidence:client.evidence,
      save:async p=>{saved=p.document;revision++;return {bytes:0,receipt:{outcome:'committed',orderId:id,requestId:p.requestId,revision,orderBasisHash:hash,document:saved}}},dispose(){}};
    window.fixture=mountFinancialOrder({root:document.querySelector('main'),order,repository});
   });
