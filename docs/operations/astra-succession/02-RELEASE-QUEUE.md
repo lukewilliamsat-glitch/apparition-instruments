@@ -1,4 +1,13 @@
-# 115C — live closure
+# Apparition release register
+
+## 115D — THE BLEED · published and verified · 1 December 2026
+
+Production `5bf07b29-f627-4f3c-bf60-35cfc0d2b271`; source `cedaf7ca2da5564bc10849c6d67eafa200538248` on `engineering/bleed115d`.
+[Protected publication and live verification 46633914804](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46633914804), publication commit `997bae5fcfb535b5b2ea91385513a4c8a3f77ea8` on `engineering/phoenix66-preview`. Isolated acceptance `46633165229`; sealed artifact `15479259321`; migration `20261201110909` installed. Immediate recovery: owner-accepted 115C `f99083c7-92e5-43df-9767-8c21a38fb833`.
+Admin inventory read correction, Resistors and two migrated records, SV-003–006, four existing treble bleed previews, and PHANTASM stamp, lighting and framing corrections. Private model restrictions, 2D installation authority, stock and financial controls retained. Push/pull and partial split remain disabled. Independent Cloudflare readback confirmed canonical source. [Receipt](../bleed115d/README.md) · [Roadmap](../bleed115d/ROADMAP.md) · [Current state](../../../CURRENT-STATE.md).
+Both master workbooks synchronised. Normal-use owner review pending.
+
+## 115C — historical live closure (owner accepted)
 
 115C published and closed 30 November 2026.
 Production `f99083c7-92e5-43df-9767-8c21a38fb833`; source `e048efcc72f617a21105ab139d5b8d5670029277`.

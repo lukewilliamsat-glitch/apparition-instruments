@@ -1,4 +1,21 @@
-# 115C — live closure
+# Apparition engineering task register
+
+## 115D — THE BLEED · verified live · 1 December 2026
+
+| Task | State |
+| --- | --- |
+| BLEED-ADMIN-READ | Live. Thin index and save preflight, single image on edit, no local fallback. Original editor scenario is in normal-use owner review. |
+| BLEED-RESISTORS | Live. Two original CMF55 records in Resistors with canonical Ω values; migration `20261201110909`. Broader category settings deferred. |
+| BLEED-SPECIMENS | Live. Original representative SV-003–006 public assets, two representative resistor associations, four existing 3D bleed selections. |
+| BLEED-HOME | Live. CTS stamp normal map, opaque inspection de-emphasis and camera framing. Approved cached thumbnail refresh deferred. |
+| BLEED-COMMERCE | Disabled. Await eligible push/pull stock, physical Alpha and CTS switch maps and validated fulfilment. Existing provisional prices preserved. |
+| BLEED-PUBLIC-CAD | Private. CTS long-shaft, 18VRG and switch/jack public visuals require rights, variant and terminal evidence. Existing 2D behaviour retained. |
+| BLEED-PUBLISH | Successful acceptance `46633165229`, protected publication and live verification `46633914804`, independent canonical readback. |
+| ASTRA-EXCEL-SYNC | Complete. Master roadmap v3 and master task register v9 include 115A–115D and the PHANTASM retirement. |
+
+[Current state and exact next action](../../../CURRENT-STATE.md) · [Receipt](../bleed115d/README.md) · [Roadmap](../bleed115d/ROADMAP.md).
+
+## 115C — historical live closure (owner accepted)
 
 115C published and closed 30 November 2026.
 Production `f99083c7-92e5-43df-9767-8c21a38fb833`; source `e048efcc72f617a21105ab139d5b8d5670029277`.
