@@ -1,0 +1,50 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/brand.css"><link rel="stylesheet" href="/admin/admin.css"><link rel="stylesheet" href="/admin/orders/orders.css"><link rel="stylesheet" href="/admin/nocturne.css">
+<link rel="stylesheet" href="/admin/orders/eclipse.css"><link rel="stylesheet" href="/admin/orders/finance-workspace.css">
+<body class="admin-page"><main class="admin-main" id="feature"></main><output id="result"></output>
+<script type="module">
+import {mountFinancialOrder} from '/admin/orders/financial-order.mjs';
+const fixture=await(await fetch('/eclipse115e-fixture.json')).json();
+const order={...fixture.order,channel:'WEBSITE',paidAt:'2026-12-01T10:00:00Z',providerBacked:true};
+const root=document.querySelector('main'),result=document.querySelector('output'),basis='a'.repeat(64);
+const check=(v,m)=>{if(!v)throw Error(m);};
+const wait=async fn=>{for(let i=0;i<100;i++){if(fn())return;await new Promise(r=>setTimeout(r,20));}throw Error('Timed out');};
+const fill=(label,value)=>{const input=root.querySelector('input[aria-label="'+label+'"]');check(input,'Missing '+label);input.value=value;input.dispatchEvent(new Event('input',{bubbles:true}));};
+let revision=0,saved=null,writes=0,evidence=fixture.evidence;
+const repo={read:async()=>({record:{version:1,orderId:order.id,revision,document:structuredClone(saved),orderBasisHash:basis,orderBasisMatches:true,history:[]},bytes:1}),
+ evidence:async()=>structuredClone(evidence),save:async p=>{writes++;revision++;saved=structuredClone(p.document);return {bytes:1,receipt:{outcome:'committed',revision,document:saved,orderId:order.id,orderBasisHash:basis,requestId:p.requestId}};},dispose(){}};
+try{
+ let view=mountFinancialOrder({root,order,repository:repo});
+ await wait(()=>view.session.snapshot().draft.costs.shipping.minor===91&&root.querySelector('input[aria-label="Ad fee (£GBP)"]')&&!root.querySelector('input').disabled);
+ check(writes===0,'Read must not save financial evidence');
+ check(view.session.snapshot().draft.costs.packaging.minor===10,'Automatic consumed packaging cost');
+ check(view.session.snapshot().draft.lines[0].unitCostMicro===500000,'Automatic original batch cost');
+ check(!root.querySelector('input[type=checkbox]'),'No everyday confirmation checkboxes');
+ check(!root.querySelector('input[aria-label="Other direct costs (GBP)"]'),'No everyday other cost');
+ check(!root.querySelector('input[aria-label="Actual postage (£GBP)"]'),'Recorded postage is read only');
+ fill('Transaction Fee (£GBP)','0.30');fill('Ad fee (£GBP)','0.00');fill('Discount (£GBP)','1.00');
+ let draft=view.session.snapshot().draft;check(draft.feesComplete,'Two explicit fee amounts establish completeness');
+ check(draft.discount.kind==='included'&&draft.adjustments.length===0,'No duplicate discount');
+ const select=root.querySelector('select[aria-label="Discount treatment"]');select.value='additional';select.dispatchEvent(new Event('change'));
+ check(view.session.snapshot().draft.adjustments[0].minor===-100,'Additional discount is revenue reduction');
+ const button=[...root.querySelectorAll('button')].find(b=>b.textContent==='Save financial record');check(!button.disabled,'Save enabled');button.click();
+ await wait(()=>writes===1&&root.querySelector('input[aria-label="Ad fee (£GBP)"]')&&!root.querySelector('input').disabled);
+ check(saved.costs.packaging.minor===10&&saved.costs.shipping.minor===91,'Single save includes auto evidence');
+ check(saved.adjustments.filter(a=>a.id==='eclipse115e-discount').length===1,'Discount saved once');
+ view.dispose();revision=0;saved=null;evidence={...fixture.evidence,acquisition:[],shipping:null};
+ view=mountFinancialOrder({root,order,repository:repo});
+ await wait(()=>root.querySelector('input[aria-label="Actual postage (£GBP)"]')&&!root.querySelector('input').disabled);
+ check(view.session.snapshot().draft.lines[0].unitCostMicro===null,'Missing acquisition remains unknown');
+ fill('Actual postage (£GBP)','0.00');check(view.session.snapshot().draft.costs.shipping.minor===0,'Manual evidenced zero');
+ fill('Actual postage (£GBP)','');check(view.session.snapshot().draft.costs.shipping.minor===null,'Blank stays unknown');
+ check(root.innerText.includes('Missing order-specific acquisition evidence'),'Specific missing evidence');
+ view.dispose();revision=7;saved=structuredClone(fixture.document);saved.fees[0].source='Historic combined marketplace charge';saved.fees[0].includes=['advertising'];saved.fees.splice(1,1);saved.costs.packaging.minor=99;evidence=fixture.evidence;
+ view=mountFinancialOrder({root,order:{...order,channel:'EBAY'},repository:repo});
+ await wait(()=>root.innerText.includes('held in the saved fee evidence')&&!view.session.snapshot().draft.costs.shipping.source.includes('awaiting'));
+ check(!root.querySelector('input[aria-label="Transaction Fee (£GBP)"]')&&!root.querySelector('input[aria-label="Ad fee (£GBP)"]'),'Combined legacy evidence is protected');
+ check(view.session.snapshot().draft.costs.packaging.minor===99,'Historical confirmed value retained');
+ check(root.innerText.includes('Historical selling charges'),'Combined charges identified');
+ result.textContent='PASS 115E';
+ window.fixtureView=view;
+}catch(error){result.textContent=error.stack;throw error;}
+</script>

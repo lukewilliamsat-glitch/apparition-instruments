@@ -1,6 +1,6 @@
 # CURRENT STATE — Apparition Instruments
 
-Updated 1 December 2026. Read this before the historical handovers.
+Updated 1 December 2026. 115E ECLIPSE refinement is in progress. Read this before the historical handovers.
 
 ## Verified production
 
@@ -38,3 +38,8 @@ No unpublished 115D migration, release candidate or private revision activation 
 **Records.** [115D receipt](docs/operations/bleed115d/README.md) · [Roadmap](docs/operations/bleed115d/ROADMAP.md) · [Release register](docs/operations/astra-succession/02-RELEASE-QUEUE.md) · [Task register](docs/operations/astra-succession/03-ENGINEERING-WORKSTREAMS.md) · [Architecture and authority](docs/operations/astra-succession/04-SAFETY-AND-AUTHORITY.md) · [Resource Efficiency Directive](docs/operations/astra-succession/07-OPERATING-POLICY.md) · [Owner authorisation](docs/operations/bleed115d/AUTHORISATION.md).
 
 **Excel.** Both master workbooks synchronised through 115D, including Addendum A and the outstanding activation work. Roadmap version 3 and task register version 9. Existing rows retained and task summary counts extended.
+
+## Active authorisation 115E — ECLIPSE refinement
+
+Production remains the verified 115D baseline above. Engineering branch `engineering/eclipse115e` is preparing the compact profitability editor, automatic immutable order-cost evidence and isolated financial regressions. AI-010044 is a read-only reference. QUARTERMASTER packaging 10p and actual postage 91p exist; acquisition attribution is absent. No business record was changed. Next step is isolated SQL and browser acceptance, followed by the scoped migration and protected publication. 116 MARKETPLACE CONVERGENCE follows this refinement under separate authorisation.
+

@@ -1,0 +1,48 @@
+name: ECLIPSE 115E acceptance and seal
+on:
+  push:
+    branches: [engineering/eclipse115e]
+    paths: [tests/eclipse115e/**, .github/workflows/eclipse115e-verify.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.11.1'
+      - name: Compose and verify the scoped ECLIPSE overlay
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/eclipse115e"
+          mkdir -p "$work/base"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15479259321/zip" > "$work/base.zip"
+          unset GH_TOKEN
+          unzip -q "$work/base.zip" -d "$work/base"
+          python3 tests/eclipse115e/compose.py "$work/base/bleed115d-static.zip" "$GITHUB_WORKSPACE" "$work"
+          unzip -q "$work/eclipse115e-static.zip" -d "$work/site"
+          node tests/eclipse115e/verify.mjs "$work/site"
+          npm install --prefix "$work" --ignore-scripts --no-audit --no-fund --package-lock=false --no-save @electric-sql/pglite@0.3.15 playwright@1.56.1
+          cp tests/eclipse115e/db.mjs "$work/db.mjs"
+          node "$work/db.mjs" "$GITHUB_WORKSPACE/tests/eclipse115e" "$work/site"
+      - name: Verify responsive everyday and historical finance workflows
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/eclipse115e"
+          "$work/node_modules/.bin/playwright" install --with-deps chromium > "$work/browser-install.log" 2>&1
+          cp tests/eclipse115e/browser.mjs "$work/browser.mjs"
+          node "$work/browser.mjs" "$work/site" "$GITHUB_WORKSPACE/tests/eclipse115e" "$work/screenshots"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: eclipse115e-sealed
+          path: ${{ runner.temp }}/eclipse115e/eclipse115e-*
+          if-no-files-found: error
+          retention-days: 90
