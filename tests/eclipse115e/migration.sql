@@ -38,7 +38,8 @@ begin
  for key in select unnest(array['packaging','shipping']) loop
   proposed:=p_document->'costs'->key;
   if proposed is not distinct from prior->'costs'->key then continue;end if;
-  if proposed->>'source' like 'QUARTERMASTER %' then
+  if (key='packaging' and proposed->>'source' like 'QUARTERMASTER packing %')
+    or (key='shipping' and proposed->>'source' like 'QUARTERMASTER postage %') then
    -- Lock the mutable source records through the save to prevent racing corrections.
    perform 1 from quartermaster79.packing where order_id=p_order for share;
    perform 1 from quartermaster79.postage_evidence where order_id=p_order for share;

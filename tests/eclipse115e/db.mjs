@@ -30,6 +30,8 @@ assert.equal((await save(changed,1)).revision,2);
 assert.equal((await query('select before_document from public.order_financial_revisions where revision=2')).rows[0].before_document.costs.shipping.minor,91);
 const bad=structuredClone(changed);bad.fees[0].includes=['advertising'];
 await assert.rejects(()=>save(bad,2),e=>e.code==='22023');
+const legacy=structuredClone(document);legacy.costs.packaging.source='QUARTERMASTER movement 42';
+assert.equal((await save(legacy,2)).revision,3);
 await db.exec('set role anon');await denied(()=>query('select public.command63_financial_evidence($1)',[order.id]));
 console.log('PASS SQL anonymous/non-admin denial, automatic evidence before first finance record, unchanged read state, guarded saves, idempotence, concurrency conflicts and append-only history');
 await db.close();
