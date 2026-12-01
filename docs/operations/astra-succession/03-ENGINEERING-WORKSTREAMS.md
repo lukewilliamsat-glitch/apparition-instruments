@@ -1,5 +1,16 @@
 # Apparition engineering task register
 
+## Current programme · 1 December 2026
+
+| Workstream | Status | Next action |
+| --- | --- | --- |
+| ECLIPSE 115E / 115E-A | Published and verified. Weighted landed acquisition, automatic packing evidence and simplified profitability are live. | Normal-use review. Preserve historical estimates and evidence. |
+| MARKETPLACE 116 application | Published in [46692547703](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46692547703). [Acceptance 46691667366](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46691667366) covered isolated PostgreSQL, provider and responsive browser behaviour. | Use the 116 app and [receipt](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/marketplace116/docs/operations/marketplace116/README.md) after genuine seller preparation. |
+| MARKETPLACE 116 eBay activation | Blocked by provider approval, keyset, approved deletion/closure handling, seller OAuth and signing. Scheduled retrieval, measured pair import and external writes remain held. | Configure protected keys after approval, complete provider compliance and verify genuine seller/order/finance/variation data. |
+| Excel continuity | Both master workbooks updated in place. | Use existing Library identities for future updates. |
+
+[Authoritative CURRENT-STATE](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/marketplace116/CURRENT-STATE.md).
+
 ## 115E Addendum A · verified live · 1 December 2026
 
 | Task | State |

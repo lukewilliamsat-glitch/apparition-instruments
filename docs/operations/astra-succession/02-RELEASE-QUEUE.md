@@ -1,5 +1,11 @@
 # Apparition release register
 
+## 116 — MARKETPLACE: CONVERGENCE · Published and live-verified
+
+- Production `95b29a49-5123-4510-977a-6ff9a8594303`; source `1de264f0bed7c200ca788d551624b6a47e5ab6e2`; [protected publication and live check 46692547703](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46692547703); [isolated acceptance 46691667366](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46691667366); sealed artifact `15512051486`.
+- Installed migration `20261201163138`. Immediate application recovery `c95b0352-843f-48ce-8f73-99da9ad08aab`.
+- Eight visible SKU updates retained stable inventory IDs. Manual review tooling and dormant eBay integration are live. Genuine seller validation, scheduled reads and external changes are pending. [Release receipt](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/marketplace116/docs/operations/marketplace116/README.md).
+
 ## 115E Addendum A · published and verified · 1 December 2026
 
 Production `c95b0352-843f-48ce-8f73-99da9ad08aab`, application source `70b80cc63ab6d9ff975d527fe274da7ea25b82c0`, protected [publication 46647345620](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46647345620), acceptance `46646975916`, artifact `15488555637`, migration `20261201123137`. Immediate recovery is 115E `547a501d-dbcc-4f7d-b8f3-77480a43ad8b`. Weighted landed costs, exact order snapshots, isolated legacy estimates, independent packaging reads, compact financial input and postage-free packing are live. [Receipt](../eclipse115ea/README.md).
