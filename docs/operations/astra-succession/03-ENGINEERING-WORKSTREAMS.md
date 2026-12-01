@@ -1,5 +1,15 @@
 # Apparition engineering task register
 
+## 115E Addendum A · verified live · 1 December 2026
+
+| Task | State |
+| --- | --- |
+| Weighted landed acquisition | Live in IRONCLAD inventory, with coverage and frozen costs for eligible paid fulfilment transactions. |
+| ECLIPSE packaging and inputs | Live. Transport allowlist repaired. Automatic packaging independent of postage, four money fields and financial audit access. |
+| Physical QUARTERMASTER packing | Live. Postage cost entry and separate finance approval removed from the ordinary packing workspace. |
+| Reference orders | Both 10p packaging. AI-010044 has 91p QUARTERMASTER postage. AI-010046 has 91p saved in ECLIPSE. Current acquisition rate can be applied as an explicit estimate. |
+| Release | Acceptance `46646975916`, live protected workflow `46647345620`, normal-use owner review follows. |
+
 ## 115E — ECLIPSE refinement · verified live · 1 December 2026
 
 | Task | State |
