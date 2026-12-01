@@ -1,0 +1,410 @@
+--- a/admin/admin-gate.mjs
++++ b/admin/admin-gate.mjs
+@@ -1,5 +1,5 @@
+ import {createEmailTemplateRepository,setEmailTemplateRepository} from '../backend/email-templates.mjs?build=sentinel77a-c1';
+-import {mountAdminShell,mountAdminSkin,concealAdminShell} from './application.mjs?build=grandarchive115b';
++import {mountAdminShell,mountAdminSkin,concealAdminShell} from './application.mjs?build=marketplace116';
+ import {addConjureNavigation} from './conjure/navigation.mjs?build=sentinel77a-c1';
+ import {createAdminAuth} from './admin-auth.mjs?build=sentinel77a-c1';
+ import {setComponentRepository} from './component-repository.mjs?build=sentinel77a-c1';
+--- a/admin/application.mjs
++++ b/admin/application.mjs
+@@ -11,7 +11,7 @@
+  ['dominion','Stock & packing status','/admin/dominion/','Stock & purchasing'],
+  ['inventory','Components & catalogue stock','/admin/?view=inventory','Catalogue'],
+  ['assemblies','Products & assemblies','/admin/?view=assemblies','Catalogue'],['kits','Wiring kits','/admin/wiring-kit-master/','Catalogue'],['catalogue','Catalogue settings','/admin/catalogue-settings/','Catalogue'],
+- ['orders','Orders & fulfilment','/admin/orders/','Sales'],['external','Marketplace order','/admin/orders/?new=external','Sales'],['aftercare','Customer aftercare','/admin/orders/?view=aftercare','Sales'],['attempts','Checkout attempts','/admin/orders/?view=attempts','Sales'],
++ ['marketplace','MARKETPLACE','/admin/marketplace/','Sales'],['orders','Orders & fulfilment','/admin/orders/','Sales'],['external','Marketplace order','/admin/orders/?new=external','Sales'],['aftercare','Customer aftercare','/admin/orders/?view=aftercare','Sales'],['attempts','Checkout attempts','/admin/orders/?view=attempts','Sales'],
+  ['conjure','Conjure website editor','/admin/conjure/','Website'],['articles','Articles & revisions','/admin/hub-cms/','Website'],['media','Media library','/admin/hub-media/','Website'],['news','News','/admin/site-operations/#news','Website'],['announcements','Announcements','/admin/site-operations/#announcements','Website'],
+  ['omniscience','OMNISCIENCE: Business financials','/admin/omniscience/','Finance'],
+  ['delivery','Delivery & postage','/admin/delivery/','Operations'],['operations','Site operations','/admin/site-operations/','Operations'],['destinations','Commercial / eBay','/admin/site-operations/#commercial-destinations','Operations'],['offers','Offers & bundles','/admin/site-operations/#commerce-offers','Operations'],['forge','Circuit FORGE ↗','/circuit-forge/','Instruments'],
+@@ -20,7 +20,7 @@
+ export const workspaceDescriptions={workshop:'Manage instrument servicing, enquiries, quotations, job cards and service pricing.',inventory:'Edit components, catalogue prices and product details. Stock quantities use the same physical inventory as IRONCLAD.',ironclad:'Manage physical stock, suppliers, procurement, acquisition batches, measurements and stocktakes in one place.',
+  quartermaster:'Manage packaging inventory, purchasing, suppliers and the packing queue.',
+  dominion:'View UNITY reservations and QUARTERMASTER packing status. Read only.','landed-cost':'Estimate purchase and landed costs without posting a purchase or changing stock.',overview:'Current operational priorities across your workshop.',assemblies:'Product assemblies and wiring kit definitions.',kits:'Plan components, costs and production without reserving stock.',catalogue:'Manage catalogue labels and reusable options.',orders:'Manage orders, fulfilment and commercial dates. Open an order for ECLIPSE financials, or use the Fulfilment Cost Library from Orders.',omniscience:'Review business-level contribution, cash outlays and reconciled sales. Order-level BLACK LEDGER and ECLIPSE remain in Orders.',external:'Record an external marketplace order using the existing order workflow.',aftercare:'Customer follow-up and delivery support.',attempts:'Review existing checkout attempts.',conjure:'Edit supported website content. Drafts and publication keep their existing safeguards.',articles:'Structured articles, SEO and revisions. Use Conjure for visual editing.',media:'Approved assets and private article references.',news:'Draft, schedule and publish News.',announcements:'Review the shared announcement and its priority rules.',operations:'Ordering availability and schedules. Existing orders continue.',destinations:'Verified commercial destinations and marketplace links.',offers:'Draft quantity offers and component bundles. Preview only; storefront and checkout prices stay unchanged.',forge:'Open the existing Circuit FORGE specialist workbench.',maintenance:'Private migration exports and occasional maintenance.',templates:'Edit, preview and publish versioned customer email wording.',email:'Preview transactional templates without sending an email.'};
+-export function workspaceFor(location){const p=location.pathname.replace(/\/index\.html$/,'/'),q=new URLSearchParams(location.search);if(p.startsWith('/specimen-vault/')||p.startsWith('/admin/specimen-vault/'))return 'vault';if(p.startsWith('/admin/workshop/'))return 'workshop';if(p==='/admin/'||p==='/admin/index.html'||p.startsWith('/admin/command/'))return q.get('view')==='assemblies'?'assemblies':q.get('view')==='maintenance'?'maintenance':'inventory';if(p.startsWith('/admin/quartermaster/'))return 'quartermaster';if(p.startsWith('/admin/orders/'))return q.get('new')==='external'?'external':q.get('view')==='aftercare'?'aftercare':q.get('view')==='attempts'?'attempts':'orders';if(p.startsWith('/admin/site-operations/'))return {'#news':'news','#announcements':'announcements','#commercial-destinations':'destinations','#commerce-offers':'offers'}[location.hash]||'operations';return adminRoutes.find(r=>new URL(r.href,'https://site.test').pathname===p)?.id||'overview';}
++export function workspaceFor(location){const p=location.pathname.replace(/\/index\.html$/,'/'),q=new URLSearchParams(location.search);if(p.startsWith('/admin/marketplace/'))return 'marketplace';if(p.startsWith('/specimen-vault/')||p.startsWith('/admin/specimen-vault/'))return 'vault';if(p.startsWith('/admin/workshop/'))return 'workshop';if(p==='/admin/'||p==='/admin/index.html'||p.startsWith('/admin/command/'))return q.get('view')==='assemblies'?'assemblies':q.get('view')==='maintenance'?'maintenance':'inventory';if(p.startsWith('/admin/quartermaster/'))return 'quartermaster';if(p.startsWith('/admin/orders/'))return q.get('new')==='external'?'external':q.get('view')==='aftercare'?'aftercare':q.get('view')==='attempts'?'attempts':'orders';if(p.startsWith('/admin/site-operations/'))return {'#news':'news','#announcements':'announcements','#commercial-destinations':'destinations','#commerce-offers':'offers'}[location.hash]||'operations';return adminRoutes.find(r=>new URL(r.href,'https://site.test').pathname===p)?.id||'overview';}
+ export function uiNode(d,tag,text,className){const n=d.createElement(tag);if(text!==undefined)n.textContent=text;if(className)n.className=className;return n;}
+ export function statusBadge(d,text,tone='neutral'){const n=uiNode(d,'span',text,'admin-badge');n.dataset.tone=tone;return n;}
+ const shells=new WeakMap();
+--- a/admin/ironclad/app.mjs
++++ b/admin/ironclad/app.mjs
+@@ -228,6 +228,9 @@
+   const legacyCharge=charges.find(([key])=>key==='extra')[1];
+   legacyCharge.i.readOnly=true;
+   const supplierCredit=charges.find(([key])=>key==='credit')[1];
++  const paid=field('Actual total paid (£GBP)',{inputMode:'decimal'}),
++   paymentTreatment=field('Payment difference treatment',{options:[['','Choose treatment'],['exchange','Currency conversion'],['credit','Supplier credit or discount'],['adjustment','Other evidenced adjustment']]}),
++   paymentEvidence=field('Payment evidence (bank or receipt reference)',{max:300});
+   const staged=[],lineContainer=el('div',null,'purchase-lines'),basis=el('p',null,'cost-summary');basis.setAttribute('role','status');
+   const hidden=(f,hide)=>{f.wrap.hidden=hide;f.i.disabled=hide;};
+   const code=()=>currency.value().trim().toUpperCase();
+@@ -237,7 +240,7 @@
+    if(staged.length>=30)return;
+    const row=el('fieldset'),legend=el('legend','Component'),search=field('Search components',{type:'search',max:100}),choice=field('Purchased component',{required:true,options:[['','Choose a component']]}),
+     part=field('Supplier part number',{value:l.part_no,max:100}),quantity=field(quick?'Received quantity':'Quantity',{required:true,value:String(l.quantity||1),inputMode:'numeric'}),
+-    unit=field('Supplier unit price (purchase currency)',{required:true,inputMode:'decimal',value:formatInput(l.supplier_unit_minor)}),
++    unit=field('Supplier unit price (purchase currency, optional)',{required:false,inputMode:'decimal',value:formatInput(l.supplier_unit_minor)}),
+     gbp=field('Actual component line total (GBP, excluding shared costs)',{required:true,inputMode:'decimal',value:formatInput(l.merchandise_minor)}),
+     manual=field('Manual shared allocation (GBP)',{inputMode:'decimal',value:formatInput(l.allocation_minor)}),lineTotal=el('p',null,'line-total');
+    let optionRows=initialChoices;
+@@ -266,8 +269,8 @@
+    search.i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();searchChoices().catch(report);}});
+    setChoices(initialChoices,l.component_id);
+    const item={choice,part,quantity,unit,gbp,manual,lineTotal};staged.push(item);
+-   const info=el('details');info.append(el('summary','Supplier part and line overrides'),group(part.wrap,manual.wrap));
+-   row.append(legend,group(search.wrap,choice.wrap,quantity.wrap,unit.wrap,gbp.wrap),actions(button('Find components',()=>searchChoices().catch(report)),button('Remove line',()=>{if(staged.length>1){staged.splice(staged.indexOf(item),1);row.remove();paint();}})),info,lineTotal);
++   const info=el('details');info.append(el('summary','Supplier part and line overrides'),group(part.wrap,unit.wrap,manual.wrap));
++   row.append(legend,group(search.wrap,choice.wrap,quantity.wrap,gbp.wrap),actions(button('Find components',()=>searchChoices().catch(report)),button('Remove line',()=>{if(staged.length>1){staged.splice(staged.indexOf(item),1);row.remove();paint();}})),info,lineTotal);
+    lineContainer.append(row);paint();
+   }
+   function values(requireSelected=false){
+@@ -277,7 +280,7 @@
+     const quantity=int(l.quantity.value(),1,100000);
+     const gbpMinor=l.gbp.value().trim()?pence(l.gbp.value()):null;
+     // GBP totals are authoritative. The legacy supplier unit field is minor-unit precision only.
+-    const unitMinor=foreign?pence(l.unit.value()):Math.round((gbpMinor??0)/quantity);
++    const unitMinor=foreign?(l.unit.value().trim()?pence(l.unit.value()):null):Math.round((gbpMinor??0)/quantity);
+     return {componentId:l.choice.value(),partNo:l.part.value(),quantity,unitMinor,gbpMinor,
+      ...(method.value()==='manual'?{allocationMinor:pence(l.manual.value(),{signed:true})}:{})};
+    });
+@@ -291,7 +294,7 @@
+     const d=values(),value=d.lines.map(l=>l.gbpMinor);
+     const extras=Object.entries(d.charges).reduce((n,[k,v])=>n+(k==='credit'?-v:v),0);
+     for(const [i,l] of staged.entries()){
+-     l.lineTotal.textContent=foreign?'Supplier component subtotal: '+currencyFormat(d.lines[i].quantity*d.lines[i].unitMinor):'';
++     l.lineTotal.textContent=foreign&&d.lines[i].unitMinor!==null?'Supplier component subtotal: '+currencyFormat(d.lines[i].quantity*d.lines[i].unitMinor):'';
+     }
+     if(value.some(v=>v==null)){basis.textContent='Enter the actual GBP amounts to see the landed total.';return;}
+     const shares=d.method==='manual'?d.lines.map(l=>l.allocationMinor):allocateShared(extras,d.method==='value'?value:d.lines.map(l=>l.quantity));
+@@ -304,18 +307,27 @@
+     }
+     basis.textContent='Total purchase expenditure: '+money(value.reduce((a,b)=>a+b,extras))
+      +(extras?' · Total shared costs after credits: '+money(extras):'');
++    if(paid.value().trim()){
++     const invoiceTotal=value.reduce((a,b)=>a+b,extras),actualPaid=pence(paid.value());
++     basis.textContent+=' · Actual paid '+money(actualPaid)+' · Difference '+money(actualPaid-invoiceTotal)
++      +(paymentTreatment.value()==='exchange'?' · Allocated proportionally by GBP line value':'');
++    }
+    }catch(e){basis.textContent=e.message;}
+   }
+   const f=form(draft?'Edit purchase draft':quick?'Quick stock purchase':'New purchase order',
+    quick?'Record stock that has already arrived. This saves the purchase, receipt and stock movement together.':'Create a draft. Saving it does not add stock.',
+    [supplier,reference,date,currency,...standardCharges,notes],draft?'Save draft changes':quick?'Record purchase and receive stock':'Save purchase draft',()=>{
+     const payload=values(true);
++    if(paid.value().trim()){
++     if(!paymentTreatment.value()||paymentEvidence.value().trim().length<3)throw Error('Choose the payment difference treatment and record its evidence.');
++     payload.payment={paidMinor:pence(paid.value()),treatment:paymentTreatment.value(),evidence:paymentEvidence.value().trim()};
++    }
+     return write(draft?'purchaseEdit':quick?'quickPurchase':'purchase',draft?{...payload,id:draft.id,revision:draft.revision}:payload,
+      draft?'Purchase draft updated.':quick?'Purchase recorded and stock received.':'Purchase draft created.',()=>go('purchases'));
+   });
+   const footer=f.querySelector('.actions'),advanced=el('details',null,'purchase-advanced');
+   advanced.append(el('summary','Advanced allocation and corrections'),
+-   group(method.wrap,supplierCredit.wrap,evidence.wrap,...(draft?.charges?.extra?[legacyCharge.wrap]:[])));
++   group(method.wrap,supplierCredit.wrap,evidence.wrap,paid.wrap,paymentTreatment.wrap,paymentEvidence.wrap,...(draft?.charges?.extra?[legacyCharge.wrap]:[])));
+   if(draft?.method==='manual'||draft?.charges?.credit||draft?.charges?.extra)advanced.open=true;
+   f.insertBefore(lineContainer,footer);f.insertBefore(actions(button('Add purchase line',()=>addLine())),footer);f.insertBefore(advanced,footer);f.insertBefore(basis,footer);
+   supplier.i.addEventListener('change',()=>{const entry=allSuppliers.find(x=>x.id===supplier.value());if(entry)currency.i.value=entry.currency;paint();});
+--- a/admin/ironclad/entry.mjs
++++ b/admin/ironclad/entry.mjs
+@@ -1,5 +1,5 @@
+-import {mountArmoury} from './app.mjs?build=eclipse115ea';
+-import {createArmouryRepository} from './repository.mjs?build=eclipse115ea';
++import {mountArmoury} from './app.mjs?build=marketplace116';
++import {createArmouryRepository} from './repository.mjs?build=marketplace116';
+ const root=document.querySelector('#armoury');
+ const mounted=mountArmoury(root,createArmouryRepository());
+ document.addEventListener('admin:conceal',()=>{mounted.dispose();root.replaceChildren();},{once:true});
+--- a/admin/ironclad/index.html
++++ b/admin/ironclad/index.html
+@@ -6,7 +6,7 @@
+ <meta name="robots" content="noindex,nofollow">
+ <title>IRONCLAD | Apparition Instruments</title>
+ <link rel="stylesheet" href="/admin/ironclad/armoury.css">
+-<script type="module" src="/admin/admin-gate.mjs?v=115d" data-admin-entry="./entry.mjs?build=eclipse115ea"></script>
++<script type="module" src="/admin/admin-gate.mjs?v=115d" data-admin-entry="./entry.mjs?build=marketplace116"></script>
+ </head>
+ <body class="admin-page">
+ <a class="skip armoury-skip" href="#armoury">Skip to inventory</a>
+--- a/admin/ironclad/repository.mjs
++++ b/admin/ironclad/repository.mjs
+@@ -8,7 +8,7 @@
+    throw new Error('IRONCLAD requires the authorised production Admin endpoint.');
+   const timeout=AbortSignal.timeout(10000),token=await auth.accessToken({signal:signal?AbortSignal.any([timeout,signal]):timeout,bounded:true});
+   const effective=signal?AbortSignal.any([timeout,signal]):timeout;
+-  const r=await request(config.url+'/rest/v1/rpc/ironclad69_'+kind,{method:'POST',redirect:'error',cache:'no-store',credentials:'omit',
++  const r=await request(config.url+'/rest/v1/rpc/'+(kind==='purchase_payment'?'ironclad116_purchase':'ironclad69_'+kind),{method:'POST',redirect:'error',cache:'no-store',credentials:'omit',
+    headers:{'Content-Type':'application/json',apikey:config.publishableKey,Authorization:'Bearer '+token},body:JSON.stringify(body),signal:effective});
+   if(!r.ok){
+    let value;try{value=await boundedJSON(r,4000,{signal:effective});}catch{}
+@@ -19,5 +19,5 @@
+   return boundedJSON(r,180000,{signal:effective});
+  }
+  return {weighted:(ids,signal)=>rpc('weighted',{p_components:ids},signal),read:(view,filter,signal)=>rpc('read',{p_view:view,p_filter:filter},signal),
+- write:(id,action,body)=>rpc('write',{p_id:id,p_action:action,p_body:body}), readCosts:(order,signal)=>rpc('cost_read',{p_order:order},signal)};
++ write:(id,action,{payment,...body})=>payment?rpc('purchase_payment',{p_id:id,p_action:action,p_body:body,p_payment:payment}):rpc('write',{p_id:id,p_action:action,p_body:body}), readCosts:(order,signal)=>rpc('cost_read',{p_order:order},signal)};
+ }
+--- a/admin/omniscience/model.mjs
++++ b/admin/omniscience/model.mjs
+@@ -1,4 +1,4 @@
+-import {calculateEconomicsV2} from '../orders/economics-v2.mjs?build=sentinel77a-c1';
++import {calculateEconomicsV2} from '../orders/economics-v2.mjs?build=marketplace116';
+ import {decimal,roundRatio} from '../orders/economics.mjs?build=sentinel77a-c1';
+ import {validBusinessDate,londonDay} from '../orders/commercial-date.mjs?build=sentinel77a-c1';
+ 
+--- a/admin/orders/app.mjs
++++ b/admin/orders/app.mjs
+@@ -19,7 +19,7 @@
+ import {createEclipseLibraryRepository} from './eclipse-repository.mjs?build=sentinel77a-c1';
+ import {mountEclipseSettings} from './eclipse-settings.mjs?build=sentinel77a-c1';
+ import {financeSummary} from './eclipse-model.mjs?build=sentinel77a-c1';
+-import {mountFinancialOrder as mountFinanceWorkbench} from './financial-order.mjs?build=eclipse115ea';
++import {mountFinancialOrder as mountFinanceWorkbench} from './financial-order.mjs?build=marketplace116';
+ import {mountFulfilmentTable} from './fulfilment-table.mjs?build=nocturne91-orders';
+ const $=selector=>document.querySelector(selector);
+ let fulfilmentTable, listEpoch=0;
+@@ -92,6 +92,15 @@
+  const aftercareRoot=$('#aftercare-queue');if(aftercareRoot)aftercareRoot.hidden=!!id||!aftercareView||creating;
+  if(creating){$('#order-list').hidden=true;$('#order-detail').hidden=true;return;}
+  if(id){if(!order){$('#order-message').textContent='Order not found in shared Orders. Return to the list and refresh.';return;}$('#detail-title').textContent=order.reference;showOrder(order,$('#detail-content'));
++ if(order.channel==='EBAY'){
++  const block=el('section',undefined,'order-email-status'),sync=el('a','Marketplace reconciliation');sync.href=deploymentPath('/admin/marketplace/#sync-existing-orders');
++  block.append(el('h3','eBay order'),el('p',order.externalReference||'External reference unavailable'),sync);
++  if(/^[0-9]{2}-[0-9]{5}-[0-9]{5}$/.test(order.externalReference||'')){
++   const provider=el('a','View in eBay Seller Hub');provider.href='https://www.ebay.co.uk/mesh/ord/details?orderid='+encodeURIComponent(order.externalReference);provider.rel='noopener noreferrer';provider.target='_blank';
++   block.append(document.createTextNode(' · '),provider);
++  }
++  $('#detail-content').append(block);
++ }
+  if(isPaidOrder(order)&&order.channel==='WEBSITE'){const invoice=el('a','Print / Save Invoice','button');invoice.href=deploymentPath('/admin/orders/invoice/?id='+encodeURIComponent(order.id));$('#detail-content').prepend(invoice);}
+   if(order.channel==='WEBSITE'&&order.reference==='AI-010010'&&order.paymentStatus==='paid'&&order.confirmationEmailStatus==='legacy'){
+    const button=el('button','Send one confirmation for AI-010010','button');button.type='button';
+@@ -126,8 +135,8 @@
+   }else if(order.paymentStatus==='refunded')$('#detail-content').append(el('p','This Order has been fully refunded. Fulfilment progression is unavailable; the existing fulfilment history is unchanged.','storage-note'));
+   return;}
+  if(aftercareView){if(aftercareUnavailable)$('#aftercare-queue').replaceChildren(el('h2','Customer Aftercare'),el('p','Customer Aftercare is unavailable. Refresh before taking a follow-up action.','storage-note'));else renderAftercareQueue(aftercare,{root:$('#aftercare-queue')});return;}
+- const q=$('#order-search').value.toLowerCase().trim(),filter=$('#order-filter').value;
+- const matched=records.filter(item=>(attempts?isCheckoutAttempt(item):isPaidOrder(item))&&(!filter||item.fulfilmentStatus===filter)&&[item.reference,item.externalReference,channels[item.channel],item.customer.name,item.customer.email].join(' ').toLowerCase().includes(q));
++ const q=$('#order-search').value.toLowerCase().trim(),filter=$('#order-filter').value,channel=$('#order-channel').value;
++ const matched=records.filter(item=>(attempts?isCheckoutAttempt(item):isPaidOrder(item))&&(!filter||item.fulfilmentStatus===filter)&&(!channel||item.channel===channel)&&[item.reference,item.externalReference,channels[item.channel],item.customer.name,item.customer.email].join(' ').toLowerCase().includes(q));
+  let rows=[],dateError='';
+  try{rows=selectOrdersByDay(matched,{from:$('#order-from').value,to:$('#order-to').value,sort:$('#order-sort').value});}catch(error){dateError=error.message;}
+  $('#orders-date-feedback').textContent=dateError;
+@@ -178,7 +187,7 @@
+   if(!creating&&!aftercareView&&!attempts){financeReport||=mountFinanceReport({root:$('#order-list')});financeReport.update(records);}
+  }catch(error){if(epoch===listEpoch){$('#order-message').textContent=error.message;financeReport?.unavailable();}}
+ }
+-$('#order-search').addEventListener('input',render);for(const id of ['order-filter','order-from','order-to','order-sort'])$('#'+id).addEventListener('change',render);
++$('#order-search').addEventListener('input',render);for(const id of ['order-filter','order-channel','order-from','order-to','order-sort'])$('#'+id).addEventListener('change',render);
+ $('#order-status-form').addEventListener('submit',async event=>{event.preventDefault();const id=new URLSearchParams(location.search).get('id'),order=records.find(item=>item.id===id),next=nextFulfilment(order);
+  if(!order||!next||$('#detail-status').value!==next)return;
+  if(next==='dispatched'&&document.querySelector('.dispatch-details')?.dataset.dirty==='true'){$('#order-message').textContent='Save your dispatch details before marking this Order Dispatched.';document.querySelector('.dispatch-details button')?.focus();return;}
+--- a/admin/orders/eclipse-model.mjs
++++ b/admin/orders/eclipse-model.mjs
+@@ -1,4 +1,4 @@
+-import {calculateEconomicsV2} from './economics-v2.mjs?build=sentinel77a-c1';
++import {calculateEconomicsV2} from './economics-v2.mjs?build=marketplace116';
+ const integer=(v,min,max)=>Number.isSafeInteger(v)&&v>=min&&v<=max;
+ const id=v=>typeof v==='string'&&/^[a-z][a-z0-9-]{1,29}$/.test(v);
+ 
+--- a/admin/orders/economics-v2.mjs
++++ b/admin/orders/economics-v2.mjs
+@@ -12,20 +12,28 @@
+  need(input?.policyVersion===FINANCE_POLICY_V2,'Unsupported financial calculation version.');
+  need(['customer_gross','seller_net','unreviewed'].includes(input.paymentBreakdownBasis),'Choose the payment breakdown basis.');
+  const actual=input.actualPaidMinor??null,pass=input.marketplaceTaxMinor??null,passState=input.marketplaceTaxState||'unknown';classification(passState,input.marketplaceTaxSource,'marketplace pass-through');if(pass!==null)amount(pass,'marketplace pass-through');
+- let result=calculateV1({...input,policyVersion:FINANCE_POLICY});const linesAndPostage=result.expectedSellerGrossMinor;
++ const other=input.costs?.other;
++ const absentOther=!other||other.state==='unknown'&&other.minor==null&&!other.source?.trim();
++ const values=absentOther?{...input,costs:{...input.costs,other:{minor:0,state:'confirmed',source:'No additional direct cost recorded'}}}:input;
++ let result=calculateV1({...values,policyVersion:FINANCE_POLICY});
++ const linesAndPostage=result.expectedSellerGrossMinor;
++ const provisionalNoPass=pass===null&&input.paymentBreakdownBasis==='customer_gross'&&actual===linesAndPostage;
++ const passAvailable=pass!==null&&passState!=='unknown'||provisionalNoPass;
+  const expectedGross=input.paymentBreakdownBasis==='unreviewed'?null:input.paymentBreakdownBasis==='customer_gross'?linesAndPostage:pass===null?null:amount(linesAndPostage+pass,'gross payment breakdown');
+  if(input.paymentBreakdownBasis==='customer_gross'&&pass!==null)need(pass<=linesAndPostage,'Pass-through exceeds the gross product/postage breakdown. Check the amount and basis.');
+  // An absent payment stays absent. Reuse projected gross only as the percentage-fee
+  // basis when calculating a clearly labelled estimate, then restore the null field.
+- if(actual===null&&expectedGross!==null&&pass!==null)result=calculateV1({...input,policyVersion:FINANCE_POLICY,actualPaidMinor:expectedGross});
++ if(provisionalNoPass||actual===null&&expectedGross!==null&&pass!==null)result=calculateV1({...values,policyVersion:FINANCE_POLICY,actualPaidMinor:actual??expectedGross,marketplaceTaxMinor:pass??0});
+  const unknown=result.unknown.filter(x=>x!=='Marketplace-collected tax/pass-through amount not confirmed.'),provisional=[...result.provisional],warnings=result.warnings.filter(x=>x!==paymentWarning);
+  if(actual===null&&!provisional.includes('Actual customer payment not confirmed.'))provisional.push('Actual customer payment not confirmed.');
+  if(input.paymentBreakdownBasis==='unreviewed')provisional.push('Product/postage amounts have not been classified as gross customer amounts or tax-exclusive seller amounts.');
+- if(pass===null||passState==='unknown')unknown.push('Marketplace-collected tax/pass-through amount not confirmed.');else if(passState==='estimated')provisional.push('Marketplace pass-through is an estimate, not a verified tax deduction.');
++ if(provisionalNoPass)provisional.push('Estimated seller revenue assumes no unrecorded marketplace pass-through.');
++ else if(pass===null||passState==='unknown')unknown.push('Marketplace-collected tax/pass-through amount not confirmed.');else if(passState==='estimated')provisional.push('Marketplace pass-through is an estimate, not a verified tax deduction.');
+  const grossDifference=actual===null||expectedGross===null?null:actual-expectedGross;
+  if(grossDifference)warnings.push(paymentWarning);
+  const sellerTax=input.tax?.state==='confirmed'?amount(input.tax.minor,'seller tax adjustment'):0;
+- const netRevenue=pass===null||passState==='unknown'?null:result.netRevenueMinor;
++ const unresolvedRevenue=input.adjustments?.some(row=>row.state==='unknown');
++ const netRevenue=!passAvailable||unresolvedRevenue?null:result.netRevenueMinor;
+  const sellerRevenue=netRevenue===null?null:amount(netRevenue+sellerTax,'seller revenue',true);
+  let settlementExpected=null,settlementActual=null,settlementDifference=null;
+  const settlement=input.settlement;
+@@ -37,11 +45,14 @@
+   if(sellerRevenue!==null&&result.feesMinor!==null){settlementExpected=amount(sellerRevenue-result.feesMinor+adjustment,'expected seller settlement',true);settlementDifference=settlementActual-settlementExpected;if(settlementDifference)warnings.push('Actual seller settlement differs from seller revenue less recorded marketplace fees and settlement-only adjustments.');}
+   else provisional.push('Seller settlement cannot be reconciled until seller revenue and marketplace fees are known.');
+  }
+- const contribution=unknown.length||netRevenue===null?null:result.contributionMinor;
++ const requiredCosts=[result.cogsMinor,result.feesMinor,result.fulfilmentCosts.shipping,result.fulfilmentCosts.packaging,result.fulfilmentCosts.other];
++ if(input.costs?.labour&&input.costs.labour.state!=='excluded')requiredCosts.push(result.fulfilmentCosts.labour);
++ const directCosts=requiredCosts.every(Number.isSafeInteger)?amount(requiredCosts.reduce((sum,cost)=>sum+cost,0),'direct costs',true):null;
++ const contribution=unknown.length||netRevenue===null||directCosts===null?null:amount(netRevenue-directCosts,'contribution',true);
+  const margin=contribution!==null&&netRevenue>0?roundRatio(BigInt(contribution)*10000n,BigInt(netRevenue)):null;
+  const marginText=margin===null?null:(margin<0n?'-':'')+String((margin<0n?-margin:margin)/100n)+'.'+String((margin<0n?-margin:margin)%100n).padStart(2,'0');
+  const status=unknown.length?'incomplete':grossDifference||settlementDifference?'unreconciled':provisional.length?'estimated':'recorded';
+- return {...result,policyVersion:FINANCE_POLICY_V2,status,actualPaidMinor:actual,grossCustomerPaymentMinor:actual,paymentBreakdownBasis:input.paymentBreakdownBasis,expectedCustomerGrossMinor:expectedGross,expectedSellerGrossMinor:expectedGross===null||pass===null?null:expectedGross-pass,marketplacePassThroughMinor:pass,sellerRevenueMinor:sellerRevenue,netRevenueMinor:netRevenue,reconciliationDifferenceMinor:grossDifference,actualSellerSettlementMinor:settlementActual,expectedSellerSettlementMinor:settlementExpected,settlementDifferenceMinor:settlementDifference,contributionMinor:contribution,marginPercent:marginText,unknown:[...new Set(unknown)],provisional:[...new Set(provisional)],warnings:[...new Set(warnings)],inputs:structuredClone(input)};
++ return {...result,policyVersion:FINANCE_POLICY_V2,status,actualPaidMinor:actual,grossCustomerPaymentMinor:actual,paymentBreakdownBasis:input.paymentBreakdownBasis,expectedCustomerGrossMinor:expectedGross,expectedSellerGrossMinor:expectedGross===null||pass===null?null:expectedGross-pass,marketplacePassThroughMinor:pass,sellerRevenueMinor:sellerRevenue,netRevenueMinor:netRevenue,directCostsMinor:directCosts,reconciliationDifferenceMinor:grossDifference,actualSellerSettlementMinor:settlementActual,expectedSellerSettlementMinor:settlementExpected,settlementDifferenceMinor:settlementDifference,contributionMinor:contribution,marginPercent:marginText,unknown:[...new Set(unknown)],provisional:[...new Set(provisional)],warnings:[...new Set(warnings)],inputs:structuredClone(input)};
+ }
+ export function profitabilityReportV2(records,filters={}){
+  need(Array.isArray(records)&&records.length<=5000,'Reporting is limited to 5,000 loaded orders.');
+--- a/admin/orders/finance-ui.mjs
++++ b/admin/orders/finance-ui.mjs
+@@ -1,5 +1,5 @@
+ import {commercialOrderDay} from './commercial-date.mjs?build=sentinel77a-c1';
+-import {FINANCE_POLICY_V2 as FINANCE_POLICY,calculateEconomicsV2 as calculateEconomics,profitabilityReportV2 as profitabilityReport} from './economics-v2.mjs?build=sentinel77a-c1';
++import {FINANCE_POLICY_V2 as FINANCE_POLICY,calculateEconomicsV2 as calculateEconomics,profitabilityReportV2 as profitabilityReport} from './economics-v2.mjs?build=marketplace116';
+ import {decimal,decimalText,landedAcquisition,weightedPool,assemblyMaterialCost,roundRatio} from './economics.mjs?build=sentinel77a-c1';
+ import {createCostReferenceReader} from './cost-reference.mjs?build=sentinel77a-c1';
+ import {financeActivation} from './finance-activation.mjs?build=sentinel77a-c1';
+--- a/admin/orders/financial-inputs.mjs
++++ b/admin/orders/financial-inputs.mjs
+@@ -22,7 +22,7 @@
+   for(const [key,title] of [[category,'Transaction Fee (£GBP)'],['advertising','Ad fee (£GBP)']]){
+    const rows=draft.fees.filter(f=>f.category===key),row=rows[0];
+    const combined=draft.fees.some(f=>f.includes?.includes(key));
+-   const legacy=(key===category&&row&&row.source!==manualFee)||key==='advertising'&&draft.fees.some(f=>f.category===category&&f.source!==manualFee&&!f.includes?.length);
++   const legacy=(key===category&&row&&row.source!==manualFee&&!row.source.startsWith('Signed eBay Finances evidence'))||key==='advertising'&&draft.fees.some(f=>f.category===category&&f.source!==manualFee&&!f.source.startsWith('Signed eBay Finances evidence')&&!f.includes?.length);
+    if(combined||legacy||rows.length>1||rows.some(f=>f.direction!=='charge'||f.method!=='fixed'||f.includes?.length)){
+     sections.append(element(d,'p',title+' is held in the saved fee evidence. The original amount remains in the financial record.'));continue;
+    }
+--- a/admin/orders/financial-order.mjs
++++ b/admin/orders/financial-order.mjs
+@@ -1,7 +1,7 @@
+-import {mountProfitability} from './profitability.mjs?build=eclipse115ea';
++import {mountProfitability} from './profitability.mjs?build=marketplace116';
+ import {financeActivation} from './finance-activation.mjs?build=sentinel77a-c1';
+-import {financeDraft,mountFinanceWorkbench} from './finance-ui.mjs?build=sentinel77a-c1';
+-import {createFinancialRepository,createFinancialSession} from './financial-record.mjs?build=eclipse115ea';
++import {financeDraft,mountFinanceWorkbench} from './finance-ui.mjs?build=marketplace116';
++import {createFinancialRepository,createFinancialSession} from './financial-record.mjs?build=marketplace116';
+ import {withTrustedFacts} from './eclipse-model.mjs?build=sentinel77a-c1';
+ const sessions=new WeakMap();
+ const evidenceHash=value=>typeof value==='string'&&/^[a-f0-9]{64}$/.test(value);
+--- a/admin/orders/financial-record.mjs
++++ b/admin/orders/financial-record.mjs
+@@ -1,7 +1,7 @@
+ import {createAdminAuth} from '../admin-auth.mjs?build=sentinel77a-c1';
+ import {createAuthenticatedRepositoryTransport} from '../../backend/providers.mjs?build=eclipse115ea';
+ import {boundedJSON} from '../command/bounded-json.mjs?build=sentinel77a-c1';
+-import {calculateEconomicsV2,FINANCE_POLICY_V2} from './economics-v2.mjs?build=sentinel77a-c1';
++import {calculateEconomicsV2,FINANCE_POLICY_V2} from './economics-v2.mjs?build=marketplace116';
+ const uuid=v=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(v);
+ const hash=v=>typeof v==='string'&&/^[a-f0-9]{64}$/.test(v);
+ const fail=(message,code='CONTRACT')=>Object.assign(Error(message),{code});
+--- a/admin/orders/index.html
++++ b/admin/orders/index.html
+@@ -1,9 +1,9 @@
+-<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Orders | Apparition Admin</title><link rel="icon" href="../../favicon.svg"><link rel="stylesheet" href="../../style.css?build=sentinel77a-c1"><link rel="stylesheet" href="../../brand.css?build=sentinel77a-c1"><link rel="stylesheet" href="../../knowledge.css?build=sentinel77a-c1"><link rel="stylesheet" href="../../admin/admin.css?build=sentinel77a-c1"><link rel="stylesheet" href="../../admin/orders/orders.css?build=sentinel77a-c1"><script type="module" src="../../site.mjs?build=sentinel77a-c1"></script><script type="module" src="../../admin/admin-gate.mjs?build=nocturne89-nexus" data-admin-entry="./app.mjs?build=eclipse115ea"></script><link rel="stylesheet" href="/admin/overseer-typography.css?build=sentinel77a-c1"><link rel="stylesheet" href="./eclipse.css?build=sentinel77a-c1"><link rel="stylesheet" href="/admin/nocturne.css?build=nocturne90"><link rel="stylesheet" href="./fulfilment.css?build=nocturne91-orders"><link rel="stylesheet" href="./finance-workspace.css?build=nocturne91-eclipse"></head><body class="admin-page"><a class="skip" href="#main">Skip to orders</a><header class="site-header"><a class="brand-logo" href="/" aria-label="Apparition Instruments home"><img src="/assets/apparition-logo.png" alt="Apparition Instruments" width="2048" height="2048" decoding="async"></a><nav aria-label="Main navigation"><details class="nav-components"><summary>Components</summary><div class="components-menu"><a href="/components/potentiometers/"><span class="nav-category-number">01</span><span><strong>Potentiometers</strong><small>Control starts here.</small></span></a><a href="/components/capacitors/"><span class="nav-category-number">02</span><span><strong>Capacitors</strong><small>Choose the value.</small></span></a><a href="/components/treble-bleeds/"><span class="nav-category-number">03</span><span><strong>Treble Bleeds</strong><small>Keep the clarity.</small></span></a><a href="/components/">View All Components →</a></div></details><a href="/wiring-kits/">Wiring Kits</a><a href="/services/">Services</a><a href="/interactive-tools/">Interactive Tools</a><a href="/luthier-hub/">Luthier Hub</a><a href="/account/">Account</a></nav><a class="basket-link" href="/basket/">Basket <span data-basket-count>0</span></a><button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-nav">Menu <span aria-hidden="true">+</span></button></header><nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden><details class="nav-components"><summary>Components</summary><div class="components-menu"><a href="/components/potentiometers/"><span class="nav-category-number">01</span><span><strong>Potentiometers</strong><small>Control starts here.</small></span></a><a href="/components/capacitors/"><span class="nav-category-number">02</span><span><strong>Capacitors</strong><small>Choose the value.</small></span></a><a href="/components/treble-bleeds/"><span class="nav-category-number">03</span><span><strong>Treble Bleeds</strong><small>Keep the clarity.</small></span></a><a href="/components/">View All Components →</a></div></details><a href="/wiring-kits/">Wiring Kits</a><a href="/services/">Services</a><a href="/interactive-tools/">Interactive Tools</a><a href="/luthier-hub/">Luthier Hub</a><a href="/account/">Account</a><a href="/basket/">Basket</a></nav>
++<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Orders | Apparition Admin</title><link rel="icon" href="../../favicon.svg"><link rel="stylesheet" href="../../style.css?build=sentinel77a-c1"><link rel="stylesheet" href="../../brand.css?build=sentinel77a-c1"><link rel="stylesheet" href="../../knowledge.css?build=sentinel77a-c1"><link rel="stylesheet" href="../../admin/admin.css?build=sentinel77a-c1"><link rel="stylesheet" href="../../admin/orders/orders.css?build=sentinel77a-c1"><script type="module" src="../../site.mjs?build=sentinel77a-c1"></script><script type="module" src="../../admin/admin-gate.mjs?build=nocturne89-nexus" data-admin-entry="./app.mjs?build=marketplace116"></script><link rel="stylesheet" href="/admin/overseer-typography.css?build=sentinel77a-c1"><link rel="stylesheet" href="./eclipse.css?build=sentinel77a-c1"><link rel="stylesheet" href="/admin/nocturne.css?build=nocturne90"><link rel="stylesheet" href="./fulfilment.css?build=nocturne91-orders"><link rel="stylesheet" href="./finance-workspace.css?build=nocturne91-eclipse"></head><body class="admin-page"><a class="skip" href="#main">Skip to orders</a><header class="site-header"><a class="brand-logo" href="/" aria-label="Apparition Instruments home"><img src="/assets/apparition-logo.png" alt="Apparition Instruments" width="2048" height="2048" decoding="async"></a><nav aria-label="Main navigation"><details class="nav-components"><summary>Components</summary><div class="components-menu"><a href="/components/potentiometers/"><span class="nav-category-number">01</span><span><strong>Potentiometers</strong><small>Control starts here.</small></span></a><a href="/components/capacitors/"><span class="nav-category-number">02</span><span><strong>Capacitors</strong><small>Choose the value.</small></span></a><a href="/components/treble-bleeds/"><span class="nav-category-number">03</span><span><strong>Treble Bleeds</strong><small>Keep the clarity.</small></span></a><a href="/components/">View All Components →</a></div></details><a href="/wiring-kits/">Wiring Kits</a><a href="/services/">Services</a><a href="/interactive-tools/">Interactive Tools</a><a href="/luthier-hub/">Luthier Hub</a><a href="/account/">Account</a></nav><a class="basket-link" href="/basket/">Basket <span data-basket-count>0</span></a><button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-nav">Menu <span aria-hidden="true">+</span></button></header><nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden><details class="nav-components"><summary>Components</summary><div class="components-menu"><a href="/components/potentiometers/"><span class="nav-category-number">01</span><span><strong>Potentiometers</strong><small>Control starts here.</small></span></a><a href="/components/capacitors/"><span class="nav-category-number">02</span><span><strong>Capacitors</strong><small>Choose the value.</small></span></a><a href="/components/treble-bleeds/"><span class="nav-category-number">03</span><span><strong>Treble Bleeds</strong><small>Keep the clarity.</small></span></a><a href="/components/">View All Components →</a></div></details><a href="/wiring-kits/">Wiring Kits</a><a href="/services/">Services</a><a href="/interactive-tools/">Interactive Tools</a><a href="/luthier-hub/">Luthier Hub</a><a href="/account/">Account</a><a href="/basket/">Basket</a></nav>
+ <main id="main" class="admin-main"><div class="admin-title"><div><p class="eyebrow">APPARITION / ADMIN</p><h1>Orders</h1></div><div id="order-create-actions" hidden><a class="button" href="/admin/orders/?new=external">+ Add external order</a></div></div>
+ <p class="storage-note">Orders are stored in shared Supabase data and visible only to authorised Admin accounts. Paid customer orders appear here for fulfilment. Open Checkout Attempts to review unpaid Stripe checkouts; they do not require fulfilment.</p>
+ 
+ <nav class="aftercare-navigation" aria-label="Orders and aftercare"><a href="/admin/orders/">Paid Orders</a> · <a href="/admin/orders/?view=attempts">Checkout Attempts</a> · <a href="/admin/orders/?view=aftercare">Customer Aftercare</a></nav>
+-<p id="order-message" role="status"></p><section id="order-list"><div class="admin-filters"><label>Search orders<input id="order-search" type="search" placeholder="Reference, customer or channel"></label><label>Fulfilment<select id="order-filter"><option value="">All fulfilment states</option></select></label><label>From commercial date<input id="order-from" type="date"></label><label>To commercial date<input id="order-to" type="date"></label><label>Sort by commercial date<select id="order-sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label><nav aria-label="Order queues"><a href="/admin/orders/">Paid Orders</a> · <a href="/admin/orders/?view=attempts">Checkout Attempts</a> · <a href="/admin/orders/?view=aftercare">Customer Aftercare</a></nav></div><p id="orders-date-feedback" class="error" role="status"></p><div class="admin-table-scroll" tabindex="0" role="region" aria-label="Scrollable records table"><table><caption class="sr-only">Paid orders</caption><thead><tr><th>Order reference</th><th>Channel</th><th>Commercial date (UK)</th><th>Customer</th><th>Recorded buyer total</th><th class="eclipse-order-financials">Order financials</th><th>Payment</th><th>Fulfilment</th></tr></thead><tbody id="order-rows"></tbody></table></div><p id="orders-empty">No orders in this view.</p></section>
++<p id="order-message" role="status"></p><section id="order-list"><div class="admin-filters"><label>Search orders<input id="order-search" type="search" placeholder="Reference, customer or channel"></label><label>Channel<select id="order-channel"><option value="">All channels</option><option value="WEBSITE">Website</option><option value="EBAY">eBay</option><option value="DIRECT">Direct</option><option value="OTHER">Other</option><option value="MANUAL">Manual</option></select></label><label>Fulfilment<select id="order-filter"><option value="">All fulfilment states</option></select></label><label>From commercial date<input id="order-from" type="date"></label><label>To commercial date<input id="order-to" type="date"></label><label>Sort by commercial date<select id="order-sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label><nav aria-label="Order queues"><a href="/admin/orders/">Paid Orders</a> · <a href="/admin/orders/?view=attempts">Checkout Attempts</a> · <a href="/admin/orders/?view=aftercare">Customer Aftercare</a></nav></div><p id="orders-date-feedback" class="error" role="status"></p><div class="admin-table-scroll" tabindex="0" role="region" aria-label="Scrollable records table"><table><caption class="sr-only">Paid orders</caption><thead><tr><th>Order reference</th><th>Channel</th><th>Commercial date (UK)</th><th>Customer</th><th>Recorded buyer total</th><th class="eclipse-order-financials">Order financials</th><th>Payment</th><th>Fulfilment</th></tr></thead><tbody id="order-rows"></tbody></table></div><p id="orders-empty">No orders in this view.</p></section>
+ <section id="aftercare-queue" hidden aria-label="Customer Aftercare"></section>
+ <section id="order-detail" hidden aria-labelledby="detail-title"><a href="/admin/orders/">← All orders</a><h2 id="detail-title"></h2><div id="detail-content"></div><form id="order-status-form"><label>Advance fulfilment<select name="status" id="detail-status"></select></label><button class="button" type="submit">Advance fulfilment</button><p>Payment is confirmed by Stripe; fulfilment actions cannot change payment state.</p></form></section>
+ <section id="order-editor" hidden aria-labelledby="create-title"><h2 id="create-title">Add external order</h2><p class="storage-note">Record an already paid external sale. Saving deducts shared stock once. Customer communications remain with the sales channel.</p><form id="create-order-form"><fieldset><legend>Sale details</legend><div class="editor-grid"><label>Channel *<select name="channel"><option value="EBAY">eBay</option><option value="DIRECT">Direct</option><option value="OTHER">Other</option></select></label><label>External reference *<input name="externalReference" required maxlength="150" placeholder="22-15207-97816"></label><label>Order date *<input name="orderDate" type="date" required min="1900-01-01" max="2100-12-31"></label><label>Customer name *<input name="customerName" required maxlength="150" autocomplete="name"></label><label>Postage charged (£) *<input name="postage" type="number" min="0" max="10000000" step="0.01" value="0.00" required></label><label class="wide">Internal notes<textarea name="notes" rows="3" maxlength="2000"></textarea></label></div></fieldset><fieldset><legend>Existing products</legend><p class="storage-note">Choose components or fixed BOM assemblies. Configurable wiring kits require a saved configuration and are outside this manual V1 flow. Availability is indicative; shared stock is checked when saving.</p><div class="order-pickers"><label>Product / SKU / available quantity<select id="external-product-picker" disabled></select></label><button type="button" id="external-add-line" disabled>Add line</button></div><div id="create-order-items"></div></fieldset><p id="create-order-error" class="error" role="alert"></p><div id="create-order-total" aria-live="polite"></div><div class="dialog-actions"><a href="/admin/orders/">Cancel</a><button class="button" id="save-order" type="submit" disabled>Save external sale and deduct stock</button></div></form></section><noscript><p>Enable JavaScript to read shared Orders.</p></noscript></main><footer><a class="brand-logo" href="/" aria-label="Apparition Instruments home"><img src="/assets/apparition-logo.png" alt="Apparition Instruments" width="2048" height="2048" decoding="async"></a><p>© <span data-year>2026</span> Apparition Instruments Ltd.<br>Nottingham, United Kingdom.</p><div class="footer-links"><a href="/contact/">Contact Us</a><a href="/faq/">FAQ</a><a href="/terms/">Terms and Conditions</a><a href="/privacy/">Privacy Policy</a><a href="/admin/">Admin</a></div></footer></body></html>
+--- a/admin/orders/profitability.mjs
++++ b/admin/orders/profitability.mjs
+@@ -1,7 +1,7 @@
+ import {action,breakdown,element,heading,metrics,statusRegion} from '../nocturne-ui.mjs?build=nocturne90';
+ import {commercialOrderDay} from './commercial-date.mjs?build=sentinel77a-c1';
+-import {mountFinancialInputs} from './financial-inputs.mjs?build=eclipse115ea';
+-import {financeSummary} from './eclipse-model.mjs?build=sentinel77a-c1';
++import {mountFinancialInputs} from './financial-inputs.mjs?build=marketplace116';
++import {financeSummary} from './eclipse-model.mjs?build=marketplace116';
+ import {deploymentPath} from '../../deployment.mjs?build=sentinel77a-c1';
+ import {applyRecordedEvidence,applyWeightedCosts} from './evidence.mjs?build=eclipse115ea';
+ 
+@@ -29,10 +29,10 @@
+   const ad=draft.fees.filter(f=>f.category==='advertising');
+   const ads=ad.length&&ad.every(f=>f.state!=='unknown')&&!draft.fees.some(f=>f.includes?.includes('advertising'))?c?.feesByCategory.advertising:null;
+   const transaction=draft.fees.filter(f=>['marketplace','payment'].includes(f.category));
+-  const historicalCombined=transaction.some(f=>f.includes?.length||f.category==='marketplace'&&f.source!=='Admin recorded this separated fee for the order.');
++  const historicalCombined=transaction.some(f=>f.includes?.length||f.category==='marketplace'&&f.source!=='Admin recorded this separated fee for the order.'&&!f.source.startsWith('Signed eBay Finances evidence'));
+   const transactionTotal=transaction.length&&!historicalCombined&&transaction.every(f=>f.state!=='unknown')?transaction.reduce((n,f)=>n+(c?.fees.find(x=>x.id===f.id)?.minor??0),0):null;
+   cards.replaceChildren(metrics(d,'Profitability summary',[
+-   ['Net sales revenue',amount(c?.netRevenueMinor)],['Contribution profit',amount(result.contribution),state],
++   ['Net sales revenue',amount(c?.netRevenueMinor),c?.provisional?.some(x=>x.includes('pass-through'))?'Estimated':''],['Contribution profit',amount(result.contribution),state],
+    ['Contribution margin',result.margin==null?'Unknown':result.margin+'%']
+   ]));
+   const discounts=draft.discount.kind==='included'?draft.discount.minor:c?.orderDiscountMinor;
+@@ -40,7 +40,7 @@
+   columns.replaceChildren(breakdown(d,'Income',[
+    ['Product income',amount(c?.productRevenueMinor)],['Customer postage income',amount(draft.postageMinor)],
+    ['Discounts',amount(discounts==null?null:discounts+lineDiscounts),draft.adjustments.some(a=>a.id==='eclipse115e-discount')?'Additional revenue reduction':'Already reflected in recorded prices'],
+-   ['Refunds',amount(c?.refundMinor)],['Net sales revenue',amount(c?.netRevenueMinor)]
++   ['Refunds',amount(c?.refundMinor)],['Net sales revenue',amount(c?.netRevenueMinor),c?.provisional?.some(x=>x.includes('pass-through'))?'Estimated':'']
+   ]),breakdown(d,'Direct costs',[
+    ['Component acquisition costs',amount(c?.cogsMinor),draft.lines.some(l=>l.costState==='unknown')?'No verified historical acquisition cost':draft.lines.some(l=>l.costState==='estimated')?'Includes estimated acquisition costs':'Recorded order acquisition snapshots'],
+    ['Packaging costs',amount(c?.fulfilmentCosts.packaging),source(draft.costs.packaging)],
+@@ -50,7 +50,7 @@
+    ...(historicalCombined?[['Historical selling charges',amount(c?.knownFeesMinor),'Retained once in total direct costs']]:[]),
+    ['Total direct costs',amount(c?.directCostsMinor)]
+   ]));
+-  const qualifiers=[...missing,...conflicts,...(c?.unknown??[]),...(result.error?[result.error]:[])];
++  const qualifiers=[...missing,...conflicts,...(c?.unknown??[]),...(c?.provisional?.filter(x=>x.includes('pass-through'))??[]),...(result.error?[result.error]:[])];
+   review.textContent=loading?'Loading recorded order costs…':state+(qualifiers.length?' · '+qualifiers[0]:'');
+   estimateArea.replaceChildren();
+   const estimate=applyWeightedCosts(draft,evidence?.estimate,true);
+--- a/admin/quartermaster/entry.mjs
++++ b/admin/quartermaster/entry.mjs
+@@ -1,5 +1,5 @@
+ import { mountHQ } from './hq.mjs?build=eclipse115ea';
+-import { mountProduction } from './production.mjs?build=eclipse115ea';
++import { mountProduction } from './production.mjs?build=marketplace116';
+ import { productionTransport } from './workshop.mjs?build=eclipse115ea';
+ import { publicBackendConfig as config } from '../../backend/public-config.mjs?build=sentinel77a-c1';
+ import { boundedJSON } from '../command/bounded-json.mjs?build=sentinel77a-c1';
+--- a/admin/quartermaster/index.html
++++ b/admin/quartermaster/index.html
+@@ -2,6 +2,6 @@
+ <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="robots" content="noindex,nofollow"><title>Quartermaster | Apparition Admin</title>
+ <link rel="stylesheet" href="./workspace.css?build=quartermaster86a">
+-<script type="module" src="/admin/admin-gate.mjs?build=nocturne89-nexus" data-admin-entry="./entry.mjs?build=eclipse115ea"></script></head>
++<script type="module" src="/admin/admin-gate.mjs?build=nocturne89-nexus" data-admin-entry="./entry.mjs?build=marketplace116"></script></head>
+ <body class="admin-page"><main class="admin-main" data-admin-workspace-owns-title id="main"><div id="quartermaster-workshop"></div></main></body>
+ </html>
+--- a/admin/quartermaster/production.mjs
++++ b/admin/quartermaster/production.mjs
+@@ -1,4 +1,4 @@
+-import { mountWorkshop, productionTransport } from './workshop.mjs?build=eclipse115ea';
++import { mountWorkshop, productionTransport } from './workshop.mjs?build=marketplace116';
+ 
+ export async function mountProduction({document, root, auth, orderId, config, boundedJSON, lifetime}) {
+   const request = productionTransport({backend:config, auth, boundedJSON,
+--- a/admin/quartermaster/workshop.mjs
++++ b/admin/quartermaster/workshop.mjs
+@@ -219,11 +219,14 @@
+         select('Packaging batch',o.batches.map(b=>[b.id,b.id.slice(-8)+' · '+b.remaining+' remaining'])),
+         ...size('Actual outer',defaultMm),count('Measured packed weight (g)',25000,undefined,1),
+         select('Postal format',[['','Choose the actual postal format'],['letter','Letter'],['large-letter','Large letter'],['small-parcel','Small parcel']]),
++        select('Tracking service',[['untracked','Untracked'],['tracked','Tracked']]),
+         text('Tracking reference',48,'[A-Za-z0-9 \\-]{4,48}',false)
+-      ],([purchase,length,width,height,grams,format,tracking])=>
+-        command({kind:'complete',purchase,mm:[length,width,height],grams,format,tracking:tracking||null,estimate:null}));
++      ],([purchase,length,width,height,grams,format,trackingMode,tracking])=>
++        command({kind:'complete',purchase,mm:[length,width,height],grams,format,tracking:trackingMode==='tracked'?tracking:null,estimate:null}));
+       const suggestion=el('p');suggestion.setAttribute('role','status');
+-      const [,length,width,height,grams]=controls;
++      const [,length,width,height,grams,,trackingMode,tracking]=controls;
++      const showTracking=()=>{const tracked=trackingMode.value==='tracked';tracking.required=tracked;tracking.disabled=!tracked;tracking.parentElement.hidden=!tracked;};
++      trackingMode.addEventListener('change',showTracking);showTracking();
+       const update=()=>{
+         const format=suggestedRoyalMailFormat([length.valueAsNumber,width.valueAsNumber,height.valueAsNumber],grams.valueAsNumber);
+         suggestion.textContent=format?'Royal Mail UK size and weight guide · '+format:'Enter actual dimensions and packed weight for a Royal Mail UK format suggestion.';
