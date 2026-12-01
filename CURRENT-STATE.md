@@ -1,18 +1,13 @@
 # CURRENT STATE — start here
 
-[Authoritative rolling state](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/evolution115c/CURRENT-STATE.md)
+[Authoritative rolling state](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/bleed115d/CURRENT-STATE.md)
 
-115C published and closed 30 November 2026.
-Production `f99083c7-92e5-43df-9767-8c21a38fb833`; source `e048efcc72f617a21105ab139d5b8d5670029277`.
-Protected publication/live verification `46499660649` passed, publication commit `584b1a41ebc6ecab5271533fda2ce4e1e4859539`.
-Independent Cloudflare canonical readback confirmed success and exact source.
-Six private revisions activated atomically; six audit receipts verified. Owner explicitly authorised activation/publication in chat, resolving automatic review.
-Migration `20261130191005`, uploader v2 retained; no rebuild, repeated acceptance or migration reinstall.
-Immediate recovery: accepted 115B `144f19b1-99c4-4a43-b5ee-46ee1a47796d`.
-Private CAD restrictions and commercial safeguards preserved. Push/pull and partial split remain disabled drafts:
-recorded products inactive, resistor inventory absent, actual switch continuity unverified.
-Existing optional switch/jack catalogue configurations and 2D installation definitions retained; private CAD not exposed.
-All changed/new public files, critical routes, shared models/licenses and three permanent legacy redirects matched the accepted release.
-Excel synchronisation remains deferred; normal-use owner review is next. No publication blocker remains.
+115D — THE BLEED published and live-verified on 1 December 2026.
+Production `5bf07b29-f627-4f3c-bf60-35cfc0d2b271`; application source `cedaf7ca2da5564bc10849c6d67eafa200538248`.
+[Protected publication and live verification 46633914804](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46633914804); publication commit `997bae5fcfb535b5b2ea91385513a4c8a3f77ea8` on `engineering/phoenix66-preview`.
+Installed migration `20261201110909`. Immediate recovery: owner-accepted 115C `f99083c7-92e5-43df-9767-8c21a38fb833`.
+Both master workbooks synchronised. Normal-use review is next. Push/pull and partial split await eligible stock, actual terminal maps and fulfilment validation. Private asset restrictions remain in force.
 
-Closure commit `aef60ebfe9ba55a1cb1047b5c37b2f9931f0ef92`.
+[115D receipt](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/bleed115d/docs/operations/bleed115d/README.md) · [Roadmap](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/bleed115d/docs/operations/bleed115d/ROADMAP.md) · [Release register](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/bleed115d/docs/operations/astra-succession/02-RELEASE-QUEUE.md) · [Task register](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/bleed115d/docs/operations/astra-succession/03-ENGINEERING-WORKSTREAMS.md).
+
+Closure commit `c782eaf21c678d14ca4a1b8dc376dacb09517207`.
