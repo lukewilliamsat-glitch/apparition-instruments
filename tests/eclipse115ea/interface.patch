@@ -1,0 +1,427 @@
+--- a/admin/ironclad/app.mjs
++++ b/admin/ironclad/app.mjs
+@@ -76,14 +76,16 @@
+  const renderers={
+  async inventory(signal,p){
+   const rows=await read('inventory',defaultPage(p),signal),box=section('Inventory overview','Physical is the existing stock count. Available is physical less holds, committed sets and quality exclusions. Incoming stock has not arrived.');
++  const rates=rows.length&&repository.weighted?await repository.weighted(rows.map(r=>r.component_id),signal).catch(()=>({})):{};
+   const totals=el('div',null,'metrics');for(const [label,x] of [['Available',rows.reduce((n,r)=>n+Number(r.available),0)],['Physical',rows.reduce((n,r)=>n+Number(r.physical),0)],['Incoming',rows.reduce((n,r)=>n+Number(r.incoming),0)],['Reconcile',rows.filter(r=>r.reconciliation).length]]){
+    const b=el('div');b.append(el('span',label+' (page)'),el('b',qtyText(x)));totals.append(b);
+   }
+   const q=field('Search components',{value:p.q}),cat=field('Category',{value:p.category}),stock=field('Stock status',{value:p.status,options:[['','All stock'],['low','Low stock'],['out','Out of stock'],['incoming','Incoming'],['reconciliation','Needs reconciliation']]}),supplier=field('Supplier ID',{value:p.supplierId}),batch=field('Batch ID',{value:p.batchId}),measured=field('Measured only',{type:'checkbox',value:p.measured});
+   box.append(form('Find stock','',[q,cat,stock,supplier,batch,measured],'Apply filters',()=>go('inventory',Object.fromEntries(Object.entries({q:q.value(),category:cat.value(),status:stock.value(),supplierId:supplier.value(),batchId:batch.value(),measured:measured.value()}).filter(([,v])=>v)))),totals);
+-  box.append(table(['Component','Physical','Available','Reserved / allocated / held','Incoming','Reorder','Known value','Inspect'],rows.map(r=>[
++  box.append(table(['Component','Physical','Available','Reserved / allocated / held','Incoming','Reorder','Known value','Weighted average landed cost','Inspect'],rows.map(r=>[
+    r.name+' · '+r.sku+' · '+r.stock_unit,qtyText(r.physical),qtyText(r.available),[r.reserved,r.allocated,r.quality_held].map(qtyText).join(' / '),qtyText(r.incoming),r.suggested??'Not set',
+    r.known_value_minor==null?'Unknown':money(r.known_value_minor)+' · '+qtyText(r.known_units)+' covered',
++   rates[r.component_id]?.unitMicro==null?'Unknown':'£'+(rates[r.component_id].unitMicro/1000000).toFixed(4)+' · '+rates[r.component_id].costedUnits+'/'+rates[r.component_id].units+' costed',
+    actions(button('Digital asset',()=>{location.href='/admin/?edit=component&component='+encodeURIComponent(r.component_id);} ),button('Batches',()=>go('batches',{componentId:r.component_id})),button('Movements',()=>go('movements',{componentId:r.component_id})),
+    button('Count and stock rules',()=>inventoryDetail(box,r)))])),pager(rows));return [box];
+  },
+--- a/admin/ironclad/entry.mjs
++++ b/admin/ironclad/entry.mjs
+@@ -1,5 +1,5 @@
+-import {mountArmoury} from './app.mjs?build=ascension94-costs';
+-import {createArmouryRepository} from './repository.mjs?build=ascent78b-v1';
++import {mountArmoury} from './app.mjs?build=eclipse115ea';
++import {createArmouryRepository} from './repository.mjs?build=eclipse115ea';
+ const root=document.querySelector('#armoury');
+ const mounted=mountArmoury(root,createArmouryRepository());
+ document.addEventListener('admin:conceal',()=>{mounted.dispose();root.replaceChildren();},{once:true});
+--- a/admin/ironclad/repository.mjs
++++ b/admin/ironclad/repository.mjs
+@@ -18,6 +18,6 @@
+   }
+   return boundedJSON(r,180000,{signal:effective});
+  }
+- return {read:(view,filter,signal)=>rpc('read',{p_view:view,p_filter:filter},signal),
++ return {weighted:(ids,signal)=>rpc('weighted',{p_components:ids},signal),read:(view,filter,signal)=>rpc('read',{p_view:view,p_filter:filter},signal),
+  write:(id,action,body)=>rpc('write',{p_id:id,p_action:action,p_body:body}), readCosts:(order,signal)=>rpc('cost_read',{p_order:order},signal)};
+ }
+--- a/admin/orders/app.mjs
++++ b/admin/orders/app.mjs
+@@ -19,7 +19,7 @@
+ import {createEclipseLibraryRepository} from './eclipse-repository.mjs?build=sentinel77a-c1';
+ import {mountEclipseSettings} from './eclipse-settings.mjs?build=sentinel77a-c1';
+ import {financeSummary} from './eclipse-model.mjs?build=sentinel77a-c1';
+-import {mountFinancialOrder as mountFinanceWorkbench} from './financial-order.mjs?build=eclipse115e';
++import {mountFinancialOrder as mountFinanceWorkbench} from './financial-order.mjs?build=eclipse115ea';
+ import {mountFulfilmentTable} from './fulfilment-table.mjs?build=nocturne91-orders';
+ const $=selector=>document.querySelector(selector);
+ let fulfilmentTable, listEpoch=0;
+@@ -92,11 +92,6 @@
+  const aftercareRoot=$('#aftercare-queue');if(aftercareRoot)aftercareRoot.hidden=!!id||!aftercareView||creating;
+  if(creating){$('#order-list').hidden=true;$('#order-detail').hidden=true;return;}
+  if(id){if(!order){$('#order-message').textContent='Order not found in shared Orders. Return to the list and refresh.';return;}$('#detail-title').textContent=order.reference;showOrder(order,$('#detail-content'));
+-  if(isPaidOrder(order)){
+-   const packing=el('a','Review workshop packing','button');
+-   packing.href=deploymentPath('/admin/quartermaster/?order='+encodeURIComponent(order.id));
+-   $('#detail-content').prepend(packing);
+-  }
+  if(isPaidOrder(order)&&order.channel==='WEBSITE'){const invoice=el('a','Print / Save Invoice','button');invoice.href=deploymentPath('/admin/orders/invoice/?id='+encodeURIComponent(order.id));$('#detail-content').prepend(invoice);}
+   if(order.channel==='WEBSITE'&&order.reference==='AI-010010'&&order.paymentStatus==='paid'&&order.confirmationEmailStatus==='legacy'){
+    const button=el('button','Send one confirmation for AI-010010','button');button.type='button';
+--- a/admin/orders/evidence.mjs
++++ b/admin/orders/evidence.mjs
+@@ -24,12 +24,13 @@
+    continue;
+   }
+   if(current.state==='confirmed'||key==='packaging'&&draft.fulfilmentSnapshot){
+-   if(current.minor!==recorded.minor)conflicts.push('Saved '+key+' differs from QUARTERMASTER. Review the recorded evidence in advanced reconciliation.');
++   if(current.minor!==recorded.minor)conflicts.push('Saved '+key+' differs from QUARTERMASTER. Review the source amounts.');
+    continue;
+   }
+   draft.costs[key]=structuredClone(recorded);
+  }
+- return {document:draft,conflicts,missing};
++ const weighted=applyWeightedCosts(draft,evidence.weighted,false);
++ return {document:weighted.document,conflicts,missing:missing.filter(message=>!weighted.document.lines.some(line=>line.costState!=='unknown'&&message==='Missing order-specific acquisition evidence for '+line.label+'.'))};
+ }
+ export function updateDiscount(document,minor,basis='included'){
+  const draft=structuredClone(document),reserved='eclipse115e-discount';
+@@ -46,3 +47,19 @@
+  }
+  return draft;
+ }
++
++export function applyWeightedCosts(document,rows,estimated){
++ const draft=structuredClone(document);let changed=false;
++ if(!Array.isArray(rows)||rows.length>100)return {document:draft,changed};
++ for(const row of rows){
++  const line=draft.lines[row.line_index];
++  if(!line||line.costState!=='unknown'||line.productId!==row.component_id||line.quantity!==row.quantity||
++     !Number.isSafeInteger(row.unit_micro)||row.unit_micro<0||row.unit_micro>1e12)continue;
++  line.unitCostMicro=row.unit_micro;
++  line.costState=estimated?'estimated':'confirmed';
++  line.costSource=estimated?'Current IRONCLAD weighted average used as a historical estimate.':'IRONCLAD weighted average frozen at order fulfilment.';
++  line.costProvenance={basis:estimated?'current_estimate':'historical_snapshot'};
++  changed=true;
++ }
++ return {document:draft,changed};
++}
+--- a/admin/orders/financial-inputs.mjs
++++ b/admin/orders/financial-inputs.mjs
+@@ -1,6 +1,6 @@
+ import {decimal,decimalText} from './economics.mjs?build=sentinel77a-c1';
+ import {updateFee} from './eclipse-model.mjs?build=sentinel77a-c1';
+-import {updateDiscount} from './evidence.mjs?build=eclipse115e';
++import {updateDiscount} from './evidence.mjs?build=eclipse115ea';
+ import {element} from '../nocturne-ui.mjs?build=nocturne90';
+ export const manualFee='Admin recorded this separated fee for the order.';
+ const manualPostage='Admin recorded actual postage for the order.';
+@@ -17,14 +17,14 @@
+    feedbackChanged();
+   });
+  }
+- function rebuild(protectedPostage){
++ function rebuild(){
+   sections.replaceChildren();feedback.textContent='';const draft=getDraft(),category=order.channel==='WEBSITE'?'payment':'marketplace';
+   for(const [key,title] of [[category,'Transaction Fee (£GBP)'],['advertising','Ad fee (£GBP)']]){
+    const rows=draft.fees.filter(f=>f.category===key),row=rows[0];
+    const combined=draft.fees.some(f=>f.includes?.includes(key));
+    const legacy=(key===category&&row&&row.source!==manualFee)||key==='advertising'&&draft.fees.some(f=>f.category===category&&f.source!==manualFee&&!f.includes?.length);
+    if(combined||legacy||rows.length>1||rows.some(f=>f.direction!=='charge'||f.method!=='fixed'||f.includes?.length)){
+-    sections.append(element(d,'p',title+' is held in the saved fee evidence. Use advanced reconciliation to separate or correct the charge.'));continue;
++    sections.append(element(d,'p',title+' is held in the saved fee evidence. The original amount remains in the financial record.'));continue;
+    }
+    field(title,row?.actualMinor??row?.amountMinor??null,amount=>{
+     const next=updateFee(getDraft(),key,amount,amount===null?'unknown':'confirmed',manualFee);
+@@ -35,21 +35,13 @@
+   }
+   const discount=draft.discount;
+   if(['none','included'].includes(discount.kind)){
+-   let basis=draft.adjustments.some(a=>a.id==='eclipse115e-discount')?'additional':'included';
++   const historicalIncluded=discount.kind==='included'&&!draft.adjustments.some(a=>a.id==='eclipse115e-discount');
++   const basis=historicalIncluded||order.channel==='WEBSITE'?'included':'additional';
+    field('Discount (£GBP)',discount.kind==='none'?null:discount.minor,amount=>edit(updateDiscount(getDraft(),amount,basis)));
+-   const label=element(d,'label','Discount treatment'),select=element(d,'select');select.setAttribute('aria-label','Discount treatment');
+-   for(const [value,text] of [['included','Already included in recorded prices'],['additional','Additional reduction after recorded prices']]){
+-    const option=element(d,'option',text);option.value=value;select.append(option);
+-   }
+-   select.value=basis;select.addEventListener('change',()=>{
+-    try{edit(updateDiscount(getDraft(),getDraft().discount.kind==='none'?null:getDraft().discount.minor,select.value));basis=select.value;feedback.textContent='';}
+-    catch(error){feedback.textContent=error.message;}
+-    feedbackChanged();
+-   });label.append(select);sections.append(label);
+-  }else sections.append(element(d,'p','The saved discount uses a percentage or before-discount basis. Review it in advanced reconciliation.'));
+-  if(protectedPostage)sections.append(element(d,'p','Actual postage is recorded by QUARTERMASTER.'));
+-  else if(draft.costs.shipping.state==='confirmed'&&draft.costs.shipping.source!==manualPostage)sections.append(element(d,'p','Actual postage has saved evidence. Corrections are available in advanced reconciliation.'));
+-  else field('Actual postage (£GBP)',draft.costs.shipping.minor,minor=>{
++  }else sections.append(element(d,'p','The saved historical discount is preserved.'));
++  field('Actual postage (£GBP)',draft.costs.shipping.minor,minor=>{
++   const current=getDraft().costs.shipping;
++   if(current.minor===minor)return;
+    const next=structuredClone(getDraft());next.costs.shipping={minor,state:minor===null?'unknown':'confirmed',source:minor===null?'':manualPostage};edit(next);
+   });
+   sections.append(element(d,'small','Leave unknown amounts blank. Enter 0 only when confirmed. Recorded fees and postage are included once.'));
+--- a/admin/orders/financial-order.mjs
++++ b/admin/orders/financial-order.mjs
+@@ -1,4 +1,4 @@
+-import {mountProfitability} from './profitability.mjs?build=eclipse115e';
++import {mountProfitability} from './profitability.mjs?build=eclipse115ea';
+ import {financeActivation} from './finance-activation.mjs?build=sentinel77a-c1';
+ import {financeDraft,mountFinanceWorkbench} from './finance-ui.mjs?build=sentinel77a-c1';
+ import {createFinancialRepository,createFinancialSession} from './financial-record.mjs?build=eclipse115e';
+@@ -24,7 +24,11 @@
+ 
+  const node=(tag,text)=>{const n=d.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
+  const host=node('section'),message=node('p','Loading financial record…'),actions=node('div'),reload=node('button','Reload saved record'),reconcile=node('button','Check original save receipt'),history=node('details'),historyBody=node('ol'),content=node('div');
+- host.className='finance-record';host.dataset.financialRecord='';if(access==='controlled')host.append(node('p','Controlled acceptance: AI-010019 only. All entered financial values are internal test evidence. General financial saving remains disabled.'));message.setAttribute('role','status');message.setAttribute('aria-live','polite');history.append(node('summary','Financial revision history'),historyBody);for(const b of [reload,reconcile])b.type='button';actions.append(reload,reconcile);host.append(message,actions,history,content);root.append(host);
++ host.className='finance-record';host.dataset.financialRecord='';if(access==='controlled')host.append(node('p','Controlled acceptance: AI-010019 only. All entered financial values are internal test evidence. General financial saving remains disabled.'));message.setAttribute('role','status');message.setAttribute('aria-live','polite');history.append(node('summary','Financial revision history'),historyBody);for(const b of [reload,reconcile])b.type='button';actions.append(reload,reconcile);const audit=node('a','Financial audit'); const auditUrl=new URL(d.defaultView.location.href);
++ auditUrl.searchParams.set('financeAudit','1'); audit.href=auditUrl.href;
++ if(auditUrl.href!==d.defaultView.location.href)actions.append(audit);
++ if(auditUrl.searchParams.get('financeAudit')==='1'&&d.defaultView.location.search.includes('financeAudit=1')){history.open=true;host.append(message,actions,history,content);}
++ else host.append(message,actions,content);root.append(host);
+  let view=null,disposed=false,lastRevision=-1,stale=false,session,mounting=false;
+  const beforeUnload=e=>{if(session?.snapshot().dirty||session?.snapshot().status==='uncertain'||view?.hasUnresolvedApproval?.()){e.preventDefault();e.returnValue='';}};
+  const update=s=>{
+@@ -50,15 +54,7 @@
+     persistence:{save:()=>session.save(),reload:()=>session.load(),
+      update:value=>session.edit(value),
+      onWork:working=>{reload.disabled=working||['loading','saving','uncertain'].includes(session.snapshot().status);}},
+-    recordedEvidence:()=>financialRepository.evidence(order.id),
+-    exceptions(host,value,update){
+-     const editor=mountFinanceWorkbench({root:host,order,document:d,initialDocument:value,allowWebsite:true,eclipse:true,
+-      persistence:{update}});
+-     editor.panel.open=true;
+-     editor.panel.querySelector('summary').hidden=true;
+-     editor.panel.querySelector('[data-finance-save]').hidden=true;
+-     return editor;
+-    }});
++    recordedEvidence:()=>financialRepository.evidence(order.id)});
+   }finally{mounting=false;}
+  }
+  session=createFinancialSession({orderId:order.id,initialDraft:withTrustedFacts(financeDraft(order),order),repository:financialRepository,onChange:update});
+--- a/admin/orders/profitability.mjs
++++ b/admin/orders/profitability.mjs
+@@ -1,32 +1,24 @@
+ import {action,breakdown,element,heading,metrics,statusRegion} from '../nocturne-ui.mjs?build=nocturne90';
+ import {commercialOrderDay} from './commercial-date.mjs?build=sentinel77a-c1';
+-import {mountFinancialInputs} from './financial-inputs.mjs?build=eclipse115e';
++import {mountFinancialInputs} from './financial-inputs.mjs?build=eclipse115ea';
+ import {financeSummary} from './eclipse-model.mjs?build=sentinel77a-c1';
+-import {applyRecordedEvidence} from './evidence.mjs?build=eclipse115e';
++import {deploymentPath} from '../../deployment.mjs?build=sentinel77a-c1';
++import {applyRecordedEvidence,applyWeightedCosts} from './evidence.mjs?build=eclipse115ea';
+ 
+-export function mountProfitability({root,order,document:d,initialDocument,recordedEvidence,persistence,exceptions}){
++export function mountProfitability({root,order,document:d,initialDocument,recordedEvidence,persistence}){
+  const panel=element(d,'section',null,'nocturne-panel');
+  const title=heading(d,'ECLIPSE','Order profitability',order.reference+' · '+commercialOrderDay(order));
+  const primary=action(d,'Save financial record',()=>submit(),true),status=statusRegion(d);
+  const cards=element(d,'div'),columns=element(d,'div',null,'nocturne-columns'),review=element(d,'p',null,'nocturne-review');
+- const inputsHost=element(d,'div'),extra=element(d,'details',null,'nocturne-exceptions'),extraContent=element(d,'fieldset');
+- extra.append(element(d,'summary','Advanced reconciliation and recorded evidence'),extraContent);
+- const evidenceView=element(d,'div');extra.append(evidenceView);
++ const inputsHost=element(d,'div'),estimateArea=element(d,'div');
++ const packing=element(d,'a','Review workshop packing','button');
++ packing.href=deploymentPath('/admin/quartermaster/?order='+encodeURIComponent(order.id));
+  let draft=structuredClone(initialDocument),snapshot,locked=true,disposed=false,loading=false,busy=false;
+- let evidence=null,missing=[],conflicts=[],message='',exceptionEditor,exceptionValid=true;
++ let evidence=null,missing=[],conflicts=[],message='';
+  const inputs=mountFinancialInputs({document:d,root:inputsHost,order,getDraft:()=>draft,edit:editDraft,feedbackChanged:paint});
+- inputs.rebuild(false);title.actions.append(primary);panel.append(title.header,cards,columns,review,inputsHost,status,extra);root.append(panel);
+- function protectedPostage(){return evidence?.shipping?.minor!=null;}
++ inputs.rebuild();title.actions.append(primary);
++ panel.append(title.header,cards,columns,packing,review,estimateArea,inputsHost,status);root.append(panel);
+  function editDraft(value){draft=value;persistence.update(value,!!financeSummary(value).calculation);paint();}
+- extra.addEventListener('toggle',()=>{
+-  if(extra.open&&!exceptionEditor&&exceptions){
+-   inputs.show(false);exceptionEditor=exceptions(extraContent,draft,(value,valid)=>{exceptionValid=valid;editDraft(value);});
+-  }else if(!extra.open&&exceptionEditor){
+-   if(!exceptionValid){extra.open=true;return;}
+-   exceptionEditor.dispose();exceptionEditor=null;inputs.rebuild(protectedPostage());inputs.show(true);
+-  }
+-  paint();
+- });
+  function paint(){
+   if(disposed)return;
+   const result=financeSummary(draft,snapshot?.record?.orderBasisMatches!==false),c=result.calculation;
+@@ -50,7 +42,7 @@
+    ['Discounts',amount(discounts==null?null:discounts+lineDiscounts),draft.adjustments.some(a=>a.id==='eclipse115e-discount')?'Additional revenue reduction':'Already reflected in recorded prices'],
+    ['Refunds',amount(c?.refundMinor)],['Net sales revenue',amount(c?.netRevenueMinor)]
+   ]),breakdown(d,'Direct costs',[
+-   ['Component acquisition costs',amount(c?.cogsMinor),draft.lines.some(l=>l.costState==='unknown')?'Missing order-specific batch evidence':draft.lines.some(l=>l.costState==='estimated')?'Includes historical allocation estimates':'Recorded order acquisition snapshots'],
++   ['Component acquisition costs',amount(c?.cogsMinor),draft.lines.some(l=>l.costState==='unknown')?'No verified historical acquisition cost':draft.lines.some(l=>l.costState==='estimated')?'Includes estimated acquisition costs':'Recorded order acquisition snapshots'],
+    ['Packaging costs',amount(c?.fulfilmentCosts.packaging),source(draft.costs.packaging)],
+    ['Actual postage',amount(c?.fulfilmentCosts.shipping),source(draft.costs.shipping)],
+    ['Transaction fees',amount(transactionTotal),historicalCombined?'Historical selling charges require separation in advanced reconciliation':''],
+@@ -60,15 +52,19 @@
+   ]));
+   const qualifiers=[...missing,...conflicts,...(c?.unknown??[]),...(result.error?[result.error]:[])];
+   review.textContent=loading?'Loading recorded order costs…':state+(qualifiers.length?' · '+qualifiers[0]:'');
+-  evidenceView.replaceChildren();
+-  for(const line of draft.lines)evidenceView.append(element(d,'p',line.label+' · '+(line.costSource||'Missing order-specific acquisition evidence')));
+-  for(const text of [...new Set(qualifiers)])evidenceView.append(element(d,'p',text));
+-  if(evidence)for(const key of ['packaging','shipping'])if(evidence[key])evidenceView.append(element(d,'p','QUARTERMASTER '+key+' '+amount(evidence[key].minor)+' · '+evidence[key].source));
+-  evidenceView.append(element(d,'p','Other direct costs '+amount(draft.costs.other.minor)+' · '+source(draft.costs.other)));
++  estimateArea.replaceChildren();
++  const estimate=applyWeightedCosts(draft,evidence?.estimate,true);
++  if(estimate.changed){
++   const button=action(d,'Use current acquisition cost as a historical estimate',()=>{
++    const confirmed=d.defaultView.confirm('Use today’s evidenced weighted average as an estimate for this order? The original acquisition cost remains unverified.');
++    if(confirmed)editDraft(estimate.document);
++   },locked||busy||loading);
++   button.disabled=locked||busy||loading;estimateArea.append(button);
++  }
+   status.textContent=message;
+   const disabled=locked||busy||loading;
+-  inputs.setDisabled(disabled||!!exceptionEditor);extraContent.disabled=disabled;
+-  primary.disabled=disabled||!snapshot?.canSave||!c||!(exceptionEditor?exceptionValid:inputs.valid());
++  inputs.setDisabled(disabled);
++  primary.disabled=disabled||!snapshot?.canSave||!c||!inputs.valid();
+  }
+  async function submit(){
+   if(primary.disabled||disposed)return;
+@@ -87,12 +83,12 @@
+    const result=applyRecordedEvidence(draft,value);draft=result.document;missing=result.missing;conflicts=result.conflicts;
+    persistence.update(draft,!!financeSummary(draft).calculation);
+   }catch{if(!disposed)message='Recorded costs could not be retrieved. Saved snapshots and unknown values are retained.';}
+-  finally{loading=false;if(!disposed){inputs.rebuild(protectedPostage());paint();}}
++  finally{loading=false;if(!disposed){inputs.rebuild();paint();}}
+  }
+  paint();
+  return {panel,setSession(value,isLocked){
+   const first=!snapshot;snapshot=value;locked=isLocked;paint();
+-  if(first&&!locked&&value.record?.orderBasisMatches!==false)void loadEvidence();
++  if(first&&value.record)void loadEvidence();
+  },draft:()=>structuredClone(draft),hasUnresolvedApproval:()=>false,get working(){return busy||loading;},
+- dispose(){disposed=true;exceptionEditor?.dispose();panel.remove();}};
++ dispose(){disposed=true;panel.remove();}};
+ }
+--- a/admin/quartermaster/entry.mjs
++++ b/admin/quartermaster/entry.mjs
+@@ -1,6 +1,6 @@
+-import { mountHQ } from './hq.mjs?build=quartermaster86a';
+-import { mountProduction } from './production.mjs?build=nocturne89-nexus';
+-import { productionTransport } from './workshop.mjs?build=nocturne89-nexus';
++import { mountHQ } from './hq.mjs?build=eclipse115ea';
++import { mountProduction } from './production.mjs?build=eclipse115ea';
++import { productionTransport } from './workshop.mjs?build=eclipse115ea';
+ import { publicBackendConfig as config } from '../../backend/public-config.mjs?build=sentinel77a-c1';
+ import { boundedJSON } from '../command/bounded-json.mjs?build=sentinel77a-c1';
+ 
+--- a/admin/quartermaster/hq.mjs
++++ b/admin/quartermaster/hq.mjs
+@@ -287,8 +287,7 @@
+         summary(card,[['Channel',r.sales_channel],['Order date',date.format(new Date(r.order_day))],['Packing',stageNames[r.stage]],
+           ['Packaging',r.stage==='packing'?'Reserved · '+r.sku:r.stage==='packed'?'Used · '+r.sku:r.pack_state==='released'?'Reservation released':'Unreserved'],
+           ['Picks',r.required===null?'Start packing to track picks':r.picked+' / '+r.required],
+-          ['Actual postage',r.postage_recorded?'Recorded':'Awaiting evidence'],
+-          ['ECLIPSE',({approved:'Approved revision is current',review:'Ready for finance review','needs-postage':'Record actual postage first'})[r.finance]]]);
++          ['Packaging',r.stage==='packed'?'Packed':'Pending']]);
+         card.append(link('Open packing for '+r.reference,base+'?order='+encodeURIComponent(r.id)));
+       });
+     } else {
+--- a/admin/quartermaster/production.mjs
++++ b/admin/quartermaster/production.mjs
+@@ -1,4 +1,4 @@
+-import { mountWorkshop, productionTransport } from './workshop.mjs?build=nocturne89-nexus';
++import { mountWorkshop, productionTransport } from './workshop.mjs?build=eclipse115ea';
+ 
+ export async function mountProduction({document, root, auth, orderId, config, boundedJSON, lifetime}) {
+   const request = productionTransport({backend:config, auth, boundedJSON,
+@@ -7,7 +7,7 @@
+   const timeout = () => AbortSignal.any([lifetime, AbortSignal.timeout(8000)]);
+   const access = await request('access', {}, timeout()).catch(() => null);
+   if (!access || !['workshop','drain'].includes(access.mode) ||
+-      !(access.packing === true || access.finance === true)) return null;
++      access.packing !== true) return null;
+   if (lifetime.aborted) return null;
+   let workshop;
+   const element = (tag, value) => Object.assign(document.createElement(tag), {textContent:value});
+@@ -16,60 +16,5 @@
+     root.replaceChildren(panel);
+     workshop = mountWorkshop({document, root:panel, orderId, request});
+   }
+-  if (access.finance === true && access.mode === 'workshop') {
+-    const finance = element('section', '');
+-    const title = element('h2', 'ECLIPSE packing costs');
+-    const status = element('p', 'Checking evidence…');
+-    status.setAttribute('role', 'status');
+-    finance.append(title, status);
+-    if (!workshop) root.querySelector('[role=status]')?.remove();
+-    root.append(finance);
+-    const money = pence => new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(pence/100);
+-    async function review() {
+-      try {
+-        const p = await request('proposal', {p_order:orderId}, timeout());
+-        if (lifetime.aborted) return;
+-        if (p.state === 'already-recorded') {
+-          status.textContent = 'These costs are already recorded in ECLIPSE.';
+-          return;
+-        }
+-        if (p.state === 'needs-finance-review') {
+-          status.textContent = 'Review the current financial record or saved fulfilment snapshot in ECLIPSE first.';
+-          return;
+-        }
+-        if (p.state === 'needs-record') {
+-          status.textContent = 'Save the existing ECLIPSE order financial record first, then return here.';
+-          return;
+-        }
+-        if (p.state !== 'ready') {
+-          status.textContent = 'A completed pack, recorded postage and a current financial record are required.';
+-          return;
+-        }
+-        status.textContent = 'Packaging ' + money(p.packaging) + ' · actual postage ' + money(p.postage) +
+-          ' · saved finance revision ' + p.revision;
+-        const approve = element('button', 'Approve packing costs in ECLIPSE');
+-        approve.type = 'button';
+-        approve.addEventListener('click', async () => {
+-          approve.disabled = true;
+-          const id = crypto.randomUUID();
+-          let receipt;
+-          try {
+-            receipt = await request('financeSave', {p_order:orderId,p_revision:p.revision,p_basis:p.basis,
+-              p_evidence:p.evidence,p_request:id}, timeout());
+-          } catch {
+-            try { receipt = await request('financeStatus', {p_order:orderId,p_request:id}, timeout()); } catch {}
+-          }
+-          if (lifetime.aborted) return;
+-          status.textContent = receipt?.outcome === 'committed' ? 'Saved ECLIPSE revision ' + receipt.revision :
+-            receipt?.outcome ? 'Finance changed. Reload and review the current evidence.' :
+-            'Outcome unconfirmed. Check the ECLIPSE revision history before retrying.';
+-        });
+-        finance.append(approve);
+-      } catch {
+-        if (!lifetime.aborted) status.textContent = 'Packing costs could not be reviewed.';
+-      }
+-    }
+-    void review();
+-  }
+   return {lock() { workshop?.lock(); }};
+ }
+--- a/admin/quartermaster/workshop.mjs
++++ b/admin/quartermaster/workshop.mjs
+@@ -219,9 +219,9 @@
+         select('Packaging batch',o.batches.map(b=>[b.id,b.id.slice(-8)+' · '+b.remaining+' remaining'])),
+         ...size('Actual outer',defaultMm),count('Measured packed weight (g)',25000,undefined,1),
+         select('Postal format',[['','Choose the actual postal format'],['letter','Letter'],['large-letter','Large letter'],['small-parcel','Small parcel']]),
+-        text('Tracking reference',48,'[A-Za-z0-9 \\-]{4,48}',false),count('Estimated postage (pence)',1000000)
+-      ],([purchase,length,width,height,grams,format,tracking,estimate])=>
+-        command({kind:'complete',purchase,mm:[length,width,height],grams,format,tracking:tracking||null,estimate}));
++        text('Tracking reference',48,'[A-Za-z0-9 \\-]{4,48}',false)
++      ],([purchase,length,width,height,grams,format,tracking])=>
++        command({kind:'complete',purchase,mm:[length,width,height],grams,format,tracking:tracking||null,estimate:null}));
+       const suggestion=el('p');suggestion.setAttribute('role','status');
+       const [,length,width,height,grams]=controls;
+       const update=()=>{
+@@ -231,16 +231,14 @@
+       node.addEventListener('input',update);update();completion.append(suggestion);
+     }
+     if(o.canRelease) form(section('Release packing'),'Release reserved packaging',[],()=>command({kind:'release'}));
+-    const costs=section('Packing and postage evidence');
+-    for(const [name,key] of [['Packaging used','material'],['Postage estimate','estimate'],['Postage recorded','actual']]) {
++    const costs=section('Packing evidence');
++    for(const [name,key] of [['Packaging used','material']]) {
+       costs.append(el('p',name+' · '+(o.cost[key]===null?'Not recorded':money.format(o.cost[key]/100))));
+     }
+     if(o.parcel) {
+       costs.append(el('p',o.parcel.mm.join(' × ')+' mm · '+o.parcel.grams+' g · '+o.parcel.format));
+       if(o.parcel.tracking) costs.append(el('p','Tracking · '+o.parcel.tracking));
+     }
+-    if(o.canRecordPostage) form(costs,'Record actual postage',[count('Actual postage (pence)',1000000),
+-      text('Receipt reference',100,'[A-Za-z0-9_.\\-]{3,100}')],([minor,receipt])=>command({kind:'postage',minor,receipt}));
+     if(o.canReceive) {
+       const stock=section('Packaging management');
+       for(const [label,target] of [['Manage packaging','packaging'],['Receive packaging stock','purchasing']]) {
