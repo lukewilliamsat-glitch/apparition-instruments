@@ -1,0 +1,145 @@
+name: ECLIPSE 115E-A protected publication
+on:
+  push:
+    branches: [engineering/phoenix66-preview]
+    paths: [.github/release-intents/eclipse115ea.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: phoenix66-pages-publisher
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: Validate release intent and exact acceptance receipt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          intent='.github/release-intents/eclipse115ea.json'
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/$intent?ref=$GITHUB_SHA" |
+            jq -e '.authorisation == "115E-A" and .publish == true and .source == "70b80cc63ab6d9ff975d527fe274da7ea25b82c0" and .artifact == 15488555637 and .rollback == "547a501d-dbcc-4f7d-b8f3-77480a43ad8b" and .migration == "20261201123137" and .contact_version == 4 and .legacy_retirement == true' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/46646975916" |
+            jq -e '.conclusion == "success" and .head_sha == "70b80cc63ab6d9ff975d527fe274da7ea25b82c0" and .head_branch == "engineering/eclipse115ea"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15488555637" |
+            jq -e '.expired == false and .workflow_run.id == 46646975916 and .workflow_run.head_sha == "70b80cc63ab6d9ff975d527fe274da7ea25b82c0"' >/dev/null
+  production_gate:
+    needs: verify
+    environment: phoenix66-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Verify the protected production target
+        env:
+          APPROVED_TARGET: ${{ vars.PHOENIX66_APPROVED_TARGET }}
+        run: test "$APPROVED_TARGET" = 'apparition-instruments:production:43845328622'
+  publish:
+    needs: production_gate
+    environment: phoenix66-preview
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Download and verify the sealed acceptance artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/eclipse115ea"
+          mkdir -p "$work"
+          cd "$work"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15488555637/zip" > sealed.zip
+          unset GH_TOKEN
+          unzip -q sealed.zip
+          sha256sum --check <<'SUMS'
+          6b39969b066c854c77a6a153238cb43fdce34e2e3531452b7c2d3ade18965bea  eclipse115ea-static.zip
+          d2a98ce8b09cdeec51690d4476ec44d9b257ae212ccedff9ea40fd69585ce55f  eclipse115ea-inventory.json
+          SUMS
+          unzip -q eclipse115ea-static.zip -d static
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.20.0'
+      - name: Prepare the approved Pages uploader
+        run: npm install --prefix "$RUNNER_TEMP/cloudflare-uploader" --ignore-scripts --no-audit --no-fund --package-lock=false --save=false wrangler@4.162.0
+      - name: Verify rollback, publish once and compare the served bytes
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.PHOENIX66_PAGES_EDIT_TOKEN }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/eclipse115ea"
+          endpoint="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/apparition-instruments"
+          prior='547a501d-dbcc-4f7d-b8f3-77480a43ad8b'
+          prior_source='a01b3c7c9d23ffc3a92c78488f3667380e2168f4'
+          candidate='70b80cc63ab6d9ff975d527fe274da7ea25b82c0'
+          project() { curl -fsS --max-time 12 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint"; }
+          project | jq -e --arg id "$prior" --arg source "$prior_source" \
+            '.success and (.result.domains|index("apparitioninstruments.co.uk")!=null) and .result.production_branch=="production" and .result.canonical_deployment.id==$id and .result.canonical_deployment.environment=="production" and .result.canonical_deployment.latest_stage.status=="success" and .result.canonical_deployment.deployment_trigger.metadata.commit_hash==$source' >/dev/null
+          curl -fsS --max-time 12 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint/deployments/$prior" |
+            jq -e --arg id "$prior" '.success and .result.id==$id and .result.environment=="production" and .result.latest_stage.status=="success"' >/dev/null
+          cd "$work"
+          node --input-type=module <<'PROBE'
+          import assert from 'node:assert/strict';
+          import {pathToFileURL} from 'node:url';
+          const file=path=>pathToFileURL(process.cwd()+'/static/'+path).href;
+          const {publicBackendConfig:config}=await import(file('backend/public-config.mjs'));
+          const headers={apikey:config.publishableKey,'Content-Type':'application/json'};
+          const receipts=[];
+          for(const [rpc,body] of [
+           ['ironclad69_weighted',{p_components:['cde-022']}],
+           ['command63_financial_evidence',{p_order_id:'00000000-0000-4000-8000-000000000115'}],
+           ['specimen115b_read',{p_id:null}],
+           ['specimen115b_write',{p_action:'specimen',p_data:{},p_request:'19c745f4-ad59-44fc-9330-8af4addd98b1'}],
+           ['specimen115b_ticket',{p_hash:'invalid-public-probe'}]]){
+            const response=await fetch(config.url+'/rest/v1/rpc/'+rpc,{method:'POST',headers,body:JSON.stringify(body),signal:AbortSignal.timeout(12000)});
+            const result=await response.json();assert([401,403].includes(response.status));assert.equal(result.code,'42501');
+            receipts.push({rpc,http:response.status,code:result.code});
+          }
+          const response=await fetch(config.url+'/rest/v1/rpc/specimen115b_public',{method:'POST',headers,body:'{}',signal:AbortSignal.timeout(12000)});
+          assert.equal(response.status,200);const approved=await response.json();assert.equal(approved.schema,1);assert(approved.assignments.length>0);
+          assert(approved.assignments.every(a=>['SV-001','SV-002','SV-007'].includes(a.assetId)&&a.url.startsWith('/assets/')));
+          assert(!JSON.stringify(approved).includes('SV-017'));assert.deepEqual(Object.keys(approved).sort(),['assignments','managedProducts','schema']);
+          const storage=await fetch(config.url+'/storage/v1/object/list/specimen-vault-private',{method:'POST',headers,body:JSON.stringify({prefix:'',limit:1}),signal:AbortSignal.timeout(12000)});
+          const listing=await storage.json();assert([400,401,403,404].includes(storage.status)||(storage.status===200&&Array.isArray(listing)&&listing.length===0));
+          const upload=await fetch(config.url+'/functions/v1/specimen-vault-upload',{method:'POST',headers,body:'{}',signal:AbortSignal.timeout(12000)});
+          assert.equal(upload.status,401);
+          console.log(JSON.stringify({anonymous_denial:receipts,private_storage_listing_denied:storage.status,unauthenticated_upload_denied:upload.status,approved_public_assignments:approved.assignments.length}));
+          PROBE
+          "$RUNNER_TEMP/cloudflare-uploader/node_modules/.bin/wrangler" pages deploy "$work/static" \
+            --project-name=apparition-instruments --branch=production --commit-hash="$candidate" \
+            --commit-dirty=true --commit-message="ECLIPSE 115E-A weighted landed costs and simplified order operations"
+          project | jq -e --arg old "$prior" --arg source "$candidate" \
+            'select(.success) | .result.canonical_deployment | select(.id!=$old and .environment=="production" and .latest_stage.status=="success" and .deployment_trigger.metadata.commit_hash==$source) | {id,environment,source:.deployment_trigger.metadata.commit_hash}' >> "$GITHUB_STEP_SUMMARY"
+          readback() {
+            local route="$1" expected="$2" attempt status
+            for attempt in {1..6}; do
+              status=$(curl --silent --show-error --max-time 14 --max-filesize 3000000 --output served --write-out '%{http_code}' "https://apparitioninstruments.co.uk$route") || true
+              if [[ "$status" = "200" ]] && cmp -s "$work/static/$expected" served; then
+                printf 'MATCH %s\n' "$route"
+                return
+              fi
+              if [[ "$attempt" != 6 ]]; then sleep 6; fi
+            done
+            printf 'Readback differs for %s (HTTP %s)\n' "$route" "$status" >&2
+            return 1
+          }
+          for route in / /specimen-vault/ /admin/specimen-vault/ /admin/workshop/ /services/ /les-paul-kits/ /contact/ /account/ /checkout/ /basket/ /wiring-kits/ /components/ /admin/quartermaster/ /admin/orders/ /admin/ironclad/; do
+            readback "$route" "${route#/}index.html"
+          done
+          jq -r '.changed[],.added[]' eclipse115ea-inventory.json | while IFS= read -r path; do
+            readback "/${path%index.html}" "$path"
+          done
+          for retired in /phantasm /phantasm/ /phantasm/index.html; do
+            status=$(curl --silent --show-error --max-time 14 --dump-header redirect-headers --output /dev/null --write-out '%{http_code}' "https://apparitioninstruments.co.uk$retired")
+            test "$status" = '301'
+            location=$(sed -n 's/^[Ll]ocation:[[:space:]]*//p' redirect-headers | tr -d '\r')
+            [[ "$location" = '/' || "$location" = 'https://apparitioninstruments.co.uk/' ]]
+            printf 'PERMANENT REDIRECT %s to homepage\n' "$retired"
+          done
+          for retained in phantasm/THREE-LICENSE.txt phantasm/MESHOPT-LICENSE.txt assets/phantasm-home109/sv-001.glb assets/phantasm-home109/sv-002.glb assets/trinity115a/sv-007.glb assets/trinity115a/sv-008.glb assets/trinity115a/sv-009.glb; do
+            readback "/$retained" "$retained"
+          done
+          echo 'ECLIPSE and legacy retirement verified; private API guards, homepage and product routes, and sealed assets verified.' >> "$GITHUB_STEP_SUMMARY"
