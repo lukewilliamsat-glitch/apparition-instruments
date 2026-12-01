@@ -1,5 +1,14 @@
 # Apparition release register
 
+## 115E — ECLIPSE refinement · published and verified · 1 December 2026
+
+Production `547a501d-dbcc-4f7d-b8f3-77480a43ad8b`; source `a01b3c7c9d23ffc3a92c78488f3667380e2168f4` on `engineering/eclipse115e`.
+[Protected publication and live verification 46641845775](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46641845775), publication commit `55ea8c2fbfaeba78928f4c283a1f35f0e043b764` on `engineering/phoenix66-preview`.
+Acceptance `46641395242`, artifact `15484652946`; installed migration `20261201115808`. Independent Cloudflare canonical readback confirmed the exact source.
+Automatic frozen acquisition/QUARTERMASTER costs, compact financial fields, discount revenue treatment and a single audited save are live. Missing AI-010044 acquisition attribution is retained as Unknown. Stock, payment and financial revision safeguards preserved.
+Immediate recovery is accepted 115D `5bf07b29-f627-4f3c-bf60-35cfc0d2b271`. [Receipt](../eclipse115e/README.md) · [Roadmap](../eclipse115e/ROADMAP.md) · [Current state](../../../CURRENT-STATE.md).
+Normal-use owner review is next, followed by separately authorised 116 MARKETPLACE CONVERGENCE.
+
 ## 115D — THE BLEED · published and verified · 1 December 2026
 
 Production `5bf07b29-f627-4f3c-bf60-35cfc0d2b271`; source `cedaf7ca2da5564bc10849c6d67eafa200538248` on `engineering/bleed115d`.

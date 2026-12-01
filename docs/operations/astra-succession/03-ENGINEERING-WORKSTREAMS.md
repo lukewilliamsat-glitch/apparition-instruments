@@ -1,5 +1,20 @@
 # Apparition engineering task register
 
+## 115E — ECLIPSE refinement · verified live · 1 December 2026
+
+| Task | State |
+| --- | --- |
+| ECLIPSE-AUTO-COSTS | Complete/live. Immutable order acquisition attribution, consumed packaging and recorded actual postage on opening an order. |
+| ECLIPSE-EDITOR | Complete/live. Transaction Fee, Ad fee, Discount and manual postage where required. Confirmed zero differs from unknown. Other costs and conflicting evidence remain in advanced reconciliation. |
+| ECLIPSE-HISTORY | Complete. Existing snapshots, combined charges, fee credits and revision history retained. Copied source costs rechecked at save; legacy QUARTERMASTER reconciliation compatible. |
+| ECLIPSE-CALCULATION | Complete. Included/additional discounts, refunds, advertising, exact allocated acquisition pennies and duplicate-expense protection validated. |
+| ECLIPSE-REFERENCE-44 | Missing acquisition attribution for `cde-022` on AI-010044. Packaging 10p and postage 91p available. Reference financial revision remains zero after read-only validation. |
+| ECLIPSE-VALIDATION | Acceptance `46641395242`, protected publication/live verification `46641845775`, independent canonical readback successful. |
+| ECLIPSE-OWNER-REVIEW | Pending through normal order processing. |
+| MARKETPLACE-116 | Upcoming, awaiting separate authorisation. Populate fee categories, charge identities and discount basis from authoritative eBay API records. |
+
+[Current state](../../../CURRENT-STATE.md) · [Receipt](../eclipse115e/README.md) · [Roadmap](../eclipse115e/ROADMAP.md).
+
 ## 115D — THE BLEED · verified live · 1 December 2026
 
 | Task | State |
