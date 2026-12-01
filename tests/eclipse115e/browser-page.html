@@ -43,6 +43,7 @@ try{
  await wait(()=>root.innerText.includes('held in the saved fee evidence')&&!view.session.snapshot().draft.costs.shipping.source.includes('awaiting'));
  check(!root.querySelector('input[aria-label="Transaction Fee (£GBP)"]')&&!root.querySelector('input[aria-label="Ad fee (£GBP)"]'),'Combined legacy evidence is protected');
  check(view.session.snapshot().draft.costs.packaging.minor===99,'Historical confirmed value retained');
+ check(!root.querySelector('input[aria-label="Actual postage (£GBP)"]'),'Recorded postage overrides belong in advanced reconciliation');
  check(root.innerText.includes('Historical selling charges'),'Combined charges identified');
  result.textContent='PASS 115E';
  window.fixtureView=view;

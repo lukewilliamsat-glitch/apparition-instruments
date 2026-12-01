@@ -16,7 +16,7 @@ export function mountProfitability({root,order,document:d,initialDocument,record
  let evidence=null,missing=[],conflicts=[],message='',exceptionEditor,exceptionValid=true;
  const inputs=mountFinancialInputs({document:d,root:inputsHost,order,getDraft:()=>draft,edit:editDraft,feedbackChanged:paint});
  inputs.rebuild(false);title.actions.append(primary);panel.append(title.header,cards,columns,review,inputsHost,status,extra);root.append(panel);
- function protectedPostage(){return evidence?.shipping?.minor!=null&&draft.costs.shipping.source===evidence.shipping.source;}
+ function protectedPostage(){return evidence?.shipping?.minor!=null;}
  function editDraft(value){draft=value;persistence.update(value,!!financeSummary(value).calculation);paint();}
  extra.addEventListener('toggle',()=>{
   if(extra.open&&!exceptionEditor&&exceptions){
