@@ -9,7 +9,11 @@ export function applyRecordedEvidence(document,evidence){
  }
  for(const [i,line] of draft.lines.entries()){
   if(line.costState!=='unknown'&&line.unitCostMicro!==null)continue;
-  const row=byLine.get(i),updated=row&&draftAcquisition(line,row);
+  const row=byLine.get(i);
+  // Prefer the frozen line allocation so unit rounding cannot change its pennies.
+  const allocated=Number.isSafeInteger(row?.line_cost_minor)&&row.line_cost_minor>=0
+   ?{...row,batch_total_minor:row.line_cost_minor,batch_quantity:row.quantity}:row;
+  const updated=allocated&&draftAcquisition(line,allocated);
   if(updated)draft.lines[i]=updated;
   else missing.push('Missing order-specific acquisition evidence for '+line.label+'.');
  }
