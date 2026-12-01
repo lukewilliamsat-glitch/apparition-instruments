@@ -211,7 +211,8 @@ export function createHandler(get,fetcher=fetch,clock=Date.now){
     return response({results});
    }
    if(action==='import'){
-    if(env!=='production'||!Number.isFinite(c.cutover))throw new Problem('Production import cutover must be configured.');
+    if(env!=='production')throw new Problem('Import is available only for verified production buyers.',403);
+    if(!Number.isFinite(c.cutover))throw new Problem('Production import cutover must be configured.');
     if(!Array.isArray(body.selection)||body.selection.length>10||new Set(body.selection.map(x=>x.ref)).size!==body.selection.length||
       body.selection.some(x=>!orderIdentity(x.ref)||typeof x.fingerprint!=='string'||!id.test(x.requestId)))throw new Problem('Select up to ten eligible orders.');
     const access=await token(env,c,account,'orders',db);
