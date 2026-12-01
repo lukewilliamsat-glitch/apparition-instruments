@@ -1,0 +1,46 @@
+name: MARKETPLACE 116A acceptance and seal
+on:
+  push:
+    branches: [engineering/marketplace116a]
+    paths: [tests/marketplace116a/**, .github/workflows/marketplace116a-verify.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.11.1'
+      - name: Compose and validate the accepted 116 baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/marketplace116a"
+          src="$GITHUB_WORKSPACE/tests/marketplace116a"
+          mkdir -p "$work/base" "$work/site"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15512051486/zip" > "$work/base.zip"
+          unset GH_TOKEN
+          unzip -q "$work/base.zip" -d "$work/base"
+          python "$src/compose.py" "$work/base/marketplace116-static.zip" "$work"
+          unzip -q "$work/marketplace116a-static.zip" -d "$work/site"
+          npm install --prefix "$work" --ignore-scripts --no-audit --no-fund --package-lock=false --no-save @electric-sql/pglite@0.3.15 playwright@1.56.1
+          ln -s "$work/node_modules" "$src/node_modules"
+          node "$src/procurement-test.mjs"
+          node "$src/marketplace-test.mjs"
+          node "$src/provider-test.mjs" "$work/site"
+          "$work/node_modules/.bin/playwright" install --with-deps chromium > "$work/browser-install.log" 2>&1
+          node "$src/browser-test.mjs" "$work/site"
+          cat "$work/marketplace116a-sha256.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: marketplace116a-sealed
+          path: ${{ runner.temp }}/marketplace116a/marketplace116a-*
+          if-no-files-found: error
+          retention-days: 90

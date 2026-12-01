@@ -1,0 +1,837 @@
+--- a/admin/admin-gate.mjs
++++ b/admin/admin-gate.mjs
+@@ -1,4 +1,4 @@
+ import {createEmailTemplateRepository,setEmailTemplateRepository} from '../backend/email-templates.mjs?build=sentinel77a-c1';
+-import {mountAdminShell,mountAdminSkin,concealAdminShell} from './application.mjs?build=marketplace116';
++import {mountAdminShell,mountAdminSkin,concealAdminShell} from './application.mjs?build=marketplace116a';
+ import {addConjureNavigation} from './conjure/navigation.mjs?build=sentinel77a-c1';
+ import {createAdminAuth} from './admin-auth.mjs?build=sentinel77a-c1';
+--- a/admin/application.mjs
++++ b/admin/application.mjs
+@@ -43,5 +43,5 @@
+  const session=uiNode(d,'div',undefined,'admin-app-session');session.dataset.adminSession='true';const account=uiNode(d,'a','Account');account.href='/account/';account.target='_blank';account.rel='noopener';session.append(account,signOut);top.append(toggle,brand,session);
+  const sidebar=uiNode(d,'aside',undefined,'admin-app-sidebar');sidebar.id='admin-sidebar';sidebar.setAttribute('aria-label','Workspace navigation');const nav=uiNode(d,'nav');nav.setAttribute('aria-label','Admin workspaces');let group=null;
+- for(const r of adminRoutes){if(r.id==='landed-cost')continue;if(r.group!==group){group=r.group;nav.append(uiNode(d,'h2',group,'admin-nav-group'));}const link=exit(uiNode(d,'a',undefined,'admin-nav-item'));link.href=r.href;link.dataset.workspace=r.id;link.append(icon(d,r.group),uiNode(d,'span',r.label));if(['inventory','assemblies','orders','kits'].includes(r.id))link.dataset.adminDestination=r.id==='kits'?'master':r.id;if(r.id==='conjure')link.classList.add('admin-conjure-entry');nav.append(link);}
++ for(const r of adminRoutes){if(r.id==='landed-cost'||r.id==='external')continue;if(r.group!==group){group=r.group;nav.append(uiNode(d,'h2',group,'admin-nav-group'));}const link=exit(uiNode(d,'a',undefined,'admin-nav-item'));link.href=r.href;link.dataset.workspace=r.id;link.append(icon(d,r.group),uiNode(d,'span',r.label));if(['inventory','assemblies','orders','kits'].includes(r.id))link.dataset.adminDestination=r.id==='kits'?'master':r.id;if(r.id==='conjure')link.classList.add('admin-conjure-entry');nav.append(link);}
+  const foot=uiNode(d,'div',undefined,'admin-sidebar-foot'),website=exit(uiNode(d,'a','Return to website ↗'));website.href='/';foot.append(website,uiNode(d,'small','APPARITION / WORKSHOP CONTROL'));sidebar.append(nav,foot);
+  const backdrop=uiNode(d,'button',undefined,'admin-nav-backdrop');backdrop.type='button';backdrop.tabIndex=-1;backdrop.setAttribute('aria-label','Close workspace navigation');backdrop.hidden=true;main.before(top,sidebar,backdrop);
+@@ -51,5 +51,5 @@
+  const breadcrumb=uiNode(d,'nav',undefined,'admin-breadcrumb');breadcrumb.setAttribute('aria-label','Breadcrumb');const home=exit(uiNode(d,'a','COMMAND'));home.href='/admin/';const slash=uiNode(d,'span','/');slash.setAttribute('aria-hidden','true');const context=uiNode(d,'span');context.setAttribute('aria-current','location');breadcrumb.append(home,slash,context);if(header)header.before(breadcrumb);else chrome.prepend(breadcrumb);
+  const description=uiNode(d,'p',undefined,'admin-page-description');description.dataset.workspaceDescription='true';(header||breadcrumb).after(description);prepareCatalogue(d);prepareSalesContent(d);
+- const paint=()=>{const id=workspaceFor(d.location),route=adminRoutes.find(r=>r.id===id);d.body.dataset.adminWorkspace=id;for(const a of nav.querySelectorAll('a')){if(a.dataset.workspace===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}context.textContent=(route?.group||'Workspace')+' / '+(route?.label||'Workspace');description.textContent=workspaceDescriptions[id]||'';if(d.location.pathname.includes('/site-operations/')&&route)header.querySelector('h1').textContent=route.label;};paint();d.defaultView.addEventListener('hashchange',paint);
++ const paint=()=>{const id=workspaceFor(d.location),route=adminRoutes.find(r=>r.id===id);d.body.dataset.adminWorkspace=id;for(const a of nav.querySelectorAll('a')){if(a.dataset.workspace===(id==='external'?'marketplace':id))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}context.textContent=(route?.group||'Workspace')+' / '+(route?.label||'Workspace');description.textContent=workspaceDescriptions[id]||'';if(d.location.pathname.includes('/site-operations/')&&route)header.querySelector('h1').textContent=route.label;};paint();d.defaultView.addEventListener('hashchange',paint);
+  const narrow=d.defaultView.matchMedia('(max-width:1050px)');let open=false;
+  const sync=()=>{sidebar.inert=narrow.matches&&!open;main.inert=narrow.matches&&open;chrome.inert=narrow.matches&&open;session.inert=narrow.matches&&open;backdrop.hidden=!narrow.matches||!open;toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close workspace navigation':'Open workspace navigation');d.body.toggleAttribute('data-admin-menu-open',open);if(narrow.matches&&open){sidebar.setAttribute('role','dialog');sidebar.setAttribute('aria-modal','true');}else{sidebar.removeAttribute('role');sidebar.removeAttribute('aria-modal');}};
+--- a/admin/ironclad/app.mjs
++++ b/admin/ironclad/app.mjs
+@@ -1,2 +1,3 @@
++import {postageAmount,purchaseUnitText,purchaseChargeNames} from './purchase-costs.mjs?build=marketplace116a';
+ import {money,pence,statistics,toOhms,resistance,matchUnits,measuredToleranceBp,allocateShared,purchaseLineCosts} from './model.mjs?build=nocturne89-nexus';
+ const names={inventory:'Inventory Command',suppliers:'Suppliers',purchases:'Procurement',batches:'Acquisition batches',measurements:'Measurements',sets:'Matched sets',stocktakes:'Stocktake',movements:'Movements',costs:'Order cost evidence'};
+@@ -103,8 +104,10 @@
+   const box=section('Purchase orders',p.editor?'Review the cost before saving.':'Keep track of what was ordered, what has arrived and what it cost.');
+   if(p.editor){
+-   const draft=p.draftId?rows.find(x=>x.id===p.draftId)||(await read('purchases',{id:p.draftId,limit:1},signal))[0]:null;
+-   if(p.draftId&&(!draft||draft.state!=='draft'))throw Error('This purchase is no longer an editable draft.');
+-   const [lines,choices]=await Promise.all([draft?read('purchaseLines',{id:draft.id},signal):[],read('purchaseChoices',{limit:25,supplierId:draft?.supplier_id},signal)]);
+-   box.append(actions(button('Back to purchases',()=>go('purchases'))),purchaseForm(suppliers,choices,allSuppliers,{draft,lines,quick:p.editor==='quick'}));
++   const record=p.draftId?await repository.purchaseRead(p.draftId,signal):null;
++   const draft=record?.header;
++   if(p.draftId&&(!draft||draft.state==='cancelled'))throw Error('This purchase is no longer editable.');
++   const choices=await read('purchaseChoices',{limit:25,supplierId:draft?.supplier_id},signal);
++   if(draft&&!suppliers.some(([id])=>id===draft.supplier_id))suppliers.push([draft.supplier_id,allSuppliers.find(s=>s.id===draft.supplier_id)?.name||'Current supplier']);
++   box.append(actions(button('Back to purchases',()=>go('purchases'))),purchaseForm(suppliers,choices,{draft,lines:record?.lines??[],payment:record?.payment,quick:p.editor==='quick'}));
+    return [box];
+   }
+@@ -115,9 +118,16 @@
+   toolbar.addEventListener('submit',e=>{e.preventDefault();go('purchases',Object.fromEntries(Object.entries({q:q.value(),supplierId:supplier.value(),status:state.value()}).filter(([,v])=>v)));});
+   box.append(actions(button('New purchase order',()=>go('purchases',{editor:'new'}),true),button('Quick stock purchase',()=>go('purchases',{editor:'quick'}))),toolbar);
+-  box.append(table(['Purchase reference','Date','Supplier','Status','Ordered / received','Landed total','Actions'],rows.map(r=>[r.reference,r.purchase_date||'Date not recorded',r.supplier,r.state,
+-   qtyText(r.ordered_qty)+' / '+qtyText(r.received_qty),money(r.total_minor),actions(
+-   r.state==='draft'?button('Edit draft',()=>go('purchases',{editor:'edit',draftId:r.id})):button('Review purchase',()=>purchaseDetail(box,r)),
+-   ...(r.state==='draft'?[button('Mark ordered',()=>write('purchaseState',{id:r.id,state:'ordered'},'Purchase marked as ordered.'))]:[]),
+-   ...(['draft','ordered'].includes(r.state)?[button('Cancel purchase',()=>{if(confirm('Cancel this unreceived purchase? Physical stock will not change.'))write('purchaseState',{id:r.id,state:'cancelled'},'Unreceived purchase cancelled.');})]:[]))])),pager(rows));return [box];
++  const summaries=rows.length?await repository.purchaseSummary(rows.map(purchase=>purchase.id),signal):{};
++  box.append(table(['Purchase','Supplier','Status','Components','Purchased / received','Component cost','Postage cost','Total purchase cost','Cost per component','Actions'],rows.map(r=>{
++   const info=summaries[r.id],postage=postageAmount(r.charges);
++   return [r.reference+' · '+(r.purchase_date||'Date unavailable'),r.supplier,r.state,(info?.components||[]).join(' / '),
++    qtyText(r.ordered_qty)+' / '+qtyText(r.received_qty),info?.componentCost!=null?money(info.componentCost):'Unavailable',
++    postage==null?'Breakdown unavailable':money(postage),money(r.total_minor),
++    info?.components?.length===1?purchaseUnitText(r.total_minor,r.ordered_qty):'See purchase lines',
++    actions(button('Review purchase',()=>purchaseDetail(box,r)),
++     ...(r.state!=='cancelled'?[button('Edit purchase',()=>go('purchases',{editor:'edit',draftId:r.id}))]:[]),
++     ...(r.state==='draft'?[button('Mark ordered',()=>write('purchaseState',{id:r.id,state:'ordered'},'Purchase marked as ordered.'))]:[]),
++     ...(['draft','ordered'].includes(r.state)?[button('Cancel purchase',()=>{if(confirm('Cancel this unreceived purchase? Physical stock will not change.'))write('purchaseState',{id:r.id,state:'cancelled'},'Unreceived purchase cancelled.');})]:[]))];
++  })),pager(rows));return [box];
+  },
+  async batches(signal,p){
+@@ -218,29 +228,27 @@
+   box.append(s);s.scrollIntoView({block:'nearest'});
+  }
+- function purchaseForm(suppliers,initialChoices,allSuppliers,{draft,lines,quick}){
++ function purchaseForm(suppliers,initialChoices,{draft,lines,payment,quick}){
++  const received=lines.some(line=>line.received>0),originalCharges=payment?.charges||draft?.charges;
+   const formatInput=n=>n==null?'':(n/100).toFixed(2),today=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+   const supplier=field('Supplier',{required:true,options:suppliers,value:draft?.supplier_id||''}),reference=field(quick?'Reference (optional)':'Purchase reference',{required:!quick,value:draft?.reference}),
+-   date=field(quick?'Purchase or receipt date':'Purchase date',{type:'date',value:draft?.purchase_date||today,required:true}),currency=field('Purchase currency',{value:draft?.currency||'GBP',max:3,required:true}),
+-   evidence=field('Conversion reference (optional)',{value:draft?.evidence}),method=field('Shared cost allocation',{value:draft?.method||'quantity',options:[['quantity','By quantity (default)'],['value','By GBP line value'],['manual','Enter amounts manually']]}),
++   date=field(quick?'Purchase or receipt date':'Purchase date',{type:'date',value:draft?.purchase_date||today,required:true}),currency=field('Supplier invoice currency',{value:draft?.currency||'GBP',max:3,required:true}),
++   evidence=field('Original supplier invoice reference or details (optional)',{value:draft?.evidence}),method=field('Shared cost allocation',{value:draft?.method||'quantity',options:[['quantity','By quantity (default)'],['value','By GBP line value'],['manual','Enter amounts manually']]}),
+    notes=field('Purchase notes (optional)',{value:draft?.notes,max:300}),
+-   charges=Object.entries({freight:'Supplier postage (GBP)',duty:'Import duty (GBP)',nonRecoverableTax:'Non-recoverable taxes (GBP)',extra:'Existing other acquisition costs (GBP)',credit:'Supplier credits (GBP)'}).map(([k,t])=>[k,field(t,{inputMode:'decimal',value:formatInput(draft?.charges?.[k])})]);
+-  const standardCharges=charges.slice(0,3).map(([,input])=>input);
+-  const legacyCharge=charges.find(([key])=>key==='extra')[1];
+-  legacyCharge.i.readOnly=true;
+-  const supplierCredit=charges.find(([key])=>key==='credit')[1];
+-  const paid=field('Actual total paid (£GBP)',{inputMode:'decimal'}),
+-   paymentTreatment=field('Payment difference treatment',{options:[['','Choose treatment'],['exchange','Currency conversion'],['credit','Supplier credit or discount'],['adjustment','Other evidenced adjustment']]}),
+-   paymentEvidence=field('Payment evidence (bank or receipt reference)',{max:300});
++   charges=Object.entries(purchaseChargeNames).map(([k,t])=>[k,field(t+' (£GBP)',{inputMode:'decimal',value:formatInput(originalCharges?.[k])})]);
++  const postage=charges[0][1],exceptional=charges.slice(1).map(([,input])=>input);
++  const reason=field('Correction reason',{required:!!draft,max:300});
++  const paid=field('Actual total paid (£GBP)',{inputMode:'decimal',value:formatInput(payment?.paidMinor),required:!!payment}),
++   paymentTreatment=field('Payment difference treatment',{value:payment?.treatment||'',options:[['','Choose treatment'],['exchange','Currency conversion'],['credit','Supplier credit or discount'],['adjustment','Other evidenced adjustment']]}),
++   paymentEvidence=field('Payment evidence (bank or receipt reference)',{max:300,value:payment?.evidence});
+   const staged=[],lineContainer=el('div',null,'purchase-lines'),basis=el('p',null,'cost-summary');basis.setAttribute('role','status');
+   const hidden=(f,hide)=>{f.wrap.hidden=hide;f.i.disabled=hide;};
+   const code=()=>currency.value().trim().toUpperCase();
+-  const currencyFormat=n=>code()==='GBP'?money(n):String((n/100).toFixed(2))+' '+code();
+   const defaultChoice=({component_id,name,sku})=>[component_id,(sku?sku+' · ':'')+name];
+   function addLine(l={}){
+    if(staged.length>=30)return;
+    const row=el('fieldset'),legend=el('legend','Component'),search=field('Search components',{type:'search',max:100}),choice=field('Purchased component',{required:true,options:[['','Choose a component']]}),
+-    part=field('Supplier part number',{value:l.part_no,max:100}),quantity=field(quick?'Received quantity':'Quantity',{required:true,value:String(l.quantity||1),inputMode:'numeric'}),
++    part=field('Supplier part number',{value:l.part_no,max:100}),quantity=field(quick?'Quantity received':'Quantity purchased',{required:true,value:String(l.quantity||1),inputMode:'numeric'}),
+     unit=field('Supplier unit price (purchase currency, optional)',{required:false,inputMode:'decimal',value:formatInput(l.supplier_unit_minor)}),
+-    gbp=field('Actual component line total (GBP, excluding shared costs)',{required:true,inputMode:'decimal',value:formatInput(l.merchandise_minor)}),
++    gbp=field('Component cost for the full quantity (£GBP)',{required:true,inputMode:'decimal',value:formatInput(l.merchandise_minor)}),
+     manual=field('Manual shared allocation (GBP)',{inputMode:'decimal',value:formatInput(l.allocation_minor)}),lineTotal=el('p',null,'line-total');
+    let optionRows=initialChoices;
+@@ -269,7 +277,10 @@
+    search.i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();searchChoices().catch(report);}});
+    setChoices(initialChoices,l.component_id);
+-   const item={choice,part,quantity,unit,gbp,manual,lineTotal};staged.push(item);
++   const item={id:l.id,received:l.received||0,choice,part,quantity,unit,gbp,manual,lineTotal};staged.push(item);
+    const info=el('details');info.append(el('summary','Supplier part and line overrides'),group(part.wrap,unit.wrap,manual.wrap));
+-   row.append(legend,group(search.wrap,choice.wrap,quantity.wrap,gbp.wrap),actions(button('Find components',()=>searchChoices().catch(report)),button('Remove line',()=>{if(staged.length>1){staged.splice(staged.indexOf(item),1);row.remove();paint();}})),info,lineTotal);
++   if(item.received){
++    choice.i.disabled=true;
++    row.append(legend,group(choice.wrap,quantity.wrap,gbp.wrap),el('p',item.received+' received. Use the audited stock workflow to correct physical quantities.'),info,lineTotal);
++   }else row.append(legend,group(search.wrap,choice.wrap,quantity.wrap,gbp.wrap),actions(button('Find components',()=>searchChoices().catch(report)),button('Remove line',()=>{if(staged.length>1){staged.splice(staged.indexOf(item),1);row.remove();paint();}})),info,lineTotal);
+    lineContainer.append(row);paint();
+   }
+@@ -278,58 +289,65 @@
+    if(requireSelected&&!/^[A-Z]{3}$/.test(cur))throw Error('Enter a three-letter purchase currency code.');
+    const d=staged.map(l=>{
+-    const quantity=int(l.quantity.value(),1,100000);
++    const quantity=int(l.quantity.value(),Math.max(1,l.received),100000);
+     const gbpMinor=l.gbp.value().trim()?pence(l.gbp.value()):null;
+     // GBP totals are authoritative. The legacy supplier unit field is minor-unit precision only.
+     const unitMinor=foreign?(l.unit.value().trim()?pence(l.unit.value()):null):Math.round((gbpMinor??0)/quantity);
+-    return {componentId:l.choice.value(),partNo:l.part.value(),quantity,unitMinor,gbpMinor,
++    return {...(l.id?{lineId:l.id}:{}),componentId:l.choice.value(),partNo:l.part.value(),quantity,unitMinor,gbpMinor,
+      ...(method.value()==='manual'?{allocationMinor:pence(l.manual.value(),{signed:true})}:{})};
+    });
+    if(requireSelected&&d.some(l=>!l.componentId||l.gbpMinor===null))throw Error('Choose each component and enter its actual GBP line total before shared costs.');
+-   return {supplierId:supplier.value(),reference:reference.value(),date:date.value(),notes:notes.value(),currency:cur,evidence:foreign?evidence.value():'',method:method.value(),charges:charge,lines:d};
++   return {supplierId:supplier.value(),reference:reference.value(),date:date.value(),notes:notes.value(),currency:cur,evidence:evidence.value(),method:method.value(),charges:charge,lines:d};
++  }
++  function costing(d){
++   const invoiceLines=d.lines.map(l=>l.gbpMinor);
++   if(invoiceLines.some(v=>v==null))return null;
++   const charges=Object.entries(d.charges).reduce((n,[k,v])=>n+(k==='credit'?-v:v),0);
++   const invoice=invoiceLines.reduce((n,v)=>n+v,charges);
++   const effective=paid.value().trim()?pence(paid.value()):invoice;
++   const totalShare=charges+effective-invoice;
++   const method=effective!==invoice&&paymentTreatment.value()==='exchange'?'value':d.method;
++   const shares=method==='manual'?d.lines.map(l=>l.allocationMinor):allocateShared(totalShare,method==='value'?invoiceLines:d.lines.map(l=>l.quantity));
++   if(shares.reduce((a,b)=>a+b,0)!==totalShare||shares.some((n,i)=>n+invoiceLines[i]<0))throw Error('Check the purchase costs and credits.');
++   return {invoice,effective,shares};
+   }
+   function paint(){
+-   const foreign=code()!=='GBP';hidden(evidence,!foreign);
++   const foreign=code()!=='GBP';
+    for(const l of staged){hidden(l.unit,!foreign);hidden(l.manual,method.value()!=='manual');}
+    try{
+-    const d=values(),value=d.lines.map(l=>l.gbpMinor);
+-    const extras=Object.entries(d.charges).reduce((n,[k,v])=>n+(k==='credit'?-v:v),0);
+-    for(const [i,l] of staged.entries()){
+-     l.lineTotal.textContent=foreign&&d.lines[i].unitMinor!==null?'Supplier component subtotal: '+currencyFormat(d.lines[i].quantity*d.lines[i].unitMinor):'';
++    const d=values(),total=costing(d);
++    for(const [i,l] of staged.entries())l.lineTotal.textContent=total?'Cost per component '+purchaseUnitText(d.lines[i].gbpMinor+total.shares[i],d.lines[i].quantity):'';
++    basis.textContent=total?'Total purchase cost '+money(total.effective)+(total.invoice!==total.effective?' · Invoice total '+money(total.invoice):''):'Enter each component cost to calculate the purchase total.';
++   }catch(e){basis.textContent=e.message;}
++  }
++  const heading=draft?'Edit purchase':quick?'Quick stock purchase':'New purchase order';
++  const f=form(heading,quick?'Record a purchase and the stock already received.':null,
++   [supplier,reference,date,postage,notes],draft?(received?'Review financial impact':'Save purchase changes'):quick?'Record purchase and stock':'Save purchase draft',async()=>{
++    const payload=values(true),total=costing(payload);
++    if(paid.value().trim()){
++     if(total.invoice!==total.effective&&(!paymentTreatment.value()||paymentEvidence.value().trim().length<3))throw Error('Choose the payment difference treatment and record its evidence.');
++     payload.payment={paidMinor:total.effective,treatment:paymentTreatment.value()||'adjustment',evidence:paymentEvidence.value().trim()||'Actual GBP payment entered by operator'};
+     }
+-    if(value.some(v=>v==null)){basis.textContent='Enter the actual GBP amounts to see the landed total.';return;}
+-    const shares=d.method==='manual'?d.lines.map(l=>l.allocationMinor):allocateShared(extras,d.method==='value'?value:d.lines.map(l=>l.quantity));
+-    if(shares.reduce((a,b)=>a+b,0)!==extras||shares.some((n,i)=>n+value[i]<0))throw Error('Review the allocation. Shared costs must reconcile and no line can be negative.');
+-    for(const [i,l] of staged.entries()){
+-     const c=purchaseLineCosts(value[i],shares[i],d.lines[i].quantity);
+-     l.lineTotal.textContent+=(foreign?' · ':'')+'GBP component total: '+money(c.merchandise)
+-      +' ('+c.merchandiseUnit+' each) · Shared allocation: '+money(c.allocation)
+-      +' · Landed total: '+money(c.landed)+' ('+c.landedUnit+' each)';
+-    }
+-    basis.textContent='Total purchase expenditure: '+money(value.reduce((a,b)=>a+b,extras))
+-     +(extras?' · Total shared costs after credits: '+money(extras):'');
+-    if(paid.value().trim()){
+-     const invoiceTotal=value.reduce((a,b)=>a+b,extras),actualPaid=pence(paid.value());
+-     basis.textContent+=' · Actual paid '+money(actualPaid)+' · Difference '+money(actualPaid-invoiceTotal)
+-      +(paymentTreatment.value()==='exchange'?' · Allocated proportionally by GBP line value':'');
+-    }
+-   }catch(e){basis.textContent=e.message;}
+-  }
+-  const f=form(draft?'Edit purchase draft':quick?'Quick stock purchase':'New purchase order',
+-   quick?'Record stock that has already arrived. This saves the purchase, receipt and stock movement together.':'Create a draft. Saving it does not add stock.',
+-   [supplier,reference,date,currency,...standardCharges,notes],draft?'Save draft changes':quick?'Record purchase and receive stock':'Save purchase draft',()=>{
+-    const payload=values(true);
+-    if(paid.value().trim()){
+-     if(!paymentTreatment.value()||paymentEvidence.value().trim().length<3)throw Error('Choose the payment difference treatment and record its evidence.');
+-     payload.payment={paidMinor:pence(paid.value()),treatment:paymentTreatment.value(),evidence:paymentEvidence.value().trim()};
+-    }
+-    return write(draft?'purchaseEdit':quick?'quickPurchase':'purchase',draft?{...payload,id:draft.id,revision:draft.revision}:payload,
+-     draft?'Purchase draft updated.':quick?'Purchase recorded and stock received.':'Purchase draft created.',()=>go('purchases'));
++    if(!draft)return write(quick?'quickPurchase':'purchase',payload,quick?'Purchase recorded and stock received.':'Purchase draft created.',()=>go('purchases'));
++    Object.assign(payload,{id:draft.id,revision:draft.revision,reason:reason.value()});
++    const save=(preview=null)=>write('purchaseCorrection',{...payload,preview},'Purchase correction saved.',()=>go('purchases'));
++    if(!received)return save();
++    const impact=await repository.purchasePreview(payload,request.signal);
++    if(ended||!f.isConnected)return;
++    f.querySelector('dialog')?.remove();
++    const review=el('dialog');review.append(el('h2','Review financial impact'),
++     el('p','Purchase total '+money(impact.previousTotalMinor)+' → '+money(impact.totalMinor)),
++     el('p','Remaining stock value change '+money(impact.remainingDeltaMinor)),
++     el('p','Previously used stock cost difference '+money(impact.consumedDeltaMinor)),
++     ...(impact.consumedUnits?[el('p','Record the reconciliation outcome in Purchase history. Saved sales costs stay as recorded.')]:[]),
++     actions(button('Back',()=>review.close()),button('Apply correction',()=>{review.close();void save(impact.preview);},true)));
++    review.addEventListener('close',()=>review.remove(),{once:true});f.append(review);review.showModal();
+   });
+   const footer=f.querySelector('.actions'),advanced=el('details',null,'purchase-advanced');
+-  advanced.append(el('summary','Advanced allocation and corrections'),
+-   group(method.wrap,supplierCredit.wrap,evidence.wrap,paid.wrap,paymentTreatment.wrap,paymentEvidence.wrap,...(draft?.charges?.extra?[legacyCharge.wrap]:[])));
+-  if(draft?.method==='manual'||draft?.charges?.credit||draft?.charges?.extra)advanced.open=true;
+-  f.insertBefore(lineContainer,footer);f.insertBefore(actions(button('Add purchase line',()=>addLine())),footer);f.insertBefore(advanced,footer);f.insertBefore(basis,footer);
+-  supplier.i.addEventListener('change',()=>{const entry=allSuppliers.find(x=>x.id===supplier.value());if(entry)currency.i.value=entry.currency;paint();});
++  advanced.append(el('summary','Supplier invoice and exceptional costs'),
++   group(currency.wrap,evidence.wrap,...exceptional.map(x=>x.wrap),method.wrap,paymentTreatment.wrap,paymentEvidence.wrap));
++  if(draft?.method==='manual'||exceptional.some(x=>Number(x.value())))advanced.open=true;
++  f.insertBefore(lineContainer,footer);f.insertBefore(actions(button('Add purchase line',()=>addLine())),footer);
++  f.insertBefore(group(paid.wrap,...(draft?[reason.wrap]:[])),footer);
++  f.insertBefore(advanced,footer);f.insertBefore(basis,footer);
+   f.addEventListener('input',paint);f.addEventListener('change',paint);
+   for(const line of lines.length?lines:[{}])addLine(line);
+@@ -338,8 +356,37 @@
+  async function purchaseDetail(box,r){
+   try{
+-   const items=await read('purchaseLines',{id:r.id});box.querySelector('[data-purchase-detail]')?.remove();
+-   const s=section('Purchase '+r.reference,'Landed total '+money(r.total_minor)+' · '+r.method+' allocation · '+(r.evidence||r.currency||'Purchase currency unavailable'));
++   const record=await repository.purchaseRead(r.id,request.signal);
++   if(!record||!box.isConnected)return;
++   const items=record.lines;
++   box.querySelector('[data-purchase-detail]')?.remove();
++   const s=section('Purchase '+r.reference);
++   const charges=record.payment?.charges||record.header.charges;
++   const cost=el('p','Total purchase cost '+money(r.total_minor)+' · Postage cost '+(postageAmount(charges)==null?'Breakdown unavailable':money(postageAmount(charges))));
+    s.dataset.purchaseDetail='true';
+-   s.append(table(['Component / supplier part','Ordered','Received','Merchandise GBP','Shared GBP'],items.map(l=>[l.name+' · '+l.part_no,l.quantity,l.received,money(l.merchandise_minor),money(l.allocation_minor)])));
++   s.append(cost,table(['Component','Quantity purchased','Quantity received','Component cost','Total purchase cost','Cost per component'],items.map(l=>{
++    const total=l.merchandise_minor+l.allocation_minor;
++    return [l.name,l.quantity,l.received,money(l.merchandise_minor),money(total),purchaseUnitText(total,l.quantity)];
++   })));
++   const invoice=el('details');invoice.append(el('summary','Supplier invoice and exceptional costs'),
++    ...Object.entries(purchaseChargeNames).filter(([key])=>key!=='freight'&&charges?.[key]).map(([key,label])=>el('p',label+' '+money(charges[key]))),
++    el('p','Supplier invoice '+record.header.currency+' · '+(record.header.evidence||'No reference recorded')),
++    ...(record.payment?[el('p','Recorded invoice total '+money(record.payment.invoice)+' · Actual GBP payment '+money(record.payment.paidMinor)),el('p',record.payment.evidence)]:[]));
++   s.append(invoice);
++   for(const change of record.history){
++    const audit=el('details');
++    audit.append(el('summary',new Date(change.changed_at).toLocaleString('en-GB')+' · '+change.reason),
++     el('p','Actor '+change.actor),el('p','Purchase reference '+change.previous_header.reference+' → '+change.corrected_header.reference),
++     el('p','Received cost difference '+money(change.impact.receivedDeltaMinor)+' · Remaining value difference '+money(change.impact.remainingDeltaMinor)));
++    if(change.impact.consumedUnits){
++     audit.append(el('p','Previously used stock difference '+money(change.impact.consumedDeltaMinor)+' · '+(change.reconciliation?'Reconciliation '+change.reconciliation.disposition:'Needs accounting review')));
++     if(change.reconciliation)audit.append(el('p',change.reconciliation.evidence));
++     else{
++      const disposition=field('Outcome',{options:[['reviewed','Reviewed · no separate entry'],['recorded','Recorded in accounts']]}),proof=field('Reconciliation reference or reason',{required:true});
++      audit.append(form('Record reconciliation outcome',null,[disposition,proof],'Save reconciliation',
++       ()=>write('purchaseReconciliation',{correctionId:change.id,disposition:disposition.value(),evidence:proof.value()},'Reconciliation outcome recorded.',()=>purchaseDetail(box,r))));
++     }
++    }
++    s.append(audit);
++   }
+    if(['ordered','partial'].includes(r.state)){
+     const ref=field('Delivery receipt reference',{required:true}),notes=field('Receipt notes'),lineFields=items.filter(l=>l.quantity>l.received).map(l=>({l,q:field('Receive quantity for '+l.component_id,{value:'0',required:true}),lot:field('Manufacturer lot for '+l.component_id)}));
+--- a/admin/ironclad/entry.mjs
++++ b/admin/ironclad/entry.mjs
+@@ -1,4 +1,4 @@
+-import {mountArmoury} from './app.mjs?build=marketplace116';
+-import {createArmouryRepository} from './repository.mjs?build=marketplace116';
++import {mountArmoury} from './app.mjs?build=marketplace116a';
++import {createArmouryRepository} from './repository.mjs?build=marketplace116a';
+ const root=document.querySelector('#armoury');
+ const mounted=mountArmoury(root,createArmouryRepository());
+--- a/admin/ironclad/index.html
++++ b/admin/ironclad/index.html
+@@ -7,5 +7,5 @@
+ <title>IRONCLAD | Apparition Instruments</title>
+ <link rel="stylesheet" href="/admin/ironclad/armoury.css">
+-<script type="module" src="/admin/admin-gate.mjs?v=115d" data-admin-entry="./entry.mjs?build=marketplace116"></script>
++<script type="module" src="/admin/admin-gate.mjs?build=marketplace116a" data-admin-entry="./entry.mjs?build=marketplace116a"></script>
+ </head>
+ <body class="admin-page">
+--- a/admin/ironclad/repository.mjs
++++ b/admin/ironclad/repository.mjs
+@@ -9,5 +9,5 @@
+   const timeout=AbortSignal.timeout(10000),token=await auth.accessToken({signal:signal?AbortSignal.any([timeout,signal]):timeout,bounded:true});
+   const effective=signal?AbortSignal.any([timeout,signal]):timeout;
+-  const r=await request(config.url+'/rest/v1/rpc/'+(kind==='purchase_payment'?'ironclad116_purchase':'ironclad69_'+kind),{method:'POST',redirect:'error',cache:'no-store',credentials:'omit',
++  const r=await request(config.url+'/rest/v1/rpc/'+(kind.startsWith('116a_')?'ironclad'+kind:kind==='purchase_payment'?'ironclad116_purchase':'ironclad69_'+kind),{method:'POST',redirect:'error',cache:'no-store',credentials:'omit',
+    headers:{'Content-Type':'application/json',apikey:config.publishableKey,Authorization:'Bearer '+token},body:JSON.stringify(body),signal:effective});
+   if(!r.ok){
+@@ -19,5 +19,12 @@
+   return boundedJSON(r,180000,{signal:effective});
+  }
+- return {weighted:(ids,signal)=>rpc('weighted',{p_components:ids},signal),read:(view,filter,signal)=>rpc('read',{p_view:view,p_filter:filter},signal),
+- write:(id,action,{payment,...body})=>payment?rpc('purchase_payment',{p_id:id,p_action:action,p_body:body,p_payment:payment}):rpc('write',{p_id:id,p_action:action,p_body:body}), readCosts:(order,signal)=>rpc('cost_read',{p_order:order},signal)};
++ return {purchaseRead:(id,signal)=>rpc('116a_purchase_read',{p_purchase:id},signal),
++ purchaseSummary:(ids,signal)=>rpc('116a_purchase_summary',{p_ids:ids},signal),
++ purchasePreview:(body,signal)=>rpc('116a_purchase_edit',{p_purchase:body.id,p_request:null,p_edit:body},signal),
++ weighted:(ids,signal)=>rpc('weighted',{p_components:ids},signal),read:(view,filter,signal)=>rpc('read',{p_view:view,p_filter:filter},signal),
++ write:(id,action,payload)=>{
++   const {payment,...body}=payload;
++   if(action==='purchaseCorrection'){const {preview,...draft}=payload;return rpc('116a_purchase_edit',{p_purchase:draft.id,p_request:id,p_edit:draft,p_preview:preview||null});}
++   if(action==='purchaseReconciliation')return rpc('116a_reconcile',{p_correction:body.correctionId,p_disposition:body.disposition,p_evidence:body.evidence});
++   return payment?rpc('purchase_payment',{p_id:id,p_action:action,p_body:body,p_payment:payment}):rpc('write',{p_id:id,p_action:action,p_body:body});}, readCosts:(order,signal)=>rpc('cost_read',{p_order:order},signal)};
+ }
+--- a/admin/marketplace/index.html
++++ b/admin/marketplace/index.html
+@@ -11,9 +11,9 @@
+  <link rel="stylesheet" href="/admin/admin.css">
+  <link rel="stylesheet" href="/admin/nocturne.css">
+- <link rel="stylesheet" href="./marketplace.css">
+- <script type="module" src="/admin/admin-gate.mjs?build=marketplace116" data-admin-entry="./workspace.mjs?build=marketplace116"></script>
++ <link rel="stylesheet" href="./marketplace.css?build=marketplace116a">
++ <script type="module" src="/admin/admin-gate.mjs?build=marketplace116a" data-admin-entry="./workspace.mjs?build=marketplace116a"></script>
+ </head>
+ <body class="admin-page">
+- <main class="admin-main">
++ <main class="admin-main" data-admin-workspace-owns-title>
+   <section data-marketplace class="nocturne-panel" aria-label="Marketplace"></section>
+  </main>
+--- a/admin/marketplace/marketplace.css
++++ b/admin/marketplace/marketplace.css
+@@ -1,16 +1,32 @@
+-.market-layout{display:grid;gap:1rem}
+-.market-toolbar{display:flex;flex-wrap:wrap;gap:.55rem;align-items:end}
+-.market-toolbar label{display:grid;gap:.25rem}
+-.market-scroll{overflow:auto;max-width:100%}
+-.market-scroll table{width:100%;border-collapse:collapse;text-align:left}
+-.market-scroll th,.market-scroll td{padding:.55rem .65rem;border-bottom:1px solid var(--nocturne-border,#51483c);vertical-align:top}
++.market-layout{display:grid;gap:.75rem;min-width:0;color:#f1ece4}
++.market-layout h1{font-size:clamp(1.65rem,2.4vw,2.15rem);margin:0;line-height:1.12;letter-spacing:.015em}
++.market-layout h2{font-size:1.18rem;margin:0 0 .7rem;letter-spacing:.015em}
++.market-layout :is(p,dl){margin:.55rem 0}
++.market-layout :is(input,select,button){min-height:2.35rem;max-width:100%;font:inherit;color:inherit;background:#211d1a;border:1px solid #52483a;border-radius:.35rem;padding:.35rem .55rem}
++.market-layout input[type=checkbox]{width:1.1rem;min-height:1.1rem;accent-color:#d9b874}
++.market-layout button{cursor:pointer}
++.market-layout button:not(:disabled):hover,.market-layout [aria-current]{border-color:#d9b874;color:#efcc88}
++.market-layout button:disabled{opacity:.6;cursor:default}
++.market-toolbar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:end;margin:.45rem 0}
++.market-toolbar label{display:grid;gap:.2rem;color:#e1d4c3}
++.market-toolbar a{align-self:center;padding:.3rem;color:#e7c47f}
++.market-scroll{overflow:auto;max-width:100%;border:1px solid #51483c;border-radius:.45rem;margin:.65rem 0}
++.market-scroll table{width:100%;border-collapse:collapse;text-align:left;font-size:.89rem}
++.market-scroll th,.market-scroll td{padding:.55rem .62rem;border-bottom:1px solid #3d352c;vertical-align:top}
++.market-scroll th{background:#26201b;color:#ead7b2}
++.market-scroll tr:nth-child(even){background:#201b18}
+ .market-scroll td small{display:block}
+-.market-tabs{display:flex;gap:.4rem;max-width:100%;overflow-x:auto;padding-bottom:.35rem}
+-.market-tabs button{white-space:nowrap}
+-.market-tabs [aria-current]{border-color:#d9b874;color:#d9b874}
+-.market-layout details{padding:.6rem;border:1px solid var(--nocturne-border,#51483c)}
+-.market-layout dialog{color:inherit;background:#131211;border:1px solid #d2ad6c;padding:1.25rem;max-width:min(42rem,95vw)}
++.market-tabs{display:flex;gap:.4rem;max-width:100%;overflow-x:auto;padding-bottom:.4rem;border-bottom:1px solid #51483c}
++.market-tabs button{white-space:nowrap;min-height:2.05rem;font-size:.875rem}
++.market-tabs [aria-current]{background:#392d20}
++.market-cards,.market-connection{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(min(11rem,100%),1fr));margin:.75rem 0}
++.market-cards button,.market-connection div{border:1px solid #534737;background:#1c1815;border-radius:.45rem;padding:.7rem;text-align:left}
++.market-cards button span,.market-cards button strong{display:block}
++.market-cards button strong{color:#e5bf79;font-size:1.2rem;margin-top:.25rem}
++.market-connection dt{font-size:.8rem;color:#d1b986}
++.market-connection dd{margin:.25rem 0 0;font-size:.88rem}
++.market-empty,.market-layout details{padding:.6rem;border:1px solid #51483c;border-radius:.4rem}
++.market-layout dialog{color:inherit;background:#131211;border:1px solid #d2ad6c;padding:1.15rem;width:min(46rem,94vw);max-height:85vh;overflow:auto}
+ .market-layout dialog::backdrop{background:#0009}
+-.market-layout .market-status{min-height:1.5em}
+-.market-layout :is(input,select,button){max-width:100%;min-height:2rem}
+-.market-layout button:disabled{opacity:.6}
++.market-layout .market-status:empty{display:none}
++.market-layout .market-status{margin:0;color:#e4c98f}
+--- a/admin/marketplace/workspace.mjs
++++ b/admin/marketplace/workspace.mjs
+@@ -1,6 +1,7 @@
++import {historyWindows} from './history.mjs?build=marketplace116a';
+ import {publicBackendConfig} from '../../backend/public-config.mjs?build=sentinel77a-c1';
+ import {boundedJSON} from '../command/bounded-json.mjs?build=sentinel77a-c1';
+ 
+-const sections=['Overview','Add new orders','Sync existing orders','Product mappings','Investigations','Dispatch','Finances','Activity','Settings'];
++const sections=['Overview','Add new orders','Sync existing orders','Product mappings','Requires attention','Dispatch','Finances','Activity','Settings'];
+ const cash=new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'});
+ const money=v=>Number.isSafeInteger(v)?cash.format(v/100):'Unavailable';
+@@ -33,10 +34,14 @@
+   window.history.replaceState(null,'',url.href);
+  }
+- let env=sessionValue(),overview=null,rows=[],local=[],comparisons=[],finances=null,orderIssues=new Set(),importReceipts=[],
++ let env=sessionValue(),overview=null,rows=[],ordersLoaded=false,local=[],localTotal=0,localNext=null,localOffset=0,
++  comparisons=[],compared=false,finances=null,importReceipts=[],
+   financeReviews=new Map(),chosenFinance=new Map(),financeOutcomes=[],
+   section=sections.find(x=>slug(x)===url.hash.slice(1))||'Overview',busy=false,open=true,lastAttempt=0;
+- const selected=new Set(),requests=new Map();
++ const selected=new Set(),selectedLocal=new Set(),requests=new Map(),settingsDrafts=new Map();
+  const today=new Date(),date=new Date(today-14*86400000);
+- let from=day(date.toISOString()),through=day(today.toISOString()),search='',filter='all',mappingEditing=null;
++ let from=day(date.toISOString()),through=day(today.toISOString()),search='',filter='all',mappingEditing=null,openComparison=null;
++ let financeFrom=from,financeThrough=through;
++ const localFilter={q:'',from:'',through:'',status:'all'};
++ const stamp=value=>value?new Intl.DateTimeFormat('en-GB',{dateStyle:'medium',timeStyle:'short',timeZone:'Europe/London'}).format(new Date(value)):'Unavailable';
+  const el=(tag,value)=>{const node=document.createElement(tag);if(value!==undefined)node.textContent=String(value);return node;};
+  const link=(label,href)=>{const node=el('a',label);node.href=href;return node;};
+@@ -52,5 +57,5 @@
+  const details=(caption,content)=>{const item=el('details');item.append(el('summary',caption),content);return item;};
+  const status=el('p');status.className='market-status';status.setAttribute('role','status');
+- const heading=el('h1','MARKETPLACE'),tabs=el('nav'),content=el('section');
++ const heading=el('h1','Marketplace'),tabs=el('nav'),content=el('section');
+  const shell=el('div');shell.className='market-layout';tabs.className='market-tabs';tabs.setAttribute('aria-label','Marketplace sections');
+  shell.append(heading,tabs,status,content);root.replaceChildren(shell);
+@@ -67,5 +72,5 @@
+   section=next;window.history.replaceState(null,'','#'+slug(next));render();
+   if(next==='Add new orders'&&overview?.connected&&!rows.length)await work(()=>loadOrders(false));
+-  if(next==='Sync existing orders'&&!local.length)await work(async()=>{local=(await call('locals')).rows;return '';});
++  if(next==='Sync existing orders'&&!local.length)await work(()=>loadLocals(0));
+  }
+  function dialog(title,nodes,buttons){
+@@ -90,5 +95,5 @@
+  async function loadOrders(incremental){
+   const result=await call('orders',{from:new Date(from+'T00:00:00Z').toISOString(),to:new Date(Math.min(Date.now(),Date.parse(through+'T00:00:00Z')+86400000)).toISOString(),incremental});
+-  rows=result.rows;for(const ref of [...selected])if(!rows.some(row=>row.ref===ref&&eligible(row)))selected.delete(ref);
++  rows=result.rows;ordersLoaded=true;for(const ref of [...selected])if(!rows.some(row=>row.ref===ref&&eligible(row)))selected.delete(ref);
+   await refresh();
+   if(result.dispatched)notificationDialog(result.dispatched);
+@@ -101,5 +106,5 @@
+   const wrap=el('div');
+   content.append(group(field('From','date',from,v=>{from=v;}),field('Through','date',through,v=>{through=v;}),
+-   button('Retrieve orders',()=>work(()=>loadOrders(false)),busy||!overview?.connected),searchBar,filters),wrap);
++   button('Retrieve orders',()=>work(()=>loadOrders(false)),busy||!overview?.connected),searchBar,filters,link('Enter manual marketplace order','/admin/orders/?new=external')),wrap);
+   function results(){
+    const filtered=rows.filter(row=>(filter==='all'||filter==='eligible'&&eligible(row)||filter==='blocked'&&row.issue.length&&!row.local||filter==='recorded'&&row.local)&&
+@@ -110,5 +115,11 @@
+     el('span',chosen.length+' selected · '+money(chosen.reduce((n,row)=>n+row.cost,0))),
+     button('Import selected orders',()=>confirmImport(chosen),busy||!chosen.length||chosen.length>10)));
+-   if(!filtered.length)wrap.append(el('p',overview?.connected?'No orders in this view.':'Connect the eBay seller in Settings.'));
++   if(!filtered.length){
++    const empty=el('div');empty.className='market-empty';
++    empty.append(el('p',overview?.connected?(ordersLoaded?'No orders match this range or filter.':'Retrieve eBay orders to start.'):
++     'Order retrieval requires a connected eBay seller.'));
++    if(!overview?.connected)empty.append(button('Open Settings',()=>go('Settings')));
++    wrap.append(empty);
++   }
+    else wrap.append(table(['Select','eBay order','Date','Products and mapping','Qty','Amount','Fulfilment','Eligibility'],
+     filtered.map(row=>[checkbox('Select '+row.ref,selected.has(row.ref),value=>{value?selected.add(row.ref):selected.delete(row.ref);results();},!eligible(row)),
+@@ -141,7 +152,11 @@
+   }
+   if(!selection.length){message('Select eligible financial changes first.');return;}
+-  const blocked=selection.length>20;
+   const run=()=>work(async()=>{
+-   financeOutcomes=(await call('financeApply',{selection,includeDifferences})).results;
++   financeOutcomes=[];
++   for(let first=0;first<selection.length;first+=20){
++    const batch=selection.slice(first,first+20);
++    financeOutcomes.push(...(await call('financeApply',{selection:batch,includeDifferences})).results);
++    message(Math.min(first+batch.length,selection.length)+' of '+selection.length+' financial records processed.');
++   }
+    for(const item of financeOutcomes)if(item.outcome==='committed'){financeReviews.delete(item.id);chosenFinance.delete(item.id);}
+    return financeOutcomes.filter(x=>x.outcome==='committed').length+' financial revisions saved.';
+@@ -152,24 +167,65 @@
+   }));
+   dialog('Apply financial evidence',[
+-   el('p',blocked?'Select at most 20 orders.':'Review the selected figures before saving.'),list
+-  ],pane=>[button('Cancel',()=>pane.close()),button('Confirm financial revisions',()=>{pane.close();void run();},blocked)]);
++   el('p','Review the selected figures before saving.'),list
++  ],pane=>[button('Cancel',()=>pane.close()),button('Confirm financial revisions',()=>{pane.close();void run();})]);
++ }
++ async function loadLocals(offset){
++  const page=await call('locals',{...localFilter,offset});
++  local=page.rows;localTotal=page.total??page.rows.length;localNext=page.next??null;localOffset=offset;
++  return '';
++ }
++ const locallyEligible=row=>Boolean(row.external_reference);
++ async function selectFiltered(){
++  selectedLocal.clear();
++  let offset=0;
++  do{
++   const page=await call('locals',{...localFilter,offset});
++   for(const row of page.rows.filter(locallyEligible))selectedLocal.add(row.id);
++   message(selectedLocal.size+' eligible orders selected.');
++   if(page.next==null||page.next<=offset)break;
++   offset=page.next;
++  }while(open);
++  return selectedLocal.size+' eligible orders selected across the filter.';
++ }
++ async function compareLocal(ids=[...selectedLocal]){
++  comparisons=[];compared=false;
++  for(let at=0;at<ids.length;at+=30){
++   const result=await call('compare',{refs:ids.slice(at,at+30)});
++   comparisons.push(...result.rows);
++   message(comparisons.length+' of '+ids.length+' local orders reviewed.');
++  }
++  compared=true;await refresh();
++  return comparisons.length+' local orders reviewed.';
+  }
+  function existing(){
+-  const checks=new Set();
+-  const records=local.slice(0,100);
+-  const compareButton=button('Retrieve matching eBay orders',()=>work(async()=>{
+-   comparisons=(await call('compare',checks.size?{refs:[...checks]}:{})).rows;return comparisons.length+' local orders reviewed.';
+-  }),busy||!overview?.connected);
+-  content.append(group(compareButton,button('Refresh local orders',()=>work(async()=>{local=(await call('locals')).rows;return '';}),busy),
+-   button('Select all eligible changes',()=>{for(const [id,review] of financeReviews)chosenFinance.set(id,new Set(review.fields.filter(f=>['missing','different'].includes(f.state)).map(f=>f.name)));render();},busy||!financeReviews.size),
++  const records=local,eligiblePage=records.filter(locallyEligible);
++  const searchBar=field('Search references','search',localFilter.q,v=>{localFilter.q=v;});
++  searchBar.querySelector('input').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();void work(()=>loadLocals(0));}});
++  content.append(group(searchBar,field('From','date',localFilter.from,v=>{localFilter.from=v;}),field('Through','date',localFilter.through,v=>{localFilter.through=v;}),
++   select('Reconciliation status',[['all','All statuses'],['unchecked','Not checked'],['evidence','Evidence retrieved'],['attention','Requires attention'],['missing','Missing reference']],localFilter.status,v=>{localFilter.status=v;}),
++   button('Apply filters',()=>work(async()=>{selectedLocal.clear();return loadLocals(0);}),busy)));
++  const compareButton=button('Retrieve matching eBay orders',()=>work(compareLocal),busy||!overview?.connected||!selectedLocal.size);
++  content.append(group(compareButton,
++   button('Select eligible orders on this page',()=>{eligiblePage.forEach(row=>selectedLocal.add(row.id));render();},busy||!eligiblePage.length),
++   button('Select all filtered eligible orders',()=>work(selectFiltered),busy||!localTotal),
++   button('Clear order selection',()=>{selectedLocal.clear();render();},busy||!selectedLocal.size),
++   el('span',selectedLocal.size+' selected · '+localTotal+' filtered')));
++  if(records.length)content.append(table(['Select','Order','eBay reference','Date','Reconciliation'],
++   records.map(row=>[checkbox('Compare '+row.reference,selectedLocal.has(row.id),value=>{value?selectedLocal.add(row.id):selectedLocal.delete(row.id);render();},!locallyEligible(row)),
++    link(row.reference,'/admin/orders/?id='+encodeURIComponent(row.id)),row.external_reference,day(row.order_date),row.reconciliation||'Not checked'])));
++  else content.append(el('p','No local eBay orders match the filters.'));
++  if(localOffset||localNext!==null)content.append(group(
++   button('Previous page',()=>work(()=>loadLocals(Math.max(0,localOffset-60))),busy||!localOffset),
++   button('Next page',()=>work(()=>loadLocals(localNext)),busy||localNext===null)));
++  content.append(group(
++   button('Select all eligible financial changes',()=>{for(const [id,review] of financeReviews)chosenFinance.set(id,new Set(review.fields.filter(f=>['missing','different'].includes(f.state)).map(f=>f.name)));render();},busy||!financeReviews.size),
+    button('Accept missing financial information',()=>applyFinancial(),busy||!financeReviews.size),
+    button('Accept selected differences',()=>applyFinancial({includeDifferences:true}),busy||!financeReviews.size),
+    button('Retain existing values',()=>{chosenFinance.clear();render();message('Selections cleared.');},busy||!financeReviews.size)));
+   if(financeOutcomes.length)content.append(table(['Order','Outcome'],financeOutcomes.map(row=>[local.find(x=>x.id===row.id)?.reference||row.id,row.outcome||row.error])));
+-  if(records.length)content.append(details('Choose local orders (up to 30)',table(['Select','Order','Reference','Date'],
+-   records.map(row=>[checkbox('Compare '+row.reference,false,value=>{value?checks.add(row.id):checks.delete(row.id);compareButton.disabled=checks.size>30||!overview?.connected;}),
+-    link(row.reference,'/admin/orders/?id='+encodeURIComponent(row.id)),row.external_reference,day(row.order_date)]))));
+-  const matched=comparisons.filter(row=>row.provider),unmatched=comparisons.length-matched.length;
+-  content.append(el('p',matched.length+' matched · '+matched.filter(row=>row.provider.cost!==row.local.total_pence||row.provider.postage!==row.local.delivery_pence).length+' with differences · '+unmatched+' unreturned'));
++  if(compared){
++   const matched=comparisons.filter(row=>row.provider),unmatched=comparisons.length-matched.length;
++   content.append(el('p',matched.length+' matched · '+matched.filter(row=>row.provider.cost!==row.local.total_pence||row.provider.postage!==row.local.delivery_pence).length+' with differences · '+unmatched+' unreturned'));
++  }else content.append(el('p',overview?.connected?'Select orders to compare their details.':'Provider comparison opens after seller connection.'));
+   for(const row of comparisons){
+    const {local,provider}=row;
+@@ -182,5 +238,5 @@
+     const review=financeReviews.get(local.id),selectedFields=chosenFinance.get(local.id)??new Set();
+     body.append(button('Compare signed financial evidence',()=>work(async()=>{
+-     financeReviews.set(local.id,await call('financeCompare',{id:local.id}));
++     openComparison=local.id;financeReviews.set(local.id,await call('financeCompare',{id:local.id}));
+      return 'Financial comparison loaded.';
+     }),busy||!overview?.signing));
+@@ -191,31 +247,160 @@
+    }
+    if(!provider)body.append(el('p','eBay returned no record for this exact reference. Check its format or API history.'));
+-   content.append(details(local.reference+' · '+(provider?'Matched':'Unreturned'),body));
++   const panel=details(local.reference+' · '+(provider?'Matched':'Unreturned'),body);
++   if(openComparison===local.id)panel.open=true;
++   content.append(panel);
+   }
+  }
+  function maps(){
+-  const rows=overview?.catalogue??[],overrides=overview?.mappings??[];
+-  let q='';
+-  const matches=el('div');
+-  const form=el('form'),values=mappingEditing||{listing:'',sku:'',target:'',kind:'component',active:true,revision:0};
+-  const active=checkbox('Mapping active',values.active,v=>{values.active=v;});
+-  form.append(group(field('Listing ID','text',values.listing,v=>values.listing=v),field('Seller SKU','text',values.sku,v=>values.sku=v),
+-   field('Local inventory ID','text',values.target,v=>values.target=v),
+-   select('Product type',[['component','Component'],['assembly','Fixed assembly']],values.kind,v=>values.kind=v),
+-   active,el('span','Active'),button('Save mapping',()=>work(async()=>{await call('mapping',{mapping:values});mappingEditing=null;await refresh();return 'Mapping saved.';}),!overview?.connected||busy)));
+-  content.append(group(field('Search mappings','search',q,v=>{q=v.toLowerCase();paint();})),matches,details('Create or edit mapping',form));
+-  function paint(){matches.replaceChildren(table(['Listing','Canonical SKU','Legacy SKU','Local inventory','Units','Status'],rows.filter(r=>Object.values(r).join(' ').toLowerCase().includes(q)).map(r=>[
+-   r.listing,r.sku,r.alias||'—',link(r.target,'/admin/?edit=component&component='+encodeURIComponent(r.target)),r.units,r.issue||'Verified catalogue match'])),
+-   table(['Listing','Seller SKU','Local record','Version','Action'],overrides.map(r=>[r.listing,r.sku,r.target,r.revision,button(r.active?'Edit active mapping':'Edit disabled mapping',()=>{
+-    mappingEditing={...r};render();content.querySelector('details').open=true;
+-   })])));}
+-  paint();
++  const rows=overview?.catalogue??[],overrides=overview?.mappings??[],names=overview?.mappingNames??{};
++  const editable={listing:'',sku:'',target:'',kind:'component',active:true,variationId:'',revision:0};
++  const values=mappingEditing??editable;
++  const matches=el('div'),form=el('div'),selector=el('select'),optionNote=el('p');
++  let q='',productQuery='',searchGeneration=0;
++  selector.setAttribute('aria-label','Apparition catalogue product');
++  function choices(products=[]){
++   const current=names[values.target]||products.find(x=>x.id===values.target);
++   const items=current&&!products.some(r=>r.id===current.id)?[current,...products]:products;
++   selector.replaceChildren(...[['','Choose a product'],...items.map(p=>[p.id,p.name+' · '+p.sku+(p.category?' · '+p.category:'')])].map(([key,label])=>Object.assign(el('option',label),{value:key})));
++   selector.value=values.target;
++  }
++  const find=async()=>{
++   const ticket=++searchGeneration;
++   optionNote.textContent='Searching catalogue…';
++   try{const result=await call('products',{kind:values.kind,q:productQuery});if(ticket!==searchGeneration||!form.isConnected)return;
++    choices(result.rows);optionNote.textContent=result.rows.length?'':'No matching products.';
++   }catch(error){if(ticket===searchGeneration)optionNote.textContent=error.message;}
++  };
++  const productInput=field('Search product name, SKU or category','search','',v=>{productQuery=v;});
++  productInput.querySelector('input').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();void find();}});
++  const selectedLabel=el('label','Apparition product');selectedLabel.append(selector);
++  selector.addEventListener('change',()=>{values.target=selector.value;});
++  const activeLabel=el('label','Active');activeLabel.append(checkbox('Mapping active',values.active,v=>{values.active=v;}));
++  form.append(group(field('eBay listing ID','text',values.listing,v=>{values.listing=v;}),
++   field('eBay seller SKU','text',values.sku,v=>{values.sku=v;}),
++   field('Verified variation ID','text',values.variationId||'',v=>{values.variationId=v;}),
++   select('Product type',[['component','Component'],['assembly','Fixed assembly']],values.kind,v=>{values.kind=v;values.target='';void find();})),
++   group(productInput,button('Search catalogue',find,busy),selectedLabel,activeLabel,
++    button('Save mapping',()=>work(async()=>{await call('mapping',{mapping:values});mappingEditing=null;await refresh();return 'Mapping saved.';}),!overview?.connected||busy)),optionNote);
++  const editor=details(mappingEditing?'Edit mapping':'Create mapping',form);
++  editor.open=!!mappingEditing;
++  editor.addEventListener('toggle',()=>{if(editor.open)void find();});
++  content.append(group(field('Search mappings','search',q,v=>{q=v.toLowerCase();paint();})),matches,editor);
++  const ebayListing=value=>{
++   if(!/^[0-9]{6,20}$/.test(value))return el('span',value);
++   return Object.assign(link(value,'https://www.ebay.co.uk/itm/'+value),{rel:'noopener noreferrer',target:'_blank'});
++  };
++  const edit=row=>{
++   mappingEditing={...editable,listing:row.listing,sku:row.sku,target:row.target,kind:row.kind||'component',
++    active:row.active!==false,revision:row.revision??0,variationId:row.variation_id??''};
++   render();
++  };
++  function paint(){
++   const entries=[...rows.map(row=>({...row,default:true})),...overrides];
++   matches.replaceChildren(table(['Apparition product','eBay listing','eBay seller SKU','Apparition SKU','Units per sale','Status','Actions'],
++    entries.filter(r=>[...Object.values(r),names[r.target]?.name,names[r.target]?.sku].join(' ').toLowerCase().includes(q)).map(r=>{
++     const chosen=names[r.target]??{},mechanism=el('div');
++     mechanism.append(el('p','Inventory ID '+r.target),el('p','Historical alias '+(r.alias||'None recorded')),
++      el('p','Variation '+(r.variation_id||'Unverified')),el('p','Version '+(r.revision||'Catalogue')),
++      ...(r.issue?[el('p',r.issue)]:[]));
++     return [chosen.name||'Catalogue name unavailable',ebayListing(r.listing),r.sku,chosen.sku||'Unavailable',r.units||1,
++      r.active===false?'Disabled':r.issue||'Mapped',group(button('Edit mapping',()=>edit(r),busy||!!r.issue),details('Mapping details',mechanism))];
++    })));
++  }
++  choices();paint();
+  }
+  function financial(){
+-  content.append(group(button('Read signed transactions and payouts',()=>work(async()=>{finances=await call('finances');return 'Signed financial evidence retrieved.';}),busy||!overview?.connected||!overview?.signing)));
+-  if(!finances){content.append(el('p',overview?.signing?'Retrieve the last 14 days of transactions and payouts.':'UK Finances signing key and seller consent are required.'));return;}
++  content.append(group(field('From transaction date','date',financeFrom,v=>{financeFrom=v;}),field('Through transaction date','date',financeThrough,v=>{financeThrough=v;}),
++   button('Read signed transactions and payouts',()=>work(async()=>{
++    const end=Math.min(Date.now(),Date.parse(financeThrough+'T00:00:00Z')+86400000-1);
++    const slices=historyWindows(financeFrom+'T00:00:00Z',new Date(end).toISOString());
++    const transactions=new Map(),payouts=new Map();
++    for(const [index,window] of slices.entries()){
++     const result=await call('finances',window);
++     result.transactions.forEach(row=>transactions.set(row.id,row));result.payouts.forEach(row=>payouts.set(row.id,row));
++     finances={transactions:[...transactions.values()],payouts:[...payouts.values()],complete:index+1===slices.length};
++     message((index+1)+' of '+slices.length+' date windows retrieved.');
++    }
++    return 'Signed financial evidence retrieved.';
++   }),busy||!overview?.connected||!overview?.signing)));
++  if(!finances){content.append(el('p',overview?.signing?'Choose transaction dates within the available five-year history.':'UK Finances signing and seller consent are required.'));return;}
++  if(!finances.complete)content.append(el('p','Partial retrieval. The displayed evidence covers completed windows.'));
+   content.append(table(['Transaction','Order','Class','Amount','Direction','Payout'],
+    finances.transactions.map(t=>[t.id,t.ref||'—',t.type,money(t.amount),t.direction||'—',t.payout||'—'])),
+    table(['Payout','Date','Amount','Status'],finances.payouts.map(p=>[p.id,day(p.at),money(p.amount),p.status])));
++ }
++ function dashboard(){
++  const cards=el('div'),summary=el('dl'),automation=overview?.automation??[],retrieval=automation.find(r=>r.operation==='Order retrieval');
++  cards.className='market-cards';summary.className='market-connection';
++  for(const [label,count,target] of [
++   ['New eligible orders',ordersLoaded?rows.filter(eligible).length:'Unavailable','Add new orders'],
++   ['Orders requiring attention',overview?.connected&&overview?.sync?.last_success?overview.issueCount:'Unavailable','Requires attention'],
++   ['Financial reconciliation',compared?comparisons.length:'Unavailable','Sync existing orders'],
++   ['Pending dispatch notifications',overview?.notifications?.length??'Unavailable','Dispatch']
++  ]){
++   const card=button('',()=>go(target),busy);card.append(el('span',label),el('strong',count??'Unavailable'));cards.append(card);
++  }
++  for(const [label,value] of [
++   ['Seller',overview?.seller||'Connection pending'],['Marketplace','EBAY_GB · '+env],['Last successful retrieval',stamp(overview?.sync?.last_success)],
++   ['Next scheduled retrieval',retrieval?.enabled?stamp(retrieval.next_due):'Disabled'],['Financial signing',overview?.signing?'Configured':'Unavailable'],
++   ['Automation',automation.length?automation.filter(r=>r.enabled).length+' of '+automation.length+' enabled':'Unavailable']
++  ]){
++   const term=el('div');term.append(el('dt',label),el('dd',value));summary.append(term);
++  }
++  content.append(group(button('Add new orders',()=>go('Add new orders'),busy),button('Sync existing orders',()=>go('Sync existing orders'),busy),
++   button('Sync now',()=>work(()=>loadOrders(true)),busy||!overview?.connected)),cards,summary);
++ }
++ function attention(){
++  const issues=overview?.issues??[];
++  if(!issues.length){
++   content.append(el('p',overview?.connected?'No unresolved exceptions are recorded for this seller.':'Provider exceptions will appear after connection and retrieval.'));return;
++  }
++  const localLink=issue=>link('Open local order','/admin/orders/?id='+encodeURIComponent(issue.issue_key.split(':')[1]||''));
++  content.append(table(['Reference','Issue','Status','Resolution'],issues.map(issue=>{
++   const type=issue.kind,allocation=/matched|allocat|stock/i.test(issue.detail);
++   const actions=group();
++   if(type==='mapping'&&!allocation){
++    actions.append(button('Resolve mapping',async()=>{
++     const [listing,sku]=issue.detail.split(' · ');mappingEditing={listing,sku:sku==='No seller SKU'?'':sku,target:'',kind:'component',active:true,revision:0,variationId:''};
++     await go('Product mappings');
++    },busy));
++   }else if(allocation)actions.append(link('Review inventory and measurements','/admin/ironclad/'));
++   else if(type==='financial'||type==='local-order'){
++    actions.append(localLink(issue));
++    if(type==='financial')actions.append(button('Review financial difference',async()=>{
++     const id=issue.issue_key.split(':')[1];
++     openComparison=id;await go('Sync existing orders');
++     await work(async()=>{await compareLocal([id]);financeReviews.set(id,await call('financeCompare',{id}));return 'Financial comparison loaded.';});
++    },busy||!overview?.connected));
++   }else actions.append(button(type==='provider'?'Retry order retrieval':'Review provider order',()=>go('Add new orders'),busy));
++   actions.append(button('Dismiss with reason',()=>{
++    let reason='';
++    dialog('Dismiss exception',[field('Reason','text','',v=>{reason=v;})],pane=>[button('Back',()=>pane.close()),button('Dismiss',()=>{
++     if(reason.trim().length<5){pane.querySelector('input').focus();return;}
++     pane.close();void work(async()=>{await call('dismiss',{key:issue.issue_key,reason:reason.trim()});await refresh();return 'Exception dismissed.';});
++    })]);
++   },busy));
++   return [issue.ref||'Seller connection',issue.detail,type==='financial'?'Financial review':type==='provider'?'Retrieval blocked':'Review required',actions];
++  })));
++ }
++ function settings(){
++  const controls=group(select('Environment',[['production','Production'],['sandbox','Sandbox']],env,v=>{
++   env=v;window.sessionStorage.setItem('marketplace116-env',v);overview=null;rows=[];ordersLoaded=false;local=[];comparisons=[];compared=false;finances=null;
++   financeReviews.clear();chosenFinance.clear();selected.clear();selectedLocal.clear();settingsDrafts.clear();void work(refresh);
++  }),button('Connect or reauthorise eBay',()=>work(async()=>{const {url}=await call('connect');window.location.assign(url);}),busy||!overview?.configured));
++  content.append(controls,el('p',overview?.configured?(overview?.connected?'Seller consent expires '+day(overview.expiresAt):'Seller consent is required.'):'Developer keyset and redirect credentials are pending.'));
++  const names={'Dispatch':'Dispatch synchronisation','Listing stock':'Listing stock synchronisation'};
++  content.append(table(['Operation','Enabled','Interval','Last success','Next run','Status','Action'],
++   (overview?.automation??[]).map(row=>{
++    const form=settingsDrafts.get(row.operation)??{operation:row.operation,enabled:row.enabled,minutes:row.minutes,revision:row.revision};
++    settingsDrafts.set(row.operation,form);
++    const interval=select('Minutes for '+row.operation,[[5,'5 min'],[10,'10 min'],[15,'15 min'],[30,'30 min'],[60,'60 min']],form.minutes,v=>{form.minutes=Number(v);});
++    interval.querySelector('select').disabled=busy||env!=='production';
++    return [names[row.operation]||row.operation,
++     checkbox('Enable '+row.operation,form.enabled,v=>{form.enabled=v;},busy||env!=='production'||!row.canEnable&&!row.enabled),interval,
++     stamp(row.last_success),row.enabled?stamp(row.next_due):'Disabled',
++     row.last_error||(!row.canEnable?'Awaiting approved provider capability':row.enabled?'Scheduled':'Disabled'),
++     button('Save '+row.operation,()=>work(async()=>{await call('settings',{setting:form});settingsDrafts.delete(row.operation);await refresh();return 'Automation preference saved.';}),busy||env!=='production')];
++   })));
+  }
+  function render(){
+@@ -224,33 +409,19 @@
+   content.replaceChildren(el('h2',section));
+   switch(section){
+-   case 'Overview':content.append(el('p',(overview?.seller||'Seller connection pending')+' · EBAY_GB · '+env),
+-    group(button('Add new orders',()=>go('Add new orders'),busy),button('Sync existing orders',()=>go('Sync existing orders'),busy),
+-     button('Sync now',()=>work(()=>loadOrders(true)),busy||!overview?.connected)),
+-    table(['Metric','Status'],[['Last order read',overview?.sync?.last_success??'Pending'],['Next scheduled read','Disabled'],
+-     ['New eligible orders',rows.filter(eligible).length],['Requires order review',rows.filter(r=>!r.local&&r.issue.length).length],
+-     ['Local comparisons',comparisons.length],['Pending dispatch notification review',overview?.notifications?.length??0],
+-     ['Stock updates','Disabled'],['Financial read',overview?.signing?'Signing configured':'Signing unavailable']]));break;
++   case 'Overview':dashboard();break;
+    case 'Add new orders':orderList();break;
+    case 'Sync existing orders':existing();break;
+    case 'Product mappings':maps();break;
+-   case 'Investigations':{
+-    const issues=[...rows.filter(r=>!r.local&&r.issue.length).map(r=>[r.ref,r.issue.join(' · ')]),...comparisons.filter(r=>!r.provider).map(r=>[r.local.external_reference||r.local.reference,'Exact eBay reference unreturned'])];
+-    content.append(table(['Reference','Issue','Select'],issues.map(([ref,issue])=>[ref,issue,checkbox('Investigate '+ref,orderIssues.has(ref),v=>v?orderIssues.add(ref):orderIssues.delete(ref))])),
+-     button('Record investigation selection',()=>work(async()=>{await call('investigate',{refs:[...orderIssues]});orderIssues.clear();await refresh();return 'Investigation recorded in Activity.';}),busy));break;}
++   case 'Requires attention':attention();break;
+    case 'Dispatch':content.append(group(button('Dispatch notifications',()=>notificationDialog(0),busy),link('Open Orders & Fulfilment','/admin/orders/')),
+     el('p','Outbound dispatch updates require validated eBay write permissions. Packing and dispatch are managed in Orders.'));break;
+    case 'Finances':financial();break;
+    case 'Activity':content.append(table(['When','Action','Details'],(overview?.activity??[]).map(r=>[r.at,r.action,Object.entries(r.data??{}).filter(([,v])=>typeof v!=='object').map(([k,v])=>k+' '+v).join(' · ')])));break;
+-   case 'Settings':content.append(group(select('Environment',[['production','Production'],['sandbox','Sandbox']],env,v=>{
+-    env=v;window.sessionStorage.setItem('marketplace116-env',v);overview=null;rows=[];local=[];comparisons=[];finances=null;financeReviews.clear();chosenFinance.clear();selected.clear();void work(refresh);
+-   }),button('Connect or reauthorise eBay',()=>work(async()=>{const {url}=await call('connect');window.location.assign(url);}),busy||!overview?.configured)),
+-    el('p',overview?.configured?(overview?.connected?'Seller consent expires '+day(overview.expiresAt):'Seller consent is required.'):'Developer keyset and redirect credentials are pending.'),
+-    el('p','Production import cutover '+day(overview?.cutover)),
+-    table(['Automation','State','Interval'],(overview?.automation??[]).map(x=>[x.operation,x.enabled?'Enabled':'Disabled',x.minutes+' min'])));break;
++   case 'Settings':settings();break;
+   }
+  }
+  render();void work(async()=>{
+   if(callback&&consentState)await call('callback',{code:callback,state:consentState});
+-  await refresh();if(section==='Sync existing orders')local=(await call('locals')).rows;
++  await refresh();if(section==='Sync existing orders')await loadLocals(0);
+   if(section==='Add new orders'&&overview?.connected)return loadOrders(false);
+   return '';
+--- a/admin/orders/app.mjs
++++ b/admin/orders/app.mjs
+@@ -95,5 +95,6 @@
+  if(order.channel==='EBAY'){
+   const block=el('section',undefined,'order-email-status'),sync=el('a','Marketplace reconciliation');sync.href=deploymentPath('/admin/marketplace/#sync-existing-orders');
+-  block.append(el('h3','eBay order'),el('p',order.externalReference||'External reference unavailable'),sync);
++  const dispatch=el('a','Dispatch notifications');dispatch.href=deploymentPath('/admin/marketplace/#dispatch');
++  block.append(el('h3','eBay order'),el('p',order.externalReference||'External reference unavailable'),sync,document.createTextNode(' · '),dispatch);
+   if(/^[0-9]{2}-[0-9]{5}-[0-9]{5}$/.test(order.externalReference||'')){
+    const provider=el('a','View in eBay Seller Hub');provider.href='https://www.ebay.co.uk/mesh/ord/details?orderid='+encodeURIComponent(order.externalReference);provider.rel='noopener noreferrer';provider.target='_blank';
+--- a/admin/orders/index.html
++++ b/admin/orders/index.html
+@@ -1,3 +1,3 @@
+-<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Orders | Apparition Admin</title><link rel="icon" href="../../favicon.svg"><link rel="stylesheet" href="../../style.css?build=sentinel77a-c1"><link rel="stylesheet" href="../../brand.css?build=sentinel77a-c1"><link rel="stylesheet" href="../../knowledge.css?build=sentinel77a-c1"><link rel="stylesheet" href="../../admin/admin.css?build=sentinel77a-c1"><link rel="stylesheet" href="../../admin/orders/orders.css?build=sentinel77a-c1"><script type="module" src="../../site.mjs?build=sentinel77a-c1"></script><script type="module" src="../../admin/admin-gate.mjs?build=nocturne89-nexus" data-admin-entry="./app.mjs?build=marketplace116"></script><link rel="stylesheet" href="/admin/overseer-typography.css?build=sentinel77a-c1"><link rel="stylesheet" href="./eclipse.css?build=sentinel77a-c1"><link rel="stylesheet" href="/admin/nocturne.css?build=nocturne90"><link rel="stylesheet" href="./fulfilment.css?build=nocturne91-orders"><link rel="stylesheet" href="./finance-workspace.css?build=nocturne91-eclipse"></head><body class="admin-page"><a class="skip" href="#main">Skip to orders</a><header class="site-header"><a class="brand-logo" href="/" aria-label="Apparition Instruments home"><img src="/assets/apparition-logo.png" alt="Apparition Instruments" width="2048" height="2048" decoding="async"></a><nav aria-label="Main navigation"><details class="nav-components"><summary>Components</summary><div class="components-menu"><a href="/components/potentiometers/"><span class="nav-category-number">01</span><span><strong>Potentiometers</strong><small>Control starts here.</small></span></a><a href="/components/capacitors/"><span class="nav-category-number">02</span><span><strong>Capacitors</strong><small>Choose the value.</small></span></a><a href="/components/treble-bleeds/"><span class="nav-category-number">03</span><span><strong>Treble Bleeds</strong><small>Keep the clarity.</small></span></a><a href="/components/">View All Components →</a></div></details><a href="/wiring-kits/">Wiring Kits</a><a href="/services/">Services</a><a href="/interactive-tools/">Interactive Tools</a><a href="/luthier-hub/">Luthier Hub</a><a href="/account/">Account</a></nav><a class="basket-link" href="/basket/">Basket <span data-basket-count>0</span></a><button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-nav">Menu <span aria-hidden="true">+</span></button></header><nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden><details class="nav-components"><summary>Components</summary><div class="components-menu"><a href="/components/potentiometers/"><span class="nav-category-number">01</span><span><strong>Potentiometers</strong><small>Control starts here.</small></span></a><a href="/components/capacitors/"><span class="nav-category-number">02</span><span><strong>Capacitors</strong><small>Choose the value.</small></span></a><a href="/components/treble-bleeds/"><span class="nav-category-number">03</span><span><strong>Treble Bleeds</strong><small>Keep the clarity.</small></span></a><a href="/components/">View All Components →</a></div></details><a href="/wiring-kits/">Wiring Kits</a><a href="/services/">Services</a><a href="/interactive-tools/">Interactive Tools</a><a href="/luthier-hub/">Luthier Hub</a><a href="/account/">Account</a><a href="/basket/">Basket</a></nav>
++<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Orders | Apparition Admin</title><link rel="icon" href="../../favicon.svg"><link rel="stylesheet" href="../../style.css?build=sentinel77a-c1"><link rel="stylesheet" href="../../brand.css?build=sentinel77a-c1"><link rel="stylesheet" href="../../knowledge.css?build=sentinel77a-c1"><link rel="stylesheet" href="../../admin/admin.css?build=sentinel77a-c1"><link rel="stylesheet" href="../../admin/orders/orders.css?build=sentinel77a-c1"><script type="module" src="../../site.mjs?build=sentinel77a-c1"></script><script type="module" src="../../admin/admin-gate.mjs?build=nocturne89-nexus" data-admin-entry="./app.mjs?build=marketplace116a"></script><link rel="stylesheet" href="/admin/overseer-typography.css?build=sentinel77a-c1"><link rel="stylesheet" href="./eclipse.css?build=sentinel77a-c1"><link rel="stylesheet" href="/admin/nocturne.css?build=nocturne90"><link rel="stylesheet" href="./fulfilment.css?build=nocturne91-orders"><link rel="stylesheet" href="./finance-workspace.css?build=nocturne91-eclipse"></head><body class="admin-page"><a class="skip" href="#main">Skip to orders</a><header class="site-header"><a class="brand-logo" href="/" aria-label="Apparition Instruments home"><img src="/assets/apparition-logo.png" alt="Apparition Instruments" width="2048" height="2048" decoding="async"></a><nav aria-label="Main navigation"><details class="nav-components"><summary>Components</summary><div class="components-menu"><a href="/components/potentiometers/"><span class="nav-category-number">01</span><span><strong>Potentiometers</strong><small>Control starts here.</small></span></a><a href="/components/capacitors/"><span class="nav-category-number">02</span><span><strong>Capacitors</strong><small>Choose the value.</small></span></a><a href="/components/treble-bleeds/"><span class="nav-category-number">03</span><span><strong>Treble Bleeds</strong><small>Keep the clarity.</small></span></a><a href="/components/">View All Components →</a></div></details><a href="/wiring-kits/">Wiring Kits</a><a href="/services/">Services</a><a href="/interactive-tools/">Interactive Tools</a><a href="/luthier-hub/">Luthier Hub</a><a href="/account/">Account</a></nav><a class="basket-link" href="/basket/">Basket <span data-basket-count>0</span></a><button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-nav">Menu <span aria-hidden="true">+</span></button></header><nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden><details class="nav-components"><summary>Components</summary><div class="components-menu"><a href="/components/potentiometers/"><span class="nav-category-number">01</span><span><strong>Potentiometers</strong><small>Control starts here.</small></span></a><a href="/components/capacitors/"><span class="nav-category-number">02</span><span><strong>Capacitors</strong><small>Choose the value.</small></span></a><a href="/components/treble-bleeds/"><span class="nav-category-number">03</span><span><strong>Treble Bleeds</strong><small>Keep the clarity.</small></span></a><a href="/components/">View All Components →</a></div></details><a href="/wiring-kits/">Wiring Kits</a><a href="/services/">Services</a><a href="/interactive-tools/">Interactive Tools</a><a href="/luthier-hub/">Luthier Hub</a><a href="/account/">Account</a><a href="/basket/">Basket</a></nav>
+ <main id="main" class="admin-main"><div class="admin-title"><div><p class="eyebrow">APPARITION / ADMIN</p><h1>Orders</h1></div><div id="order-create-actions" hidden><a class="button" href="/admin/orders/?new=external">+ Add external order</a></div></div>
+ <p class="storage-note">Orders are stored in shared Supabase data and visible only to authorised Admin accounts. Paid customer orders appear here for fulfilment. Open Checkout Attempts to review unpaid Stripe checkouts; they do not require fulfilment.</p>
+--- a/admin/quartermaster/entry.mjs
++++ b/admin/quartermaster/entry.mjs
+@@ -1,3 +1,3 @@
+-import { mountHQ } from './hq.mjs?build=eclipse115ea';
++import { mountHQ } from './hq.mjs?build=marketplace116a';
+ import { mountProduction } from './production.mjs?build=marketplace116';
+ import { productionTransport } from './workshop.mjs?build=eclipse115ea';
+--- a/admin/quartermaster/hq.mjs
++++ b/admin/quartermaster/hq.mjs
+@@ -1,3 +1,3 @@
+-import { drawManagement } from './manage.mjs?build=quartermaster86a';
++import { drawManagement } from './manage.mjs?build=marketplace116a';
+ const base = '/admin/quartermaster/';
+ const sections = [
+@@ -238,5 +238,6 @@
+       if(c.receive&&data.mode==='workshop'){
+         const registration=el('details');
+-        registration.append(el('summary','Register a packaging SKU'));
++        registration.append(el('summary','Register a packaging SKU'),
++         el('p','Enter all dimensions in millimetres. For example, 14 cm is 140 mm.'));
+         body.append(registration);
+         writer(registration,'Create packaging SKU',[
+@@ -258,6 +259,10 @@
+           ['Latest batch total',r.latest_batch_minor===null?null:gbp(r.latest_batch_minor)],
+           ['Latest batch average per unit',r.latest_batch_qty?gbp(r.latest_batch_minor/r.latest_batch_qty):null]]);
+-        if(c.receive) card.append(link('Inspect or manage '+(r.display_sku??r.sku),href('packaging',{sku:r.sku,manage:1})),
+-          link('Receipt history for '+(r.display_sku??r.sku),href('purchasing',{sku:r.sku})));
++        if(c.receive){
++          const actions=el('div',undefined,'qm-packaging-actions');
++          actions.append(link('Inspect or manage packaging',href('packaging',{sku:r.sku,manage:1})),
++            link('Receipt history',href('purchasing',{sku:r.sku})));
++          card.append(actions);
++        }
+       });
+     } else if(section==='purchasing'){
+--- a/admin/quartermaster/index.html
++++ b/admin/quartermaster/index.html
+@@ -2,6 +2,6 @@
+ <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="robots" content="noindex,nofollow"><title>Quartermaster | Apparition Admin</title>
+-<link rel="stylesheet" href="./workspace.css?build=quartermaster86a">
+-<script type="module" src="/admin/admin-gate.mjs?build=nocturne89-nexus" data-admin-entry="./entry.mjs?build=marketplace116"></script></head>
++<link rel="stylesheet" href="./workspace.css?build=marketplace116a">
++<script type="module" src="/admin/admin-gate.mjs?build=marketplace116a" data-admin-entry="./entry.mjs?build=marketplace116a"></script></head>
+ <body class="admin-page"><main class="admin-main" data-admin-workspace-owns-title id="main"><div id="quartermaster-workshop"></div></main></body>
+ </html>
+--- a/admin/quartermaster/workspace.css
++++ b/admin/quartermaster/workspace.css
+@@ -24,2 +24,6 @@
+ #quartermaster-workshop .qm-board details > summary { cursor:pointer; }
+ #quartermaster-workshop a:focus-visible { outline:2px solid var(--admin-accent,#c8a96b); outline-offset:3px; }
++
++.qm-packaging-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
++.qm-packaging-actions a{display:inline-block;border:1px solid #574936;border-radius:.35rem;padding:.45rem .65rem;text-decoration:none}
++.qm-packaging-actions a:hover,.qm-packaging-actions a:focus-visible{border-color:#d9b874}
