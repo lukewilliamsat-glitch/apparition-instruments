@@ -1,45 +1,35 @@
 # CURRENT STATE — Apparition Instruments
 
-Updated 1 December 2026. 115E ECLIPSE refinement is in progress. Read this before the historical handovers.
+Updated 1 December 2026. Primary entry point for future Astra conversations.
 
-## Verified production
+## Verified production and recovery
 
-| Reference | Verified value |
-| --- | --- |
-| Current release | 115D — THE BLEED, published and verified |
-| Cloudflare production | `5bf07b29-f627-4f3c-bf60-35cfc0d2b271` on `apparitioninstruments.co.uk` |
-| Source | `engineering/bleed115d` at `cedaf7ca2da5564bc10849c6d67eafa200538248` |
-| Publication branch and commit | `engineering/phoenix66-preview` at `997bae5fcfb535b5b2ea91385513a4c8a3f77ea8` |
-| Protected publication and live verification | [46633914804](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46633914804), successful |
-| Isolated acceptance and sealed artifact | [46633165229](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46633165229), artifact `15479259321` |
-| Database | `20261201110909` `bleed115d_resistors_and_specimens`, installed and read back |
-| Immediate recovery | 115C `f99083c7-92e5-43df-9767-8c21a38fb833`, [46499660649](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46499660649), source `e048efcc72f617a21105ab139d5b8d5670029277` |
-
-The 115C application recovery is a static rollback. The additive database migration remains installed.
-No unpublished 115D migration, release candidate or private revision activation remains in flight.
-
-## Module status and open work
-
-| Module | Current state |
-| --- | --- |
-| Inventory | Admin list and save preflight exclude embedded photos. The editor retrieves one photo on demand. Existing CMF55 1.1 kΩ and 2.2 kΩ records are in Resistors. Full category administration is deferred. |
-| THE ARCHITECT | Four existing treble bleed choices have circuit-driven 3D previews: cap-only film, PRS-style cap-only, Duncan-style parallel RC and premium parallel RC. Modern and 60s retain existing availability. 50s remains excluded. Accepted 2D diagrams and existing switch/jack add-ons remain active. |
-| SPECIMEN VAULT | Original representative SV-003–006 public GLBs and catalogue entries. Both split resistor records have a representative SV-004 association. 115C private custody and uploader v2 remain active. CTS SV-019/018A/018B and private switch/jack models remain restricted. |
-| PHANTASM | Homepage CTS exterior stamp orientation, opaque inspection de-emphasis and camera framing corrected. Desktop/mobile inspection mode transitions passed. Legacy `/phantasm/` redirects remain live. Cached thumbnail refresh remains open. |
-| THE WORKSHOP | 114C refinements accepted. Workshop enquiries, instruments, quotations, job cards and services management remain operational. Secure photography remains deferred. |
-| Commerce and operations | Existing basket, checkout, pricing, stock authority, UNITY, IRONCLAD, QUARTERMASTER, ECLIPSE and OMNISCIENCE paths retained. No new stock consumption, reservations, orders, payment or accounting behaviour. |
-
-115C is owner accepted. 115D is ready for normal-use owner review, especially the original CTS short-shaft inventory editor and homepage framing on the owner's devices.
-
-**Next action.** Review 115D through normal use. To enable the next scoped commercial release, obtain eligible positive stock and document both actual Alpha and PCB-style CTS switching patterns. Label and photograph an unplugged switch from each eligible SKU, test the common and each throw on both poles in the pushed and pulled positions, then verify the pushed circuit is full humbucker and the pulled circuit routes the coil-series link via the specified resistor to ground. Validate the resulting SKU, BOM and checkout path before activation. Keep private geometry restricted until public-use rights and terminal mapping are evidenced. Await owner authorisation for new work.
-
-**Deferred scope.** Dynamic category management, separate series-RC product geometry, exact unverified component markings, cached CTS thumbnail update, and commercial push/pull/partial split activation. No currently active push/pull variant had stock at release. Long-shaft CTS uses the existing public fallback. Switch/jack installation stays on the existing 2D reference. Follow-on documentation and generator integration can reuse the circuit and asset references under separate scope.
-
-**Records.** [115D receipt](docs/operations/bleed115d/README.md) · [Roadmap](docs/operations/bleed115d/ROADMAP.md) · [Release register](docs/operations/astra-succession/02-RELEASE-QUEUE.md) · [Task register](docs/operations/astra-succession/03-ENGINEERING-WORKSTREAMS.md) · [Architecture and authority](docs/operations/astra-succession/04-SAFETY-AND-AUTHORITY.md) · [Resource Efficiency Directive](docs/operations/astra-succession/07-OPERATING-POLICY.md) · [Owner authorisation](docs/operations/bleed115d/AUTHORISATION.md).
-
-**Excel.** Both master workbooks synchronised through 115D, including Addendum A and the outstanding activation work. Roadmap version 3 and task register version 9. Existing rows retained and task summary counts extended.
+Production is accepted 115D THE BLEED, `5bf07b29-f627-4f3c-bf60-35cfc0d2b271`, source `cedaf7ca2da5564bc10849c6d67eafa200538248`.
+Canonical publication branch `engineering/phoenix66-preview`; 115D successful publication/live verification `46633914804`.
+115D is the pinned immediate application recovery for the active 115E publication.
 
 ## Active authorisation 115E — ECLIPSE refinement
 
-Production remains the verified 115D baseline above. Engineering branch `engineering/eclipse115e` is preparing the compact profitability editor, automatic immutable order-cost evidence and isolated financial regressions. AI-010044 is a read-only reference. QUARTERMASTER packaging 10p and actual postage 91p exist; acquisition attribution is absent. No business record was changed. Next step is isolated SQL and browser acceptance, followed by the scoped migration and protected publication. 116 MARKETPLACE CONVERGENCE follows this refinement under separate authorisation.
+Candidate `a01b3c7c9d23ffc3a92c78488f3667380e2168f4` on `engineering/eclipse115e` passed [isolated acceptance 46641395242](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46641395242).
+Sealed artifact `15484652946`; static ZIP SHA-256 `733939c2239c5f1a9f0867cd183d021bcd6e90c64d6b50ea56e59db33c514da7`.
+[Protected publication 46641845775](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46641845775) dispatched from `55ea8c2fbfaeba78928f4c283a1f35f0e043b764` on `engineering/phoenix66-preview`. Canonical production advancement is pending verification.
 
+Migration `20261201115808` `eclipse115e_order_cost_evidence` is installed. The private evidence reader and transactional fulfilment validation were verified. No further migration is pending.
+The 115D static recovery keeps compatible financial documents and the additive 115E migration.
+
+Read-only investigation and an authorised SQL read of AI-010044 returned 10p consumed packaging, 91p actual postage, zero acquisition attribution rows and financial revision zero. The sale has no frozen `cde-022` cost snapshot, constituent trace or consumed provenance.
+The original order and its financial, inventory and payment records were not changed.
+
+**Exact next action.** Follow the dispatched protected run, confirm its live byte checks and canonical Cloudflare source, then close the receipt and registers. If outcome is uncertain, inspect the existing run and deployment before considering another dispatch.
+
+## Module status and retained scope
+
+- ECLIPSE candidate retrieves order-specific IRONCLAD evidence and QUARTERMASTER costs on opening an order. The compact editor separates transaction fees, advertising and discount treatment. Historical values and combined charges remain accessible in advanced reconciliation and existing revision history.
+- THE BLEED SV-003–006, treble bleed previews, dedicated Resistors and the 115D inventory and PHANTASM corrections remain the production baseline. Push/pull and partial split stay disabled pending eligible stock, actual Alpha/CTS switching maps and fulfilment validation. CTS thumbnail refresh and dynamic categories remain deferred.
+- SPECIMEN VAULT preserves private model custody and uploader v2. CTS long-shaft, 18VRG and switch/jack public geometry need rights and terminal evidence. Current fallbacks and 2D installation references remain authoritative.
+- THE WORKSHOP remains operational under accepted 114C. Secure condition photography and workshop financial/stock integration remain deferred.
+- UNITY, IRONCLAD, QUARTERMASTER, OMNISCIENCE, checkout and stock authority remain active under their accepted controls.
+- Owner review of the 115E interface follows publication through normal use. 116 MARKETPLACE CONVERGENCE is next under separate authorisation. No eBay API integration is part of 115E.
+- Excel master roadmap v3 and task register v9 were last synchronised through 115D.
+
+[115E receipt](docs/operations/eclipse115e/README.md) · [Release register](docs/operations/astra-succession/02-RELEASE-QUEUE.md) · [Task register](docs/operations/astra-succession/03-ENGINEERING-WORKSTREAMS.md) · [Architecture and authority](docs/operations/astra-succession/04-SAFETY-AND-AUTHORITY.md) · [Resource Efficiency Directive](docs/operations/astra-succession/07-OPERATING-POLICY.md) · [Prior 115D receipt](docs/operations/bleed115d/README.md).
