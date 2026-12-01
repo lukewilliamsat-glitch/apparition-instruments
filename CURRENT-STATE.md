@@ -1,18 +1,46 @@
 # CURRENT STATE — Apparition Instruments
 
-Updated 1 December 2026.
+Updated 1 December 2026. Start here for production, active work and the next operational action.
 
 | Reference | Verified production |
 | --- | --- |
-| Application | 116 — MARKETPLACE: CONVERGENCE |
-| Deployment | `95b29a49-5123-4510-977a-6ff9a8594303` |
-| Published source | `1de264f0bed7c200ca788d551624b6a47e5ab6e2` |
-| Protected publication and live verification | [46692547703](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46692547703) |
-| Installed migration | `20261201163138` |
-| Immediate static recovery | 115E-A `c95b0352-843f-48ce-8f73-99da9ad08aab` |
+| Current publication | 116A — MARKETPLACE: REFINEMENT with Addendum A |
+| Cloudflare production | `85b91d0d-fef3-45c9-ad74-07cca0b9a804` |
+| Application source | `engineering/marketplace116a` at `2e1a5b91e16c7adaadb2530678fde2cce2f2c566` |
+| Protected publication and live verification | [46703063342](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46703063342), `engineering/phoenix66-preview` at `0bbe09da1b611d1850f45e820da366dd2f9b12e5` |
+| Isolated acceptance | [46702274767](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46702274767), sealed artifact `15517368742` |
+| Database | `20261201172425` `ironclad_marketplace116a_operational_refinement`. Prior 116 migration `20261201163138`. |
+| Edge | `marketplace116` v2, `marketplace116a-jobs` v1 and `marketplace116a-deletion` v1 |
+| Immediate static recovery | 116 `95b29a49-5123-4510-977a-6ff9a8594303`, application source `1de264f0bed7c200ca788d551624b6a47e5ab6e2`, [46692547703](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46692547703) |
 
-116A and Addendum A are under protected acceptance on `engineering/marketplace116a`. The unpublished scope includes IRONCLAD procurement simplification and audited purchase edits, MARKETPLACE dashboard and operating controls, and QUARTERMASTER packaging navigation. Draft migrations are in `tests/marketplace116a`. The genuine purchase and packaging records have not been changed. Next validate the sealed artifact, apply the compatible migrations once, deploy the private server functions, and publish through the protected production branch.
+## Active work and next action
 
-The eBay account still awaits approval. No seller has been connected. All six automations are disabled. Provider activation is reserved for 116B. The measured 0.047 µF pair requires accepted capacitance evidence and a protected allocation workflow.
+116A's tested application scope is published. The eBay Developers Program account still awaits approval. There is no genuine seller binding, provider signing evidence or scheduled job execution against eBay. All six automations are disabled. There is no staged replacement application or unpublished migration.
 
-[116 receipt](docs/operations/marketplace116/README.md) · [Release register](docs/operations/astra-succession/02-RELEASE-QUEUE.md) · [Task register](docs/operations/astra-succession/03-ENGINEERING-WORKSTREAMS.md) · [Operating policy](docs/operations/astra-succession/07-OPERATING-POLICY.md).
+After eBay approves the account, undertake separately authorised 116B. Complete production keyset and consent, signed Finances and deletion subscription verification, lawful erasure handling, listing-channel capability checks and one controlled read before activating each authorised capability. The matched pair still needs typed capacitance QC and reserved specimen consumption. [Detailed setup and inspection](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/marketplace116a/docs/operations/marketplace116a/README.md#116b-activation-checkpoint).
+
+## Operational state
+
+| Area | Status |
+| --- | --- |
+| MARKETPLACE | Compact dashboard and nine tabs, actionable exceptions, catalogue-backed product selector, reviewed imports and safe paged reconciliation. Settings retain independent intervals. Cron, secure job dispatch and retries are installed, dormant. Date-specific signed financial retrieval uses 31-day internal windows. |
+| Inventory | Exact eBay-only Alpha mini path passes eligibility and stock guards in fixtures. Its individual website restriction remains. Both 0.047 µF singles share one pool. The pair requires two accepted measured capacitors and ordinary import remains blocked. |
+| Dispatch and privacy | Durable dispatch review and Send later retained. Extra eBay email and provider writes disabled. Signed deletion challenge and deduplicated intake deployed dormant. Genuine callbacks and processing remain part of 116B. |
+| IRONCLAD | Procurement editing supports unreceived, partial and received purchases. The financial preview, cost revisions, remaining weighted valuation and consumed-stock reconciliation preserve receipt identities and frozen order costs. Purchase `3078407803444611` unchanged, read-only cost £14.08, postage £3.15, duty £3.34 and total £20.57. |
+| ECLIPSE | Owner accepted AI-010044 at £1.45 estimated contribution and 36.34% margin. Isolated regression passed. Estimated sale-time acquisition remains labelled. |
+| QUARTERMASTER | Separate packaging and history links, explicit millimetres, tracked and untracked fulfilment retained. Existing dimensions preserved. |
+| Prior owner reviews | Existing 3D rights, physical switch continuity, push/pull and partial-split activation and Workshop condition photography remain outstanding. |
+
+## Proposed homepage programme
+
+The following requirements are recorded for a separate consolidated pass.
+
+- HOME-01. Correct Workshop heading wrapping.
+- HOME-02. Retain CTS markings throughout harness animation.
+- HOME-03. Remove capacitor-originating glow.
+- HOME-04. Verify potentiometer grounds against the authoritative harness.
+- HOME-05 / SF-118-HOME-01. Add interactive volume, tone and treble bleed with the genuine Signal Forge solver.
+
+The [master roadmap](https://chatgpt.com/library?file_id=libfile_e3d96a3b7d248191a386b68ac3db5787&account_id=personal) and [task workbook](https://chatgpt.com/library?file_id=libfile_de3688448b9c819185e6a98dd0d9dbf7&account_id=personal) were updated in place to versions 5 and 11. Static recovery keeps compatible database state and subsequent genuine purchasing evidence.
+
+[116A release](docs/operations/marketplace116a/README.md) · [Master state](docs/operations/astra-succession/01-MASTER-STATE.md) · [Release register](docs/operations/astra-succession/02-RELEASE-QUEUE.md) · [Task register](docs/operations/astra-succession/03-ENGINEERING-WORKSTREAMS.md) · [Resource Efficiency Directive](docs/operations/astra-succession/07-OPERATING-POLICY.md).

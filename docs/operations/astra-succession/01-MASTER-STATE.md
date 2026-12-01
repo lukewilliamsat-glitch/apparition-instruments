@@ -1,6 +1,10 @@
 # Apparition Astra master state
 
-## Current baseline · 116 — MARKETPLACE: CONVERGENCE
+## Current baseline · 116A — MARKETPLACE: REFINEMENT
+
+Verified deployment `85b91d0d-fef3-45c9-ad74-07cca0b9a804` and [protected live check 46703063342](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46703063342). 116 `95b29a49-5123-4510-977a-6ff9a8594303` is the immediate application recovery. 116B remains the pending genuine provider connection and controlled activation phase. [Current state](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/marketplace116a/CURRENT-STATE.md) and [release receipt](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/marketplace116a/docs/operations/marketplace116a/README.md).
+
+## Previous baseline · 116 — MARKETPLACE: CONVERGENCE
 
 [CURRENT-STATE](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/marketplace116/CURRENT-STATE.md) is the rolling authority. 116 production is `95b29a49-5123-4510-977a-6ff9a8594303`, published and live-verified in [46692547703](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46692547703). The previous 115E-A Pages deployment `c95b0352-843f-48ce-8f73-99da9ad08aab` remains the immediate static recovery. eBay seller activation remains pending. [App, provider setup and limitations](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/marketplace116/docs/operations/marketplace116/README.md).
 

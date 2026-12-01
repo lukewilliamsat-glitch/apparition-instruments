@@ -1,5 +1,11 @@
 # Apparition release register
 
+## 116A — MARKETPLACE: REFINEMENT and Addendum A
+
+- Live and verified deployment `85b91d0d-fef3-45c9-ad74-07cca0b9a804`, application source `2e1a5b91e16c7adaadb2530678fde2cce2f2c566`, [acceptance 46702274767](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46702274767), artifact `15517368742` and [publication 46703063342](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46703063342).
+- Installed `20261201172425`. Immediate static recovery `95b29a49-5123-4510-977a-6ff9a8594303`. No genuine purchase records edited. All provider automations off.
+- Procurement editing includes supplier and invoice evidence, preview and audited batch valuation corrections. Marketplace and QUARTERMASTER refinements published in the same release. [Receipt](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/marketplace116a/docs/operations/marketplace116a/README.md).
+
 ## 116 — MARKETPLACE: CONVERGENCE · Published and live-verified
 
 - Production `95b29a49-5123-4510-977a-6ff9a8594303`; source `1de264f0bed7c200ca788d551624b6a47e5ab6e2`; [protected publication and live check 46692547703](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46692547703); [isolated acceptance 46691667366](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46691667366); sealed artifact `15512051486`.

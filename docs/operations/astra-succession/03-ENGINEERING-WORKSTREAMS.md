@@ -1,5 +1,24 @@
 # Apparition engineering task register
 
+## Current workstreams · 1 December 2026
+
+| Workstream | Status | Next evidence |
+| --- | --- | --- |
+| 116A and Addendum A | Published and live-verified in [46703063342](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46703063342). | Owner inspection in IRONCLAD Procurement, MARKETPLACE and QUARTERMASTER Packaging. |
+| 116B genuine eBay activation | Blocked pending developer approval and provider validation. | Confirm seller, signing, callback and erasure procedures, live scopes and offer identity. Keep all automation off before controlled activation. |
+| Matched capacitor pair | No accepted measured capacitor units or prepared sets. | Add typed capacitance evidence and validate exact-unit reservation and consumption without ordinary stock overlap. |
+| Master workbooks | Roadmap v5 and task register v11 updated. | Maintain same document identities. |
+
+### Proposed consolidated homepage pass
+
+- HOME-01. Correct Workshop heading wrapping.
+- HOME-02. Retain CTS markings throughout harness animation.
+- HOME-03. Remove capacitor-originating glow.
+- HOME-04. Verify potentiometer grounds against the authoritative harness.
+- HOME-05 / SF-118-HOME-01. Add interactive volume, tone and treble bleed with the genuine Signal Forge solver.
+
+[Authoritative CURRENT-STATE](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/marketplace116a/CURRENT-STATE.md).
+
 ## Current programme · 1 December 2026
 
 | Workstream | Status | Next action |
