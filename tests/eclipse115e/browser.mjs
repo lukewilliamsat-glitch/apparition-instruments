@@ -21,6 +21,7 @@ try{
   await page.goto('https://eclipse.fixture.test/');
   await page.waitForFunction(()=>document.querySelector('#result').textContent.length>0,null,{timeout:15000});
   assert.equal(await page.locator('#result').textContent(),'PASS 115E');assert.deepEqual(errors,[]);
+  assert(await page.getByRole('heading',{name:'Order profitability',exact:true}).isVisible(),'Profitability workspace must be visible');
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Responsive layout overflows');
   await page.screenshot({path:output+'/eclipse-'+width+'.png',fullPage:true});await page.close();
   console.log('PASS automatic acquisition/packaging/postage, one save, manual postage, discount, advertising and legacy combined protection at '+width+'px');

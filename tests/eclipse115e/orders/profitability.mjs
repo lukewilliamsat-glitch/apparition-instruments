@@ -30,16 +30,17 @@ export function mountProfitability({root,order,document:d,initialDocument,record
  function paint(){
   if(disposed)return;
   const result=financeSummary(draft,snapshot?.record?.orderBasisMatches!==false),c=result.calculation;
+  const state=conflicts.length?'Needs review':result.status;
   const money=new Intl.NumberFormat('en-GB',{style:'currency',currency:draft.currency});
   const amount=v=>Number.isSafeInteger(v)?money.format(v/100):'Unknown';
-  const source=row=>row?.state==='unknown'?'Missing evidence':row?.source||row?.state||'';
+  const source=row=>row?.state==='unknown'?'Missing evidence':row?.source?.startsWith('QUARTERMASTER packing ')?'QUARTERMASTER · consumed packaging batch':row?.source?.startsWith('QUARTERMASTER postage ')?'QUARTERMASTER · recorded actual postage':row?.source||row?.state||'';
   const ad=draft.fees.filter(f=>f.category==='advertising');
   const ads=ad.length&&ad.every(f=>f.state!=='unknown')&&!draft.fees.some(f=>f.includes?.includes('advertising'))?c?.feesByCategory.advertising:null;
   const transaction=draft.fees.filter(f=>['marketplace','payment'].includes(f.category));
   const historicalCombined=transaction.some(f=>f.includes?.length||f.category==='marketplace'&&f.source!=='Admin recorded this separated fee for the order.');
   const transactionTotal=transaction.length&&!historicalCombined&&transaction.every(f=>f.state!=='unknown')?transaction.reduce((n,f)=>n+(c?.fees.find(x=>x.id===f.id)?.minor??0),0):null;
   cards.replaceChildren(metrics(d,'Profitability summary',[
-   ['Net sales revenue',amount(c?.netRevenueMinor)],['Contribution profit',amount(result.contribution),result.status],
+   ['Net sales revenue',amount(c?.netRevenueMinor)],['Contribution profit',amount(result.contribution),state],
    ['Contribution margin',result.margin==null?'Unknown':result.margin+'%']
   ]));
   const discounts=draft.discount.kind==='included'?draft.discount.minor:c?.orderDiscountMinor;
@@ -49,7 +50,7 @@ export function mountProfitability({root,order,document:d,initialDocument,record
    ['Discounts',amount(discounts==null?null:discounts+lineDiscounts),draft.adjustments.some(a=>a.id==='eclipse115e-discount')?'Additional revenue reduction':'Already reflected in recorded prices'],
    ['Refunds',amount(c?.refundMinor)],['Net sales revenue',amount(c?.netRevenueMinor)]
   ]),breakdown(d,'Direct costs',[
-   ['Component acquisition costs',amount(c?.cogsMinor),draft.lines.map(l=>l.costSource||'Missing batch evidence for '+l.label).join(' · ')],
+   ['Component acquisition costs',amount(c?.cogsMinor),draft.lines.some(l=>l.costState==='unknown')?'Missing order-specific batch evidence':draft.lines.some(l=>l.costState==='estimated')?'Includes historical allocation estimates':'Recorded order acquisition snapshots'],
    ['Packaging costs',amount(c?.fulfilmentCosts.packaging),source(draft.costs.packaging)],
    ['Actual postage',amount(c?.fulfilmentCosts.shipping),source(draft.costs.shipping)],
    ['Transaction fees',amount(transactionTotal),historicalCombined?'Historical selling charges require separation in advanced reconciliation':''],
@@ -58,8 +59,9 @@ export function mountProfitability({root,order,document:d,initialDocument,record
    ['Total direct costs',amount(c?.directCostsMinor)]
   ]));
   const qualifiers=[...missing,...conflicts,...(c?.unknown??[]),...(result.error?[result.error]:[])];
-  review.textContent=loading?'Loading recorded order costs…':result.status+(qualifiers.length?' · '+qualifiers[0]:'');
+  review.textContent=loading?'Loading recorded order costs…':state+(qualifiers.length?' · '+qualifiers[0]:'');
   evidenceView.replaceChildren();
+  for(const line of draft.lines)evidenceView.append(element(d,'p',line.label+' · '+(line.costSource||'Missing order-specific acquisition evidence')));
   for(const text of [...new Set(qualifiers)])evidenceView.append(element(d,'p',text));
   if(evidence)for(const key of ['packaging','shipping'])if(evidence[key])evidenceView.append(element(d,'p','QUARTERMASTER '+key+' '+amount(evidence[key].minor)+' · '+evidence[key].source));
   evidenceView.append(element(d,'p','Other direct costs '+amount(draft.costs.other.minor)+' · '+source(draft.costs.other)));
