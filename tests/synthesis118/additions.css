@@ -1,0 +1,33 @@
+
+/* Signal Forge analysis fits the existing final panel and stacks on narrow screens. */
+.forge-reveal.has-live-analysis .forge-reveal-response{left:60%;top:0;visibility:hidden;pointer-events:none}
+.forge-reveal.has-live-analysis:not(.is-animated) .forge-reveal-response,
+.forge-reveal.has-live-analysis.is-animated[data-stage="3"] .forge-reveal-response{visibility:visible;pointer-events:auto}
+.forge-reveal.has-live-analysis.is-animated[data-stage="3"] .forge-reveal-circuit{width:59%}
+.forge-reveal.has-live-analysis:not(.is-animated) .forge-reveal-visual{min-height:510px}
+.forge-reveal.has-live-analysis:not(.is-animated) .forge-reveal-circuit{left:0;width:58%}
+.forge-reveal.has-live-analysis .forge-reveal-response-context{margin:0 0 4px}
+.forge-reveal.has-live-analysis .forge-reveal-response-context strong{font-size:clamp(1.25rem,2vw,1.85rem)}
+.home-response-plot{height:clamp(128px,22svh,225px)}
+.home-response-plot svg{width:100%;height:100%;max-height:none}
+.forge-reveal-response .response-reference{stroke:var(--ui-muted,#b7aca0);stroke-width:2;stroke-dasharray:5 4;fill:none}
+.home-response-message{min-height:17px;margin:0 0 4px;color:var(--ui-muted,var(--technical));font:.66rem/1.35 var(--mono)}
+.home-circuit-controls{border-top:1px solid var(--ui-rule,var(--line));padding:5px 0 0;display:grid;gap:4px;color:var(--ui-ink,var(--ink));font:.78rem/1.3 var(--sans)}
+.home-knobs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.home-knobs label{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 6px;min-width:0}
+.home-knobs output{color:var(--ui-gold,var(--gold));font-variant-numeric:tabular-nums}
+.home-knobs input{grid-column:1/-1;width:100%;min-height:32px;margin:0;accent-color:var(--ui-gold,var(--gold));touch-action:pan-y}
+.home-bleed{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px}
+.home-circuit-controls select,.home-circuit-controls button{max-width:100%;min-height:34px;color:inherit;border:1px solid var(--ui-rule,var(--line));border-radius:3px;background:var(--ui-bg,#141411);font:inherit;padding:2px 6px;color-scheme:dark}
+.home-analysis-actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 8px}
+.home-analysis-actions label{display:flex;align-items:center;min-height:32px;gap:5px}
+.home-circuit-controls input[type="checkbox"]{accent-color:var(--ui-gold,var(--gold))}
+.home-circuit-controls :focus-visible{outline:2px solid var(--ui-gold,var(--gold));outline-offset:2px}
+.forge-reveal-unavailable{font:.8rem/1.4 var(--sans);color:var(--ui-muted,var(--technical))}
+@media(max-width:900px){
+  .forge-reveal.has-live-analysis:not(.is-animated) .forge-reveal-visual{display:grid;gap:12px;min-height:0;margin:20px 0;flex:auto}
+  .forge-reveal.has-live-analysis:not(.is-animated) .forge-reveal-circuit{position:relative;inset:auto;width:100%;height:clamp(275px,62vw,530px)}
+  .forge-reveal.has-live-analysis:not(.is-animated) .forge-reveal-response{position:relative;inset:auto}
+  .home-response-plot{height:clamp(175px,37vw,270px)}
+  .home-knobs input,.home-circuit-controls select,.home-circuit-controls button,.home-analysis-actions label{min-height:44px}
+}

@@ -15,7 +15,11 @@ Updated 2 December 2026. Start here for production, active work and the next ope
 
 ## Active work and next action
 
-117 is published and verified. There is no unpublished candidate or migration. The next practical check is owner inspection of [Installed and X-ray](https://apparitioninstruments.co.uk/les-paul-kits/#live-preview) and [The Revelation](https://apparitioninstruments.co.uk/#ph-revelation) using the [117 receipt](docs/operations/ascendant117/README.md). The next engineering programme is separately authorised.
+117 remains live. Owner visually confirmed the CTS markings during The Revelation on 2 December. Practical owner inspection of the ARCHITECT Installed and X-ray experience remains outstanding.
+
+118 SIGNAL FORGE: SYNTHESIS is in isolation on `engineering/synthesis118`. The candidate adds solver-driven volume, tone and bleed in Know Your Circuit, full-app diagram and analysis improvements and the verified Modern CTS tone-pot casing return correction. There is no new migration. No production change until acceptance and protected publication.
+
+**Next action:** finish the scoped acceptance and publish its exact artifact with 117 as immediate recovery. Update homepage outcomes, release and task registers, and workbook versions after live verification.
 
 The owner accepted the available 116A and Addendum A functionality in IRONCLAD, MARKETPLACE and QUARTERMASTER. On 2 December eBay Developers Program approval remained pending. 116B is parked. All six automations are disabled. Genuine seller binding, signed Finances and deletion subscription verification, lawful erasure handling, listing-channel capability checks and a controlled read remain on the [116B checkpoint](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/marketplace116a/docs/operations/marketplace116a/README.md#116b-activation-checkpoint).
 
