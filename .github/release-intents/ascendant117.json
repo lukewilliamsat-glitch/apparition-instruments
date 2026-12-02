@@ -1,0 +1,10 @@
+{
+  "authorisation": "117",
+  "publish": true,
+  "source": "286fbcb80fbe1af3e5467d668c6cb07f317e1c12",
+  "artifact": 15594249850,
+  "rollback": "85b91d0d-fef3-45c9-ad74-07cca0b9a804",
+  "migration": "20261201172425",
+  "contact_version": 4,
+  "legacy_retirement": true
+}
