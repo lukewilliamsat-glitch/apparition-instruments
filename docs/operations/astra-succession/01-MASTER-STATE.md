@@ -1,6 +1,10 @@
 # Apparition Astra master state
 
-## Current baseline · 116A — MARKETPLACE: REFINEMENT
+## Current baseline · 117 — ARCHITECT: ASCENDANT
+
+Verified deployment `77cea4aa-e7fd-4c12-b3f0-c59033076787` and [protected publication/readback 46865967990](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46865967990). 116A `85b91d0d-fef3-45c9-ad74-07cca0b9a804` is immediate static recovery. No migration in 117. [Current state](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/ascendant117/CURRENT-STATE.md) and [release receipt](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/ascendant117/docs/operations/ascendant117/README.md).
+
+## Previous baseline · 116A — MARKETPLACE: REFINEMENT
 
 Verified deployment `85b91d0d-fef3-45c9-ad74-07cca0b9a804` and [protected live check 46703063342](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46703063342). 116 `95b29a49-5123-4510-977a-6ff9a8594303` is the immediate application recovery. 116B remains the pending genuine provider connection and controlled activation phase. [Current state](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/marketplace116a/CURRENT-STATE.md) and [release receipt](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/marketplace116a/docs/operations/marketplace116a/README.md).
 

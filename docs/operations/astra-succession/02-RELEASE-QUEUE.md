@@ -1,5 +1,10 @@
 # Apparition release register
 
+## 117 — ARCHITECT: ASCENDANT · Published and live-verified
+
+- Production `77cea4aa-e7fd-4c12-b3f0-c59033076787`, application source `286fbcb80fbe1af3e5467d668c6cb07f317e1c12`, [acceptance 46865491856](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46865491856), sealed artifact `15594249850` and [publication 46865967990](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46865967990).
+- Immediate static recovery `85b91d0d-fef3-45c9-ad74-07cca0b9a804`. No migration, pricing change or activation of restricted variants. Installed and X-ray, component inspection and HOME-01 to HOME-03 published. [Release and inspection receipt](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/ascendant117/docs/operations/ascendant117/README.md).
+
 ## 116A — MARKETPLACE: REFINEMENT and Addendum A
 
 - Live and verified deployment `85b91d0d-fef3-45c9-ad74-07cca0b9a804`, application source `2e1a5b91e16c7adaadb2530678fde2cce2f2c566`, [acceptance 46702274767](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46702274767), artifact `15517368742` and [publication 46703063342](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46703063342).

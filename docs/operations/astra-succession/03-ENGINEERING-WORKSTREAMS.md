@@ -1,6 +1,19 @@
 # Apparition engineering task register
 
-## Current workstreams · 1 December 2026
+## Current workstreams · 2 December 2026
+
+| Workstream | Status | Next evidence |
+| --- | --- | --- |
+| 117 ARCHITECT: ASCENDANT | Live and verified in [46865967990](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46865967990). | Owner inspection of Installed, X-ray, component inspection and the three homepage stages. |
+| HOME-01 / HOME-02 / HOME-03 | Live in 117. | Practical owner review of heading, CTS casing markings and clear capacitor leads. |
+| HOME-04 | Outstanding. | Confirm authoritative lug-to-casing grounding evidence. |
+| HOME-05 / SF-118-HOME-01 | Reserved for 118 SIGNAL FORGE: SYNTHESIS. | Genuine solver with interactive volume, tone and treble-bleed comparison. |
+| 116A and Addendum A | Owner accepted the currently available functionality. | Preserve accepted safeguards. |
+| 116B genuine eBay activation | Parked on provider approval. Six automations disabled. | Genuine seller, provider signing, deletion compliance and controlled scope validation. |
+| 119 GRIMOIRE, 120 ARTIFICER, 121 PASSPORT | Retained on the roadmap. | For 120, consider early typed capacitance QC and exact-unit allocation to unblock measured marketplace pairs. |
+| Master workbooks | Roadmap v6 and task register v12 updated in place. | Maintain existing workbook identities. |
+
+## Previous workstreams · 1 December 2026
 
 | Workstream | Status | Next evidence |
 | --- | --- | --- |
