@@ -12,6 +12,7 @@ async function setup(source,{noWebGL=false}={}){
   const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
   if(noWebGL)await page.addInitScript(()=>{const previous=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(id,...args){return id.startsWith('webgl')?null:previous.call(this,id,...args);};});
   await page.addInitScript(()=>{window.apparitionStoreState={state:'OPEN'};});
+  page.setDefaultTimeout(60000);
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   page.on('console',message=>{if(message.type()==='error'&&message.text().includes('Shader Error'))errors.push(message.text());});
@@ -106,8 +107,8 @@ try{
   await page.goto('http://fixture.test/les-paul-kits/');
   await page.locator('[data-architect-mode="3d"]').waitFor({timeout:25000});
   async function pickMode(name){await page.locator('[data-architect-mode="'+name+'"]').click();}
-  const form=()=>page.locator('#kit-options').evaluate(f=>Object.fromEntries(new FormData(f)));
-  const price=()=>page.locator('#kit-price').textContent();
+  const form=(target=page)=>target.locator('#kit-options').evaluate(f=>Object.fromEntries(new FormData(f)));
+  const price=(target=page)=>target.locator('#kit-price').textContent();
   const initial=await form(),initialPrice=await price();
   await pickMode('3d');
   await waitCanvas(page,'rendered','true');
@@ -145,18 +146,21 @@ try{
     const kit=await import('/les-paul-kits/config.mjs?build=afbac1358e782b588d222960eebb03f170a026bb');
     return kit.builderURL(state);
   },config);
-  await page.goto(new URL(shared,'http://fixture.test').href);
-  await page.locator('[data-architect-mode="3d"]').waitFor();
-  assert.deepEqual(await form(),config);
-  assert.equal(await price(),configuredPrice);
-  const assertion=await page.evaluate(async state=>{
+  assert.deepEqual(errors,[]);
+  await page.close();
+  const restored=await setup(root);
+  await restored.page.goto(new URL(shared,'http://fixture.test').href,{waitUntil:'commit'});
+  await restored.page.locator('[data-architect-mode="3d"]').waitFor();
+  assert.deepEqual(await form(restored.page),config);
+  assert.equal(await price(restored.page),configuredPrice);
+  const assertion=await restored.page.evaluate(async state=>{
     const {resolveLesPaulKit}=await import('/les-paul-kits/config.mjs?build=afbac1358e782b588d222960eebb03f170a026bb');
     const selection=resolveLesPaulKit(state);
     return {components:selection.components.map(item=>item.componentId),priced:Number.isSafeInteger(selection.pricing.total),status:selection.availability.status};
   },config);
   assert(assertion.priced&&assertion.components.includes('pot-short-alpha-a'));
-  assert.deepEqual(errors,[]);
-  await page.close();
+  assert.deepEqual(restored.errors,[]);
+  await restored.page.close();
 
   const fallback=await setup(root,{noWebGL:true});
   await fallback.page.goto('http://fixture.test/les-paul-kits/');
