@@ -124,7 +124,9 @@ try{
   await waitCanvas(page,'focus','pot0');
   await page.getByText('Adjusts the neck pickup output.').waitFor();
   const unavailable=page.locator('#kit-options select').filter({has:page.locator('option:disabled',{hasText:'push/pull'})});
-  assert.equal(await unavailable.locator('option:disabled').filter({hasText:'push/pull'}).count(),2);
+  assert.equal(await unavailable.count(),2);
+  assert.equal(await unavailable.locator('option:disabled').filter({hasText:'push/pull'}).count(),4);
+  for(const upgrade of await unavailable.all())assert(await upgrade.isDisabled());
   await page.getByLabel('Inspect component').selectOption('cap0');
   await waitCanvas(page,'focus','cap0');
   assert.match(await page.locator('.architect-products').textContent(),/tone circuit/);
@@ -150,8 +152,7 @@ try{
   const assertion=await page.evaluate(async state=>{
     const {resolveLesPaulKit}=await import('/les-paul-kits/config.mjs?build=afbac1358e782b588d222960eebb03f170a026bb');
     const selection=resolveLesPaulKit(state);
-    window.apparitionStoreState={state:'OPEN'};
-    return {components:selection.components.map(item=>item.componentId),priced:Number.isSafeInteger(selection.pricing.total)};
+    return {components:selection.components.map(item=>item.componentId),priced:Number.isSafeInteger(selection.pricing.total),status:selection.availability.status};
   },config);
   assert(assertion.priced&&assertion.components.includes('pot-short-alpha-a'));
   assert.deepEqual(errors,[]);

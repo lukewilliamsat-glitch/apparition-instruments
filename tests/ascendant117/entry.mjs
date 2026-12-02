@@ -217,9 +217,8 @@ function mount(){
     viewer?.setView(installed?mode:'harness');
     viewer?.setVisible(active);
     if(in3D&&visible&&!document.hidden&&!failure&&!viewer)start();
-    if(mode!=='2d'&&document.querySelector('#kit-installation-guide')?.hasAttribute('href')){
-      guide.href=document.querySelector('#kit-installation-guide').href;
-    }
+    const installation=document.querySelector('#kit-installation-guide');
+    guide.href=installation?.getAttribute('href')||'/luthier-hub/les-paul-installation/';
   }
   new MutationObserver(refresh).observe(diagramMount,{childList:true});
   new IntersectionObserver(entries=>{
