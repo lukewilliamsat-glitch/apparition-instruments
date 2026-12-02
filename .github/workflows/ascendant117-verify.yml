@@ -1,0 +1,43 @@
+name: ARCHITECT 117 acceptance and seal
+on:
+  push:
+    branches: [engineering/ascendant117]
+    paths: [tests/ascendant117/**, .github/workflows/ascendant117-verify.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.11.1'
+      - name: Compose and validate the accepted 116A baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/ascendant117"
+          src="$GITHUB_WORKSPACE/tests/ascendant117"
+          mkdir -p "$work/base" "$work/site"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15517368742/zip" > "$work/base.zip"
+          unset GH_TOKEN
+          unzip -q "$work/base.zip" -d "$work/base"
+          npm install --prefix "$work" --ignore-scripts --no-audit --no-fund --package-lock=false --no-save three@0.180.0 esbuild@0.25.10 playwright@1.56.1
+          python "$src/compose.py" "$work/base/marketplace116a-static.zip" "$work" "$work"
+          unzip -q "$work/ascendant117-static.zip" -d "$work/site"
+          cp "$src/browser.mjs" "$work/browser.mjs"
+          "$work/node_modules/.bin/playwright" install --with-deps chromium > "$work/browser-install.log" 2>&1
+          node "$work/browser.mjs" "$work/site"
+          cat "$work/ascendant117-sha256.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ascendant117-sealed
+          path: ${{ runner.temp }}/ascendant117/ascendant117-*
+          if-no-files-found: error
+          retention-days: 90

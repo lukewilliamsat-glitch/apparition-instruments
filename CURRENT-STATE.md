@@ -1,6 +1,6 @@
 # CURRENT STATE — Apparition Instruments
 
-Updated 1 December 2026. Start here for production, active work and the next operational action.
+Updated 2 December 2026. Start here for production, active work and the next operational action.
 
 | Reference | Verified production |
 | --- | --- |
@@ -15,9 +15,11 @@ Updated 1 December 2026. Start here for production, active work and the next ope
 
 ## Active work and next action
 
-116A's tested application scope is published. The eBay Developers Program account still awaits approval. There is no genuine seller binding, provider signing evidence or scheduled job execution against eBay. All six automations are disabled. There is no staged replacement application or unpublished migration.
+116A and Addendum A are live and the owner accepted the available IRONCLAD, MARKETPLACE and QUARTERMASTER functionality after initial inspection. On 2 December the eBay Developers Program approval remained pending. 116B is parked. All six automations are disabled. Genuine seller binding, signed callbacks, account deletion processing and a controlled provider read remain separate.
 
-After eBay approves the account, undertake separately authorised 116B. Complete production keyset and consent, signed Finances and deletion subscription verification, lawful erasure handling, listing-channel capability checks and one controlled read before activating each authorised capability. The matched pair still needs typed capacitance QC and reserved specimen consumption. [Detailed setup and inspection](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/marketplace116a/docs/operations/marketplace116a/README.md#116b-activation-checkpoint).
+117 ARCHITECT: ASCENDANT is in isolated acceptance on `engineering/ascendant117`. The candidate adds Installed and X-ray harness views, component inspection and HOME-01 to HOME-03 fixes. It consists of eight scoped static files over the accepted 116A seal. There is no unpublished database migration.
+
+**Next action:** wait for the engineering branch acceptance and artifact seal, pin the exact evidence in the protected publication intent and verify the published site and immediate recovery. Sync the existing master workbooks afterward. The production table above is authoritative until publication succeeds.
 
 ## Operational state
 
@@ -31,9 +33,9 @@ After eBay approves the account, undertake separately authorised 116B. Complete 
 | QUARTERMASTER | Separate packaging and history links, explicit millimetres, tracked and untracked fulfilment retained. Existing dimensions preserved. |
 | Prior owner reviews | Existing 3D rights, physical switch continuity, push/pull and partial-split activation and Workshop condition photography remain outstanding. |
 
-## Proposed homepage programme
+## Homepage and roadmap
 
-The following requirements are recorded for a separate consolidated pass.
+HOME-01 through HOME-03 are in 117 acceptance. HOME-04 requires verified harness geometry. HOME-05 is reserved for 118 SIGNAL FORGE: SYNTHESIS. 119 GRIMOIRE, 120 ARTIFICER and 121 PASSPORT follow. Track typed capacitance QC and exact reserved-part allocation for precision marketplace orders as an early 120 candidate.
 
 - HOME-01. Correct Workshop heading wrapping.
 - HOME-02. Retain CTS markings throughout harness animation.

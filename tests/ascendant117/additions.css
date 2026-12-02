@@ -1,0 +1,8 @@
+.architect-modes{gap:6px}
+.architect-panel{border-radius:8px}
+.architect-status:empty{display:none}
+.architect-inspect-label{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.8rem}
+.architect-inspect-label select{min-height:44px;max-width:100%;background:#191a16;color:#f1e9d8;border:1px solid #716247;border-radius:4px;padding:8px;color-scheme:dark}
+.architect-guide{color:#ddbd80;text-decoration:underline;text-underline-offset:3px;font-size:.8rem}
+.architect-products dd a{color:#ddbd80}
+.architect-controls[hidden]{display:none}
