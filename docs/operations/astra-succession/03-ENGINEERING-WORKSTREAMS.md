@@ -1,6 +1,18 @@
 # Apparition engineering task register
 
-## Current workstreams · 2 December 2026
+## Current workstreams · 2 December 2026 · 118
+
+| Workstream | Status | Next evidence |
+| --- | --- | --- |
+| 118 SIGNAL FORGE: SYNTHESIS | Published and verified in [46870780245](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46870780245). | Owner practical checks of homepage and full Signal Lab. |
+| HOME-04 | Published. Modern right-hand CTS tone returns use lug 1 to case with rear-surface and neighbouring-terminal checks. | Owner visual review in The Revelation. |
+| HOME-05 | Published. Shared electrical solver and diagram, controls, comparison and Forge handoff. | Owner practical review in Know Your Circuit. |
+| 117 | Owner confirmed HOME-02 casing marks. HOME-01 and HOME-03 retained. | Existing ARCHITECT Installed and X-ray review remains open. |
+| 116B | Parked pending eBay approval, with six automations disabled. | Genuine provider evidence, deletion compliance and separately authorised activation. |
+| 119 GRIMOIRE, 120 ARTIFICER, 121 PASSPORT | Retained. | Typed capacitance QC and exact-unit allocation remain an early 120 candidate. |
+| Master workbooks | Roadmap v7 and task register v13 synchronised. | Preserve current workbook identities. |
+
+## Previous workstreams · 2 December 2026 · 117
 
 | Workstream | Status | Next evidence |
 | --- | --- | --- |

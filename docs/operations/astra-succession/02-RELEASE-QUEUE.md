@@ -1,5 +1,10 @@
 # Apparition release register
 
+## 118 — SIGNAL FORGE: SYNTHESIS · Published and live-verified
+
+- Production `53ac710c-3538-4ed1-9abe-4f4e885462ac`, source `df5803c92b4aaefab8721c312af07731aa2e2c72`, [acceptance 46870339359](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46870339359), artifact `15596268927` and [protected publication 46870780245](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46870780245).
+- Immediate recovery `77cea4aa-e7fd-4c12-b3f0-c59033076787`. No migration, transaction or commercial activation. HOME-04 and HOME-05 published, with the shared solver and supported CTS geometry. [Receipt](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/synthesis118/docs/operations/synthesis118/README.md).
+
 ## 117 — ARCHITECT: ASCENDANT · Published and live-verified
 
 - Production `77cea4aa-e7fd-4c12-b3f0-c59033076787`, application source `286fbcb80fbe1af3e5467d668c6cb07f317e1c12`, [acceptance 46865491856](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46865491856), sealed artifact `15594249850` and [publication 46865967990](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46865967990).

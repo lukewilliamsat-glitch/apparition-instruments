@@ -1,6 +1,10 @@
 # Apparition Astra master state
 
-## Current baseline · 117 — ARCHITECT: ASCENDANT
+## Current baseline · 118 — SIGNAL FORGE: SYNTHESIS
+
+Verified deployment `53ac710c-3538-4ed1-9abe-4f4e885462ac` and [protected publication/live verification 46870780245](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46870780245). 117 `77cea4aa-e7fd-4c12-b3f0-c59033076787` is immediate static recovery. No new migration. [Current state](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/synthesis118/CURRENT-STATE.md) and [118 release receipt](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/synthesis118/docs/operations/synthesis118/README.md).
+
+## Previous baseline · 117 — ARCHITECT: ASCENDANT
 
 Verified deployment `77cea4aa-e7fd-4c12-b3f0-c59033076787` and [protected publication/readback 46865967990](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46865967990). 116A `85b91d0d-fef3-45c9-ad74-07cca0b9a804` is immediate static recovery. No migration in 117. [Current state](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/ascendant117/CURRENT-STATE.md) and [release receipt](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/ascendant117/docs/operations/ascendant117/README.md).
 
