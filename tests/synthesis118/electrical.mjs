@@ -107,6 +107,21 @@ for(const f of [20,330,1000,5000,20000]){
     assert(Math.hypot(actual[0]-expected[0],actual[1]-expected[1])<3e-6,JSON.stringify({f,v,t,bleed,actual,expected}));
   }
 }
+// Check supported capacitor choices and loading instead of relying on one demo.
+for(const cap of ['0.010','0.015','0.022','0.033','0.047']){
+  for(const cableC of [200,500,1200]){
+    const i=instrumentFromGeneratorCircuit(makeCircuit({guitar:'les-paul',position:'neck',neckCap:cap,bleed:'duncan'}));
+    i.load={cableC,loadR:1};
+    const report=forgeResponse(makeInstrumentCircuit(i));
+    assert(report.supported);
+    assert.equal(report.state.toneCap,Number(cap)*1000);
+    assert.equal(report.state.cableC,cableC);
+    for(const f of [130,3300,16000]){
+      const actual=responseAt(report.state,f),expected=independent(report.state,f);
+      assert(Math.hypot(actual[0]-expected[0],actual[1]-expected[1])<3e-6);
+    }
+  }
+}
 let accepted=0;
 for(const guitar of ['les-paul','sg','tele','strat','hss','hsh','hh','prs-se']){
   const position=['les-paul','sg'].includes(guitar)?'neck':guitar==='tele'?'3':guitar==='strat'?'5':'1';

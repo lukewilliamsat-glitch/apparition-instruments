@@ -29,7 +29,7 @@ async function fixture({width=1440,height=900,reducedMotion='no-preference',touc
   return {page,errors};
 }
 async function go(page,path){
-  await page.goto('http://fixture.test'+path,{waitUntil:'commit'});
+  await page.goto('https://fixture.test'+path,{waitUntil:'commit'});
 }
 async function slide(page,id,value){
   await page.locator(id).evaluate((input,value)=>{input.value=value;input.dispatchEvent(new Event('input',{bubbles:true}));},value);
