@@ -1,0 +1,28 @@
+function privacyCases(){
+  if(env!=='production'){content.append(el('p','Account-deletion cases are available in Production.'));return;}
+  const loadCases=async()=>{privacyRows=(await call('privacyCases')).rows;return 'Privacy cases loaded.';};
+  content.append(el('p','Open the case that corresponds to the signed test you just sent from eBay. Genuine cases require a separate identity and retention review.'),
+    group(button('Refresh privacy cases',()=>work(loadCases),busy),link('Open the privacy review procedure','https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/marketplace116b-phase-a/docs/operations/marketplace116b/PHASE-A.md#private-cases-and-erasure')));
+  if(!privacyRows){content.append(el('p','Load the private case list to see its current state.'));return;}
+  if(!privacyRows.length){content.append(el('p','No signed cases received.'));return;}
+  content.append(table(['Received','Case','Status','Known matches','Action'],privacyRows.map(row=>{
+   const action=row.test_candidate?button('Close confirmed provider test',()=>{
+    let confirmed=false,reference='';
+    dialog('Confirm the eBay test notification',[
+     el('p','Match the receipt time to the test you sent through eBay. An unmatched case can be genuine.'),
+     field('Internal privacy reference','text','',v=>{reference=v.trim();}),
+     group(checkbox('I matched this case to the test sent from eBay',false,v=>{confirmed=v;}),
+      el('label','I matched this case to the test sent from eBay'))
+    ],pane=>[button('Cancel',()=>pane.close()),button('Confirm test',()=>{
+     if(!confirmed||!/^PRIV-[A-Z0-9]{4,60}$/.test(reference)){pane.querySelector('input').focus();return;}
+     pane.close();
+     void work(async()=>{
+      await call('privacyCloseTest',{caseId:row.caseId,reference,confirmed:true});
+      await loadCases();await refresh();return 'Confirmed provider test closed.';
+     });
+    })]);
+   },busy):el('span',row.outcome==='pending_review'||!row.outcome?'Review under the privacy procedure':'Closed');
+   return [stamp(row.arrived_at),row.caseId.slice(0,12),row.outcome??'pending_review',row.matched_count,action];
+  })));
+ }
+ 

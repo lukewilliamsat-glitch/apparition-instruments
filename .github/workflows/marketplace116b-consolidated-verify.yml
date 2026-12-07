@@ -1,0 +1,45 @@
+name: MARKETPLACE 116B privacy and consent acceptance
+on:
+  push:
+    branches: [engineering/marketplace116b-consolidated]
+    paths: [tests/marketplace116b-consolidated/**, .github/workflows/marketplace116b-consolidated-verify.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.11.1'
+      - name: Validate narrowed privacy review and read-only consent over the 118 seal
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/116b"
+          src="$GITHUB_WORKSPACE/tests/marketplace116b-consolidated"
+          mkdir -p "$d/base" "$d/sealed"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15596268927/zip" > "$d/base.zip"
+          unset GH_TOKEN
+          unzip -q "$d/base.zip" -d "$d/base"
+          python "$src/compose.py" "$d/base/synthesis118-static.zip" "$d/sealed"
+          node --check "$d/sealed/workspace.mjs"
+          cp "$src/"*.mjs "$src/index.ts" "$src/operator.sql" "$d/sealed/"
+          npm install --prefix "$d" --ignore-scripts --no-audit --no-fund --package-lock=false --no-save @electric-sql/pglite@0.3.15
+          node "$d/sealed/verify.mjs"
+          cd "$d/sealed"
+          sha256sum marketplace116b-static.zip marketplace116b-inventory.json operator.sql index.ts handler.mjs deletion.mjs provider-json.mjs history.mjs reconciliation.mjs sign.mjs orders.mjs > sums
+          cat sums
+          rm verify.mjs workspace.mjs index.html
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: marketplace116b-privacy-consent-sealed
+          path: ${{ runner.temp }}/116b/sealed/
+          if-no-files-found: error
+          retention-days: 90
