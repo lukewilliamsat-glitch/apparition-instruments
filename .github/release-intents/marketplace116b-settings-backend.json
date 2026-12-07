@@ -1,0 +1,10 @@
+{
+  "authorisation": "116B",
+  "scope": "authenticated-settings-read",
+  "project": "acdxpxvksvdwfajntzfx",
+  "function": "marketplace116",
+  "prior_revision": 14,
+  "source": "2f4f664ceabce19121ea576d84f244c7fceac195",
+  "artifact": 16081320597,
+  "commercial_activation": false
+}
