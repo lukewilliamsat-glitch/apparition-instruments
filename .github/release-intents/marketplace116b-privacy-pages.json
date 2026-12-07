@@ -1,0 +1,10 @@
+{
+  "authorisation": "116B",
+  "publish": true,
+  "source": "524a5dac25573fbb75a62ce93a4ad704f0409164",
+  "artifact": 16072517385,
+  "rollback": "53ac710c-3538-4ed1-9abe-4f4e885462ac",
+  "migration": "20261207150932",
+  "marketplace_version": 8,
+  "commercial_activation": false
+}
