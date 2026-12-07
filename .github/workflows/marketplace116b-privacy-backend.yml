@@ -1,0 +1,58 @@
+name: MARKETPLACE 116B protected privacy and consent backend
+on:
+  push:
+    branches: [engineering/phoenix66-preview]
+    paths: [.github/release-intents/marketplace116b-privacy-backend.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: phoenix66-pages-publisher
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: Validate release intent and exact acceptance receipt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          intent='.github/release-intents/marketplace116b-privacy-backend.json'
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/$intent?ref=$GITHUB_SHA" |
+            jq -e '.authorisation=="116B" and .scope=="privacy-operator-read-only-consent" and .project=="acdxpxvksvdwfajntzfx" and .function=="marketplace116" and .prior_revision==7 and .source=="524a5dac25573fbb75a62ce93a4ad704f0409164" and .artifact==16072517385 and .commercial_activation==false' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/47850147023" |
+            jq -e '.conclusion=="success" and .head_sha=="524a5dac25573fbb75a62ce93a4ad704f0409164" and .head_branch=="engineering/marketplace116b-consolidated"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16072517385" |
+            jq -e '.expired==false and .workflow_run.id==47850147023 and .workflow_run.head_sha=="524a5dac25573fbb75a62ce93a4ad704f0409164"' >/dev/null
+          mkdir -p "$RUNNER_TEMP/marketplace116b"
+          cd "$RUNNER_TEMP/marketplace116b"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16072517385/zip" > sealed.zip
+          unzip -q sealed.zip
+          sha256sum --check <<'SUMS'
+          deda4ebda80794684d983e8efe3c5e5ab9cd3b538e3ea15b74a2a54469d10f74  marketplace116b-static.zip
+          a1e2cf60837b2843fa8b7f9986697ca7c97dc5922745029925a159dd1bec2f94  marketplace116b-inventory.json
+          6b21b7cdadea24ec81f3679f3e4f9d233e36919879eb54f39103e54d33db90d4  operator.sql
+          70044e28fdd31ea5a00a9fa2001b5e46228f5b955667ab290889d17789e0a2fb  index.ts
+          f809855b3c70eb00fbe5960c2212ef71d3d2910d1c25489ef73b03961079f794  handler.mjs
+          70a2d3193f70c4f257db4ec39962145be67e78a9a2371a6d7474ce99648f96ec  deletion.mjs
+          ce7c1710b2bcf8e2808f4b16a12e562f826717fe8e3fa0c854c032e0419b985d  provider-json.mjs
+          3d17fa9f44a6eeeca3f3035500a549f722f9ddd186a7c68995eb8287fcce40b9  history.mjs
+          35330ea45f5f75dfd4813d2b0335b36845552bde1f15a38d50670e88635d382a  reconciliation.mjs
+          f0639cb125a925638050b513c645f1cc68412f0b10d413c435cd4df7df836263  sign.mjs
+          f609683ee3c35e8b9213da5f7068d5508bf4ce63312c0ca3921f2549575c3b5d  orders.mjs
+          SUMS
+  production_gate:
+    needs: verify
+    environment: phoenix66-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Verify the protected production target
+        env:
+          APPROVED_TARGET: ${{ vars.PHOENIX66_APPROVED_TARGET }}
+        run: test "$APPROVED_TARGET" = 'apparition-instruments:production:43845328622'
+      - name: Record the production backend scope
+        run: echo 'Approved additive privacy RPC and existing authenticated Marketplace function only. Commercial and scheduled activation stay disabled.' >> "$GITHUB_STEP_SUMMARY"
