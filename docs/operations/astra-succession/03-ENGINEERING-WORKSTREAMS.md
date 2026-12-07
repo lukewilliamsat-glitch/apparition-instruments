@@ -1,5 +1,9 @@
 # Apparition engineering task register
 
+## Active task ASTRA-116-CONNECT
+
+116B remains in progress. Correct the two verified secret-format failures, confirm the genuine signed test and UK consent, then verify signed Finance and prepare order and product reconciliation. All six automations remain disabled. [Exact checkpoint and owner steps](../marketplace116b/ACTIVATION.md).
+
 ## Current workstreams · 7 December 2026
 
 | Scope | Status | Next action |

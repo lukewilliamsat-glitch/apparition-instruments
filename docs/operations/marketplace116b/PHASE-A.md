@@ -1,5 +1,7 @@
 # MARKETPLACE 116B · Phase A
 
+The [consolidated activation checklist](ACTIVATION.md) supersedes the owner setup below. Use the cloud-only steps there. This file retains Phase A release and private case evidence.
+
 The owner confirmed eBay developer approval, creation of the Apparition Instruments – MARKETPLACE production keyset and saving the notification failure email. The 118 storefront remains live. The eBay keyset still awaits notification registration and genuine verification. Seller consent and all six automations remain disabled.
 
 

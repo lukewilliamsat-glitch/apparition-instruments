@@ -1,5 +1,11 @@
 # Apparition release register
 
+## Authorisation 116B — Marketplace activation checkpoint
+
+- Protected Marketplace Admin publication and live verification [47850829249](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/47850829249), Pages `7d4a882b-f2b1-40f7-b9e2-963478159378`, recovery `53ac710c-3538-4ed1-9abe-4f4e885462ac`. Protected Admin v8 gate [47850431914](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/47850431914). Applied `20261207150932 marketplace116b_private_operator`.
+- Private runtime evidence isolated the generic 404 to the verification token and salt format. The temporary callback diagnostic is bounded under [47847768609](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/47847768609). Final diagnostic-free callback and genuine eBay challenge and signed test remain pending. All six automations are disabled.
+- Continue in [the activation receipt and checklist](../marketplace116b/ACTIVATION.md).
+
 ## 116B Phase A · Backend deployed, provider verification pending
 
 - Latest migration `20261207143032`, callback `marketplace116a-deletion` v2 and dormant-404 live evidence. [Protected gate 47841806175](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/47841806175) · [Acceptance 47841537447](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/47841537447).
