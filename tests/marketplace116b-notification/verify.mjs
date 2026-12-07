@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {createHash,generateKeyPairSync,sign} from 'node:crypto';
+import {createHash,createPublicKey,generateKeyPairSync,sign,verify,createVerify} from 'node:crypto';
 import {Buffer} from 'node:buffer';
 import {deletionHandler,endpoint} from './deletion.mjs';
 import {deletionHandler as previous} from '../marketplace116b-runtime/deletion.mjs';
@@ -51,7 +51,23 @@ assert.deepEqual(await (await handler(challenge)).json(),{challengeResponse:expe
 assert.equal((await handler(post(pretty,null))).status,412);
 assert.equal((await handler(post(pretty,'A'))).status,412);
 assert.equal((await prior(post(pretty,header(compact)))).status,412);
-assert.equal((await handler(post(pretty,header(compact)))).status,204);
+
+const outcome=await handler(post(pretty,header(compact)));
+if(outcome.status!==204){
+ const pem=pub.replace(/(-----BEGIN PUBLIC KEY-----)/,'$1\n').replace(/(-----END PUBLIC KEY-----)/,'\n$1');
+ const sig=sign('sha1',Buffer.from(compact),pair.privateKey);
+ const report={stages};
+ for(const [name,probe] of Object.entries({
+  canImport:()=>Boolean(createPublicKey(pem)),
+  importedEc:()=>createPublicKey(pem).asymmetricKeyType==='ec',
+  nativeOneShot:()=>verify('sha1',Buffer.from(compact),createPublicKey(pem),sig),
+  nativeStreaming:()=>{const v=createVerify('sha1');v.update(compact);v.end();return v.verify(createPublicKey(pem),sig);},
+  rawPrevious:async()=>(await prior(post(compact,header(compact)))).status===204,
+ })){try{report[name]=await probe();}catch{report[name]=false;}}
+ console.log(JSON.stringify(report));
+}
+assert.equal(outcome.status,204,stages.join(','));
+
 assert.equal((await handler(post(pretty,header(compact)))).status,204);
 assert.equal(records.length,1);
 assert(stages.includes('verified-sdk-json'));

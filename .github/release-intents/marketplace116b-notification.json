@@ -4,5 +4,6 @@
   "function": "marketplace116a-deletion",
   "prior": 12,
   "activation": false,
-  "gateway_jwt": false
+  "gateway_jwt": false,
+  "test_receipt_revision": 2
 }
