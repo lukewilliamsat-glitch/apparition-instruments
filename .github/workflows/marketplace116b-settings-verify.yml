@@ -1,0 +1,44 @@
+name: MARKETPLACE 116B Settings acceptance
+on:
+  push:
+    branches: [engineering/marketplace116b-settings]
+    paths: [tests/marketplace116b-settings/**, .github/workflows/marketplace116b-settings-verify.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.11.1'
+      - name: Seal Settings overlay and test runtime and rendered controls
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          dir="$GITHUB_WORKSPACE/tests/marketplace116b-settings"
+          work="$RUNNER_TEMP/marketplace-settings"
+          mkdir -p "$work/base" "$work/check" "$work/sealed"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16072517385/zip" > "$work/base.zip"
+          unset GH_TOKEN
+          unzip -q "$work/base.zip" -d "$work/base"
+          python "$dir/compose.py" "$work/base/marketplace116b-static.zip" "$work/sealed"
+          unzip -q "$work/sealed/settings116b-static.zip" -d "$work/static"
+          cp "$dir/"*.mjs "$dir/index.ts" "$work/check/"
+          npm install --prefix "$work" --ignore-scripts --no-audit --no-fund --package-lock=false --no-save linkedom@0.18.12
+          node "$work/check/verify.mjs" "$work/static"
+          cp "$dir/index.ts" "$dir/"{handler,deletion,history,orders,provider-json,reconciliation,sign}.mjs "$work/sealed/"
+          cd "$work/sealed"
+          sha256sum settings116b-static.zip settings116b-inventory.json index.ts {handler,deletion,history,orders,provider-json,reconciliation,sign}.mjs | tee sums
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: marketplace116b-settings-sealed
+          path: ${{ runner.temp }}/marketplace-settings/sealed/
+          if-no-files-found: error
+          retention-days: 90
