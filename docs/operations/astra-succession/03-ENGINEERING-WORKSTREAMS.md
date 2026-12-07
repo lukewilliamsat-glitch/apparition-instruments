@@ -1,5 +1,9 @@
 # Apparition engineering task register
 
+## 116B operational next action
+
+Review unavailable order AI-010037 and older Finance evidence by bounded date range. Keep unresolved privacy cases in evidence-based triage. Commercial writers remain a separate verified-control and approval decision. [Operational evidence](../marketplace116b/ACTIVATION.md).
+
 ## 116B next action
 
 In [Marketplace Settings](https://apparitioninstruments.co.uk/admin/marketplace/#settings), choose **Production → Connect or reauthorise eBay**. Approve consent as the Apparition UK seller, then choose **Verify UK seller connection**. The endpoint and privacy test are already complete. Secure Finance key provisioning, genuine seller reads and mapping and reconciliation previews remain pending after consent. All six automations remain disabled.

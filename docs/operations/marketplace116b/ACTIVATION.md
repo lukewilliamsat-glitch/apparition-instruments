@@ -1,46 +1,35 @@
-# MARKETPLACE 116B — Activation checkpoint
+# MARKETPLACE 116B — Operational checkpoint
 
-Updated 7 December 2026. Authorisation remains open while eBay verification and consent are pending.
+Updated 7 December 2026. Read-only production operations are live. 116B remains open for unresolved data and separately gated writers.
 
-## Verified production
+## Production and recovery
 
-| Layer | Live and recovery |
-| --- | --- |
-| Pages | Production Pages `e17c128d-93d2-4d59-bd17-2adf33a6d91e`, source `2f4f664ceabce19121ea576d84f244c7fceac195`, [protected publication and served-byte verification 47908054082](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/47908054082). Immediate Pages recovery `7d4a882b-f2b1-40f7-b9e2-963478159378`. Authenticated `marketplace116` v15, [protected backend gate 47907840756](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/47907840756). Prior v14 is byte-matched to the sealed 116B Settings baseline Admin handler at `524a5dac25573fbb75a62ce93a4ad704f0409164`. |
-| Marketplace Admin backend | `marketplace116` v15 with JWT, migration `20261207150932` retained. Recover using the prior exact [v14 handler source](https://github.com/lukewilliamsat-glitch/apparition-instruments/tree/524a5dac25573fbb75a62ce93a4ad704f0409164/tests/marketplace116b-consolidated) and the immediate Pages recovery above. |
-| Callback | `marketplace116a-deletion` v15 (unchanged v13 bundle), source `34aadadc821bafc16d2cc4bde7ea3b55464f9b6f`, [protected gate 47857990476](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/47857990476). Temporary challenge diagnostics removed. The live challenge matched the independently verified previous response. Bundle `4f88f912a4fa3e4f437958ea84b9df219c1802c7995a43bf7b325c9977eca8c2`. Recovery is the diagnostic-free Phase A entrypoint and dependencies sealed at `ca9b3a9d8fa9618ee1c89728aaf3472953f8d242` under `tests/marketplace116b-runtime`. Recovery reinstates the previous signature verifier. |
-| Acceptance | [47850147023](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/47850147023), sealed artifact `16072517385`. Isolated privacy roles, signed-case closure gate, known UK identity and refresh, and commercial write denial passed. Live protected publication compared the two new Marketplace files, checked public commerce routes and confirmed denial of anonymous requests to private RPCs. |
+Pages `c16849a2-efb0-40d2-9d0e-947f7e40167f`, source `7d54e39167f7579d217b69afaa07d76bd35d47a0`, [protected release 47914638412](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/47914638412), immediate Pages recovery `e17c128d-93d2-4d59-bd17-2adf33a6d91e`. Marketplace Admin v16 from `3141eaae08c9ef40d95b2c1896271f5198413558`, [protected backend 47913981265](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/47913981265). Scheduler v14 from `799b281cd0aceecf11e324c45bcce9857128f8e1`, [protected reconciliation 47914836174](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/47914836174), prior operational scheduler v13 recoverable from the Admin source commit. Previous authenticated Admin v15 source `2f4f664ceabce19121ea576d84f244c7fceac195`. Retain migration `20261207204038 marketplace116b_operational_reads`, Vault material and signed evidence when rolling back. Pause both readers before any rollback to the dormant pre-operational backend.
 
-eBay accepted the endpoint at 15:35:13 UK time on 7 December 2026. Runtime configuration and independent live SHA-256 verification passed. The first signed test reached revision 12 at 15:36:05 and returned 412. The historical gateway logs did not capture the signature validation branch. Hosted Deno reproduced an EC PEM import failure with the previous verifier. Revision 13 imports trusted EC public keys as SPKI DER and verifies original bytes or the compact JSON representation used by eBay’s Node SDK. Hosted Node and Deno checks passed for signatures, tampering, digest mismatch, replay and durable intake.
+## Seller, retrieval and mappings
 
-The Privacy tab uses existing Admin membership and the private intake. It shows timestamps, status, a case identifier and counts only. A signed test can be closed with operator confirmation and an internal reference if it has no linked or redacted orders. An ambiguous receipt stays open. Genuine cases use the existing [account-specific review and retention procedure](PHASE-A.md#private-cases-and-erasure). The website does not perform automatic erasure when a notification arrives.
+The seller `apparitioninstruments` is bound to `EBAY_GB`. Consent was recorded at 20:31:52 UTC on 7 December 2026 and expires at 08:31:52 UTC on 7 June 2028. Production refresh and identity, Fulfillment and Finance scope use all passed. A genuine eBay Ed25519 signing key and JWE are stored in Vault with expiry 6 December 2029 at 20:41:29 UTC. The scheduler checks renewal within 30 days, throttles creation attempts to one per day and keeps a usable prior key if provisioning fails.
 
-eBay’s test delivered at 15:55:04 UK time on 7 December and the saved case was resolved as provider-test at 16:11:06. The production privacy RPC confirms one completed test, and the automation RPC returns six rows. The 409 request logs did not record an exact command failure. Settings previously used the broad overview and rendered unavailable data as an unmet privacy prerequisite. It now loads its own protected status and operations and distinguishes an unavailable response from an unmet prerequisite. [Hosted consent and UI acceptance 47865178583](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/47865178583). At runtime the RuName and expected seller settings are visible. Finance signing is not configured.
+Initial signed production run `daa4a022-6a4f-4590-aafb-14df95f02288` covered 23 November 20:41 to 7 December 20:41 UTC. It returned 17 fulfilled orders, 18 lines, 17 customer postage values, 6 discount values and 54 Finance transactions across multiple pages, with 3 payouts. Finance evidence included 17 transaction-fee, 15 advertising, 17 postage and 4 general-listing amounts, plus 1 unclassified item. No refund amounts were returned in this window. The Finance read is bounded to 31-day application windows and up to 8 pages of 50; order reads use up to 10 pages of 50 and the existing 90-day guard. A truncated or unavailable result remains unavailable.
 
-At the 20:08 UK time inspection, 438 pending signed cases carried 438 distinct identity sets, with no linked orders or recorded redactions. Gateway and signature evidence attributed the sampled deliveries to eBay. Genuine and uncertain cases remain in the private review queue. The callback v15 bundle matches the previously verified v13 source without temporary challenge diagnostics.
+Genuine order lines confirmed seven listing IDs and three observed variation IDs, including the two 0.047 µF choices. The existing canonical rules and aliases resolved the supported offers, and two SKU-bearing variations were recorded as provider evidence. Both 0.047 µF singles resolve to the same physical pool. The measured pair remains blocked pending ARTIFICER exact-unit allocation. One Alpha mini line lacked the required exact seller SKU, so its import remains blocked. Active mapping overrides, outbound writes and duplicate inventory creations are zero. Coverage is limited to the observed listings and variations.
 
-## Owner setup
+## Order and Finance reconciliation
 
-In [Marketplace Settings](https://apparitioninstruments.co.uk/admin/marketplace/#settings), choose **Production → Connect or reauthorise eBay**. Approve consent as the Apparition UK seller, then choose **Verify UK seller connection**. The endpoint and privacy test are already complete. Secure Finance key provisioning, genuine seller reads and mapping and reconciliation previews remain pending after consent. All six automations remain disabled.
+Production reconciliation run `1bd25fa6-7d0e-4cc2-8d19-cba595b757c2` compared all 29 local eBay orders by exact reference. The 28 returned by eBay agree on totals and fulfilment. AI-010037 was unavailable from eBay. The recent window contained 16 fulfilled provider orders without exact local matches; they were left outside the order book. The financial preview checked all 29 local orders: one unchanged transaction fee and the remaining requested fields blocked by existing evidence and historical-basis safeguards. Only one local order falls inside the initial Finance window, so the earlier financial amounts remain unverified. No historical import or posting occurred.
 
-## Resume after the owner reports back
+## Scheduled read operations
 
-- Verify the genuine UK seller connection after consent and retain the completed privacy case record.
-- Verify consent with the expected UK seller, exact subject, scopes and token refresh. OAuth uses single-use state, server-side exchange and existing restricted token storage. An expired or rejected connection needs reauthorisation. Genuine provider revocation remains untested.
-- Provision the UK Finance signing key through eBay's secure signing-key workflow when a secure transfer to existing backend secret storage is ready. The existing secret names are `EBAY116_SIGNING_PEM`, `EBAY116_SIGNING_JWE` and `EBAY116_SIGNING_EXPIRES_AT`. Keep PEM and JWE in backend storage along with recorded expiry. Existing GET-only signing code isolates headers, the allowed host/path and canonicalisation. The signer rejects an expired key. Key creation, renewal and a genuine signed request are pending.
-- Run bounded genuine reads for orders, lines, references, variations, SKUs and fulfilment. Reconcile fees, refunds and authorised Finance data when available. Preview against the refreshed 29 local eBay orders with no bulk import. Verify active mappings and shared pools. The checkpoint has zero active locally bound Production mappings and zero seller bindings. The remaining signed cases are awaiting private review. Listing coverage beyond genuine approved read scopes may need additional provider evidence. Retain the typed capacitance QC and exact-unit allocation requirement for precision-matched pairs.
+Order retrieval and Financial retrieval are enabled at the existing five-minute cadence. Both completed real scheduled runs on 7 December at 20:44:03 and 20:43:03 UTC respectively. Existing protected scheduler lease recovery acceptance [46702274767](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46702274767) applies to the same lease, retry and backoff SQL. No forced production failure was introduced. Order import, financial reconciliation, listing stock and dispatch remain disabled.
 
-## Automation readiness
+## Private cases and erasure
 
-All six are disabled. The existing scheduler and job guards are deployed, with no provider approvals or successful live executions. Actions and capability approvals are independent.
+The Privacy tab now shows pending counts by evidence, oldest receipt and legacy coverage gaps. At 20:46 UTC, 486 pending cases had no linked order evidence and 29 existing local eBay orders had no account-specific buyer-link coverage. eBay broadcasts deletion events for the developer programme, including unrelated accounts. Review exact positive identity matches and limited-identifier cases first. Review unresolved sources in batches by coverage gap, including historical orders, related correspondence and financial or supporting records. Record the source and coverage evidence before any no-local-data conclusion. Unlinked cases stay open. No cases were classified in bulk or erased, and the signed production callback remains free of temporary diagnostics.
 
-| Capability | Pending evidence |
-| --- | --- |
-| Order retrieval | Verified UK consent, bounded genuine results, scheduler/recovery evidence |
-| Financial retrieval | Valid signing key, genuine UK Finance results, scheduler/recovery evidence |
-| Order import | Exact duplicate checks, genuine product/variation mapping, inventory eligibility and reviewed limited activation |
-| Financial reconciliation | Genuine fee/refund evidence, reconciliation preview and approved write controls |
-| Listing stock | Listing/variation identity and shared-pool safeguards, supported permissions and verified writer controls |
-| Dispatch | Genuine provider capability, fulfilment identity, retry and duplicate protection, verified writer controls |
+[Established private case procedure](PHASE-A.md#private-cases-and-erasure).
 
-No production eBay order, stock, payment, listing, dispatch, customer message or finance write was made during this checkpoint.
+## Remaining work
+
+Review unavailable order AI-010037 and older Finance evidence by bounded date range. Keep unresolved privacy cases in evidence-based triage. Commercial writers remain a separate verified-control and approval decision.
+
+Retain ARTIFICER precision QC and exact-unit allocation, GRIMOIRE, PASSPORT and the outstanding ARCHITECT review.

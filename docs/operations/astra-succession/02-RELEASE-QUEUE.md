@@ -1,5 +1,11 @@
 # Apparition release register
 
+## 116B operational release
+
+Pages `c16849a2-efb0-40d2-9d0e-947f7e40167f`, source `7d54e39167f7579d217b69afaa07d76bd35d47a0`, [protected release 47914638412](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/47914638412), immediate Pages recovery `e17c128d-93d2-4d59-bd17-2adf33a6d91e`. Marketplace Admin v16 from `3141eaae08c9ef40d95b2c1896271f5198413558`, [protected backend 47913981265](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/47913981265). Scheduler v14 from `799b281cd0aceecf11e324c45bcce9857128f8e1`, [protected reconciliation 47914836174](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/47914836174), prior operational scheduler v13 recoverable from the Admin source commit. Previous authenticated Admin v15 source `2f4f664ceabce19121ea576d84f244c7fceac195`. Retain migration `20261207204038 marketplace116b_operational_reads`, Vault material and signed evidence when rolling back. Pause both readers before any rollback to the dormant pre-operational backend.
+
+Order retrieval and Financial retrieval are enabled at the existing five-minute cadence. Both completed real scheduled runs on 7 December at 20:44:03 and 20:43:03 UTC respectively. Existing protected scheduler lease recovery acceptance [46702274767](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46702274767) applies to the same lease, retry and backoff SQL. No forced production failure was introduced. Order import, financial reconciliation, listing stock and dispatch remain disabled.
+
 ## 116B Settings and consent readiness
 
 Production Pages `e17c128d-93d2-4d59-bd17-2adf33a6d91e`, source `2f4f664ceabce19121ea576d84f244c7fceac195`, [protected publication and served-byte verification 47908054082](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/47908054082). Immediate Pages recovery `7d4a882b-f2b1-40f7-b9e2-963478159378`. Authenticated `marketplace116` v15, [protected backend gate 47907840756](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/47907840756). Prior v14 is byte-matched to the sealed 116B Settings baseline Admin handler at `524a5dac25573fbb75a62ce93a4ad704f0409164`. The genuine signed test is confirmed. Seller consent and Finance remain pending.

@@ -5,28 +5,30 @@ Updated 7 December 2026. Read this file first for verified production and the ne
 | Reference | Verified production |
 | --- | --- |
 | Canonical publication branch | `engineering/phoenix66-preview` |
-| Storefront and Admin | `e17c128d-93d2-4d59-bd17-2adf33a6d91e` on `2f4f664ceabce19121ea576d84f244c7fceac195`, [47908054082](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/47908054082) |
-| Immediate Pages recovery | `7d4a882b-f2b1-40f7-b9e2-963478159378` |
-| Marketplace Admin backend | `marketplace116` v15, [backend gate 47907840756](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/47907840756), prior v14 recoverable |
+| Storefront and Admin | `c16849a2-efb0-40d2-9d0e-947f7e40167f` on `7d54e39167f7579d217b69afaa07d76bd35d47a0`, [47914638412](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/47914638412) |
+| Immediate Pages recovery | `e17c128d-93d2-4d59-bd17-2adf33a6d91e` |
+| Marketplace Admin and scheduler | Marketplace v16 and scheduler v14, protected [47913981265](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/47913981265) and [47914836174](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/47914836174) |
 | Marketplace callback | `marketplace116a-deletion` v15 (same signed callback source as v13), source `34aadadc821bafc16d2cc4bde7ea3b55464f9b6f`, [protected gate 47857990476](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/47857990476). Temporary challenge diagnostics removed. The live challenge matched the independently verified previous response. |
-| Database | `20261207150932 marketplace116b_private_operator` applied over `20261207143032 marketplace116b_phase_a_privacy_intake`. No unpublished migration. |
+| Database | `20261207204038 marketplace116b_operational_reads` installed. No unpublished migration. |
 
 ## Active authorisation and next action
 
-eBay’s test delivered at 15:55:04 UK time on 7 December and the saved case was resolved as provider-test at 16:11:06. The production privacy RPC confirms one completed test, and the automation RPC returns six rows. The 409 request logs did not record an exact command failure. Settings previously used the broad overview and rendered unavailable data as an unmet privacy prerequisite. It now loads its own protected status and operations and distinguishes an unavailable response from an unmet prerequisite. [Hosted consent and UI acceptance 47865178583](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/47865178583). At runtime the RuName and expected seller settings are visible. Finance signing is not configured.
+116B read-only operations are live. The seller `apparitioninstruments` is bound to `EBAY_GB`. Consent was recorded at 20:31:52 UTC on 7 December 2026 and expires at 08:31:52 UTC on 7 June 2028. Production refresh and identity, Fulfillment and Finance scope use all passed. A genuine eBay Ed25519 signing key and JWE are stored in Vault with expiry 6 December 2029 at 20:41:29 UTC. The scheduler checks renewal within 30 days, throttles creation attempts to one per day and keeps a usable prior key if provisioning fails.
 
-At the 20:08 UK time inspection, 438 pending signed cases carried 438 distinct identity sets, with no linked orders or recorded redactions. Gateway and signature evidence attributed the sampled deliveries to eBay. Genuine and uncertain cases remain in the private review queue. The callback v15 bundle matches the previously verified v13 source without temporary challenge diagnostics.
+Order retrieval and Financial retrieval are enabled at the existing five-minute cadence. Both completed real scheduled runs on 7 December at 20:44:03 and 20:43:03 UTC respectively. Existing protected scheduler lease recovery acceptance [46702274767](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46702274767) applies to the same lease, retry and backoff SQL. No forced production failure was introduced. Order import, financial reconciliation, listing stock and dispatch remain disabled.
 
-**Next action** In [Marketplace Settings](https://apparitioninstruments.co.uk/admin/marketplace/#settings), choose **Production → Connect or reauthorise eBay**. Approve consent as the Apparition UK seller, then choose **Verify UK seller connection**. The endpoint and privacy test are already complete. Secure Finance key provisioning, genuine seller reads and mapping and reconciliation previews remain pending after consent. All six automations remain disabled.
+Production reconciliation run `1bd25fa6-7d0e-4cc2-8d19-cba595b757c2` compared all 29 local eBay orders by exact reference. The 28 returned by eBay agree on totals and fulfilment. AI-010037 was unavailable from eBay. The recent window contained 16 fulfilled provider orders without exact local matches; they were left outside the order book. The financial preview checked all 29 local orders: one unchanged transaction fee and the remaining requested fields blocked by existing evidence and historical-basis safeguards. Only one local order falls inside the initial Finance window, so the earlier financial amounts remain unverified. No historical import or posting occurred.
+
+**Next action** Review unavailable order AI-010037 and older Finance evidence by bounded date range. Keep unresolved privacy cases in evidence-based triage. Commercial writers remain a separate verified-control and approval decision.
 
 
 ## Operational state
 
 | Area | Status |
 | --- | --- |
-| MARKETPLACE | Compact dashboard and nine tabs, actionable exceptions, catalogue-backed product selector, reviewed imports and safe paged reconciliation. Settings retain independent intervals. Cron, secure job dispatch and retries are installed, dormant. Date-specific signed financial retrieval uses 31-day internal windows. |
+| MARKETPLACE | UK seller bound. Order and signed Finance readers are live and scheduled. Commercial writers remain disabled. Exact order and financial previews are available in the authenticated workspace. |
 | Inventory | Exact eBay-only Alpha mini path passes eligibility and stock guards in fixtures. Its individual website restriction remains. Both 0.047 µF singles share one pool. The pair requires two accepted measured capacitors and ordinary import remains blocked. |
-| Dispatch and privacy | Durable dispatch review and Send later retained. Extra eBay email and provider writes disabled. Signed deletion callback and deduplicated private intake deployed, with Admin privacy case discovery and provider-test closure. Endpoint registration and signed provider test are confirmed. Remaining cases await private review. |
+| Dispatch and privacy | Outbound dispatch disabled. Signed intake and provider test verified. Privacy triage shows coverage gaps. Unresolved cases are retained for private review. |
 | IRONCLAD | Procurement editing supports unreceived, partial and received purchases. The financial preview, cost revisions, remaining weighted valuation and consumed-stock reconciliation preserve receipt identities and frozen order costs. Purchase `3078407803444611` unchanged, read-only cost £14.08, postage £3.15, duty £3.34 and total £20.57. |
 | ECLIPSE | Owner accepted AI-010044 at £1.45 estimated contribution and 36.34% margin. Isolated regression passed. Estimated sale-time acquisition remains labelled. |
 | QUARTERMASTER | Separate packaging and history links, explicit millimetres, tracked and untracked fulfilment retained. Existing dimensions preserved. |
@@ -38,6 +40,6 @@ At the 20:08 UK time inspection, 438 pending signed cases carried 438 distinct i
 
 - The owner accepted 118 homepage and full Signal Forge and PHANTASM grounding. HOME-01 through HOME-05 remain live. ARCHITECT practical Installed and X-ray review is deferred.
 - 119 GRIMOIRE, 120 ARTIFICER and 121 PASSPORT remain. The typed capacitance QC and exact-unit allocation prerequisites for matched eBay pairs remain with ARTIFICER.
-- [Master roadmap v11](https://chatgpt.com/library?file_id=libfile_e3d96a3b7d248191a386b68ac3db5787&account_id=personal) and [task workbook v17](https://chatgpt.com/library?file_id=libfile_de3688448b9c819185e6a98dd0d9dbf7&account_id=personal) record the registered endpoint and signed intake checkpoint.
+- [Master roadmap v12](https://chatgpt.com/library?file_id=libfile_e3d96a3b7d248191a386b68ac3db5787&account_id=personal) and [task workbook v18](https://chatgpt.com/library?file_id=libfile_de3688448b9c819185e6a98dd0d9dbf7&account_id=personal) record the registered endpoint and signed intake checkpoint.
 
 [116B activation](docs/operations/marketplace116b/ACTIVATION.md) · [118 release](docs/operations/synthesis118/README.md) · [Phase A setup and case review](docs/operations/marketplace116b/PHASE-A.md) · [Release register](docs/operations/astra-succession/02-RELEASE-QUEUE.md) · [Task register](docs/operations/astra-succession/03-ENGINEERING-WORKSTREAMS.md) · [Operating directive](docs/operations/astra-succession/07-OPERATING-POLICY.md).
