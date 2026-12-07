@@ -1,0 +1,35 @@
+name: MARKETPLACE 116B operational workspace acceptance
+on:
+  push:
+    branches: [engineering/marketplace116b-ops-ui]
+    paths: [tests/marketplace116b-ops-ui/**]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Seal exact two-file overlay
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/marketplace-ops-ui"
+          mkdir -p "$work/base"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16081320597/zip" > "$work/base.zip"
+          unset GH_TOKEN
+          unzip -q "$work/base.zip" -d "$work/base"
+          python tests/marketplace116b-ops-ui/compose.py "$work/base/settings116b-static.zip" "tests/marketplace116b-ops-ui/workspace.mjs" "$work/sealed"
+          node --check tests/marketplace116b-ops-ui/workspace.mjs
+          cd "$work/sealed"
+          sha256sum ops116b-static.zip ops116b-inventory.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: marketplace116b-ops-ui-sealed
+          path: ${{ runner.temp }}/marketplace-ops-ui/sealed/
+          if-no-files-found: error
