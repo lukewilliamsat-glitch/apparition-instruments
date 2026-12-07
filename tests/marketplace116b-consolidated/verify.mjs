@@ -29,7 +29,7 @@ assert.equal(rows.length,2);
 assert(!JSON.stringify(rows).includes(other));
 assert(!Object.hasOwn(rows[0],'identity_secret'));
 await assert.rejects(()=>privacy(other,'list'),/Admin access required/);
-await assert.rejects(()=>privacy(actor,'close-test',linked,'PRIV-TEST-FIXTURE'),/outside/);
+await assert.rejects(()=>privacy(actor,'close-test',linked,'PRIV-TESTFIXTURE'),/outside/);
 for(const role of ['anon','authenticated']){
  await db.exec('set role '+role);await assert.rejects(()=>privacy(actor,'list'),/permission denied/);await db.exec('reset role');
 }
@@ -68,8 +68,8 @@ const handler=createHandler(k=>env.get(k),request,()=>Date.parse('2026-12-07T10:
 const call=(action,extra={})=>handler(new Request('https://apparitioninstruments.co.uk',{method:'POST',
  headers:{authorization:'Bearer fixture'},body:JSON.stringify({action,...extra})}));
 assert.equal((await call('connect')).status,409);
-assert.equal((await call('privacyCloseTest',{caseId,reference:'PRIV-TEST-FIXTURE'})).status,409);
-assert.equal((await call('privacyCloseTest',{caseId,reference:'PRIV-TEST-FIXTURE',confirmed:true})).status,200);
+assert.equal((await call('privacyCloseTest',{caseId,reference:'PRIV-TESTFIXTURE'})).status,409);
+assert.equal((await call('privacyCloseTest',{caseId,reference:'PRIV-TESTFIXTURE',confirmed:true})).status,200);
 assert.deepEqual(await privacy(actor,'status'),{testVerified:true,pending:1});
 assert.equal((await call('connect')).status,200);
 assert.equal((await call('financeApply')).status,403);
