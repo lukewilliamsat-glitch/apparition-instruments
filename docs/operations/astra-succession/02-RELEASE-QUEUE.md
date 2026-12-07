@@ -2,6 +2,8 @@
 
 ## 116B notification compatibility
 
+Revision 13 verified original-byte signatures, returned 204 and persisted two private cases at 15:47:37 and 15:49:13 UK time on 7 December. Both are pending review. Correlate the eBay portal's test receipt before classifying either one. [Live challenge and Finance fixture 47858837810](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/47858837810).
+
 `marketplace116a-deletion` v13, source `34aadadc821bafc16d2cc4bde7ea3b55464f9b6f`, [protected gate 47857990476](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/47857990476). Temporary challenge diagnostics removed. The live challenge matched the independently verified previous response. The existing eBay registration is verified. A genuine signed test and seller consent remain open.
 
 ## Authorisation 116B — Marketplace activation checkpoint

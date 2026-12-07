@@ -2,7 +2,9 @@
 
 ## 116B provider checkpoint
 
-Send one genuine test to the existing registered endpoint. Confirm the matching private case and then complete Production UK seller consent. Genuine signed Finance retrieval and reconciliation remain pending. All six automations are disabled. [Activation receipt](../marketplace116b/ACTIVATION.md).
+Revision 13 verified original-byte signatures, returned 204 and persisted two private cases at 15:47:37 and 15:49:13 UK time on 7 December. Both are pending review. Correlate the eBay portal's test receipt before classifying either one. [Live challenge and Finance fixture 47858837810](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/47858837810).
+
+Match the existing portal test receipt to a private case and then complete Production UK seller consent. Genuine signed Finance retrieval and reconciliation remain pending. All six automations are disabled. [Activation receipt](../marketplace116b/ACTIVATION.md).
 
 ## Active task ASTRA-116-CONNECT
 
