@@ -1,0 +1,42 @@
+name: MARKETPLACE 116B protected operational backend
+on:
+  push:
+    branches: [engineering/phoenix66-preview]
+    paths: [.github/release-intents/marketplace116b-operational.json]
+permissions:
+  contents: read
+concurrency:
+  group: phoenix66-pages-publisher
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.11.1'
+      - name: Verify bounded production scope and provider, Node and Deno contracts
+        run: |
+          set -euo pipefail
+          jq -e '.authorisation=="116B" and .project=="acdxpxvksvdwfajntzfx" and .admin_prior==15 and .jobs_prior==12 and .commercial_activation==false and .privacy_closure==false' '.github/release-intents/marketplace116b-operational.json' >/dev/null
+          dir="tests/marketplace116b-operational"
+          node "$dir/verify.mjs"
+          npm install --prefix "$RUNNER_TEMP/deno-marketplace" --no-audit --no-fund --package-lock=false --no-save deno@2.1.4
+          "$RUNNER_TEMP/deno-marketplace/node_modules/.bin/deno" run "$dir/verify.mjs"
+          sha256sum "$dir/"*.mjs "$dir/"*.ts "$dir/operational.sql"
+  production_gate:
+    needs: verify
+    environment: phoenix66-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Verify the protected production target
+        env:
+          APPROVED_TARGET: ${{ vars.PHOENIX66_APPROVED_TARGET }}
+        run: test "$APPROVED_TARGET" = 'apparition-instruments:production:43845328622'
+      - run: echo 'Approved additive Vault and operational controls, private readout, existing admin and scheduler functions. Commercial writers and privacy closure remain disabled.' >> "$GITHUB_STEP_SUMMARY"
