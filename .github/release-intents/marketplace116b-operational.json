@@ -4,5 +4,6 @@
   "admin_prior": 15,
   "jobs_prior": 12,
   "commercial_activation": false,
-  "privacy_closure": false
+  "privacy_closure": false,
+  "fixture_revision": 2
 }

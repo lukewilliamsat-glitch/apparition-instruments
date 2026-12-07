@@ -1,3 +1,4 @@
+import {Buffer} from 'node:buffer';
 import assert from 'node:assert/strict';
 import {createHash,generateKeyPairSync,verify} from 'node:crypto';
 import {provisionFinanceKey,operationalSummary} from './operations.mjs';
