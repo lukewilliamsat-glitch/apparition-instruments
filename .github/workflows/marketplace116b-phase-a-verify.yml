@@ -1,0 +1,40 @@
+name: MARKETPLACE 116B Phase A compliance acceptance
+on:
+  push:
+    branches: [engineering/marketplace116b-phase-a]
+    paths: [tests/marketplace116b/**, .github/workflows/marketplace116b-phase-a-verify.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.11.1'
+      - name: Test signed delivery and privacy cases with isolated fixtures
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/marketplace116b-compliance"
+          mkdir -p "$work"
+          cp tests/marketplace116b/{deletion.ts,deletion.mjs,privacy.sql,verify.mjs} "$work/"
+          cp tests/marketplace116a/edge/provider-json.mjs "$work/"
+          npm install --prefix "$work" --ignore-scripts --no-audit --no-fund --package-lock=false --no-save @electric-sql/pglite@0.3.15
+          node "$work/verify.mjs"
+          cd "$work"
+          sha256sum deletion.ts deletion.mjs provider-json.mjs privacy.sql > receipt.sha256
+          cat receipt.sha256
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: marketplace116b-phase-a-sealed
+          path: |
+            ${{ runner.temp }}/marketplace116b-compliance/deletion.*
+            ${{ runner.temp }}/marketplace116b-compliance/provider-json.mjs
+            ${{ runner.temp }}/marketplace116b-compliance/privacy.sql
+            ${{ runner.temp }}/marketplace116b-compliance/receipt.sha256
+          if-no-files-found: error
+          retention-days: 90

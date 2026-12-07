@@ -1,6 +1,6 @@
 # CURRENT STATE — Apparition Instruments
 
-Updated 2 December 2026. Start here for production, active work and the next operational action.
+Updated 7 December 2026. Start here for production, active work and the next operational action.
 
 | Reference | Verified production |
 | --- | --- |
@@ -15,9 +15,11 @@ Updated 2 December 2026. Start here for production, active work and the next ope
 
 ## Active work and next action
 
-118 is published and live verified. Owner review is next at [Know Your Circuit](https://apparitioninstruments.co.uk/#signal-forge), [The Revelation](https://apparitioninstruments.co.uk/#ph-revelation) and [Signal Forge](https://apparitioninstruments.co.uk/circuit-forge/). There is no unpublished candidate or migration.
+The owner accepted the 118 homepage, full Signal Forge and PHANTASM grounding. ARCHITECT practical visual inspection is deferred. 118 remains the storefront baseline.
 
-The owner confirmed the CTS markings from 117 during The Revelation. Practical owner verification of Installed and X-ray remains open. The existing accepted 116A and Addendum A availability is preserved. 116B remains parked pending eBay approval. All six automations are disabled. [Genuine seller, signed callbacks, deletion compliance and controlled activation prerequisites](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/marketplace116a/docs/operations/marketplace116a/README.md#116b-activation-checkpoint).
+The eBay Developers Program has approved the account. The owner created the Production keyset and saved the alert email. Callback registration and genuine provider test remain pending. Phase A prepares the account-deletion callback and the supervised privacy review route on `engineering/marketplace116b-phase-a`. All six automations are off. Seller OAuth and genuine Marketplace data reads/writes require later authorisation.
+
+**Next action** Finish isolated acceptance for the callback and privacy case migration, pin protection evidence and verify the exact live endpoint. Configure production credential values through the owner’s provider account.
 
 ## Operational state
 
