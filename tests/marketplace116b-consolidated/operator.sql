@@ -4,7 +4,7 @@ set local lock_timeout='3s';
 create function public.marketplace116b_privacy_operator(p_actor uuid,p_action text,p_event text default null,p_reference text default null)
 returns jsonb
 language plpgsql security definer set search_path='' set statement_timeout='8s' as $$
-declare outcome jsonb; closed boolean;
+declare result_rows jsonb; closed boolean;
 begin
  if not exists(select 1 from public.admin_members where user_id=p_actor) then
   raise exception 'Admin access required' using errcode='42501';
@@ -14,12 +14,12 @@ begin
    'testVerified',exists(select 1 from marketplace116a.privacy_events where outcome='provider-test' and resolved_at is not null and schema_version is not null),
    'pending',(select count(*) from marketplace116a.privacy_events where outcome='pending_review' or outcome is null));
  elsif p_action='list' then
-  select coalesce(jsonb_agg(to_jsonb(x) order by x.arrived_at desc),'[]'::jsonb) into outcome from (
+  select coalesce(jsonb_agg(to_jsonb(x) order by x.arrived_at desc),'[]'::jsonb) into result_rows from (
    select event_hash as "caseId",arrived_at,schema_version,outcome,cardinality(matched_orders) as matched_count,
     (outcome='pending_review' and schema_version is not null and identity_secret is not null and cardinality(matched_orders)=0) as test_candidate
    from marketplace116a.privacy_events order by arrived_at desc limit 100
   ) x;
-  return outcome;
+  return result_rows;
  elsif p_action='close-test' then
   if p_event is null or p_event!~'^[0-9a-f]{64}$' or p_reference is null or p_reference!~'^PRIV-[A-Z0-9]{4,60}$' then
    raise exception 'Verified provider-test case and internal reference required' using errcode='22023';
