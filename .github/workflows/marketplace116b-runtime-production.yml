@@ -1,0 +1,50 @@
+name: MARKETPLACE 116B protected callback diagnostics
+on:
+  push:
+    branches: [engineering/phoenix66-preview]
+    paths: [.github/release-intents/marketplace116b-runtime.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: phoenix66-pages-publisher
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.11.1'
+      - name: Validate exact function scope, baseline and diagnostic contract
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          intent=.github/release-intents/marketplace116b-runtime.json
+          jq -e '.authorisation=="116B" and .scope=="existing-callback-runtime-diagnostics-and-restore" and .project=="acdxpxvksvdwfajntzfx" and .function=="marketplace116a-deletion" and .prior_revision==7 and .activation==false' "$intent" >/dev/null
+          dir=tests/marketplace116b-runtime
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16068574050/zip" > "$RUNNER_TEMP/phase-a.zip"
+          unzip -q "$RUNNER_TEMP/phase-a.zip" -d "$RUNNER_TEMP/phase-a"
+          cmp "$dir/deletion.mjs" "$RUNNER_TEMP/phase-a/deletion.mjs"
+          cmp "$dir/provider-json.mjs" "$RUNNER_TEMP/phase-a/provider-json.mjs"
+          cmp "$dir/restore-deletion.ts" "$RUNNER_TEMP/phase-a/deletion.ts"
+          node "$dir/verify.mjs"
+          sha256sum "$dir/deletion.ts" "$dir/deletion.mjs" "$dir/provider-json.mjs" "$dir/runtime-diagnostic.mjs" "$dir/restore-deletion.ts"
+  production_gate:
+    needs: verify
+    environment: phoenix66-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Approve only the existing callback diagnostic and exact recovery
+        env:
+          APPROVED_TARGET: ${{ vars.PHOENIX66_APPROVED_TARGET }}
+        run: |
+          test "$APPROVED_TARGET" = 'apparition-instruments:production:43845328622'
+          echo 'Approved callback-only diagnostic and recovery. No secret changes, migration or provider activation.' >> "$GITHUB_STEP_SUMMARY"
