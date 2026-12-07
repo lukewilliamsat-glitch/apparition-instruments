@@ -5,7 +5,7 @@ import {createHash,randomBytes,timingSafeEqual} from 'node:crypto';
 import {Buffer} from 'node:buffer';
 import {providerJSON} from './provider-json.mjs';
 import {ukFinanceSigner} from './sign.mjs';
-import {provisionFinanceKey, operationalSummary, reconcileOperationalOrders} from './operations.mjs';
+import {provisionFinanceKey, operationalSummary, reconcileOperationalOrders, validateFinanceKey} from './operations.mjs';
 import {orderIdentity,projectOrder,publicOrder,importPayload,reviewFingerprint,financeEvidence,pence} from './orders.mjs';
 
 const APP='https://apparitioninstruments.co.uk';
@@ -108,12 +108,13 @@ export function createHandler(get,fetcher=fetch,clock=Date.now,{scheduled=false}
  async function financeKey(env,c){
   return env==='production'?(await operational('key-read'))??envSigning(c):envSigning(c);
  }
- async function ensureFinanceKey(c){
+ async function ensureFinanceKey(c,access){
   const current=await financeKey('production',c);
   if(current?.expiresAt>clock()+30*86400000)return current;
   if(!await operational('key-reserve'))return current;
   try{
    const next=await provisionFinanceKey({c,acquireToken,fetcher,clock});
+   await validateFinanceKey(next,access,readProvider,clock);
    if(!await operational('key-store',null,next))throw Error('Finance key persistence failed');
    return next;
   }catch(error){
@@ -342,7 +343,7 @@ export function createHandler(get,fetcher=fetch,clock=Date.now,{scheduled=false}
    }
    if(action==='finances'){
     const access=await token(env,c,account,'finance',db);
-    const signing=trustedJob&&env==='production'?await ensureFinanceKey(c):await financeKey(env,c);
+    const signing=trustedJob&&env==='production'?await ensureFinanceKey(c,access):await financeKey(env,c);
     if(!signing||signing.expiresAt<=clock())throw new Problem('UK Finances signing key is unavailable or expired.');
     const sign=ukFinanceSigner({environment:env,now:clock,vault:{signingKey:()=>({...signing,account:'seller',environment:env})}});
     let window;

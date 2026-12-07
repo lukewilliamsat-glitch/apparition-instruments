@@ -1,6 +1,7 @@
 import {createPrivateKey} from 'node:crypto';
 import {Buffer} from 'node:buffer';
 import {providerJSON} from './provider-json.mjs';
+import {ukFinanceSigner} from './sign.mjs';
 
 const keyEndpoint='https://apiz.ebay.com/developer/key_management/v1/signing_key';
 const keyError=stage=>Object.assign(new Error('Finance key workflow failed'),{stage});
@@ -112,4 +113,16 @@ export async function reconcileOperationalOrders(read){
  }
  return {...comparison,localCount,...finding,failures,financialsRead,financeErrors,financePreview:statusByField,
   unavailableReferences:compared.filter(x=>!x.provider).slice(0,20).map(x=>label(x.local.reference)).filter(Boolean)};
+}
+
+export async function validateFinanceKey(candidate,access,readProvider,clock){
+ const endpoint='/sell/finances/v1/transaction';
+ const sign=ukFinanceSigner({environment:'production',now:clock,
+  vault:{signingKey:()=>({...candidate,account:'seller',environment:'production'})}});
+ try{
+  const through=new Date(clock()).toISOString(),from=new Date(clock()-86400000).toISOString();
+  const headers=await sign({method:'GET',account:'seller',url:'https://apiz.ebay.com'+endpoint});
+  const r=await readProvider('production','apiz',endpoint,access,{limit:'1',filter:'transactionDate:['+from+'..'+through+']'},headers);
+  if(r.status!==204&&(r.status!==200||!Array.isArray(r.body?.transactions)))throw Error();
+ }catch{throw keyError('signed verification');}
 }

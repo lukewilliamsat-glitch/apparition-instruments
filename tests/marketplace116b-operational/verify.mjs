@@ -1,7 +1,7 @@
 import {Buffer} from 'node:buffer';
 import assert from 'node:assert/strict';
 import {createHash,generateKeyPairSync,verify} from 'node:crypto';
-import {provisionFinanceKey,operationalSummary,reconcileOperationalOrders} from './operations.mjs';
+import {provisionFinanceKey,operationalSummary,reconcileOperationalOrders,validateFinanceKey} from './operations.mjs';
 import {ukFinanceSigner} from './sign.mjs';
 import {createHandler} from './handler.mjs';
 const clock=()=>Date.parse('2026-12-07T20:40:00Z'),seller='fixture-merchant',app={id:'fixture-app',secret:'fixture-password'};
@@ -48,3 +48,10 @@ const found=await reconcileOperationalOrders(async req=>{
 });
 assert.equal(found.compared,29);assert.equal(found.totalsMatch,29);assert.equal(found.financialsRead,29);assert.equal(found.financePreview['Ad fee'].different,29);
 console.log('Bounded full local reconciliation, exact total comparison and read-only Finance classification passed.');
+
+await validateFinanceKey(key,'fixture-access',async(env,kind,path,access,args,headers)=>{
+ assert.equal(kind,'apiz');assert.equal(path,'/sell/finances/v1/transaction');assert.equal(args.limit,'1');
+ assert.equal(access,'fixture-access');assert(headers.signature);return {status:200,body:{transactions:[]}};
+},clock);
+await assert.rejects(validateFinanceKey(key,'fixture-access',async()=>({status:401}),clock),err=>err.stage==='signed verification');
+console.log('Finance replacement cannot persist before the bounded signed verification passes.');
