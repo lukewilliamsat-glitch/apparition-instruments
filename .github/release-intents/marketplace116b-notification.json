@@ -1,0 +1,8 @@
+{
+  "authorisation": "116B",
+  "project": "acdxpxvksvdwfajntzfx",
+  "function": "marketplace116a-deletion",
+  "prior": 12,
+  "activation": false,
+  "gateway_jwt": false
+}

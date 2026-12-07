@@ -1,0 +1,45 @@
+name: MARKETPLACE 116B protected notification compatibility
+on:
+  push:
+    branches: [engineering/phoenix66-preview]
+    paths: [.github/release-intents/marketplace116b-notification.json]
+permissions:
+  contents: read
+concurrency:
+  group: phoenix66-pages-publisher
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.11.1'
+      - name: Validate exact production function scope and compare against previous sealed code
+        run: |
+          set -euo pipefail
+          jq -e '.authorisation=="116B" and .project=="acdxpxvksvdwfajntzfx" and .function=="marketplace116a-deletion" and .prior==12 and .activation==false and .gateway_jwt==false' '.github/release-intents/marketplace116b-notification.json' >/dev/null
+          dir='tests/marketplace116b-notification'
+          cmp "$dir/deletion.ts" tests/marketplace116b-runtime/restore-deletion.ts
+          cmp "$dir/provider-json.mjs" tests/marketplace116b-runtime/provider-json.mjs
+          node "$dir/verify.mjs"
+          npm install --prefix "$RUNNER_TEMP/deno-compat" --no-audit --no-fund --package-lock=false --no-save deno@2.1.4
+          "$RUNNER_TEMP/deno-compat/node_modules/.bin/deno" run "$dir/verify.mjs"
+          sha256sum "$dir/deletion.ts" "$dir/deletion.mjs" "$dir/provider-json.mjs"
+  production_gate:
+    needs: verify
+    environment: phoenix66-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Verify the protected production target
+        env:
+          APPROVED_TARGET: ${{ vars.PHOENIX66_APPROVED_TARGET }}
+        run: |
+          test "$APPROVED_TARGET" = 'apparition-instruments:production:43845328622'
+          echo 'Approved deletion callback only. Keep the registered URL, existing secrets, strict signature verification and all existing automation states.' >> "$GITHUB_STEP_SUMMARY"
