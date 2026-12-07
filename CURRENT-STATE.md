@@ -1,9 +1,9 @@
 # CURRENT STATE — start here
 
-[Authoritative rolling state](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/marketplace116b-phase-a/CURRENT-STATE.md) · [116B Phase A secure setup and release receipt](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/marketplace116b-phase-a/docs/operations/marketplace116b/PHASE-A.md)
+[Authoritative rolling state](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/marketplace116b-consolidated/CURRENT-STATE.md) · [116B receipt and owner setup](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/marketplace116b-consolidated/docs/operations/marketplace116b/ACTIVATION.md)
 
-The 118 storefront remains at `53ac710c-3538-4ed1-9abe-4f4e885462ac` on `df5803c92b4aaefab8721c312af07731aa2e2c72`. The owner accepted the homepage, full Signal Forge and PHANTASM grounding. ARCHITECT practical visual inspection is deferred.
+Production is `7d4a882b-f2b1-40f7-b9e2-963478159378` at `524a5dac25573fbb75a62ce93a4ad704f0409164`. [Protected publication and live verification](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/47850829249) added Marketplace private test review and read-only seller consent. Immediate Pages recovery is accepted 118, `53ac710c-3538-4ed1-9abe-4f4e885462ac`. The 118 owner acceptance and 117 visual review deferral are recorded in the rolling state.
 
-eBay approved the developer account and the owner created the Production keyset. Phase A installed `20261207143032` and deployed the sealed `marketplace116a-deletion` v2 callback through [protected gate 47841806175](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/47841806175). The route is dormant until owner secret entry. A positive live challenge and genuine signed eBay test remain pending. Seller OAuth, Finance verification and all six Marketplace automations remain inactive.
+116B remains open. All five callback settings reached the runtime. The verification token and deletion salt failed validation, so the endpoint remains fail-closed. Owner correction, genuine eBay registration and test, and seller consent are the next actions. All six automations are off.
 
-Roadmap v8 and task register v14 record the current checkpoint. The previous storefront recovery is 117. The previous callback source is the sealed dormant 116A v1.
+Migration `20261207150932` and authenticated `marketplace116` v8 are live. The bounded diagnostic remains temporarily in the callback. Restore and verify the sealed Phase A callback after the live proof. The roadmap and task workbooks are synchronised at revisions 9 and 15.
