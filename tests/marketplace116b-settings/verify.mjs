@@ -60,6 +60,11 @@ async function view(result){
  const {window,document}=parseHTML('<main></main>');
  window.location={href:'https://apparitioninstruments.co.uk/admin/marketplace/#settings'};
  window.history={replaceState(){}};
+ const prototype=Object.getPrototypeOf(document.createElement('select'));
+ const descriptor=Object.getOwnPropertyDescriptor(prototype,'value');
+ if(!descriptor.set)Object.defineProperty(prototype,'value',{...descriptor,set(value){
+  for(const option of this.querySelectorAll('option'))option.selected=option.value===value;
+ }});
  window.sessionStorage={getItem:()=>null};
  const actions=[],root=document.querySelector('main');
  const app=mountMarketplace({document,root,client:async action=>{
