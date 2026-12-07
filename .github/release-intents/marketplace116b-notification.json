@@ -5,5 +5,5 @@
   "prior": 12,
   "activation": false,
   "gateway_jwt": false,
-  "test_receipt_revision": 2
+  "test_receipt_revision": 3
 }

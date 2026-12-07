@@ -58,12 +58,13 @@ if(outcome.status!==204){
  const sig=sign('sha1',Buffer.from(compact),pair.privateKey);
  const report={stages};
  for(const [name,probe] of Object.entries({
-  canImport:()=>Boolean(createPublicKey(pem)),
+  canImportPem:()=>Boolean(createPublicKey(pem)),
+  canImportDer:()=>Boolean(createPublicKey({key:pair.publicKey.export({format:'der',type:'spki'}),format:'der',type:'spki'})),
   importedEc:()=>createPublicKey(pem).asymmetricKeyType==='ec',
   nativeOneShot:()=>verify('sha1',Buffer.from(compact),createPublicKey(pem),sig),
   nativeStreaming:()=>{const v=createVerify('sha1');v.update(compact);v.end();return v.verify(createPublicKey(pem),sig);},
   rawPrevious:async()=>(await prior(post(compact,header(compact)))).status===204,
- })){try{report[name]=await probe();}catch{report[name]=false;}}
+ })){try{report[name]=await probe();}catch(error){report[name]=error?.code??error?.name??false;}}
  console.log(JSON.stringify(report));
 }
 assert.equal(outcome.status,204,stages.join(','));

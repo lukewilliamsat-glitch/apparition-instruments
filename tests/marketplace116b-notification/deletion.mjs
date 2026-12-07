@@ -30,8 +30,11 @@ function buyerHashes(secret,{userId,username,eiasToken}){
 
 export function verifyDeletion(raw,signature,key,report=()=>{}){
  if(!key){report('key-not-found');return false;}
- const formatted=typeof key.key==='string'?key.key.replace(/(-----BEGIN PUBLIC KEY-----)\s*/,'$1\n').replace(/\s*(-----END PUBLIC KEY-----)/,'\n$1'):null;
- if(!formatted||formatted.length>4000||String(key.algorithm).toLowerCase()!=='ecdsa'){report('key-format');return false;}
+ const material=typeof key.key==='string'&&key.key.length<=4000
+  ? /^-----BEGIN PUBLIC KEY-----\s*([A-Za-z0-9+/=\s]+)-----END PUBLIC KEY-----$/.exec(key.key.trim())
+  : null;
+ const spki=material&&bytes(material[1].replace(/\s/g,''),4000);
+ if(!spki||String(key.algorithm).toLowerCase()!=='ecdsa'){report('key-format');return false;}
  const digest=String(key.digest??'').toLowerCase().replace('-','');
  if(!['sha1','sha256'].includes(digest)||(signature.digest&&String(signature.digest).toLowerCase().replace('-','')!==digest)){
   report('digest-metadata');return false;
@@ -39,7 +42,7 @@ export function verifyDeletion(raw,signature,key,report=()=>{}){
  const provided=bytes(signature.signature,600);
  if(!provided){report('signature-encoding');return false;}
  try{
-  const publicKey=createPublicKey(formatted);
+  const publicKey=createPublicKey({key:spki,format:'der',type:'spki'});
   if(publicKey.asymmetricKeyType!=='ec'){report('key-not-ec');return false;}
   const matches=payload=>{
    const verifier=createVerify(digest);
