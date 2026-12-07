@@ -1,5 +1,9 @@
 # Apparition engineering task register
 
+## 116B next action
+
+In [Marketplace Settings](https://apparitioninstruments.co.uk/admin/marketplace/#settings), choose **Production → Connect or reauthorise eBay**. Approve consent as the Apparition UK seller, then choose **Verify UK seller connection**. The endpoint and privacy test are already complete. Secure Finance key provisioning, genuine seller reads and mapping and reconciliation previews remain pending after consent. All six automations remain disabled.
+
 ## 116B provider checkpoint
 
 Revision 13 verified original-byte signatures, returned 204 and persisted two private cases at 15:47:37 and 15:49:13 UK time on 7 December. Both are pending review. Correlate the eBay portal's test receipt before classifying either one. [Live challenge and Finance fixture 47858837810](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/47858837810).

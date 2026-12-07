@@ -1,5 +1,9 @@
 # Apparition release register
 
+## 116B Settings and consent readiness
+
+Production Pages `e17c128d-93d2-4d59-bd17-2adf33a6d91e`, source `2f4f664ceabce19121ea576d84f244c7fceac195`, [protected publication and served-byte verification 47908054082](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/47908054082). Immediate Pages recovery `7d4a882b-f2b1-40f7-b9e2-963478159378`. Authenticated `marketplace116` v15, [protected backend gate 47907840756](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/47907840756). Prior v14 is byte-matched to the sealed 116B Settings baseline Admin handler at `524a5dac25573fbb75a62ce93a4ad704f0409164`. The genuine signed test is confirmed. Seller consent and Finance remain pending.
+
 ## 116B notification compatibility
 
 Revision 13 verified original-byte signatures, returned 204 and persisted two private cases at 15:47:37 and 15:49:13 UK time on 7 December. Both are pending review. Correlate the eBay portal's test receipt before classifying either one. [Live challenge and Finance fixture 47858837810](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/47858837810).
