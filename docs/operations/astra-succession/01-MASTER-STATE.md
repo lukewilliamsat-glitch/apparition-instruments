@@ -1,5 +1,9 @@
 # Apparition Astra master state
 
+## 116B Phase A · Compliance handoff
+
+The 118 storefront remains the verified baseline. eBay approved the developer account and the owner created the Production keyset. The callback v2 and supervised privacy-case workflow are deployed dormant. Secure secret entry, positive live challenge and genuine signed eBay test are pending. [Current state](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/marketplace116b-phase-a/CURRENT-STATE.md) · [Phase A runbook](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/marketplace116b-phase-a/docs/operations/marketplace116b/PHASE-A.md).
+
 ## Current baseline · 118 — SIGNAL FORGE: SYNTHESIS
 
 Verified deployment `53ac710c-3538-4ed1-9abe-4f4e885462ac` and [protected publication/live verification 46870780245](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46870780245). 117 `77cea4aa-e7fd-4c12-b3f0-c59033076787` is immediate static recovery. No new migration. [Current state](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/synthesis118/CURRENT-STATE.md) and [118 release receipt](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/synthesis118/docs/operations/synthesis118/README.md).

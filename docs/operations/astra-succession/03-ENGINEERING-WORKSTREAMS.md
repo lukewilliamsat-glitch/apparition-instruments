@@ -1,5 +1,15 @@
 # Apparition engineering task register
 
+## Current workstreams · 7 December 2026
+
+| Scope | Status | Next action |
+| --- | --- | --- |
+| 116B Phase A | Developer approved and Production keyset created. v2 deployed dormant. | Secure setup, exact challenge, signed test and active supervised erasure review. |
+| 116B seller and Finance | Inactive. No genuine seller consent or UK signing proof. | Separately authorise controlled OAuth and Finance verification after compliance. |
+| 118 owner acceptance | Homepage and full Signal Forge and PHANTASM grounding accepted. | Preserve 118 storefront. |
+| 117 practical review | ARCHITECT Installed and X-ray review deferred. | Owner practical inspection when resumed. |
+| 119–121 and precision QC | Retained, with exact-unit allocation still a dependency. | See roadmap v8 and task register v14. |
+
 ## Current workstreams · 2 December 2026 · 118
 
 | Workstream | Status | Next evidence |

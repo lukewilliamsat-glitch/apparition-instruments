@@ -1,5 +1,7 @@
 # 116A — MARKETPLACE: REFINEMENT and Addendum A
 
+[7 December 116B Phase A update](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/marketplace116b-phase-a/docs/operations/marketplace116b/PHASE-A.md). The notes below record the historical 116A release.
+
 ## Publication
 
 | Reference | Value |

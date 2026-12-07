@@ -1,5 +1,10 @@
 # Apparition release register
 
+## 116B Phase A · Backend deployed, provider verification pending
+
+- Latest migration `20261207143032`, callback `marketplace116a-deletion` v2 and dormant-404 live evidence. [Protected gate 47841806175](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/47841806175) · [Acceptance 47841537447](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/47841537447).
+- Storefront stays at authorised 118. v1 is the callback recovery. Production secret entry and a genuine signed test remain pending. All six automation preferences are off. [Runbook and receipt](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/marketplace116b-phase-a/docs/operations/marketplace116b/PHASE-A.md).
+
 ## 118 — SIGNAL FORGE: SYNTHESIS · Published and live-verified
 
 - Production `53ac710c-3538-4ed1-9abe-4f4e885462ac`, source `df5803c92b4aaefab8721c312af07731aa2e2c72`, [acceptance 46870339359](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46870339359), artifact `15596268927` and [protected publication 46870780245](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46870780245).
