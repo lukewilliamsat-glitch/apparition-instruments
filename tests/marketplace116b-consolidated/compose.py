@@ -34,8 +34,6 @@ s = replace(s, "'Developer keyset and redirect credentials are pending.'));", ""
     }),busy||!overview?.connected)));
   }""")
 s = replace(s, "busy||!chosen.length||chosen.length>10)));","busy||!overview?.commercialWriteApproved||!chosen.length||chosen.length>10)));")
-s = replace(s, "   dialog('Apply financial evidence',[", """   if(!overview?.commercialWriteApproved){status.textContent='Financial writes require a separate approval.';return;}
-   dialog('Apply financial evidence',[""")
 files[workspace] = s.encode()
 files[page] = replace(files[page].decode(),'workspace.mjs?build=marketplace116a','workspace.mjs?build=marketplace116b').encode()
 changed = sorted(p for p in files if previous.get(p) != files[p])
