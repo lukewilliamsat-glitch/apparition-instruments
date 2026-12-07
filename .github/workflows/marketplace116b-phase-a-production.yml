@@ -1,0 +1,53 @@
+name: MARKETPLACE 116B Phase A protected backend publication
+on:
+  push:
+    branches: [engineering/phoenix66-preview]
+    paths: [.github/release-intents/marketplace116b-phase-a.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: phoenix66-pages-publisher
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check exact Phase A release, sealed source and inactive callback
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/.github/release-intents/marketplace116b-phase-a.json?ref=$GITHUB_SHA" |
+            jq -e '.authorisation=="116B-A" and .scope=="marketplace-deletion-compliance" and .publish==true and .source=="6b59391b6f8d4667f7a00835ab42b073fd45b2f8" and .artifact==16068574050 and .acceptance==47841537447 and .project=="acdxpxvksvdwfajntzfx" and .function=="marketplace116a-deletion" and .prior_edge_version==1 and .site=="53ac710c-3538-4ed1-9abe-4f4e885462ac" and .activation==false' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/47841537447" |
+            jq -e '.conclusion=="success" and .head_sha=="6b59391b6f8d4667f7a00835ab42b073fd45b2f8" and .head_branch=="engineering/marketplace116b-phase-a"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16068574050" |
+            jq -e '.expired==false and .workflow_run.id==47841537447 and .workflow_run.head_sha=="6b59391b6f8d4667f7a00835ab42b073fd45b2f8"' >/dev/null
+          work="$RUNNER_TEMP/116b"
+          mkdir -p "$work"
+          cd "$work"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16068574050/zip" > sealed.zip
+          unzip -q sealed.zip
+          sha256sum --check <<'SUMS'
+          e7853da04b7abf94492282d1be58037c8ab2b90ed18b41d9bd72616465ada2c8  deletion.ts
+          9ffb2b8a1dcd7cdbe5e6088eb63f448b0a45d880a6e9aa9d66c64cf6d10d56e7  deletion.mjs
+          ce7c1710b2bcf8e2808f4b16a12e562f826717fe8e3fa0c854c032e0419b985d  provider-json.mjs
+          4c475429f5d46e1e91107c59d2cda9060be384c44c0c306306eada8557efa5ad  privacy.sql
+          SUMS
+          test "$(curl -fsS -o /dev/null -w '%{http_code}' https://apparitioninstruments.co.uk/admin/marketplace/)" = 200
+          test "$(curl -sS -o /dev/null -w '%{http_code}' 'https://acdxpxvksvdwfajntzfx.supabase.co/functions/v1/marketplace116a-deletion?challenge_code=phase-a-preflight')" = 404
+  production_gate:
+    needs: verify
+    environment: phoenix66-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Approve the pinned backend handoff with no commercial activation
+        env:
+          APPROVED_TARGET: ${{ vars.PHOENIX66_APPROVED_TARGET }}
+        run: |
+          test "$APPROVED_TARGET" = 'apparition-instruments:production:43845328622'
+          echo 'Protected gate passed for the pinned privacy migration and deletion callback. Apply only those files through the Supabase production integration and record its receipt.' >> "$GITHUB_STEP_SUMMARY"

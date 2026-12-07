@@ -1,0 +1,13 @@
+{
+  "authorisation": "116B-A",
+  "scope": "marketplace-deletion-compliance",
+  "publish": true,
+  "source": "6b59391b6f8d4667f7a00835ab42b073fd45b2f8",
+  "artifact": 16068574050,
+  "acceptance": 47841537447,
+  "project": "acdxpxvksvdwfajntzfx",
+  "function": "marketplace116a-deletion",
+  "prior_edge_version": 1,
+  "site": "53ac710c-3538-4ed1-9abe-4f4e885462ac",
+  "activation": false
+}
