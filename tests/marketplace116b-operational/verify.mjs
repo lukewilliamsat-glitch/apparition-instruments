@@ -1,7 +1,7 @@
 import {Buffer} from 'node:buffer';
 import assert from 'node:assert/strict';
 import {createHash,generateKeyPairSync,verify} from 'node:crypto';
-import {provisionFinanceKey,operationalSummary} from './operations.mjs';
+import {provisionFinanceKey,operationalSummary,reconcileOperationalOrders} from './operations.mjs';
 import {ukFinanceSigner} from './sign.mjs';
 import {createHandler} from './handler.mjs';
 const clock=()=>Date.parse('2026-12-07T20:40:00Z'),seller='fixture-merchant',app={id:'fixture-app',secret:'fixture-password'};
@@ -39,3 +39,12 @@ assert.equal((await trigger('b'.repeat(64),{operational:run})).status,401);asser
 assert.equal((await trigger(secret,{operational:run,action:'import'})).status,400);assert.equal(attempts,0);
 assert.equal((await trigger(secret,{operational:run})).status,204);assert.equal(attempts,1);
 console.log('Finance provider request, independent Ed25519 validation, exact scheduler guard and PII-free report passed.');
+
+const found=await reconcileOperationalOrders(async req=>{
+ const all=Array.from({length:29},(_,i)=>({id:'id-'+i,reference:'AI-'+i,external_reference:'e-'+i,status:'completed',total_pence:500}));
+ if(req.action==='locals')return {status:200,body:{rows:all.slice(req.offset,req.offset+20),total:29,next:req.offset===0?20:null}};
+ if(req.action==='compare'){assert(req.refs.length<=20);return {status:200,body:{rows:all.filter(x=>req.refs.includes(x.id)).map(local=>({local,provider:{cost:500,fulfilment:'FULFILLED'}}))}};}
+ return {status:200,body:{fields:[{name:'Ad fee',state:'different'}]}};
+});
+assert.equal(found.compared,29);assert.equal(found.totalsMatch,29);assert.equal(found.financialsRead,29);assert.equal(found.financePreview['Ad fee'].different,29);
+console.log('Bounded full local reconciliation, exact total comparison and read-only Finance classification passed.');

@@ -68,3 +68,48 @@ export function operationalSummary(kind,{status,body}){
  return {status,transactions:rows.length,payouts:body.payouts.length,types:countBy(rows,x=>label(x.type)),
   amountsAvailable:countBy(rows.filter(x=>money(x.amount)!==null),x=>label(x.type)),linked:rows.filter(x=>x.ref).length};
 }
+
+export async function reconcileOperationalOrders(read){
+ const locals=new Map();
+ let offset=0,localCount=null;
+ for(let i=0;i<3;i++){
+  const result=await read({action:'locals',offset});
+  if(result.status!==200||!Array.isArray(result.body.rows))return {status:result.status};
+  localCount=result.body.total??localCount;
+  for(const row of result.body.rows)if(row.id)locals.set(row.id,row);
+  const next=result.body.next;
+  if(!Number.isInteger(next)||next<=offset)break;
+  offset=next;
+ }
+ const list=[...locals.keys()].slice(0,60),compared=[],failures=[];
+ for(let i=0;i<list.length;i+=20){
+  const result=await read({action:'compare',refs:list.slice(i,i+20)});
+  if(result.status===200&&Array.isArray(result.body.rows))compared.push(...result.body.rows);
+  else failures.push(result.status);
+ }
+ const comparison=operationalSummary('comparison',{status:200,body:{rows:compared}});
+ const finding=compared.filter(x=>x.provider).reduce((counts,{local,provider})=>{
+  if(money(local.total_pence)!==null&&money(provider.cost)!==null){
+   if(local.total_pence===provider.cost)counts.totalsMatch++;else counts.totalsDiffer++;
+  }else counts.totalsUnavailable++;
+  const fulfilled=local.status==='completed'&&provider.fulfilment==='FULFILLED';
+  if(fulfilled)counts.fulfilmentAgree++;else counts.fulfilmentReview++;
+  return counts;
+ },{totalsMatch:0,totalsDiffer:0,totalsUnavailable:0,fulfilmentAgree:0,fulfilmentReview:0});
+ const statusByField={};
+ let financialsRead=0,financeErrors=0;
+ for(let i=0;i<list.length;i+=4){
+  const check=await Promise.allSettled(list.slice(i,i+4).map(id=>read({action:'financeCompare',id})));
+  for(const result of check){
+   if(result.status!=='fulfilled'||result.value.status!==200||!Array.isArray(result.value.body.fields)){financeErrors++;continue;}
+   financialsRead++;
+   for(const field of result.value.body.fields){
+    const name=label(field.name)??'Other',state=label(field.state)??'unavailable';
+    statusByField[name]??={};
+    statusByField[name][state]=(statusByField[name][state]??0)+1;
+   }
+  }
+ }
+ return {...comparison,localCount,...finding,failures,financialsRead,financeErrors,financePreview:statusByField,
+  unavailableReferences:compared.filter(x=>!x.provider).slice(0,20).map(x=>label(x.local.reference)).filter(Boolean)};
+}

@@ -5,7 +5,7 @@ import {createHash,randomBytes,timingSafeEqual} from 'node:crypto';
 import {Buffer} from 'node:buffer';
 import {providerJSON} from './provider-json.mjs';
 import {ukFinanceSigner} from './sign.mjs';
-import {provisionFinanceKey, operationalSummary} from './operations.mjs';
+import {provisionFinanceKey, operationalSummary, reconcileOperationalOrders} from './operations.mjs';
 import {orderIdentity,projectOrder,publicOrder,importPayload,reviewFingerprint,financeEvidence,pence} from './orders.mjs';
 
 const APP='https://apparitioninstruments.co.uk';
@@ -264,7 +264,7 @@ export function createHandler(get,fetcher=fetch,clock=Date.now,{scheduled=false}
      const cleared=dedup.filter(row=>!row.issue.length).map(row=>'order:'+row.ref);
      for(let start=0;start<cleared.length;start+=200)await administration('issueResolve',{keys:cleared.slice(start,start+200)});
      let dispatched=0;
-     for(const row of (c.activation?dedup:[]).filter(row=>existing.has(row.ref.toLowerCase())&&['NOT_STARTED','IN_PROGRESS','FULFILLED'].includes(row.fulfilment))){
+     for(const row of (!trustedJob&&c.activation?dedup:[]).filter(row=>existing.has(row.ref.toLowerCase())&&['NOT_STARTED','IN_PROGRESS','FULFILLED'].includes(row.fulfilment))){
       if(await db('dispatchObserved',{ref:row.ref,fulfilled:row.fulfilment==='FULFILLED'}))dispatched++;
      }
      await db('syncEnd',{ok:true,through,orders:dedup.length,dispatched});
@@ -379,7 +379,8 @@ export function createHandler(get,fetcher=fetch,clock=Date.now,{scheduled=false}
    if(text.length>120)return new Response(null,{status:413});
    const input=JSON.parse(text);
    if(input.operational!==undefined){
-    if(Object.keys(input).length!==1||!id.test(input.operational))return new Response(null,{status:400});
+    if(Object.keys(input).some(k=>k!=='operational'&&k!=='mode')||!id.test(input.operational)||
+      (input.mode!==undefined&&input.mode!=='reconcile'))return new Response(null,{status:400});
     const run=input.operational,actor=await operational('take',run);
     if(!id.test(actor??''))return new Response(null,{status:204});
     const through=new Date(clock()).toISOString(),from=new Date(clock()-14*86400000).toISOString();
@@ -392,9 +393,12 @@ export function createHandler(get,fetcher=fetch,clock=Date.now,{scheduled=false}
     try{
      report.identity=operationalSummary('identity',await read({action:'verifyConnection'}));
      if(report.identity.status===200&&report.identity.verified){
-      report.orders=operationalSummary('orders',await read({action:'orders',from,to:through}));
-      report.comparison=operationalSummary('comparison',await read({action:'compare'}));
-      report.finance=operationalSummary('finance',await read({action:'finances',from,through}));
+      if(input.mode==='reconcile'){
+       report.reconciliation=await reconcileOperationalOrders(read);
+      }else{
+       report.orders=operationalSummary('orders',await read({action:'orders',from,to:through}));
+       report.finance=operationalSummary('finance',await read({action:'finances',from,through}));
+      }
       report.signing=await operational('key-status');
      }
     }catch{report.failure='Operational read interrupted';}
