@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict';
+import {generateKeyPairSync,verify} from 'node:crypto';
+import {ukFinanceSigner} from '../marketplace116b-consolidated/sign.mjs';
+const endpoint='https://acdxpxvksvdwfajntzfx.supabase.co/functions/v1/marketplace116a-deletion';
+const options={redirect:'error',cache:'no-store',signal:AbortSignal.timeout(12000)};
+const url=endpoint+'?challenge_code=116b-live-release-proof-20261207';
+const response=await fetch(url,options);
+assert.equal(response.status,200);
+assert.equal(response.url,url);
+assert.equal(response.redirected,false);
+assert.match(response.headers.get('content-type'),/^application\/json\b/);
+const challenge=await response.json();
+assert.deepEqual(Object.keys(challenge),['challengeResponse']);
+assert.match(challenge.challengeResponse,/^[0-9a-f]{64}$/);
+for(const signature of [null,'invalid!']){
+ const headers={'Content-Type':'application/json'};
+ if(signature)headers['X-EBAY-SIGNATURE']=signature;
+ const rejected=await fetch(endpoint,{...options,method:'POST',headers,body:'{}'});
+ assert.equal(rejected.status,412);
+ assert.equal((await rejected.text()).length,0);
+}
+console.log('Live HTTPS challenge, no redirect, unsigned POST rejection and malformed signature rejection verified.');
+
+const now=()=>1796658400000,account='fixture-seller',environment='production';
+const pair=generateKeyPairSync('ed25519');
+const key={account,environment,privateKeyPem:pair.privateKey.export({type:'pkcs8',format:'pem'}),jwe:'fixture..protected.iv.tag',expiresAt:now()+60000};
+const sign=ukFinanceSigner({environment,now,vault:{signingKey:async()=>key}});
+const target='https://apiz.ebay.com/sell/finances/v1/transaction?limit=2';
+const headers=await sign({account,method:'GET',url:target});
+const parameters='("x-ebay-signature-key" "@method" "@path" "@authority");created='+Math.floor(now()/1000);
+const expected='"x-ebay-signature-key": '+key.jwe+'\n"@method": GET\n"@path": /sell/finances/v1/transaction\n"@authority": apiz.ebay.com\n"@signature-params": '+parameters;
+assert.equal(headers['signature-input'],'sig1='+parameters);
+assert.equal(headers['x-ebay-signature-key'],key.jwe);
+const signature=Buffer.from(/^sig1=:([A-Za-z0-9+/=]+):$/.exec(headers.signature)[1],'base64');
+assert(verify(null,Buffer.from(expected,'ascii'),pair.publicKey,signature));
+await assert.rejects(sign({account,method:'POST',url:target}),/outside/);
+await assert.rejects(sign({account,method:'GET',url:target.replace('apiz.ebay.com','api.ebay.com')}),/outside/);
+key.expiresAt=now();
+await assert.rejects(sign({account,method:'GET',url:target}),/expired/);
+console.log('Isolated UK Finance signed GET and canonical headers verified. Wrong host, POST and expired key rejected.');

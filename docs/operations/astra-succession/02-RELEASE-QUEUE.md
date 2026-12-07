@@ -1,5 +1,9 @@
 # Apparition release register
 
+## 116B notification compatibility
+
+`marketplace116a-deletion` v13, source `34aadadc821bafc16d2cc4bde7ea3b55464f9b6f`, [protected gate 47857990476](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/47857990476). Temporary challenge diagnostics removed. The live challenge matched the independently verified previous response. The existing eBay registration is verified. A genuine signed test and seller consent remain open.
+
 ## Authorisation 116B — Marketplace activation checkpoint
 
 - Protected Marketplace Admin publication and live verification [47850829249](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/47850829249), Pages `7d4a882b-f2b1-40f7-b9e2-963478159378`, recovery `53ac710c-3538-4ed1-9abe-4f4e885462ac`. Protected Admin v8 gate [47850431914](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/47850431914). Applied `20261207150932 marketplace116b_private_operator`.
