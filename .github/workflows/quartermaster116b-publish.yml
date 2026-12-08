@@ -22,7 +22,9 @@ jobs:
           set -euo pipefail
           intent='.github/release-intents/quartermaster116b-ui.json'
           gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/$intent?ref=$GITHUB_SHA" |
-            jq -e '.authorisation == "116B QUARTERMASTER Rectification" and .publish == true and .source == "daa708b4a8016172d05813c4df6d1fa56627d41d" and .artifact == 16181518638 and .rollback == "d7e54c78-d97f-447f-bf10-5d8014bd0856" and .migration == "quartermaster116b_historical_packing" and .marketplace_version == 20 and .commercial_activation == false' >/dev/null
+            jq -e '.authorisation == "116B QUARTERMASTER Rectification" and .publish == true and .source == "daa708b4a8016172d05813c4df6d1fa56627d41d" and .artifact == 16181518638 and .rollback == "d7e54c78-d97f-447f-bf10-5d8014bd0856" and .migration == "quartermaster116b_historical_packing" and .marketplace_version == 20 and .commercial_activation == false and .migration_version == "20261208151943" and .backend_gate == 48092007271' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48092007271" |
+            jq -e '.conclusion == "success" and .head_sha == "32dcc3ace392f336ffd836ce2293cc27bef266e5"' >/dev/null
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/48091035812" |
             jq -e '.conclusion == "success" and .head_sha == "daa708b4a8016172d05813c4df6d1fa56627d41d" and .head_branch == "engineering/quartermaster116b-rectification"' >/dev/null
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16181518638" |
