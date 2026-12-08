@@ -1,0 +1,61 @@
+name: MARKETPLACE 116B protected rectification backend
+on:
+  push:
+    branches: [engineering/phoenix66-preview]
+    paths: [.github/release-intents/marketplace116b-rectification-backend.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: phoenix66-pages-publisher
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: Validate release intent and exact acceptance receipt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          intent='.github/release-intents/marketplace116b-rectification-backend.json'
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/$intent?ref=$GITHUB_SHA" |
+            jq -e '.authorisation=="116B Rectification" and .scope=="marketplace-rectification" and .project=="acdxpxvksvdwfajntzfx" and .function=="marketplace116" and .prior_revision==19 and .source=="3c020b8ac5b71e0e074367560e6a7b047ee8b6d6" and .artifact==16177671762 and .commercial_automation==false' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48082908559" |
+            jq -e '.conclusion=="success" and .head_sha=="3c020b8ac5b71e0e074367560e6a7b047ee8b6d6" and .head_branch=="engineering/marketplace116b-rectification"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16177671762" |
+            jq -e '.expired==false and .workflow_run.id==48082908559 and .workflow_run.head_sha=="3c020b8ac5b71e0e074367560e6a7b047ee8b6d6"' >/dev/null
+          mkdir -p "$RUNNER_TEMP/marketplace116b"
+          cd "$RUNNER_TEMP/marketplace116b"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16177671762/zip" > sealed.zip
+          unzip -q sealed.zip
+          sha256sum --check <<'SUMS'
+          74519657c0ee81fde4466128cffdc7bacd98a93ea23a912efdd74ef31bd021ca  rectify116b-static.zip
+          3bf3fc9bd14bf6678d2c1bfbefb804819bd78353b8b158e24fa031eb87d7cf51  rectify116b-inventory.json
+          40bd10fc7ebd4ab9bd265b62016cb3e30f0dd535dc463ac4b52e26cbb3d5a448  migration.sql
+          3c8ec91a57cbb5ecca71eafe93d4661dda36a4b3938ba9788e77dfb589b21133  functions/commercial.mjs
+          70a2d3193f70c4f257db4ec39962145be67e78a9a2371a6d7474ce99648f96ec  functions/deletion.mjs
+          8fa83968e077dfbf6b88ac27274e09dfccd4c92d49e41aa70818c8c1d3257413  functions/handler.mjs
+          3d17fa9f44a6eeeca3f3035500a549f722f9ddd186a7c68995eb8287fcce40b9  functions/history.mjs
+          a8aad70b3ba57dcff31a4c3c222adc894eec045e5adccf3d9f6f301a3212d5c9  functions/index.ts
+          f1389c51ca18f7a753d86a1bdbf853cd144241c1d8df9d112b7697b4e215da84  functions/manual-sync.mjs
+          9f78e71e6c97add940dd0412e2c00bb4f6c162d0bffac1ca2cebfc394af3b4dd  functions/operations.mjs
+          31c8e6ba084f8fea60312422780eb69d53f0c2c2fd544b76edc1814f3eb8822a  functions/orders.mjs
+          ce7c1710b2bcf8e2808f4b16a12e562f826717fe8e3fa0c854c032e0419b985d  functions/provider-json.mjs
+          35330ea45f5f75dfd4813d2b0335b36845552bde1f15a38d50670e88635d382a  functions/reconciliation.mjs
+          2298b4dcdf4fc477ad77e3c75cde8fe9a85197b5ef1b6f4b3296b82f795b611e  functions/sign.mjs
+          SUMS
+  production_gate:
+    needs: verify
+    environment: phoenix66-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Verify the protected production target
+        env:
+          APPROVED_TARGET: ${{ vars.PHOENIX66_APPROVED_TARGET }}
+        run: test "$APPROVED_TARGET" = 'apparition-instruments:production:43845328622'
+      - name: Record the production backend scope
+        run: echo 'Approved transactionally reviewed manual imports, verified order fulfilment and ECLIPSE evidence. Scheduled writers stay off.' >> "$GITHUB_STEP_SUMMARY"
