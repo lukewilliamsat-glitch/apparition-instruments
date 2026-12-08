@@ -1,5 +1,9 @@
 # Apparition engineering task register
 
+## 116B QUARTERMASTER Integration Rectification — candidate
+
+The owner accepted MARKETPLACE v20 manual import, single-order synchronisation and both 60-minute retrieval intervals. The separate Orders-to-QUARTERMASTER defect was traced to the active fulfilment marker requirement. The candidate uses a server-checked historical route and separate packaging evidence for ECLIPSE. Isolated SQL and desktop/mobile Chromium acceptance passed. Hosted acceptance [48091035812](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48091035812) tracks candidate `daa708b4a8016172d05813c4df6d1fa56627d41d`. The additive migration and protected production publication remain pending. Immediate recovery is the currently live v20 Pages deployment `d7e54c78-d97f-447f-bf10-5d8014bd0856`.
+
 ## 116B rectification
 
 MP-01 through MP-04, signed billing routing and manual exception classification are corrected and protected publication passed. The owner’s v19 rejection and isolated browser acceptance are recorded in the [operational receipt](../marketplace116b/ACTIVATION.md). Confirm live historical import review, fresh sync and verified Settings in an authorised production session. Retain the earlier financial evidence review, precision allocation and privacy safeguards.
