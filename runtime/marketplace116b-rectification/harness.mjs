@@ -167,12 +167,19 @@ export async function harness(webRoot){
      export async function boot(){
       workspace?.destroy();
       workspace=null;
-      document.getElementById('fixture-sign-out')?.remove(); 
+      document.body.classList.toggle('admin-authorized',Boolean(sessionStorage.getItem('accepted')));
+      document.getElementById('fixture-sign-out')?.remove();
+      document.getElementById('fixture-gate')?.remove(); 
       const out=document.createElement('button');out.textContent='Sign out of acceptance session';out.id='fixture-sign-out';
       out.onclick=()=>{sessionStorage.removeItem('accepted');void boot();};
       document.body.prepend(out);
-      if(!sessionStorage.getItem('accepted')){out.remove();const start=document.createElement('button');start.textContent='Sign in to acceptance session';
-       start.id='fixture-sign-in';document.getElementById(start.id)?.remove();start.onclick=()=>{sessionStorage.setItem('accepted','1');start.remove();void boot();};document.body.prepend(start);return;}
+      if(!sessionStorage.getItem('accepted')){
+       out.remove();
+       const panel=document.createElement('section');panel.id='fixture-gate';panel.className='admin-access-gate';
+       const start=document.createElement('button');start.textContent='Sign in to acceptance session';
+       start.onclick=()=>{sessionStorage.setItem('accepted','1');void boot();};
+       panel.append(start);document.body.prepend(panel);return;
+      }
       const {mountAdminWorkspace,createClient}=await import('/admin/marketplace/workspace.mjs');
       workspace=await mountAdminWorkspace({document,auth,services:{marketplace:createClient(auth,location.origin)}});
      }`);
