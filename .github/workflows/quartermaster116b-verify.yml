@@ -29,9 +29,11 @@ jobs:
           unzip -q baseline.zip -d candidate
           node "$path/overlay.mjs" candidate
           node --check candidate/admin/quartermaster/history-entry.mjs
-          (cd "$path" && npm install --no-save --no-package-lock @electric-sql/pglite@0.3.14 playwright@1.55.1)
+          deps="$RUNNER_TEMP/quartermaster-test-deps"
+          npm install --prefix "$deps" --no-audit --no-fund --no-save --no-package-lock @electric-sql/pglite@0.3.14 playwright@1.56.1
+          ln -s "$deps/node_modules" "$path/node_modules"
           node "$path/database.mjs"
-          "$path/node_modules/.bin/playwright" install --with-deps chromium --only-shell
+          node "$deps/node_modules/playwright/cli.js" install --with-deps chromium --only-shell
           node "$path/browser.mjs" candidate
           (cd candidate && zip -qr ../quartermaster116b-static.zip .)
           cat "$path/history.sql" "$path/eclipse.sql" > quartermaster116b.sql
