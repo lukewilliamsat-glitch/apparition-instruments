@@ -162,25 +162,26 @@ export async function harness(webRoot){
    }
    if(u.pathname==='/__rect_acceptance_gate.mjs'){
     res.writeHead(200,{'Content-Type':'text/javascript'});
-    res.end(`import {mountAdminWorkspace,createClient} from '/admin/marketplace/workspace.mjs';
-     const auth={accessToken:async()=>{if(!sessionStorage.getItem('accepted'))throw new Error('Sign in to the isolated acceptance workspace');return ${JSON.stringify(token)};}};
-     async function boot(){
+    res.end(`const auth={accessToken:async()=>{if(!sessionStorage.getItem('accepted'))throw new Error('Sign in to the isolated acceptance workspace');return ${JSON.stringify(token)};}};
+     let workspace;
+     export async function boot(){
+      workspace?.destroy();
+      workspace=null;
       document.getElementById('fixture-sign-out')?.remove(); 
       const out=document.createElement('button');out.textContent='Sign out of acceptance session';out.id='fixture-sign-out';
-      out.onclick=()=>{sessionStorage.removeItem('accepted');location.reload();};
+      out.onclick=()=>{sessionStorage.removeItem('accepted');void boot();};
       document.body.prepend(out);
       if(!sessionStorage.getItem('accepted')){out.remove();const start=document.createElement('button');start.textContent='Sign in to acceptance session';
-       start.onclick=()=>{sessionStorage.setItem('accepted','1');location.reload();};document.body.prepend(start);return;}
-      await mountAdminWorkspace({document,auth,services:{marketplace:createClient(auth,location.origin)}});
-     }
-     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else void boot();`);
+       start.id='fixture-sign-in';document.getElementById(start.id)?.remove();start.onclick=()=>{sessionStorage.setItem('accepted','1');start.remove();void boot();};document.body.prepend(start);return;}
+      const {mountAdminWorkspace,createClient}=await import('/admin/marketplace/workspace.mjs');
+      workspace=await mountAdminWorkspace({document,auth,services:{marketplace:createClient(auth,location.origin)}});
+     }`);
     return;
    }
    if(u.pathname==='/admin/marketplace/'||u.pathname==='/admin/marketplace/index.html'){
     const original=await readFile(resolve(webRoot,'admin/marketplace/index.html'),'utf8');
     if(!original.includes('data-marketplace')||!original.includes('workspace.mjs'))throw Error('Unexpected sealed Marketplace page');
-    const html=original.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'')
-     .replace('</head>','<script type="module" src="/__rect_acceptance_gate.mjs"></script></head>');
+    const html=original.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'');
     res.writeHead(200,{'Content-Type':'text/html'});res.end(html);return;
    }
    if(u.pathname.startsWith('/admin/orders/')||u.pathname.startsWith('/admin/email-templates/')||u.pathname.startsWith('/admin/ironclad/')){

@@ -6,6 +6,8 @@ import {harness,history,other,pending,shortage} from './harness.mjs';
 const web=await harness(resolve(process.argv[2]));
 let browser;
 const findings=[],warnings=[],network=[],pages=[];
+const mount=page=>page.evaluate(async()=>{const {boot}=await import('/__rect_acceptance_gate.mjs');await boot();});
+const reload=async page=>{await page.reload();await mount(page);};
 const apiFailed=(action,status)=>['syncProgress','settings'].includes(action)&&[409,503].includes(status);
 try{
  browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--no-sandbox']});
@@ -21,6 +23,7 @@ try{
    if(!apiFailed(action,res.status()))network.push(action+' '+res.status());
   });
   await page.goto(web.url);
+  await mount(page);
   await page.getByRole('button',{name:'Sign in to acceptance session'}).click();
   await page.getByRole('heading',{name:'Overview',exact:true}).waitFor();
   return page;
@@ -112,7 +115,7 @@ try{
  await button(desk,'Synchronise all orders').click();await stalled;web.halt();
  await result(desk,/Connection interrupted|progress could not be read/,13000);
  await web.clearWorkers();web.resume();
- await desk.reload();
+ await reload(desk);
  await button(desk,resumeLink).waitFor();
  await button(desk,resumeLink).click();await result(desk,/Synchronisation finished/,70000);
  const bulk=await web.counts();assert.equal(bulk.financial,64);assert.equal(bulk.stock,original.stock-4);
@@ -125,7 +128,7 @@ try{
  await interval.selectOption('10');await result(desk,/^Saved$/);
  const due=(await web.sql("select enabled,minutes,next_due,revision from marketplace116.automation where operation='Order retrieval'"))[0];
  assert.equal(due.minutes,10);assert(due.enabled&&Math.abs(Date.parse(due.next_due)-Date.now()-600000)<90000);
- await desk.reload();await interval.waitFor();assert.equal(await interval.inputValue(),'10');
+ await reload(desk);await interval.waitFor();assert.equal(await interval.inputValue(),'10');
  await tab(desk,'Activity');await text(desk,'Provider read complete').waitFor();await tab(desk,'Settings');assert.equal(await interval.inputValue(),'10');
  await button(desk,'Sign out of acceptance session').click();await button(desk,'Sign in to acceptance session').click();await interval.waitFor();assert.equal(await interval.inputValue(),'10');
  web.stale();await interval.selectOption('15');await result(desk,/Unable to save/);assert.equal(await interval.inputValue(),'10');
