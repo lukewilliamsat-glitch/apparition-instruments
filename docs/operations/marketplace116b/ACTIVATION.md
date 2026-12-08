@@ -1,6 +1,27 @@
 # MARKETPLACE 116B — Operational checkpoint
 
-Updated 8 December 2026. The expanded commercial workflow is live. First v19 owner acceptance is pending.
+Updated 8 December 2026. Rectification is live. Authenticated owner acceptance remains open.
+
+## 116B MARKETPLACE Rectification · 8 December 2026
+
+The owner rejected operational acceptance of v19. This release fixes MP-01 through MP-04 and retains owner acceptance as an open item.
+
+| Defect | Finding and correction |
+| --- | --- |
+| MP-01 | Historical review called `append` on an array. The review now opens and displays batch and per-order stock treatment. A failed action has visible feedback. |
+| MP-02 | The two HTTP 409s at 11:17:54 and 11:18:04 UTC wrapped a PostgREST HTTP 405. The `STABLE` progress function delegated to a query containing `SELECT FOR UPDATE`, which raised SQLSTATE `25006` in a read-only transaction. Progress now reads without a lock, resumes active runs on reload and identifies expiry. Run `a6a2c7f2-fadb-4999-a69f-195ffb0422e5` expired with 29 selected and zero observed, prepared or processed. A new run is appropriate. |
+| MP-03 | Interval changes lived in temporary UI state until an off-screen Save button was pressed. Settings now save on change, show the pending state, and report success only after server readback. Stale revisions restore the current value and disabled writers remain disabled. |
+| MP-04 | Wide tables and horizontally scrolling navigation hid controls. Wrapped navigation, responsive row cards and reachable dialog actions keep controls in view. |
+| Additional | The Finance transport and signer both excluded the signed billing route. Exact billing evidence now reaches eligible charges. Manual retrieval now classifies exceptions from manual eligibility. Dispatch deferral and privacy test confirmation show action-specific feedback. |
+
+**Isolated browser acceptance.** [48082908559](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48082908559), artifact `16177671762`. All ten tabs opened at 1280 and 390 pixels. The browser imported two historical orders with distinct stock treatment, one new order, and demonstrated insufficient-stock handling, a stale duplicate retry and linked financial evidence. It exercised individual and cross-page sync selection, an idempotent repeat, and a 61-order run after interruption and reload. Settings persisted through refresh, navigation and a fresh sign-in. The saved interval changed the scheduler due time. The stale revision and blocked writer tests passed. Product mapping changes, exception dismissal, dispatch deferral, signed Finance reads, activity display and privacy test review passed against isolated fixtures. Zero unexpected browser exceptions, console errors or network failures were recorded. eBay consent and genuine transactions were outside the isolated browser flow.
+
+**Verified production.** Pages `d7e54c78-d97f-447f-bf10-5d8014bd0856`, source `3c020b8ac5b71e0e074367560e6a7b047ee8b6d6`, [protected publication 48083563224](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48083563224). Admin v20 matched the sealed sources after [backend gate 48083239814](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48083239814). Migration `20261208143610 marketplace116b_rectification_progress` is installed. The previous failing run returned its expired status in a production read-only transaction. Access to the progress function is restricted to the existing service role. Protected publication read back Marketplace HTML, JavaScript and CSS. Both genuine scheduled readers remain enabled at five minutes and all four automatic writers remain disabled. Authenticated production browser verification was unavailable. No live import, sync, preference change or other commercial mutation was performed for release verification.
+
+**Recovery.** Restore Pages `5759d2ce-9497-42ae-95c8-cefa8dbef93e` and Admin v19 from source `50b438186440db8bc18a09945078820622edb6dc` through the protected procedure if necessary. Retain the additive migration and existing records. The recovery pair predates the four rectification fixes.
+
+**Outstanding owner verification.** Open [Sync existing orders](https://apparitioninstruments.co.uk/admin/marketplace/#sync-existing-orders) and start a fresh sync. Review a genuine historical order in [Add new orders](https://apparitioninstruments.co.uk/admin/marketplace/#add-new-orders). Cancel the review to verify it without writing, or confirm the correct stock treatment for an intended import and check its completed order and ECLIPSE revision. [Settings](https://apparitioninstruments.co.uk/admin/marketplace/#settings) shows the saved interval inline. The existing unmatched order, refund differences, missing historical costs and genuine signed billing coverage remain evidence-dependent. Keep precision-matched pairs gated on ARTIFICER.
+
 
 ## 116B MARKETPLACE commercial operations · 8 December 2026
 

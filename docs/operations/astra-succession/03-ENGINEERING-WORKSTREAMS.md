@@ -1,5 +1,8 @@
 # Apparition engineering task register
 
+## 116B rectification
+
+MP-01 through MP-04, signed billing routing and manual exception classification are corrected and protected publication passed. The owner’s v19 rejection and isolated browser acceptance are recorded in the [operational receipt](../marketplace116b/ACTIVATION.md). Confirm live historical import review, fresh sync and verified Settings in an authorised production session. Retain the earlier financial evidence review, precision allocation and privacy safeguards.
 ## 116B commercial completion
 
 Manual historical and new imports, order synchronisation and partial profitability delivered. Complete the live owner acceptance in the [operational receipt](../marketplace116b/ACTIVATION.md). Keep AI-010037, unattributed advertising, refund conflicts and missing costing evidence in review. Preserve separate controls for all four disabled writer automations. Master roadmap v14 and master task register v20 retain ARTIFICER, GRIMOIRE, PASSPORT and ARCHITECT work.
