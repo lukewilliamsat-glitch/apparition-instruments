@@ -58,6 +58,8 @@ try{
  await desk.getByLabel('Status',{exact:true}).selectOption('eligible');
  await desk.getByRole('checkbox',{name:'Select '+history.orderId,exact:true}).check();
  const original=await web.counts();
+ await tab(mobile,'Add new orders');
+ await mobile.getByRole('checkbox',{name:'Select '+history.orderId,exact:true}).waitFor();
  await button(desk,'Import selected orders').click();await ev(desk);
  await button(desk,'Cancel').click();assert.deepEqual(await web.counts(),original);
  await search.fill('');
@@ -71,6 +73,12 @@ try{
  assert(archived.length===2&&archived.every(r=>r.status==='completed'&&r.confirmation_email_status==='legacy'&&Object.keys(r.delivery).length===0));
  const historicFees=await web.sql("select document->'fees' fees from public.fixture_finance f join public.orders o on o.id=f.order_id where o.external_reference=$1",history.orderId);
  assert(historicFees[0].fees.some(f=>f.category==='advertising'&&f.actualMinor===25),'Signed billing reached the actual isolated financial record');
+ const afterHistory=await web.counts();
+ await mobile.getByRole('checkbox',{name:'Select '+history.orderId,exact:true}).check();
+ await button(mobile,'Import selected orders').click();await ev(mobile);await assertFits(mobile);
+ await mobile.getByLabel('Historical stock treatment').selectOption('deduct');
+ await button(mobile,'Confirm import').click();await result(mobile,/1 orders recorded/);
+ assert.deepEqual(await web.counts(),afterHistory,'A stale reimport must return the existing order without changes');
  await desk.getByLabel('Status',{exact:true}).selectOption('all');await button(desk,'Retrieve orders').click();await result(desk,/eBay orders checked/);
  assert(await desk.getByRole('checkbox',{name:'Select '+history.orderId,exact:true}).isDisabled());
  await desk.getByRole('checkbox',{name:'Select all displayed eligible orders'}).check();

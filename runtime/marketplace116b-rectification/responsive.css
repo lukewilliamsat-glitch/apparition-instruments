@@ -2,6 +2,7 @@
 /* Marketplace workspace, including compact tables and reachable dialog actions. */
 .market-layout,.market-layout>section,.market-toolbar,.market-scroll{min-width:0;max-width:100%}
 .market-layout .market-scroll{overflow:visible}
+.market-layout .market-tabs{flex-wrap:wrap;overflow:visible}
 .market-layout table{width:100%;min-width:0;max-width:100%;table-layout:fixed}
 .market-layout :is(th,td,dd,p,button,summary,a){overflow-wrap:anywhere;white-space:normal}
 .market-layout td{vertical-align:top}

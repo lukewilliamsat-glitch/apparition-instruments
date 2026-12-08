@@ -66,7 +66,7 @@ export function mountMarketplace({document,root,client}){
  const button=(label,fn,disabled=false)=>{const node=el('button',label);node.type='button';node.disabled=disabled;bind(node,'click',fn);return node;};
  const checkbox=(label,value,fn,disabled=false)=>{const input=el('input');input.type='checkbox';input.checked=value;input.disabled=disabled;input.setAttribute('aria-label',label);bind(input,'change',()=>fn(input.checked));return input;};
  const field=(label,type,value,fn)=>{const wrap=el('label',label),input=el('input');input.type=type;input.value=value;bind(input,'input',()=>fn(input.value));wrap.append(input);return wrap;};
- const select=(label,options,value,fn)=>{const wrap=el('label',label),input=el('select');for(const [key,label] of options){const option=el('option',label);option.value=key;input.append(option);}input.value=value;bind(input,'change',()=>fn(input.value));wrap.append(input);return wrap;};
+ const select=(label,options,value,fn)=>{const wrap=el('label',label),input=el('select');input.setAttribute('aria-label',label);for(const [key,label] of options){const option=el('option',label);option.value=key;input.append(option);}input.value=value;bind(input,'change',()=>fn(input.value));wrap.append(input);return wrap;};
  const group=(...nodes)=>{const div=el('div');div.className='market-toolbar';div.append(...nodes);return div;};
  const table=(head,records)=>{const wrap=el('div'),view=el('table'),thead=el('thead'),title=el('tr'),body=el('tbody');wrap.className='market-scroll';
   for(const h of head){const th=el('th',h);th.scope='col';title.append(th);}thead.append(title);view.append(thead,body);
@@ -455,7 +455,7 @@ export function mountMarketplace({document,root,client}){
  }
  function settings(){
   const controls=group(select('Environment',[['production','Production'],['sandbox','Sandbox']],env,v=>{
-   env=v;window.sessionStorage.setItem('marketplace116-env',v);overview=null;privacyRows=null;privacyTriage=null;settingsState=null;settingsUnavailable=false;rows=[];ordersLoaded=false;local=[];syncReceipt=null;syncRun=null;finances=null;
+   env=v;window.sessionStorage.setItem('marketplace116-env',v);overview=null;privacyRows=null;privacyTriage=null;settingsState=null;settingsUnavailable=false;rows=[];ordersLoaded=false;local=[];localOffset=0;localTotal=0;localNext=null;syncReceipt=null;syncRun=null;finances=null;
    selected.clear();selectedLocal.clear();settingResults.clear();void work(refresh);
   }),button('Connect or reauthorise eBay',()=>work(async()=>{const {url}=await call('connect');window.location.assign(url);}),busy||!settingsState?.configured));
   const connectionMessage=!settingsState
