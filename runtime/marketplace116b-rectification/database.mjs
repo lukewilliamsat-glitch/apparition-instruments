@@ -41,7 +41,7 @@ await db.exec(`
  create table marketplace116a.buyer_links(order_id uuid,identity_key text,primary key(order_id,identity_key));
  create table marketplace116a.privacy_events(identity_keys text[],matched_orders uuid[] default '{}',outcome text);
  create table quartermaster79.packing(order_id uuid,state text);
- create function ironclad69.clean(text,integer,integer) returns text language sql as $ select left(btrim($1),$3) $;
+ create function ironclad69.clean(text,integer,integer) returns text language sql as $clean$ select left(btrim($1),$3) $clean$;
  create function marketplace116a.alpha_allowed(text,text,text,uuid,uuid) returns boolean language sql as $$ select false $$;
  create table public.fixture_finance(order_id uuid primary key,document jsonb,revision int not null default 1); create table public.fixture_finance_requests(id uuid primary key);
  create table public.fixture_stock(on_hand int);
