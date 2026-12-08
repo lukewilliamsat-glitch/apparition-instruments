@@ -1,0 +1,52 @@
+name: MARKETPLACE 116B commercial completion acceptance
+on:
+  push:
+    branches: [engineering/marketplace116b-completion]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.20.0'
+      - name: Exercise order, finance and authorisation fixtures
+        working-directory: runtime/marketplace116b-completion
+        run: |
+          set -euo pipefail
+          npm install --ignore-scripts --no-audit --no-fund --no-package-lock @electric-sql/pglite@0.3.14
+          node --check workspace.mjs
+          for module in functions/*.mjs; do node --check "$module"; done
+          node acceptance.mjs
+      - name: Seal the deployed baseline, updated static files and exact backend source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/marketplace116b" "$RUNNER_TEMP/evidence/functions"
+          cd "$RUNNER_TEMP/marketplace116b"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16155178011/zip" > baseline.zip
+          unset GH_TOKEN
+          unzip -q baseline.zip
+          echo '13cdad0e5d810cd8525078145e8bac1023d1c94d5e8d2e1292d702bf18743758  manual116b-static.zip' | sha256sum -c
+          unzip -q manual116b-static.zip -d static
+          source="$GITHUB_WORKSPACE/runtime/marketplace116b-completion"
+          cp "$source"/functions/* "$RUNNER_TEMP/evidence/functions/"
+          cp "$source/migration.sql" "$RUNNER_TEMP/evidence/"
+          cp "$source/workspace.mjs" static/admin/marketplace/workspace.mjs
+          sed -i 's/marketplace116b-manual-sync/marketplace116b-commercial/g' static/admin/marketplace/index.html
+          grep -q 'marketplace116b-commercial' static/admin/marketplace/index.html
+          node "$source/patch-eclipse.mjs" static "$RUNNER_TEMP/evidence/commercial116b-inventory.json"
+          cd static
+          zip -q -r "$RUNNER_TEMP/evidence/commercial116b-static.zip" .
+          cd "$RUNNER_TEMP/evidence"
+          sha256sum commercial116b-static.zip commercial116b-inventory.json migration.sql functions/* | tee "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: marketplace116b-completion-acceptance
+          path: ${{ runner.temp }}/evidence/
+          if-no-files-found: error
