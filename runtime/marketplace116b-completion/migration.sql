@@ -121,8 +121,7 @@ begin
  if p_stock='deduct' then perform public.apply_order_inventory(stored_items);end if;
  return jsonb_build_object('id',saved.id,'reference',saved.reference,'duplicate',false);
 end;
-$function$
-
+$function$;
 revoke all on function marketplace116a.create_commercial_order(jsonb,jsonb,text) from public,anon,authenticated,service_role;
 
 create function public.marketplace116b_stage_commercial(p_actor uuid,p_id uuid,p_subject text,p_proof jsonb)
