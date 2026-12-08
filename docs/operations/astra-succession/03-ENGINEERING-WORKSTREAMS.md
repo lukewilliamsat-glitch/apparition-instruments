@@ -1,8 +1,14 @@
 # Apparition engineering task register
 
-## 116B QUARTERMASTER Integration Rectification — candidate
+## 116B QUARTERMASTER Integration Rectification — live on 8 December 2026
 
-The owner accepted MARKETPLACE v20 manual import, single-order synchronisation and both 60-minute retrieval intervals. The separate Orders-to-QUARTERMASTER defect was traced to the active fulfilment marker requirement. The candidate uses a server-checked historical route and separate packaging evidence for ECLIPSE. Isolated SQL and desktop/mobile Chromium acceptance passed. Hosted acceptance [48091035812](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48091035812) tracks candidate `daa708b4a8016172d05813c4df6d1fa56627d41d`. The additive migration and protected production publication remain pending. Immediate recovery is the currently live v20 Pages deployment `d7e54c78-d97f-447f-bf10-5d8014bd0856`.
+The owner accepted MARKETPLACE v20 manual import, single-order synchronisation and both 60-minute retrieval intervals. The four automatic commercial writers remain disabled. The separate cross-workspace defect is now corrected. Orders checks the packing state before opening active packing or historical review. QUARTERMASTER can record verified or estimated costs and preview bulk historical assignments. ECLIPSE reads that evidence automatically.
+
+- Production Pages deployment `5d4dc215-c932-4326-b12f-72e88cdba228`, source `daa708b4a8016172d05813c4df6d1fa56627d41d`, [protected publication 48092348372](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48092348372). Changed Admin bytes and unchanged Marketplace and checkout bytes matched the sealed artifact.
+- [Isolated SQL and desktop/mobile Chromium acceptance 48091035812](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48091035812), artifact `16181518638`. [Schema gate 48092007271](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48092007271) approved migration `20261208151943 quartermaster116b_historical_packing`.
+- Immediate recovery is Pages `d7e54c78-d97f-447f-bf10-5d8014bd0856` with accepted Marketplace v20. Retain the additive schema and any legitimate evidence after a Pages rollback.
+- Production read-only verification found 38 orders eligible for historical review across eBay, website and direct sales. No historical assignments or stock movements were created. AI-010040 retains a pre-existing packaging reservation for owner review.
+- [Operational receipt and acceptance](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/marketplace116b-consolidated/docs/operations/marketplace116b/QUARTERMASTER-RECTIFICATION.md).
 
 ## 116B rectification
 
