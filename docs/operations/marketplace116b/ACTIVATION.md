@@ -1,8 +1,31 @@
 # MARKETPLACE 116B — Operational checkpoint
 
-Updated 7 December 2026. Read-only production operations are live. 116B remains open for unresolved data and separately gated writers.
+Updated 8 December 2026. Manual sync is live and owner acceptance is pending. Scheduled retrieval remains live. 116B stays open for unresolved data and separately gated writers.
 
-## Production and recovery
+## 116B Commercial Operations Addendum A · 8 December 2026
+
+| Evidence | Reference |
+| --- | --- |
+| Production Pages | `d59d207f-d9cc-4cae-bc06-28c7d2d64c22` on `28e3978dc8bb12d33fa8c0b14da28cb8d444b521` |
+| Protected publication and live byte verification | [48033703509](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48033703509) |
+| Protected backend | `marketplace116` v18, [48033556495](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48033556495) |
+| Isolated acceptance and sealed artifact | [48033315754](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48033315754), `16155178011` |
+| Migration | `20261208094503 marketplace116b_manual_sync`, service-only private workflow and row-level security |
+| Immediate recovery | Pages `be9e011c-1631-410a-b5ea-e5b2a3c03da1`, authenticated Admin v17 from `f62b3547350ef6dbc74dcd3ff851b8cfb6bb02e1`; retain the additive migration and all evidence |
+| Pre-Addendum recovery | Pages `c16849a2-efb0-40d2-9d0e-947f7e40167f` with authenticated Admin v16. Scheduler v15 and deletion v15 are independent. |
+
+**116B Commercial Operations Addendum A is published.** [Sync existing orders](https://apparitioninstruments.co.uk/admin/marketplace/#sync-existing-orders) supports all filtered existing eBay orders across pages and selected orders. Each deliberate sync reads verified seller Fulfillment and signed Finance evidence, records per-order results and applies eligible financial revisions in ECLIPSE. Signed Finance windows advance in bounded 28-day intervals from the oldest exact match through run start. The existing five-minute reader jobs and four disabled writer settings remain independent.
+
+**Next action.** In Production choose one known matched order, select **Synchronise selected orders**, and review its summary, audit and ECLIPSE profit breakdown. Repeat the same order to confirm no duplicate charges or refund. Then use **Synchronise all orders** within the intended filters. Verify AI-010037 in eBay Seller Hub. Its recorded external reference is `123-456-789`; eBay did not provide an exact match and no replacement has been inferred.
+
+The owner action can apply verified GBP transaction and advertising fees, actual seller postage, included discounts, and refunds when exact original and signed evidence reconcile. ECLIPSE records revisions against the existing order basis and preserves historical acquisition, packing, and protected manual values. The order snapshot keeps buyer-paid postage separate from label expense and retains verified listing/variation, payment, cancellation, fulfilment and tracking evidence. A discrepancy in the historical order record goes to Requires attention. The documented non-cancelled state is `NONE_REQUESTED`. Missing or ambiguous inputs remain unavailable, and an existing order with no verified reference is never imported as part of manual sync.
+
+Isolation verified all pages of 69 orders, persisted runs, lease ownership and retry, historical windows, manual conflict, repeated evidence, exact ECLIPSE totals, and refunds counted once. Protected live verification checked deployment bytes, denied anonymous Admin access, and preserved commercial routes. At release verification, 29 local eBay orders and four existing eBay financial records were present, with zero manual sync runs. No live bulk financial changes were performed for acceptance. The first real owner-authorised sync will establish actual historical provider coverage and applied amounts.
+
+Order and Financial retrieval stay enabled. Order import, automatic financial reconciliation, listing-stock sync and dispatch stay off. Privacy triage and the ARTIFICER measured-capacitor and exact-unit allocation dependency remain open.
+
+
+## 7 December baseline and scheduler recovery
 
 Pages `c16849a2-efb0-40d2-9d0e-947f7e40167f`, source `7d54e39167f7579d217b69afaa07d76bd35d47a0`, [protected release 47914638412](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/47914638412), immediate Pages recovery `e17c128d-93d2-4d59-bd17-2adf33a6d91e`. Marketplace Admin v16 from `3141eaae08c9ef40d95b2c1896271f5198413558`, [protected backend 47913981265](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/47913981265). Scheduler v15 from `4862b213f11bbad2960be5bfeab2a9634c47a523`, [protected signing-key renewal 47915766471](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/47915766471). Immediate scheduler recovery v14 from `799b281cd0aceecf11e324c45bcce9857128f8e1`, [protected reconciliation 47914836174](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/47914836174). Previous authenticated Admin v15 source `2f4f664ceabce19121ea576d84f244c7fceac195`. Retain migration `20261207204038 marketplace116b_operational_reads`, Vault material and signed evidence when rolling back. Pause both readers before any rollback to the dormant pre-operational backend.
 

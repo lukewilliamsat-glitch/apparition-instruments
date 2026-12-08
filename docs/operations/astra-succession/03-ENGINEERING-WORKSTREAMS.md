@@ -1,8 +1,12 @@
 # Apparition engineering task register
 
-## 116B operational next action
+## 116B Commercial Operations Addendum A
 
-Review unavailable order AI-010037 and older Finance evidence by bounded date range. Keep unresolved privacy cases in evidence-based triage. Commercial writers remain a separate verified-control and approval decision. [Operational evidence](../marketplace116b/ACTIVATION.md).
+**116B Commercial Operations Addendum A is published.** [Sync existing orders](https://apparitioninstruments.co.uk/admin/marketplace/#sync-existing-orders) supports all filtered existing eBay orders across pages and selected orders. Each deliberate sync reads verified seller Fulfillment and signed Finance evidence, records per-order results and applies eligible financial revisions in ECLIPSE. Signed Finance windows advance in bounded 28-day intervals from the oldest exact match through run start. The existing five-minute reader jobs and four disabled writer settings remain independent.
+
+**Next action.** In Production choose one known matched order, select **Synchronise selected orders**, and review its summary, audit and ECLIPSE profit breakdown. Repeat the same order to confirm no duplicate charges or refund. Then use **Synchronise all orders** within the intended filters. Verify AI-010037 in eBay Seller Hub. Its recorded external reference is `123-456-789`; eBay did not provide an exact match and no replacement has been inferred.
+
+Track Requires attention exceptions for unavailable evidence or conflicts. Keep unresolved privacy cases in evidence-based triage. Order import, automatic financial reconciliation, listing-stock and dispatch stay disabled. Master roadmap v13 and task workbook v19 updated. [Release and owner acceptance](../marketplace116b/ACTIVATION.md).
 
 ## 116B next action
 
