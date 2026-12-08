@@ -13,6 +13,8 @@ Updated 8 December 2026. Read this file first for verified production and the ne
 
 ## Active authorisation and next action
 
+**116B QUARTERMASTER Integration Rectification is in implementation.** The owner accepted the separate MARKETPLACE v20 manual import, single-order synchronisation and 60-minute retrieval settings. Both retrieval automations were confirmed enabled with the persisted 60-minute intervals. The four automatic writers stay disabled. Active packing required a fulfilment marker even when a completed order only needed historical evidence. Candidate source and tests are on `engineering/quartermaster116b-rectification`. Isolated SQL and integrated desktop/mobile Chromium checks passed against the sealed v20 build. Next verify the hosted acceptance receipt, install the additive migration and publish via the protected gate. The production and recovery references above describe the current deployed system.
+
 **116B Rectification is published.** The owner rejected v19. The new release fixes MP-01 through MP-04, signed billing routing and manual exception classification. Isolated browser acceptance passed across all ten tabs at desktop and mobile widths. Progress was verified in a production read-only transaction. The failed 11:17:54 UTC run expired with 29 selected and zero observed, prepared or processed.
 
 **116B Commercial Completion is published.** The manual import workflow supports reviewed historical and unfulfilled orders. Existing-order synchronisation continues server-side and applies verified financial and eligible fulfilment evidence. ECLIPSE shows a partial contribution when specific inputs are unavailable. Both scheduled readers remain active and all four automatic writers remain disabled.

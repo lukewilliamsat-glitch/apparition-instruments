@@ -1,0 +1,46 @@
+name: QUARTERMASTER 116B integrated acceptance
+on:
+  push:
+    branches: [engineering/quartermaster116b-rectification]
+    paths: [.github/workflows/quartermaster116b-verify.yml, runtime/quartermaster116b/**]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  acceptance:
+    if: github.repository == 'lukewilliamsat-glitch/apparition-instruments'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify sealed baseline and build candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          path=runtime/quartermaster116b
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16177671762/zip" > baseline-artifact.zip
+          unzip -p baseline-artifact.zip rectify116b-static.zip > baseline.zip
+          echo '74519657c0ee81fde4466128cffdc7bacd98a93ea23a912efdd74ef31bd021ca  baseline.zip' | sha256sum -c
+          mkdir candidate
+          unzip -q baseline.zip -d candidate
+          node "$path/overlay.mjs" candidate
+          node --check candidate/admin/quartermaster/history-entry.mjs
+          (cd "$path" && npm install --no-save --no-package-lock @electric-sql/pglite@0.3.14 playwright@1.55.1)
+          node "$path/database.mjs"
+          "$path/node_modules/.bin/playwright" install --with-deps chromium --only-shell
+          node "$path/browser.mjs" candidate
+          (cd candidate && zip -qr ../quartermaster116b-static.zip .)
+          cat "$path/history.sql" "$path/eclipse.sql" > quartermaster116b.sql
+          sha256sum quartermaster116b-static.zip quartermaster116b.sql > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quartermaster116b-validated
+          path: |
+            quartermaster116b-static.zip
+            quartermaster116b.sql
+            SHA256SUMS
+          if-no-files-found: error
