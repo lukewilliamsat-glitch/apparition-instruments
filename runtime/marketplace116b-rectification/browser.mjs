@@ -94,10 +94,17 @@ try{
  await tab(desk,'Sync existing orders');
  const syncSearch=desk.getByLabel('Search orders',{exact:true});
  await syncSearch.fill('FX-BULK');await button(desk,'Apply filters').click();
- await text(desk,'61 within filters').waitFor();await button(desk,'Next page').click();
- await desk.getByRole('checkbox',{name:/^Select FX-BULK-/}).first().check();
+ await text(desk,'61 within filters').waitFor();
+ const rowSelectors=desk.getByRole('checkbox',{name:/^Select FX-BULK-/});
+ await button(desk,'Next page').click();
+ await desk.waitForFunction(()=>document.querySelectorAll('input[aria-label^="Select FX-BULK-"]').length===1);
+ const secondPageLabel=await rowSelectors.first().getAttribute('aria-label');
+ await rowSelectors.first().check();
+ await text(desk,'1 selected').waitFor();
  await button(desk,'Previous page').click();
- await desk.getByRole('checkbox',{name:/^Select FX-BULK-/}).first().check();
+ await desk.waitForFunction(()=>document.querySelectorAll('input[aria-label^="Select FX-BULK-"]').length===60);
+ assert.notEqual(await rowSelectors.first().getAttribute('aria-label'),secondPageLabel);
+ await rowSelectors.first().check();
  await text(desk,'2 selected').waitFor();
  await button(desk,'Synchronise selected orders').click();await result(desk,/Synchronisation finished/,40000);
  const two=await web.counts();assert.equal(two.financial,5);assert.equal(two.stock,original.stock-4);
@@ -119,8 +126,8 @@ try{
  await syncSearch.fill('FX-BULK');await button(desk,'Apply filters').click();await text(desk,'61 within filters').waitFor();
 
  // Interrupt polling after the real synchronisation start and reattach after a full reload.
- const stalled=desk.waitForResponse(r=>r.url().includes('/functions/v1/marketplace116')&&r.request().postDataJSON().action==='syncBackground'&&r.status()===200);
- await button(desk,'Synchronise all orders').click();await stalled;web.halt();
+ web.interruptOnNextWorker();
+ await button(desk,'Synchronise all orders').click();
  await result(desk,/Connection interrupted|progress could not be read/,13000);
  await web.clearWorkers();web.resume();
  await reload(desk);

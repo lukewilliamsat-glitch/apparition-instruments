@@ -49,7 +49,7 @@ await db.exec(`
  create function public.apply_order_inventory(items jsonb) returns void language plpgsql as $func$
  begin update public.fixture_stock set on_hand=on_hand-(select sum((x->>'quantity')::int) from jsonb_array_elements(items)x)
   where on_hand>=(select sum((x->>'quantity')::int) from jsonb_array_elements(items)x);
-  if not found then raise exception 'Insufficient stock';end if;end $func$;
+  if not found then raise exception 'Insufficient stock' using errcode='22023';end if;end $func$;
  create function ironclad69.average_order_lines(jsonb,xid8,boolean) returns jsonb language sql as $$
  select '[{"line_index":0,"component_id":"part","quantity":2,"unit_micro":1330000}]'::jsonb $$;
  create function public.command63_finance_basis(public.orders) returns text language sql as $$ select repeat('a',64) $$;

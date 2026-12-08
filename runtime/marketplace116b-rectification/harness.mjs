@@ -43,7 +43,7 @@ export async function harness(webRoot){
    values('production','fixture-seller',$1,'FX-BULK-000','financial','Fixture order needs review',now())`,'financial:'+dbId);
  const expires=new Date(Date.now()+86400000).toISOString();
  const privateKey=generateKeyPairSync('ed25519').privateKey.export({format:'pem',type:'pkcs8'}).toString();
- let postponed=false,suspended=false,forceStale=false,privacyClosed=false;
+ let postponed=false,suspended=false,interruptNextWorker=false,stopAtNextTake=false,forceStale=false,privacyClosed=false;
  const background=new Set(),seenApi=[],issueErrors=[],unexpected=[],providerReads=[];
  const settings={
   SUPABASE_ANON_KEY:'fixture-public',SUPABASE_SERVICE_ROLE_KEY:'fixture-private',
@@ -95,6 +95,11 @@ export async function harness(webRoot){
     await tx.exec('set transaction read only');
     return (await tx.query('select public.marketplace116b_progress($1,$2) value',[t.p_actor,t.p_run])).rows[0].value;
    });
+  }
+  if(name==='marketplace116b_manual_sync'&&t.p_action==='take'&&(suspended||stopAtNextTake)){
+   stopAtNextTake=false;
+   suspended=true;
+   throw Object.assign(Error('simulated worker interruption'),{code:'57014'});
   }
   if(name==='marketplace116b_manual_sync')return value('select public.marketplace116b_manual_sync($1,$2,$3,$4,$5) value',t.p_actor,t.p_action,t.p_run,t.p_lease,JSON.stringify(t.p_data));
   if(name==='marketplace116b_apply_fulfilment')return value('select public.marketplace116b_apply_fulfilment($1,$2) value',t.p_run,t.p_order);
@@ -155,6 +160,12 @@ export async function harness(webRoot){
    if(req.method==='POST'&&u.pathname==='/functions/v1/marketplace116'){
     const read=[];for await(const chunk of req)read.push(chunk);
     const body=Buffer.concat(read).toString();const request=JSON.parse(body);
+    if(interruptNextWorker&&request.action==='syncBackground'){
+     interruptNextWorker=false;
+     // Start the real worker, then inject the interruption at the first lease claim.
+     suspended=false;
+     stopAtNextTake=true;
+    }
     if(suspended&&request.action==='syncProgress'){res.writeHead(503,{'Content-Type':'application/json'});res.end('{"error":"Connection interrupted. Resume synchronisation."}');return;}
     const auth=req.headers.authorization??'';
     const result=await handler(new Request('https://apparitioninstruments.co.uk',{method:'POST',headers:{Authorization:auth},body}));
@@ -202,6 +213,6 @@ export async function harness(webRoot){
  });
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  return {url:'http://127.0.0.1:'+server.address().port+'/admin/marketplace/',sql,counts,seenApi,providerReads,unexpected,issueErrors,
-  stale:()=>{forceStale=true;},halt:()=>{suspended=true;},resume:()=>{suspended=false;},
+  stale:()=>{forceStale=true;},interruptOnNextWorker:()=>{interruptNextWorker=true;},resume:()=>{suspended=false;},
   clearWorkers:async()=>Promise.all([...background]),close:async()=>{await Promise.all([...background]);await new Promise(done=>server.close(done));await db.close();globalThis.EdgeRuntime=previous;}};
 }
