@@ -1,4 +1,4 @@
-name: MARKETPLACE 116B manual synchronisation acceptance
+name: MARKETPLACE 116B manual synchronisation and ECLIPSE acceptance
 on:
   push:
     branches: [engineering/marketplace116b-manual-sync]
@@ -40,10 +40,10 @@ jobs:
           cp "$GITHUB_WORKSPACE"/runtime/marketplace116b-manual-sync/workspace.mjs static/admin/marketplace/workspace.mjs
           sed -i 's/marketplace116b-operational/marketplace116b-manual-sync/g' static/admin/marketplace/index.html
           grep -q 'marketplace116b-manual-sync' static/admin/marketplace/index.html
+          node "$GITHUB_WORKSPACE"/runtime/marketplace116b-manual-sync/verify-eclipse.mjs static "$RUNNER_TEMP/evidence/manual116b-inventory.json"
           cd static
           zip -q -r "$RUNNER_TEMP/evidence/manual116b-static.zip" .
           cd "$RUNNER_TEMP/evidence"
-          echo '{"changed":["admin/marketplace/index.html","admin/marketplace/workspace.mjs"]}' > manual116b-inventory.json
           sha256sum manual116b-static.zip manual116b-inventory.json migration.sql functions/* | tee "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

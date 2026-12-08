@@ -63,7 +63,8 @@ function baseDocument(local,recorded){
   actualPaidMinor:local.total,postageMinor:local.postage,marketplaceTaxMinor:null,marketplaceTaxState:'unknown',marketplaceTaxSource:'',
   discount:{kind:'included',minor:0,percentage:''},lines,fees:[],feesComplete:false,
   costs:{shipping:recorded?.shipping??stockCost(),packaging:recorded?.packaging??stockCost(),other:stockCost(),labour:{state:'excluded'}},
-  tax:{state:'unreviewed',minor:null,source:''},adjustments:[]};
+  tax:{state:'unreviewed',minor:null,source:''},adjustments:known(local.refund)&&local.refund>0?
+  [{id:'recorded-refund',kind:'refund',minor:local.refund,state:'confirmed',source:'Existing recorded refund state'}]:[]};
 }
 function knownCredit(row){
  return row?.direction==='CREDIT'||row?.direction==='DEBIT';
@@ -159,6 +160,17 @@ export function buildSyncChange({local,provider,book,recorded,complete,evidence=
   if(d.kind==='included'&&(d.minor===0||d.minor===provider.discount))
    stage('Discount already included in total',d.minor,provider.discount,()=>{d.minor=provider.discount;});
   else if(d.minor!==provider.discount)issues.push('The eBay discount differs from a protected local discount. Review the pricing basis.');
+ }
+ if(provider.marketplaceTax===0&&!provider.hasAdditionalTax&&provider.buyerTotal===local.total&&
+    provider.customerPostage===local.postage&&draft.paymentBreakdownBasis==='customer_gross'&&draft.marketplaceTaxMinor===null)
+  stage('Verified marketplace pass-through',null,0,()=>{
+   draft.marketplaceTaxMinor=0;draft.marketplaceTaxState='confirmed';draft.marketplaceTaxSource=fulfilmentSource;
+  });
+ const completeCategories=['marketplace','advertising'].every(category=>draft.fees.some(f=>f.category===category&&f.state==='confirmed'&&known(f.actualMinor)));
+ if(!draft.feesComplete&&completeCategories&&draft.fees.every(f=>f.state==='confirmed'&&known(f.actualMinor))&&
+    !issues.some(x=>/fee|charge/i.test(x))&&!rows.some(row=>row.type==='Review')){
+  draft.feesComplete=true;
+  changes.push({field:'Fee breakdown verified',previous:null,value:null,summary:'Both fee categories have verified evidence.'});
  }
  const refunds=provider.refunds??[];
  const appliedRefunds=refunds.filter(row=>['REFUNDED','COMPLETED'].includes(row.status)&&row.id&&known(row.minor)&&row.minor>0);

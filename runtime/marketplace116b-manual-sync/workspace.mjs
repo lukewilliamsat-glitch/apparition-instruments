@@ -191,7 +191,7 @@ export function mountMarketplace({document,root,client}){
       entry.append(el('p',[provider.payment,provider.fulfilment,provider.cancellation].filter(Boolean).map(status=>status.toLowerCase().replaceAll('_',' ')).join(' · ')));
       for(const item of provider.tracking??[])entry.append(el('p',[item.carrier,item.tracking,item.shippedAt].filter(Boolean).join(' · ')));
      }
-     if(outcome.changes?.length)entry.append(table(['Field','Previous','Verified value'],outcome.changes.map(x=>[x.field,money(x.previous),money(x.value)])));
+     if(outcome.changes?.length)entry.append(table(['Field','Previous','Verified value'],outcome.changes.map(x=>[x.field,money(x.previous),x.summary??money(x.value)])));
      for(const issue of outcome.issues??[])entry.append(el('p',issue));
      body.append(entry);
     }

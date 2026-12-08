@@ -36,7 +36,7 @@ const signedRefund={id:'tx-refund-1',ref:provider.ref,kind:'REFUND',refundId:'re
 const refundOrder={...provider,refunds:[{id:'ref-1',minor:200,status:'REFUNDED'}]};
 const refunded=buildSyncChange({...input,provider:refundOrder,evidence:[sale,ad,postage,signedRefund]});
 assert.equal(refunded.document.adjustments[0].minor,200);
-assert.equal(buildSyncChange({...input,provider:refundOrder,local:{...local,refund:200}}).document.adjustments.length,0);
+assert.equal(buildSyncChange({...input,provider:refundOrder,local:{...local,refund:200}}).document.adjustments[0].minor,200);
 assert.equal(buildSyncChange({...input,provider:refundOrder}).document.adjustments.length,0);
 const db=new PGlite();
 await db.exec(`
