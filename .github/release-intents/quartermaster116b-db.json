@@ -1,0 +1,10 @@
+{
+  "authorisation": "116B QUARTERMASTER Rectification",
+  "publish": false,
+  "source": "daa708b4a8016172d05813c4df6d1fa56627d41d",
+  "artifact": 16181518638,
+  "rollback": "d7e54c78-d97f-447f-bf10-5d8014bd0856",
+  "migration": "quartermaster116b_historical_packing",
+  "marketplace_version": 20,
+  "commercial_activation": false
+}

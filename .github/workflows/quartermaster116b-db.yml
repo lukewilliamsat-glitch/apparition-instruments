@@ -1,0 +1,49 @@
+name: QUARTERMASTER 116B protected additive migration gate
+on:
+  push:
+    branches: [engineering/phoenix66-preview]
+    paths: [.github/release-intents/quartermaster116b-db.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: phoenix66-pages-publisher
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: Validate release intent and exact acceptance receipt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          intent='.github/release-intents/quartermaster116b-db.json'
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/$intent?ref=$GITHUB_SHA" |
+            jq -e '.authorisation == "116B QUARTERMASTER Rectification" and .publish == false and .source == "daa708b4a8016172d05813c4df6d1fa56627d41d" and .artifact == 16181518638 and .rollback == "d7e54c78-d97f-447f-bf10-5d8014bd0856" and .migration == "quartermaster116b_historical_packing" and .marketplace_version == 20 and .commercial_activation == false' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48091035812" |
+            jq -e '.conclusion == "success" and .head_sha == "daa708b4a8016172d05813c4df6d1fa56627d41d" and .head_branch == "engineering/quartermaster116b-rectification"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16181518638" |
+            jq -e '.expired == false and .workflow_run.id == 48091035812 and .workflow_run.head_sha == "daa708b4a8016172d05813c4df6d1fa56627d41d"' >/dev/null
+  production_gate:
+    needs: verify
+    environment: phoenix66-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Verify the protected production target
+        env:
+          APPROVED_TARGET: ${{ vars.PHOENIX66_APPROVED_TARGET }}
+        run: test "$APPROVED_TARGET" = 'apparition-instruments:production:43845328622'
+
+      - name: Verify exact tested migration
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16181518638/zip" > candidate.zip
+          unzip -p candidate.zip quartermaster116b.sql > migration.sql
+          echo 'e1170c02319fe8d24bd549ed682f6bd7f0d78e05fd8bdaaba80476575b4fa9ab  migration.sql' | sha256sum -c
+          echo 'Gated additive historical packaging schema and ECLIPSE read-through. No production order fixtures.' >> "$GITHUB_STEP_SUMMARY"
