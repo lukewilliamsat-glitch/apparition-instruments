@@ -1,0 +1,60 @@
+name: MARKETPLACE 116B protected manual sync backend
+on:
+  push:
+    branches: [engineering/phoenix66-preview]
+    paths: [.github/release-intents/marketplace116b-manual-sync-backend.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: phoenix66-pages-publisher
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: Validate release intent and exact acceptance receipt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          intent='.github/release-intents/marketplace116b-manual-sync-backend.json'
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/$intent?ref=$GITHUB_SHA" |
+            jq -e '.authorisation=="116B Addendum A" and .scope=="intentional-existing-order-sync" and .project=="acdxpxvksvdwfajntzfx" and .function=="marketplace116" and .prior_revision==16 and .source=="f62b3547350ef6dbc74dcd3ff851b8cfb6bb02e1" and .artifact==16154528615 and .commercial_automation==false' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48032202777" |
+            jq -e '.conclusion=="success" and .head_sha=="f62b3547350ef6dbc74dcd3ff851b8cfb6bb02e1" and .head_branch=="engineering/marketplace116b-manual-sync"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16154528615" |
+            jq -e '.expired==false and .workflow_run.id==48032202777 and .workflow_run.head_sha=="f62b3547350ef6dbc74dcd3ff851b8cfb6bb02e1"' >/dev/null
+          mkdir -p "$RUNNER_TEMP/marketplace116b"
+          cd "$RUNNER_TEMP/marketplace116b"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16154528615/zip" > sealed.zip
+          unzip -q sealed.zip
+          sha256sum --check <<'SUMS'
+          6b6f266e89c8e353d06e557dc6b4a3306b98e723e2c0f307e990590843e0f16a  manual116b-static.zip
+          640b830572a9e38448971fe3d96cb8cebc9ae540f87fcdba62c7bea235c9ee8d  manual116b-inventory.json
+          9dcce498149606d196a0a423bcecd6dbc701d17db13b76d9006adadad2d76718  migration.sql
+          70a2d3193f70c4f257db4ec39962145be67e78a9a2371a6d7474ce99648f96ec  functions/deletion.mjs
+          f536d8167a3182a657dbe8d935c43de67854252a798afb72ec62d71cf21916bd  functions/handler.mjs
+          3d17fa9f44a6eeeca3f3035500a549f722f9ddd186a7c68995eb8287fcce40b9  functions/history.mjs
+          a8aad70b3ba57dcff31a4c3c222adc894eec045e5adccf3d9f6f301a3212d5c9  functions/index.ts
+          67567722f8e6dd789800548ea027805bdf0a7960a2a598146c1a21ffd0b5ad19  functions/manual-sync.mjs
+          9f78e71e6c97add940dd0412e2c00bb4f6c162d0bffac1ca2cebfc394af3b4dd  functions/operations.mjs
+          31c8e6ba084f8fea60312422780eb69d53f0c2c2fd544b76edc1814f3eb8822a  functions/orders.mjs
+          ce7c1710b2bcf8e2808f4b16a12e562f826717fe8e3fa0c854c032e0419b985d  functions/provider-json.mjs
+          35330ea45f5f75dfd4813d2b0335b36845552bde1f15a38d50670e88635d382a  functions/reconciliation.mjs
+          f2a1dc122b4f82ab660d1f05b60b454f643725a98e60b2fe660c1e2ecc99d8ee  functions/sign.mjs
+          SUMS
+  production_gate:
+    needs: verify
+    environment: phoenix66-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Verify the protected production target
+        env:
+          APPROVED_TARGET: ${{ vars.PHOENIX66_APPROVED_TARGET }}
+        run: test "$APPROVED_TARGET" = 'apparition-instruments:production:43845328622'
+      - name: Record the production backend scope
+        run: echo 'Approved additive private manual synchronisation schema and the existing authenticated Marketplace function. Existing scheduled readers and disabled writer flags are outside this deployment.' >> "$GITHUB_STEP_SUMMARY"
