@@ -13,6 +13,8 @@ Updated 8 December 2026. Read this file first for verified production and the ne
 
 ## Active authorisation and next action
 
+**116B Rectification in progress.** The owner rejected operational acceptance on 8 December. MP-01 import review threw before opening, MP-02 attempted a row lock in read-only progress, MP-03 interval changes required an off-screen save button, and MP-04 wide tables obscured actions. The affected run started at 11:17:54 UTC, selected 29 orders and recorded zero observations, prepared writes or completions. Rectification candidate is on engineering/marketplace116b-rectification. The next action is full browser acceptance against isolated business records, including authenticated request/response and database state, before protected production publication.
+
 
 **116B Commercial Completion is published.** The manual import workflow supports reviewed historical and unfulfilled orders. Existing-order synchronisation continues server-side and applies verified financial and eligible fulfilment evidence. ECLIPSE shows a partial contribution when specific inputs are unavailable. Both scheduled readers remain active and all four automatic writers remain disabled.
 
