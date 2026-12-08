@@ -13,6 +13,8 @@ Updated 8 December 2026. Read this file first for verified production and the ne
 
 ## Active authorisation and next action
 
+**120 ARTIFICER is prioritised ahead of 119 GRIMOIRE.** The typed workshop bench and physical set preparation are in protected acceptance. Marketplace exact-order allocation and exact cost and packing handoff remain separate validation work. The owner accepted individual QUARTERMASTER historical packaging and the resulting ECLIPSE figure. Bulk and active-fulfilment practical acceptance remain open.
+
 **116B QUARTERMASTER Integration Rectification is live.** SQL and desktop/mobile Chromium acceptance passed on the sealed v20 package. Production readback and anonymous denial passed. Completed orders without verified packing open historical review. Paid unshipped orders continue through active packing. ECLIPSE distinguishes verified and estimated packaging evidence. Both Marketplace readers remain active at 60 minutes. All four automatic commercial writers remain disabled.
 
 **116B Marketplace v20 is published and owner-accepted for manual import, single-order synchronisation and the 60-minute retrieval settings.** The owner rejected v19. The new release fixes MP-01 through MP-04, signed billing routing and manual exception classification. Isolated browser acceptance passed across all ten tabs at desktop and mobile widths. Progress was verified in a production read-only transaction. The failed 11:17:54 UTC run expired with 29 selected and zero observed, prepared or processed.

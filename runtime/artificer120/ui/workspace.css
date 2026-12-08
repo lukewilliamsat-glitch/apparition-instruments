@@ -1,0 +1,17 @@
+#artificer{display:grid;gap:1rem;min-width:0}
+#artificer nav,#artificer .controls{display:flex;gap:.65rem;flex-wrap:wrap;align-items:end}
+#artificer section,#artificer form,#artificer article{padding:1rem;border:1px solid #555044;border-radius:.4rem;min-width:0}
+#artificer form,#artificer label,#artificer .rows{display:grid;gap:.5rem}
+#artificer label{align-content:start}
+#artificer .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.75rem}
+#artificer [aria-current=true]{border-color:#d6b879}
+#artificer .sheet{overflow-wrap:anywhere}
+#artificer dl{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1rem}
+#artificer dd{margin:0}
+#artificer .distribution{display:grid;gap:.3rem}
+#artificer meter{width:min(100%,22rem);accent-color:#d6b879}
+@media print{
+ body.admin-page:has(#artificer .sheet){background:white!important;color:black!important}
+ body:has(#artificer .sheet) :is(.admin-app-sidebar,.admin-app-topbar,.admin-lock,#artificer nav,#artificer .screen,#artificer button){display:none!important}
+ body:has(#artificer .sheet) #artificer .sheet{color:black;background:white;border:1px solid #222;break-inside:avoid}
+}

@@ -1,0 +1,63 @@
+name: ARTIFICER 120 functional acceptance
+on:
+  push:
+    branches: [engineering/artificer120]
+    paths: [.github/workflows/artificer120-verify.yml, runtime/artificer120/**]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  acceptance:
+    if: github.repository == 'lukewilliamsat-glitch/apparition-instruments'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: fixture-only
+        ports: [5432:5432]
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: fixture-only
+      PGDATABASE: postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Rebuild exact production baseline with ARTIFICER
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          path=runtime/artificer120
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16181518638/zip" > sealed-baseline.zip
+          unzip -p sealed-baseline.zip quartermaster116b-static.zip > baseline.zip
+          echo '87c255e31020f4a6e54e8610451bf724596f08f1ca2a152586e81bdabc9faf67  baseline.zip' | sha256sum -c
+          mkdir candidate
+          unzip -q baseline.zip -d candidate
+          node "$path/overlay.mjs" candidate
+          deps="$RUNNER_TEMP/artificer-test-deps"
+          npm install --prefix "$deps" --no-audit --no-fund --no-save --no-package-lock @electric-sql/pglite@0.3.15 playwright@1.56.1
+          ln -s "$deps/node_modules" "$path/node_modules"
+          node "$path/database.mjs"
+          bash "$path/concurrency.sh"
+          node "$deps/node_modules/playwright/cli.js" install --with-deps chromium --only-shell
+          ARTIFICER_PRINT_EVIDENCE=artificer120-fixture-certificate.pdf node "$path/browser.mjs" candidate
+          (cd candidate && zip -qr ../artificer120-static.zip .)
+          cp "$path/artificer.sql" artificer120.sql
+          sha256sum artificer120-static.zip artificer120.sql > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: artificer120-validated
+          path: |
+            artificer120-static.zip
+            artificer120.sql
+            SHA256SUMS
+            artificer120-fixture-certificate.pdf
+          if-no-files-found: error
