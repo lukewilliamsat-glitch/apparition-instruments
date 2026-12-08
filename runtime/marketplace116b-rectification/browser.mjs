@@ -94,7 +94,10 @@ try{
  await syncSearch.fill('FX-BULK-000');await button(desk,'Apply filters').click();
  await desk.getByRole('checkbox',{name:'Select FX-BULK-000'}).check();
  await button(desk,'Synchronise selected orders').click();await result(desk,/Synchronisation finished/,40000);
- await desk.getByText('Audit history',{exact:true}).click();await text(desk,'Checked').first().waitFor({timeout:6000}).catch(()=>{});
+ await desk.getByText('Audit history',{exact:true}).click();
+ await desk.locator('details[open] details summary').first().waitFor({timeout:8000});
+ await desk.locator('details[open] details summary').first().click();
+ await text(desk,'none requested').waitFor();
  assert.equal((await web.counts()).stock,two.stock);
  const beforeRepeat=await web.counts();
  await button(desk,'Synchronise selected orders').click();await result(desk,/Synchronisation finished/,40000);
