@@ -1,6 +1,6 @@
 # CURRENT STATE — Apparition Instruments
 
-Updated 7 December 2026. Read this file first for verified production and the next operational action.
+Updated 8 December 2026. Read this file first for verified production and the next operational action.
 
 | Reference | Verified production |
 | --- | --- |
@@ -12,6 +12,8 @@ Updated 7 December 2026. Read this file first for verified production and the ne
 | Database | `20261207204038 marketplace116b_operational_reads` installed. No unpublished migration. |
 
 ## Active authorisation and next action
+
+**116B Commercial Operations Addendum A — in engineering.** One-click sync candidate `f62b3547350ef6dbc74dcd3ff851b8cfb6bb02e1` is on [engineering/marketplace116b-manual-sync](https://github.com/lukewilliamsat-glitch/apparition-instruments/tree/engineering/marketplace116b-manual-sync). [Isolated acceptance 48032202777](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48032202777) is pending. The private manual-sync migration and Admin/Pages candidate are unpublished. Next action is to finish acceptance and verify the ECLIPSE contribution path before the protected production gate. No bulk production financial changes are authorised for verification.
 
 116B read-only operations are live. The seller `apparitioninstruments` is bound to `EBAY_GB`. Consent was recorded at 20:31:52 UTC on 7 December 2026 and expires at 08:31:52 UTC on 7 June 2028. Production refresh and identity, Fulfillment and Finance scope use all passed. A genuine eBay Ed25519 signing key and JWE are stored in Vault with expiry 6 December 2029 at 20:41:29 UTC. The scheduler checks renewal within 30 days and throttles creation attempts to one per day. Renewal checks a candidate key with one bounded signed Finance GET before swapping the stored key. A failed candidate leaves any usable prior key in place. The active production key was reused.
 
