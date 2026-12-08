@@ -1,6 +1,28 @@
 # MARKETPLACE 116B — Operational checkpoint
 
-Updated 8 December 2026. Manual sync is live and owner acceptance is pending. Scheduled retrieval remains live. 116B stays open for unresolved data and separately gated writers.
+Updated 8 December 2026. The expanded commercial workflow is live. First v19 owner acceptance is pending.
+
+## 116B MARKETPLACE commercial operations · 8 December 2026
+
+| Reference | Verified production |
+| --- | --- |
+| Pages | `5759d2ce-9497-42ae-95c8-cefa8dbef93e` on `50b438186440db8bc18a09945078820622edb6dc` |
+| Protected publication and served-byte verification | [48045551193](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48045551193) |
+| Admin | v19, [protected backend 48044913342](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48044913342) |
+| Migration | `20261208110004 marketplace116b_commercial_completion` |
+| Integrated isolated acceptance | [48044692311](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48044692311) and sealed artifact `16159793170` |
+| Immediate recovery | Pages `d59d207f-d9cc-4cae-bc06-28c7d2d64c22` with Admin v18 source `28e3978dc8bb12d33fa8c0b14da28cb8d444b521`. Retain additive schemas, the original stock and financial histories and the private privacy record. |
+
+The owner can retrieve, select and import new paid eBay orders and historical fulfilled orders. Import writes the order and financial revision together. Historical stock treatment can be selected for the batch or overridden per order. Historical orders are completed on import, omit historical shipping address duplication, and suppress active packing, dispatch and customer messages. Stock correction uses the established inventory authority. Exact seller references, refunds, VAT or pricing evidence, mappings, consent, buyer privacy cases and measured-pair requirements remain validated. Manual imports are separately authorised from scheduled writers.
+
+The owner run began 09:57:30 and finished 10:30:06 UTC. It processed 29 existing orders, updated 24 and recorded 48 financial field changes. The retained evidence had 28 sale charges, 28 postage charges, two refunds and no exact advertising fee evidence. The separate existing Finance feed has 15 classified advertising entries without an order ID. Function request logs show 24 Marketplace requests in the 09:57 minute, three in 10:29 and seven in 10:30. The SQL writes were grouped in two bursts lasting only seconds. The new workflow pumps server-side for a bounded interval and retains progress and the resume action. No new owner bulk run was initiated during live verification, so elapsed production time for the new pathway is unmeasured.
+
+The new release checks signed billing records for explicit order-level ad fees and credits. It keeps unresolved advertising unknown, uses verified shipment evidence for eligible order fulfilment and tracking, preserves historical acquisition and reads QUARTERMASTER evidence. It can use a supported current weighted estimate where sale-time cost is unavailable. ECLIPSE shows known contribution with exclusions when a full margin cannot be supported. AI-010035 has verified £1.03 transaction fees and £0.91 postage. There is no recorded weighted acquisition or current weighted pool for `bleed-duncan`, and no completed packing record or saved packaging preset. Its known subtotal after those two costs is £3.05 before unavailable amounts. AI-010037 has `123-456-789` and no verified eBay match. Two refund discrepancies in the first run remain subject to exact evidence.
+
+Order and Financial retrieval stay enabled. Automatic order import, automatic finance reconciliation, listing stock and dispatch remain disabled. The current consents and mapping authority remain in place. ARTIFICER measured pair gating, privacy case coverage and the GRIMOIRE, PASSPORT and ARCHITECT backlog remain open.
+
+**Owner acceptance.** Open [Add new orders](https://apparitioninstruments.co.uk/admin/marketplace/#add-new-orders). Retrieve the desired date range, select one fulfilled order, review the stock treatment and confirm the import. Review the completed order and its ECLIPSE revision. Then use [Sync existing orders](https://apparitioninstruments.co.uk/admin/marketplace/#sync-existing-orders) on that same order, including a repeat to check no duplicate cost or stock movement. Perform the unfulfilled flow on a genuine eligible order when available. No live import or warehouse stock deduction was performed during release acceptance.
+
 
 ## 116B Commercial Operations Addendum A · 8 December 2026
 

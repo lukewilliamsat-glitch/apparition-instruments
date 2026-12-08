@@ -1,5 +1,9 @@
 # Apparition engineering task register
 
+## 116B commercial completion
+
+Manual historical and new imports, order synchronisation and partial profitability delivered. Complete the live owner acceptance in the [operational receipt](../marketplace116b/ACTIVATION.md). Keep AI-010037, unattributed advertising, refund conflicts and missing costing evidence in review. Preserve separate controls for all four disabled writer automations. Master roadmap v14 and master task register v20 retain ARTIFICER, GRIMOIRE, PASSPORT and ARCHITECT work.
+
 ## 116B Commercial Operations Addendum A
 
 **116B Commercial Operations Addendum A is published.** [Sync existing orders](https://apparitioninstruments.co.uk/admin/marketplace/#sync-existing-orders) supports all filtered existing eBay orders across pages and selected orders. Each deliberate sync reads verified seller Fulfillment and signed Finance evidence, records per-order results and applies eligible financial revisions in ECLIPSE. Signed Finance windows advance in bounded 28-day intervals from the oldest exact match through run start. The existing five-minute reader jobs and four disabled writer settings remain independent.
