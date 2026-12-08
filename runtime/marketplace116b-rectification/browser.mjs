@@ -128,7 +128,8 @@ try{
  web.stale();await interval.selectOption('15');await result(desk,/Unable to save/);assert.equal(await interval.inputValue(),'10');
  await interval.selectOption('5');await result(desk,/^Saved$/);
  const writer=desk.getByRole('checkbox',{name:'Enable Order import'});assert(await writer.isDisabled());
- await desk.getByLabel('Minutes for Order import').selectOption('15');await result(desk,/^Saved$/);
+ await desk.getByLabel('Minutes for Order import').selectOption('15');
+ await desk.locator('article').filter({has:desk.getByRole('heading',{name:'Order import',exact:true})}).getByRole('status').filter({hasText:/^Saved$/}).waitFor();
  assert.deepEqual(await web.sql("select enabled,minutes,next_due from marketplace116.automation where operation='Order import'"),[{enabled:false,minutes:15,next_due:null}]);
  await desk.getByLabel('Minutes for Order import').selectOption('5');
  await desk.getByRole('checkbox',{name:'Enable Financial retrieval'}).uncheck();await result(desk,/^Saved$/);

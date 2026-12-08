@@ -40,7 +40,7 @@ export async function harness(webRoot){
  const dbId=(await sql("select id from public.orders where reference='FX-BULK-000'"))[0].id;
  const noMatch='fx-private-synthetic-not-found';
  await sql(`insert into marketplace116a.issues(env,subject,issue_key,ref,kind,detail,seen_at)
-   values('production','fixture-seller',$1,'FX-BULK-000','local-order','Fixture order needs review',now())`,'local:'+dbId);
+   values('production','fixture-seller',$1,'FX-BULK-000','financial','Fixture order needs review',now())`,'financial:'+dbId);
  const expires=new Date(Date.now()+86400000).toISOString();
  const privateKey=generateKeyPairSync('ed25519').privateKey.export({format:'pem',type:'pkcs8'}).toString();
  let postponed=false,suspended=false,forceStale=false,privacyClosed=false;
@@ -72,7 +72,7 @@ export async function harness(webRoot){
   }
   if(name==='marketplace116a_admin'){
    if(t.p_action==='settings'&&forceStale){forceStale=false;await sql("update marketplace116.automation set revision=revision+1 where operation=$1",t.p_data.operation);}
-   if(t.p_action==='settings'||t.p_action==='products'||t.p_action==='mapping'||t.p_action==='overview')
+   if(['settings','products','mapping','overview','dismiss','issueResolve','issueUpsert'].includes(t.p_action))
     return value('select public.marketplace116a_admin($1,$2,$3,$4) value',t.p_actor,t.p_env,t.p_action,JSON.stringify(t.p_data));
    if(t.p_action==='issueResolve'||t.p_action==='issueUpsert')return true;
    if(t.p_action==='dismiss'){

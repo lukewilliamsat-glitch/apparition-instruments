@@ -26,8 +26,8 @@ await db.exec(`
   primary key(env,subject,listing,sku));
  create table marketplace116a.mapping_history(env text,actor uuid,prior jsonb,corrected jsonb);
  create table marketplace116a.variations(env text,subject text,listing text,variation_id text,sku text);
- create table marketplace116a.issues(env text,subject text,issue_key text,ref text,kind text,detail text,seen_at timestamptz,
-  closed_at timestamptz,reason text,dismissed_until timestamptz,primary key(env,subject,issue_key));
+ create table marketplace116a.issues(env text,subject text,issue_key text,ref text,kind text,detail text,seen_at timestamptz default now(),
+  closed_at timestamptz,closed_by uuid,resolution text,primary key(env,subject,issue_key));
  create table marketplace116a.capabilities(operation text primary key);
  insert into marketplace116a.capabilities values('Order retrieval'),('Financial retrieval');
  create table marketplace116.automation(operation text primary key,enabled boolean,minutes int,revision int,next_due timestamptz,last_success timestamptz,last_error text);
@@ -41,6 +41,7 @@ await db.exec(`
  create table marketplace116a.buyer_links(order_id uuid,identity_key text,primary key(order_id,identity_key));
  create table marketplace116a.privacy_events(identity_keys text[],matched_orders uuid[] default '{}',outcome text);
  create table quartermaster79.packing(order_id uuid,state text);
+ create function ironclad69.clean(text,integer,integer) returns text language sql as $ select left(btrim($1),$3) $;
  create function marketplace116a.alpha_allowed(text,text,text,uuid,uuid) returns boolean language sql as $$ select false $$;
  create table public.fixture_finance(order_id uuid primary key,document jsonb,revision int not null default 1); create table public.fixture_finance_requests(id uuid primary key);
  create table public.fixture_stock(on_hand int);

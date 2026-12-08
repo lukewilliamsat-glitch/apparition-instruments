@@ -316,12 +316,15 @@ export function createHandler(get,fetcher=fetch,clock=Date.now,{scheduled=false}
      if(!runningSync.has(run)){
       const deadline=clock()+80000;
       const pump=async()=>{
+       let retries=0;
        for(let attempt=0;attempt<60&&clock()<deadline;attempt++){
         const out=await handle(new Request(APP,{method:'POST',headers:{Authorization:userAuth},body:JSON.stringify({action:'syncStep',run})}));
         if(!out.ok){await out.body?.cancel();break;}
         const state=await out.json();
         if(state.done||state.waiting)break;
-        if(state.retry)await new Promise(resolve=>setTimeout(resolve,700));
+        retries=state.retry?retries+1:0;
+        if(retries>=3)break;
+        if(retries)await new Promise(resolve=>setTimeout(resolve,700));
        }
       };
       const job=pump().catch(()=>{}).finally(()=>runningSync.delete(run));
