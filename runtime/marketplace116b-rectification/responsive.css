@@ -1,0 +1,27 @@
+
+/* Marketplace workspace, including compact tables and reachable dialog actions. */
+.market-layout,.market-layout>section,.market-toolbar,.market-scroll{min-width:0;max-width:100%}
+.market-layout .market-scroll{overflow:visible}
+.market-layout table{width:100%;min-width:0;max-width:100%;table-layout:fixed}
+.market-layout :is(th,td,dd,p,button,summary,a){overflow-wrap:anywhere;white-space:normal}
+.market-layout td{vertical-align:top}
+.market-layout .market-toolbar{flex-wrap:wrap;align-items:flex-end;gap:.65rem}
+.market-layout :is(label,input,select,button){min-width:0;max-width:100%}
+.market-layout :is(input,select){box-sizing:border-box}
+.market-cell-caption{display:none}
+.market-layout .market-automation{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:.75rem}
+.market-layout .market-automation article{border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 26%,transparent);padding:.9rem;min-width:0;border-radius:.5rem}
+.market-layout .market-automation h3{margin:0}
+.market-layout .market-automation p{margin:.45rem 0}
+.market-layout .market-automation p[role=status]:empty,.market-layout dialog p[role=alert]:empty{display:none}
+.market-layout dialog{width:min(52rem,95vw);max-width:95vw;max-height:90dvh;box-sizing:border-box;overflow:auto;overscroll-behavior:contain}
+.market-layout dialog .market-dialog-actions{position:sticky;bottom:0;background:inherit;padding:.6rem 0;z-index:1}
+@media(max-width:850px){
+ .market-layout table,.market-layout :is(tbody,tr,td){display:block}
+ .market-layout table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .market-layout table tbody tr{border:1px solid color-mix(in srgb,currentColor 26%,transparent);border-radius:.4rem;padding:.35rem .55rem;margin:.5rem 0}
+ .market-layout table td{display:grid;grid-template-columns:minmax(6rem,32%) minmax(0,1fr);gap:.5rem;padding:.4rem 0;border:0}
+ .market-layout table td>div{min-width:0}
+ .market-layout .market-cell-caption{display:block;font-size:.82rem;font-weight:600}
+ .market-layout dialog{padding:.75rem}
+}

@@ -1,0 +1,183 @@
+import assert from 'node:assert/strict';
+import {resolve} from 'node:path';
+import {chromium} from 'playwright';
+import {harness,history,other,pending,shortage} from './harness.mjs';
+
+const web=await harness(resolve(process.argv[2]));
+let browser;
+const findings=[],warnings=[],network=[],pages=[];
+const apiFailed=(action,status)=>['syncProgress','settings'].includes(action)&&[409,503].includes(status);
+try{
+ browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--no-sandbox']});
+ const open=async(viewport)=>{
+  const page=await browser.newPage({viewport});
+  pages.push(page);
+  page.setDefaultTimeout(13000);
+  page.on('pageerror',error=>findings.push(error.message));
+  page.on('console',event=>{if(event.type()==='error'&&!/Failed to load resource:.*(?:409|503)/.test(event.text()))warnings.push(event.text());});
+  page.on('requestfailed',req=>{if(req.failure()?.errorText!=='net::ERR_ABORTED')network.push(req.url()+': '+req.failure()?.errorText);});
+  page.on('response',async res=>{if(res.status()<400)return;
+   const action=res.request().url().endsWith('/functions/v1/marketplace116')?res.request().postDataJSON().action:'resource';
+   if(!apiFailed(action,res.status()))network.push(action+' '+res.status());
+  });
+  await page.goto(web.url);
+  await page.getByRole('button',{name:'Sign in to acceptance session'}).click();
+  await page.getByRole('heading',{name:'Overview',exact:true}).waitFor();
+  return page;
+ };
+ const desk=await open({width:1280,height:900});
+ const mobile=await open({width:390,height:844});
+ const button=(p,name)=>p.getByRole('button',{name,exact:true});
+ const text=(p,msg)=>p.getByText(msg,{exact:false});
+ const tab=async(p,name)=>{await p.getByRole('navigation',{name:'Marketplace sections'}).getByRole('button',{name,exact:true}).click();await p.getByRole('heading',{name,exact:true}).waitFor();};
+ const ev=async p=>p.getByRole('dialog').waitFor();
+ const result=async(p,pattern,timeout=25000)=>{await p.getByRole('status').filter({hasText:pattern}).first().waitFor({timeout});};
+ const resumeLink='Resume synchronisation';
+ const assertFits=async(p)=>{
+  const fits=await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1);
+  assert(fits,'Document width must fit '+p.viewportSize().width+'px on '+p.url());
+ };
+ const availableTabs=['Overview','Add new orders','Sync existing orders','Product mappings','Requires attention','Dispatch','Finances','Activity','Privacy','Settings'];
+ for(const page of [desk,mobile])for(const name of availableTabs){
+  await tab(page,name);
+  await page.waitForFunction(()=>![...document.querySelectorAll('nav[aria-label="Marketplace sections"] button')].some(b=>b.disabled));
+  await assertFits(page);
+ }
+ console.log('Desktop 1280px and mobile 390px opened all ten tabs without document overflow');
+
+ await tab(desk,'Overview');await button(desk,'Sync now').click();await result(desk,/eBay orders checked/);
+ await desk.getByRole('button',{name:/New eligible orders/}).click();
+ const from=desk.getByLabel('From',{exact:true}),originalFrom=await from.inputValue();
+ await from.fill('');await button(desk,'Retrieve orders').click();await result(desk,/valid order date range/);
+ await from.fill(originalFrom);await button(desk,'Retrieve orders').click();await result(desk,/eBay orders checked/);
+ const search=desk.getByLabel('Search orders',{exact:true});
+ await search.fill(history.orderId);assert.equal(await desk.getByRole('checkbox',{name:new RegExp('^Select '+history.orderId+'$')}).count(),1);
+ await desk.getByLabel('Status',{exact:true}).selectOption('eligible');
+ await desk.getByRole('checkbox',{name:'Select '+history.orderId,exact:true}).check();
+ const original=await web.counts();
+ await button(desk,'Import selected orders').click();await ev(desk);
+ await button(desk,'Cancel').click();assert.deepEqual(await web.counts(),original);
+ await search.fill('');
+ await desk.getByRole('checkbox',{name:'Select '+other.orderId,exact:true}).check();
+ await button(desk,'Import selected orders').click();await ev(desk);
+ await desk.getByLabel('Historical stock treatment').selectOption('accounted');
+ await desk.getByLabel('Stock for '+other.orderId).selectOption('deduct');
+ await button(desk,'Confirm import').click();await result(desk,/2 orders recorded/);
+ assert.equal((await web.counts()).stock,original.stock-2);
+ const archived=await web.sql('select status,confirmation_email_status,delivery from public.orders where external_reference=any($1)',[history.orderId,other.orderId]);
+ assert(archived.length===2&&archived.every(r=>r.status==='completed'&&r.confirmation_email_status==='legacy'&&Object.keys(r.delivery).length===0));
+ const historicFees=await web.sql("select document->'fees' fees from public.fixture_finance f join public.orders o on o.id=f.order_id where o.external_reference=$1",history.orderId);
+ assert(historicFees[0].fees.some(f=>f.category==='advertising'&&f.actualMinor===25),'Signed billing reached the actual isolated financial record');
+ await desk.getByLabel('Status',{exact:true}).selectOption('all');await button(desk,'Retrieve orders').click();await result(desk,/eBay orders checked/);
+ assert(await desk.getByRole('checkbox',{name:'Select '+history.orderId,exact:true}).isDisabled());
+ await desk.getByRole('checkbox',{name:'Select all displayed eligible orders'}).check();
+ await button(desk,'Import selected orders').click();await button(desk,'Confirm import').click();
+ await result(desk,/1 orders recorded.*1 require attention/);
+ assert.equal((await web.counts()).stock,original.stock-4);
+ const current=await web.sql("select status,confirmation_email_status from public.orders where external_reference=$1",pending.orderId);
+ assert.deepEqual(current,[{status:'pending',confirmation_email_status:'legacy'}]);
+ assert.equal((await web.sql("select count(*)::int n from public.orders where external_reference=$1",shortage.orderId))[0].n,0);
+ assert.equal((await web.counts()).financial,3);
+ console.log('Browser imported two historical orders with stock override, a new order, one isolated stock denial, and prevented repeat selection');
+
+ await tab(desk,'Sync existing orders');
+ const syncSearch=desk.getByLabel('Search orders',{exact:true});
+ await syncSearch.fill('FX-BULK');await button(desk,'Apply filters').click();
+ await text(desk,'61 within filters').waitFor();await button(desk,'Next page').click();
+ await desk.getByRole('checkbox',{name:/^Select FX-BULK-/}).first().check();
+ await button(desk,'Previous page').click();
+ await desk.getByRole('checkbox',{name:/^Select FX-BULK-/}).first().check();
+ await text(desk,'2 selected').waitFor();
+ await button(desk,'Synchronise selected orders').click();await result(desk,/Synchronisation finished/,40000);
+ const two=await web.counts();assert.equal(two.financial,5);assert.equal(two.stock,original.stock-4);
+
+ await syncSearch.fill('FX-BULK-000');await button(desk,'Apply filters').click();
+ await desk.getByRole('checkbox',{name:'Select FX-BULK-000'}).check();
+ await button(desk,'Synchronise selected orders').click();await result(desk,/Synchronisation finished/,40000);
+ await desk.getByText('Audit history',{exact:true}).click();await text(desk,'Checked').first().waitFor({timeout:6000}).catch(()=>{});
+ assert.equal((await web.counts()).stock,two.stock);
+ const beforeRepeat=await web.counts();
+ await button(desk,'Synchronise selected orders').click();await result(desk,/Synchronisation finished/,40000);
+ assert.equal((await web.counts()).revisions,beforeRepeat.revisions);
+ await desk.getByLabel('Synchronisation status').selectOption('current');
+ await button(desk,'Apply filters').click();
+ await desk.getByLabel('Synchronisation status').selectOption('all');
+ await syncSearch.fill('FX-BULK');await button(desk,'Apply filters').click();await text(desk,'61 within filters').waitFor();
+
+ // Interrupt polling after the real synchronisation start and reattach after a full reload.
+ const stalled=desk.waitForResponse(r=>r.url().includes('/functions/v1/marketplace116')&&r.request().postDataJSON().action==='syncBackground'&&r.status()===200);
+ await button(desk,'Synchronise all orders').click();await stalled;web.halt();
+ await result(desk,/Connection interrupted|progress could not be read/,13000);
+ await web.clearWorkers();web.resume();
+ await desk.reload();
+ await button(desk,resumeLink).waitFor();
+ await button(desk,resumeLink).click();await result(desk,/Synchronisation finished/,70000);
+ const bulk=await web.counts();assert.equal(bulk.financial,64);assert.equal(bulk.stock,original.stock-4);
+ const checked=await web.sql('select count(*)::int n from marketplace116a.manual_sync_orders where run_id=(select id from marketplace116a.manual_sync_runs order by started_at desc limit 1) and finished_at is not null');
+ assert.equal(checked[0].n,61);
+ console.log('Browser completed selected orders across pages, a single order, an idempotent repeat, and 61 filtered orders after interruption and reload');
+
+ await tab(desk,'Settings');
+ const interval=desk.getByLabel('Minutes for Order retrieval');
+ await interval.selectOption('10');await result(desk,/^Saved$/);
+ const due=(await web.sql("select enabled,minutes,next_due,revision from marketplace116.automation where operation='Order retrieval'"))[0];
+ assert.equal(due.minutes,10);assert(due.enabled&&Math.abs(Date.parse(due.next_due)-Date.now()-600000)<90000);
+ await desk.reload();await interval.waitFor();assert.equal(await interval.inputValue(),'10');
+ await tab(desk,'Activity');await text(desk,'Provider read complete').waitFor();await tab(desk,'Settings');assert.equal(await interval.inputValue(),'10');
+ await button(desk,'Sign out of acceptance session').click();await button(desk,'Sign in to acceptance session').click();await interval.waitFor();assert.equal(await interval.inputValue(),'10');
+ web.stale();await interval.selectOption('15');await result(desk,/Unable to save/);assert.equal(await interval.inputValue(),'10');
+ await interval.selectOption('5');await result(desk,/^Saved$/);
+ const writer=desk.getByRole('checkbox',{name:'Enable Order import'});assert(await writer.isDisabled());
+ await desk.getByLabel('Minutes for Order import').selectOption('15');await result(desk,/^Saved$/);
+ assert.deepEqual(await web.sql("select enabled,minutes,next_due from marketplace116.automation where operation='Order import'"),[{enabled:false,minutes:15,next_due:null}]);
+ await desk.getByLabel('Minutes for Order import').selectOption('5');
+ await desk.getByRole('checkbox',{name:'Enable Financial retrieval'}).uncheck();await result(desk,/^Saved$/);
+ assert.equal((await web.sql("select enabled from marketplace116.automation where operation='Financial retrieval'"))[0].enabled,false);
+ await desk.getByRole('checkbox',{name:'Enable Financial retrieval'}).check();await result(desk,/^Saved$/);
+ await button(desk,'Verify UK seller connection').click();await result(desk,/Verified UK seller fixture-shop/);
+ await desk.getByLabel('Environment').selectOption('sandbox');assert(await interval.isDisabled());
+ await desk.getByLabel('Environment').selectOption('production');await interval.waitFor();
+ console.log('Browser verified settings persistence, due time, reload, navigation, sign-out, stale rollback and blocked writer enable');
+
+ await tab(desk,'Product mappings');await desk.getByText('Create mapping',{exact:true}).click();
+ await desk.getByLabel('eBay listing ID').fill('123456789');
+ await desk.getByLabel('eBay seller SKU').fill('fixture-custom');
+ await desk.getByLabel('Search product name, SKU or category').fill('Fixture');
+ await button(desk,'Search catalogue').click();
+ await desk.getByLabel('Apparition catalogue product').selectOption('part');
+ await button(desk,'Save mapping').click();await result(desk,/Mapping saved/);
+ await desk.getByLabel('Search mappings').fill('fixture-custom');
+ await button(desk,'Edit mapping').click();await desk.getByText('Mapping details',{exact:true}).first().click();
+ await desk.getByRole('checkbox',{name:'Mapping active'}).uncheck();
+ await button(desk,'Save mapping').click();await result(desk,/Mapping saved/);
+ assert.equal((await web.sql("select active from marketplace116.mapping where listing='123456789'"))[0].active,false);
+
+ await tab(desk,'Requires attention');await button(desk,'Dismiss with reason').click();
+ await button(desk,'Dismiss').click();await desk.getByRole('alert').filter({hasText:'at least five'}).waitFor();
+ await desk.getByLabel('Reason').fill('Checked in isolated browser');
+ await button(desk,'Dismiss').click();await result(desk,/Exception dismissed/);
+ await tab(desk,'Dispatch');await button(desk,'Dispatch notifications').click();
+ await button(desk,'Send later').click();await desk.getByRole('alert').filter({hasText:'at least one'}).waitFor();
+ await desk.getByRole('checkbox',{name:'Select all notifications'}).check();await button(desk,'Send later').click();await result(desk,/notifications deferred/);
+ await tab(desk,'Finances');await button(desk,'Read signed transactions and payouts').click();await result(desk,/Signed financial evidence retrieved/);
+ await text(desk,'fixture-payout').waitFor();
+ await tab(desk,'Privacy');await button(desk,'Refresh privacy cases').click();await result(desk,/Privacy cases loaded/);
+ await button(desk,'Close confirmed provider test').click();await ev(desk);
+ await button(desk,'Confirm test').click();await desk.getByRole('alert').filter({hasText:'valid PRIV'}).waitFor();
+ await desk.getByLabel('Internal privacy reference').fill('PRIV-FIXTURE');
+ await desk.getByRole('checkbox',{name:/matched this case to the test/}).check();
+ await button(desk,'Confirm test').click();await result(desk,/Confirmed provider test closed/);
+ assert(await web.providerReads.some(x=>x.endsWith('/billing_activity')));
+ assert.equal(bulk.messages,0);
+ for(const page of [desk,mobile])await assertFits(page);
+ assert.deepEqual(web.unexpected,[]);
+ assert.deepEqual(findings,[]);assert.deepEqual(warnings,[]);assert.deepEqual(network,[]);
+ console.log(JSON.stringify({tabs:availableTabs.length,desktop:1280,mobile:390,browserExceptions:findings.length,unexpectedConsoleErrors:warnings.length,unexpectedNetworkFailures:network.length,filteredSync:61,verifiedSettingsPersistence:true,knownInjectedFailures:2,orderMessages:bulk.messages,providerReads:web.providerReads.length}));
+} catch(error){
+ console.error(JSON.stringify({browserErrors:findings,consoleErrors:warnings,network,fixtureErrors:web.issueErrors.slice(-12),unexpected:web.unexpected.slice(-12),requests:web.seenApi.slice(-18)}));
+ for(const page of pages)console.error((await page.locator('body').innerText().catch(()=>'' )).slice(0,1600));
+ throw error;
+} finally{
+ if(browser)await browser.close();
+ await web.close();
+}

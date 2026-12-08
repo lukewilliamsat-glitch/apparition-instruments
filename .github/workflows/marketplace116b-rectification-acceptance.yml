@@ -1,0 +1,61 @@
+name: MARKETPLACE 116B rectification browser acceptance
+on:
+  push:
+    branches: [engineering/marketplace116b-rectification]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.20.0'
+      - name: Install pinned browser and isolated database
+        working-directory: runtime/marketplace116b-rectification
+        run: |
+          set -euo pipefail
+          npm install --ignore-scripts --no-audit --no-fund --no-package-lock @electric-sql/pglite@0.3.14 playwright@1.55.1
+          npx playwright install --with-deps chromium
+      - name: Assemble exact deployable Marketplace
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/rectification" "$RUNNER_TEMP/evidence/functions"
+          cd "$RUNNER_TEMP/rectification"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16159793170/zip" > baseline.zip
+          unset GH_TOKEN
+          unzip -q baseline.zip
+          echo 'a81b80785d136e21bef3366aa70922fd9ec18da11c90547a2d534eb2907c4333  commercial116b-static.zip' | sha256sum -c
+          unzip -q commercial116b-static.zip -d static
+          src="$GITHUB_WORKSPACE/runtime/marketplace116b-rectification"
+          cp "$src/workspace.mjs" static/admin/marketplace/workspace.mjs
+          cat "$src/responsive.css" >> static/admin/marketplace/marketplace.css
+          sed -i 's/marketplace116b-commercial/marketplace116b-rectification/g;s|href="./marketplace.css[^"]*"|href="./marketplace.css?build=marketplace116b-rectification"|' static/admin/marketplace/index.html
+          grep -q 'workspace.mjs?build=marketplace116b-rectification' static/admin/marketplace/index.html
+          grep -q 'marketplace.css?build=marketplace116b-rectification' static/admin/marketplace/index.html
+          node --check static/admin/marketplace/workspace.mjs
+          for module in "$src"/functions/*.mjs; do node --check "$module"; done
+      - name: Click actual Marketplace controls through authenticated HTTP and isolated PostgreSQL
+        working-directory: runtime/marketplace116b-rectification
+        run: node browser.mjs "$RUNNER_TEMP/rectification/static"
+      - name: Seal the browser-tested release
+        run: |
+          set -euo pipefail
+          src="$GITHUB_WORKSPACE/runtime/marketplace116b-rectification"
+          cp "$src"/functions/* "$RUNNER_TEMP/evidence/functions/"
+          cp "$src/migration.sql" "$RUNNER_TEMP/evidence/"
+          cd "$RUNNER_TEMP/rectification/static"
+          zip -q -r "$RUNNER_TEMP/evidence/rectify116b-static.zip" .
+          cd "$RUNNER_TEMP/evidence"
+          echo '{"changed":["admin/marketplace/index.html","admin/marketplace/workspace.mjs","admin/marketplace/marketplace.css"]}' > rectify116b-inventory.json
+          sha256sum rectify116b-static.zip rectify116b-inventory.json migration.sql functions/* | tee "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: marketplace116b-rectification-browser-acceptance
+          path: ${{ runner.temp }}/evidence/
+          if-no-files-found: error
