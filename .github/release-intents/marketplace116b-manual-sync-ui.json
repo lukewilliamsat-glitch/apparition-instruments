@@ -1,0 +1,10 @@
+{
+  "authorisation": "116B Addendum A",
+  "publish": true,
+  "source": "f62b3547350ef6dbc74dcd3ff851b8cfb6bb02e1",
+  "artifact": 16154528615,
+  "rollback": "c16849a2-efb0-40d2-9d0e-947f7e40167f",
+  "migration": "20261208094503",
+  "marketplace_version": 17,
+  "commercial_activation": false
+}
