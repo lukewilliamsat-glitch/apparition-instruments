@@ -1,0 +1,10 @@
+{
+  "authorisation": "116B Rectification",
+  "publish": true,
+  "source": "3c020b8ac5b71e0e074367560e6a7b047ee8b6d6",
+  "artifact": 16177671762,
+  "rollback": "5759d2ce-9497-42ae-95c8-cefa8dbef93e",
+  "migration": "20261208143610",
+  "marketplace_version": 20,
+  "commercial_activation": false
+}

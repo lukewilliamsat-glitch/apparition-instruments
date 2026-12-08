@@ -1,0 +1,166 @@
+name: MARKETPLACE 116B protected rectification publication
+on:
+  push:
+    branches: [engineering/phoenix66-preview]
+    paths: [.github/release-intents/marketplace116b-rectification-ui.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: phoenix66-pages-publisher
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: Validate release intent and exact acceptance receipt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          intent='.github/release-intents/marketplace116b-rectification-ui.json'
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/$intent?ref=$GITHUB_SHA" |
+            jq -e '.authorisation == "116B Rectification" and .publish == true and .source == "3c020b8ac5b71e0e074367560e6a7b047ee8b6d6" and .artifact == 16177671762 and .rollback == "5759d2ce-9497-42ae-95c8-cefa8dbef93e" and .migration == "20261208143610" and .marketplace_version == 20 and .commercial_activation == false' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48082908559" |
+            jq -e '.conclusion == "success" and .head_sha == "3c020b8ac5b71e0e074367560e6a7b047ee8b6d6" and .head_branch == "engineering/marketplace116b-rectification"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16177671762" |
+            jq -e '.expired == false and .workflow_run.id == 48082908559 and .workflow_run.head_sha == "3c020b8ac5b71e0e074367560e6a7b047ee8b6d6"' >/dev/null
+  production_gate:
+    needs: verify
+    environment: phoenix66-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Verify the protected production target
+        env:
+          APPROVED_TARGET: ${{ vars.PHOENIX66_APPROVED_TARGET }}
+        run: test "$APPROVED_TARGET" = 'apparition-instruments:production:43845328622'
+  publish:
+    needs: production_gate
+    environment: phoenix66-preview
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Download and verify the sealed acceptance artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/marketplace116b"
+          mkdir -p "$work"
+          cd "$work"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16177671762/zip" > sealed.zip
+          unset GH_TOKEN
+          unzip -q sealed.zip
+          sha256sum --check <<'SUMS'
+          74519657c0ee81fde4466128cffdc7bacd98a93ea23a912efdd74ef31bd021ca  rectify116b-static.zip
+          3bf3fc9bd14bf6678d2c1bfbefb804819bd78353b8b158e24fa031eb87d7cf51  rectify116b-inventory.json
+          SUMS
+          unzip -q rectify116b-static.zip -d static
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.20.0'
+      - name: Prepare the approved Pages uploader
+        run: npm install --prefix "$RUNNER_TEMP/cloudflare-uploader" --ignore-scripts --no-audit --no-fund --package-lock=false --save=false wrangler@4.162.0
+      - name: Verify rollback, publish once and compare the served bytes
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.PHOENIX66_PAGES_EDIT_TOKEN }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/marketplace116b"
+          endpoint="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/apparition-instruments"
+          prior='5759d2ce-9497-42ae-95c8-cefa8dbef93e'
+          prior_source='50b438186440db8bc18a09945078820622edb6dc'
+          candidate='3c020b8ac5b71e0e074367560e6a7b047ee8b6d6'
+          project() { curl -fsS --max-time 12 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint"; }
+          project | jq -e --arg id "$prior" --arg source "$prior_source" \
+            '.success and (.result.domains|index("apparitioninstruments.co.uk")!=null) and .result.production_branch=="production" and .result.canonical_deployment.id==$id and .result.canonical_deployment.environment=="production" and .result.canonical_deployment.latest_stage.status=="success" and .result.canonical_deployment.deployment_trigger.metadata.commit_hash==$source' >/dev/null
+          curl -fsS --max-time 12 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint/deployments/$prior" |
+            jq -e --arg id "$prior" '.success and .result.id==$id and .result.environment=="production" and .result.latest_stage.status=="success"' >/dev/null
+          cd "$work"
+          node --input-type=module <<'PROBE'
+          import assert from 'node:assert/strict';
+          import {pathToFileURL} from 'node:url';
+          const file=path=>pathToFileURL(process.cwd()+'/static/'+path).href;
+          const {publicBackendConfig:config}=await import(file('backend/public-config.mjs'));
+          const headers={apikey:config.publishableKey,'Content-Type':'application/json'};
+          const receipts=[];
+          for(const [rpc,body] of [
+           ['marketplace116b_privacy_operator',{p_actor:'00000000-0000-4000-8000-000000001161',p_action:'status'}],
+           ['marketplace116a_admin',{p_actor:'00000000-0000-4000-8000-000000001161',p_env:'production',p_action:'overview',p_data:{}}],
+           ['ironclad116a_purchase_read',{p_purchase:'00000000-0000-4000-8000-000000001161'}],
+           ['ironclad116a_purchase_edit',{p_purchase:'00000000-0000-4000-8000-000000001161',p_request:null,p_edit:{},p_preview:null}],
+           ['marketplace116_server',{p_actor:'00000000-0000-4000-8000-000000000116',p_env:'production',p_action:'overview',p_data:{}}],
+           ['ironclad69_weighted',{p_components:['cde-022']}],
+           ['command63_financial_evidence',{p_order_id:'00000000-0000-4000-8000-000000000115'}],
+           ['specimen115b_read',{p_id:null}],
+           ['specimen115b_write',{p_action:'specimen',p_data:{},p_request:'19c745f4-ad59-44fc-9330-8af4addd98b1'}],
+           ['specimen115b_ticket',{p_hash:'invalid-public-probe'}]]){
+            const response=await fetch(config.url+'/rest/v1/rpc/'+rpc,{method:'POST',headers,body:JSON.stringify(body),signal:AbortSignal.timeout(12000)});
+            const result=await response.json();assert([401,403].includes(response.status));assert.equal(result.code,'42501');
+            receipts.push({rpc,http:response.status,code:result.code});
+          }
+          const response=await fetch(config.url+'/rest/v1/rpc/specimen115b_public',{method:'POST',headers,body:'{}',signal:AbortSignal.timeout(12000)});
+          assert.equal(response.status,200);const approved=await response.json();assert.equal(approved.schema,1);assert(approved.assignments.length>0);
+          assert(approved.assignments.every(a=>['SV-001','SV-002','SV-007'].includes(a.assetId)&&a.url.startsWith('/assets/')));
+          assert(!JSON.stringify(approved).includes('SV-017'));assert.deepEqual(Object.keys(approved).sort(),['assignments','managedProducts','schema']);
+          const storage=await fetch(config.url+'/storage/v1/object/list/specimen-vault-private',{method:'POST',headers,body:JSON.stringify({prefix:'',limit:1}),signal:AbortSignal.timeout(12000)});
+          const listing=await storage.json();assert([400,401,403,404].includes(storage.status)||(storage.status===200&&Array.isArray(listing)&&listing.length===0));
+          const upload=await fetch(config.url+'/functions/v1/specimen-vault-upload',{method:'POST',headers,body:'{}',signal:AbortSignal.timeout(12000)});
+          assert.equal(upload.status,401);
+          const market=await fetch(config.url+'/functions/v1/marketplace116',{method:'POST',headers,body:'{"action":"settingsStatus"}',signal:AbortSignal.timeout(12000)});
+          assert.equal(market.status,401);
+          const manual=await fetch(config.url+'/functions/v1/marketplace116',{method:'POST',headers,body:'{"action":"syncList"}',signal:AbortSignal.timeout(12000)});
+          assert.equal(manual.status,401);
+          const commercial=await fetch(config.url+'/functions/v1/marketplace116',{method:'POST',headers,body:'{"action":"importCommercial"}',signal:AbortSignal.timeout(12000)});
+          assert.equal(commercial.status,401);
+          const databaseBoundary=await fetch(config.url+'/rest/v1/rpc/marketplace116b_commit_commercial',{method:'POST',headers,body:'{"p_id":null,"p_stock":"deduct"}',signal:AbortSignal.timeout(12000)});
+          assert([401,403].includes(databaseBoundary.status));
+          const jobs=await fetch(config.url+'/functions/v1/marketplace116a-jobs',{method:'POST',headers,body:'{}',signal:AbortSignal.timeout(12000)});
+          assert.equal(jobs.status,401);
+          const deletion=await fetch(config.url+'/functions/v1/marketplace116a-deletion',{method:'POST',headers,body:'{}',redirect:'manual',signal:AbortSignal.timeout(12000)});
+          assert([404,412].includes(deletion.status));
+          console.log(JSON.stringify({marketplace_unauthenticated:market.status,anonymous_denial:receipts,private_storage_listing_denied:storage.status,unauthenticated_upload_denied:upload.status,approved_public_assignments:approved.assignments.length}));
+          PROBE
+          "$RUNNER_TEMP/cloudflare-uploader/node_modules/.bin/wrangler" pages deploy "$work/static" \
+            --project-name=apparition-instruments --branch=production --commit-hash="$candidate" \
+            --commit-dirty=true --commit-message="MARKETPLACE 116B completion manual commercial workspace"
+          project | jq -e --arg old "$prior" --arg source "$candidate" \
+            'select(.success) | .result.canonical_deployment | select(.id!=$old and .environment=="production" and .latest_stage.status=="success" and .deployment_trigger.metadata.commit_hash==$source) | {id,environment,source:.deployment_trigger.metadata.commit_hash}' >> "$GITHUB_STEP_SUMMARY"
+          readback() {
+            local route="$1" expected="$2" attempt status
+            for attempt in {1..6}; do
+              status=$(curl --silent --show-error --max-time 14 --max-filesize 3000000 --output served --write-out '%{http_code}' "https://apparitioninstruments.co.uk$route") || true
+              if [[ "$status" = "200" ]] && cmp -s "$work/static/$expected" served; then
+                printf 'MATCH %s\n' "$route"
+                return
+              fi
+              if [[ "$attempt" != 6 ]]; then sleep 6; fi
+            done
+            printf 'Readback differs for %s (HTTP %s)\n' "$route" "$status" >&2
+            return 1
+          }
+          for route in / /specimen-vault/ /admin/specimen-vault/ /admin/workshop/ /services/ /les-paul-kits/ /circuit-forge/ /wiring-generator/ /contact/ /account/ /checkout/ /basket/ /wiring-kits/ /components/ /admin/quartermaster/ /admin/ironclad/; do
+            readback "$route" "${route#/}index.html"
+          done
+          jq -r '.changed[]' rectify116b-inventory.json | while IFS= read -r path; do
+            case "$path" in
+              */index.html) readback "/${path%index.html}" "$path" ;;
+              admin/orders/*) readback "/$path?build=marketplace116b-rectification" "$path" ;;
+              *) readback "/$path?build=marketplace116b-rectification" "$path" ;;
+            esac
+          done
+          for retired in /phantasm /phantasm/ /phantasm/index.html; do
+            status=$(curl --silent --show-error --max-time 14 --dump-header redirect-headers --output /dev/null --write-out '%{http_code}' "https://apparitioninstruments.co.uk$retired")
+            test "$status" = '301'
+            location=$(sed -n 's/^[Ll]ocation:[[:space:]]*//p' redirect-headers | tr -d '\r')
+            [[ "$location" = '/' || "$location" = 'https://apparitioninstruments.co.uk/' ]]
+            printf 'PERMANENT REDIRECT %s to homepage\n' "$retired"
+          done
+          for retained in phantasm/THREE-LICENSE.txt phantasm/MESHOPT-LICENSE.txt assets/phantasm-home109/sv-001.glb assets/phantasm-home109/sv-002.glb assets/trinity115a/sv-007.glb assets/trinity115a/sv-008.glb assets/trinity115a/sv-009.glb; do
+            readback "/$retained" "$retained"
+          done
+          echo 'MARKETPLACE and ECLIPSE Admin bytes, anonymous access denied, unsigned callback rejected, commercial routes and legacy redirects verified.' >> "$GITHUB_STEP_SUMMARY"
