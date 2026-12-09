@@ -1,5 +1,14 @@
 # Apparition engineering task register
 
+## 120 ARTIFICER · workshop candidate
+
+ARTIFICER takes priority ahead of 119 GRIMOIRE and 121 PASSPORT. The owner accepted individual QUARTERMASTER historical packaging and its resulting ECLIPSE calculation. Bulk historical packaging and active fulfilment remain open for owner acceptance.
+
+- Workshop candidate `4cdded81442455c6701ecae91414b32909abe6ea` passed [functional acceptance 48101026532](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48101026532). Artifact `16186750646` includes the tested application, SQL and a fixture QC card.
+- [Protected schema gate 48101614766](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48101614766) passed. Migration `20261208160642 artificer120_typed_precision_workshop` is installed. The private RPC denied anonymous access and there were no typed production readings at verification.
+- Automatic approval review rejected the Pages trigger because it recognised only 116B authorisation. Publication is awaiting direct ARTIFICER production authorisation. The canonical Pages deployment remains `5d4dc215-c932-4326-b12f-72e88cdba228`, also the recovery point for the candidate.
+- The candidate covers typed measurements, history, QC, stock protection for prepared pairs and quartets, and printable cards. Marketplace exact-unit reservation and consumption, exact-cost posting to ECLIPSE, QUARTERMASTER pick handoff and production owner acceptance remain open. The two Marketplace readers are enabled at 60 minutes and the four commercial writers are disabled.
+
 ## 116B QUARTERMASTER Integration Rectification — live on 8 December 2026
 
 The owner accepted MARKETPLACE v20 manual import, single-order synchronisation and both 60-minute retrieval intervals. The four automatic commercial writers remain disabled. The separate cross-workspace defect is now corrected. Orders checks the packing state before opening active packing or historical review. QUARTERMASTER can record verified or estimated costs and preview bulk historical assignments. ECLIPSE reads that evidence automatically.
