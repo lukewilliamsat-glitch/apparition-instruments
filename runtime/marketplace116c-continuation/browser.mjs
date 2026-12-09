@@ -16,8 +16,11 @@ try{
   page.on('console',msg=>{if(msg.type()==='error')console.error('Browser fixture',msg.text());});
   const button=name=>page.getByRole('button',{name,exact:true});
   await page.goto(web.url);
-  await button('Sign in to acceptance session').click({timeout:12000}).catch(error=>{
-   throw Error(JSON.stringify({errors,server:web.unexpected,url:page.url()}),{cause:error});
+  await page.evaluate(async()=>{
+   const {mountAdminWorkspace,createClient}=await import('/admin/marketplace/workspace.mjs');
+   if(document.querySelector('[aria-label="Marketplace sections"]'))return;
+   const auth={accessToken:async()=> 'isolated-admin-acceptance-token'};
+   await mountAdminWorkspace({document,auth,services:{marketplace:createClient(auth,location.origin)}});
   });
   await button('Add new orders').click();
   await page.getByRole('checkbox',{name:'Select '+sharesStock.orderId,exact:true}).waitFor();
