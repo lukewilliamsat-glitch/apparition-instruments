@@ -1,37 +1,45 @@
 # CURRENT STATE — Apparition Instruments
+Updated 9 December 2026. Start here for current production and outstanding work.
 
-Updated 9 December 2026.
-
-## Verified operational publication
-
-Pages `075246e4-5af9-4f25-a5f4-60d88a34aca6`, accepted source `1225f0a881c3793a4d21ad0c5728572780dca701`. Frontend publication and live verification `48330970582`. Marketplace Edge v21, JWT enabled, publication `48330363751`. Quartermaster migration `20261209141031`, protected publication `48330363235`. Immediate Pages recovery `9ed4a23d-5e37-4794-ae38-4adaa0d48f82`. Owner acceptance pending. Remove the temporary Quartermaster database deployment secret following successful verification. Both readers enabled at 60 minutes and all four writers disabled. See [publication receipt](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/main/docs/operations/operational119a/PUBLICATION.md).
-
-The following continuity entries describe the preceding checkpoint and are superseded by the verified publication above.
- [Permanent operating continuity](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/marketplace116b-consolidated/CURRENT-STATE.md) · [116C release and work register](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/marketplace116c/docs/operations/marketplace116c/PROGRESS.md) · [ARTIFICER receipt](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/artificer120/docs/operations/artificer120/README.md)
-
-| Area | Verified production |
+| Area | Verified state |
 | --- | --- |
+| Production Pages | `d414a4f6-ca6b-4cc1-ba65-c4a779fbf98a` |
+| Application source | `e073cdb1927122d51111875357eccb178a8386bc` on `engineering/grimoire119` |
 | Canonical publication branch | `engineering/phoenix66-preview` |
-| Pages and Orders financial summaries | `9ed4a23d-5e37-4794-ae38-4adaa0d48f82`, source `5d4dc4aefc70c6071052ed0ac45817e0cfb37d35`. [Publication and live verification 48276978416](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48276978416). |
-| Live recovery | Pages `0666c035-6029-4108-89f2-50d43e2f388d`. For the pending release, retain current Pages `9ed4a23d-5e37-4794-ae38-4adaa0d48f82` and the current Marketplace v20 source. |
-| Database | `20261209105248 marketplace116c_import_receipts_order_retention` installed after [protected backend gate 48282286951](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48282286951). It registers the private controls. Zero specific test-deletion approvals exist. |
-| Edge | `marketplace116` v20, JWT verification on. Scheduler v15. The attempted replacement was rejected by automatic approval review, which requires a sanctioned protected Edge deployment route. |
-| Automations | Order retrieval and Financial retrieval enabled at 60 minutes. Automatic order import, automatic financial reconciliation, listing stock and dispatch disabled. |
+| Publication | [48335096353](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48335096353) deployed the accepted artifact. Its final new-route check used redirected index.html URLs and failed after deployment. |
+| Successful live verification | [48335667162](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48335667162) compared canonical routes with the accepted files, including GRIMOIRE, INITIATION, authoring, QR code module, kit integration and sitemap. |
+| Acceptance | [48334676729](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48334676729), desktop/mobile library search, empty state, configuration and QR checks. |
+| Immediate Pages recovery | `075246e4-5af9-4f25-a5f4-60d88a34aca6` |
+| Marketplace Edge | v21, JWT enabled. Protected publication [48330363751](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48330363751). |
+| Latest database migration | `20261209141031 operational119a_historical_packaging_movement_identity`, protected publication [48330363235](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48330363235). |
+| Automations | Both readers at 60 minutes. All four commercial writers disabled. |
+| Recovery source | Exact Edge v20 files retained in `engineering/operational119a`, commit `9eab8bf2c79c10c6f6b2c190fad425f5e5af7d6e`, directory `docs/operations/marketplace116c/recovery/edge-v20`. |
 
-## 119 Addendum A — operational stability
+## Authorisation 119 programme
 
-Production remains on Pages `9ed4a23d-5e37-4794-ae38-4adaa0d48f82` and Marketplace Edge v20. The historical packaging movement ID mismatch and the Marketplace discount validation rollback have tested corrections on `engineering/operational119a`. [Hosted acceptance 48320461312](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48320461312) passed. [Database gate 48320876534](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48320876534) passed. Automatic approval review blocked direct replacement of the live Quartermaster database function. The staged protected workflows require independently reviewed environments and credential custody before release. AI-010064 remains unassigned. [Operational receipt](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/operational119a/docs/operations/operational119a/RECEIPT.md).
+Published the initial GRIMOIRE library at /grimoire/ with 16 references to existing technical articles in eight categories, search and useful empty states. Existing Luthier Hub content and CMS remain the article authority. /admin/scribe/ redirects to the existing protected visual CMS. Its draft, preview, revision and publication functions are reused. The current pass added the SCRIBE name and entry point, not new editor capabilities.
 
-## Active Authorisation 116C
+INITIATION at /initiation/ reconstructs supported public wiring parameters using the existing generator parser, gives the existing installation article and step-by-step diagram links, and locally generates a printable QR code. The kit installation link opens it with supported selections. Arbitrary private URL fields are excluded from QR links. These are configuration references using current guidance, not immutable guide revision certificates.
 
-The existing Orders financial summaries are published. Manual import and Orders retention continuation passed isolated transactions and desktop/mobile Chromium interactions in [48281916757](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48281916757). Accepted candidate `8f54ff0dd6a5051e05f6490c7e4d00ed9ca2dc7c`, artifact `16271342924`. The migration is installed. The new Edge handler and Pages frontend await release together. The tested deletion path requires specific evidence-backed owner approval and zero linked commercial effects. No production order was deleted or archived.
+No migration or backend change in the GRIMOIRE publication. Existing CMS authoring writes and security remain the accepted baseline. New authoring interactions were not re-accepted with production writes.
 
-Production recorded AI-010077, AI-010083 and AI-010084 at about 09:56 UK on 9 December. The old route ran concurrent commits and discarded failed tickets. Surviving source evidence cannot determine the historic failure cause. The candidate persists each import occurrence and wraps order, inventory and financial changes in one transaction with a durable rollback result.
+Owner confirms QUARTERMASTER packaging works. Latest Marketplace inspection showed nine imports successful, zero failed/unconfirmed and one not attempted. Preserve that distinction, do not report all ten imported. No operational investigation was reopened.
 
-Unpublished [core engineering](https://github.com/lukewilliamsat-glitch/apparition-instruments/tree/engineering/marketplace116c/runtime/marketplace116c-core) starts from `e0f2d7a6444a6c188cc5d0ed8f8cda7019e14e91`. Isolated checks cover exact-pair planning using typed ARTIFICER readings and the shared pool, account-specific evidence review without case closure, and commercial writer preflight. Exact reservation and consumption, ECLIPSE exact-cost posting, QUARTERMASTER label picking, privacy administration and production writer scheduling remain open.
+## Remaining roadmap and task register
 
-Privacy observation on 9 December reached 2,824 pending and one confirmed provider test. There are 42 local eBay orders and one without account-link evidence. No pending cases were closed. AI-010037 still needs its genuine external reference. Production has zero typed physical readings and zero prepared sets. Existing source coverage does not justify a no-local-data determination.
+| Package | Remaining work |
+| --- | --- |
+| GRIMOIRE | Broader catalogue-driven article associations and library updates from newly authored content. Existing full library remains linked. |
+| SCRIBE | New reusable installation-step authoring, duplication and advanced model/terminal camera editing. |
+| INITIATION | Immutable guide revisions, per-product installation composition and expanded validated 3D focus. |
+| Application integrations | Deeper ARCHITECT, Signal Forge and Specimen Vault contextual integration beyond existing links and kit reference. |
+| Storefront | Structured product comparisons and new compatibility/related-product refinement. Existing commercial specifications remain authoritative. |
+| THE HERALD | Deferred foundation. |
+| Wider 116C | Exact-unit Marketplace/ECLIPSE/QUARTERMASTER integration and automatic commercial writers remain deferred and gated. |
+| Records | Existing Library roadmap/task workbook synchronisation is outstanding for this publication. Repository release and task records are current. |
 
-**Next actionable step.** Release the pinned continuation Edge bundle through a sanctioned protected production operation, verify JWT and RPC behaviour, then publish the sealed Pages artifact and compare live bytes. Continue exact-unit order-to-pick integration and audited privacy review. Stock and dispatch also require the respective eBay write permissions and validated listing/fulfilment identity. Keep the commercial writers disabled until their independent gates pass.
+Next owner checks: filter GRIMOIRE on mobile, open a supported kit reference in INITIATION and scan its QR, and open SCRIBE to inspect the reused CMS. Physical ARTIFICER acceptance remains deferred to workshop use.
 
-ARTIFICER visual acceptance is recorded. Physical acceptance awaits workshop use. GRIMOIRE, CORONATION and THE HERALD remain next priorities.
+Follow the permanent operating and architecture references in [previous authoritative continuity](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/marketplace116b-consolidated/CURRENT-STATE.md). One-person owner approval through protected GitHub environments is supported. Additional personnel are not required. The temporary Quartermaster database secret removal remains owner-confirmation pending.
+
+[Release receipt](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/main/docs/operations/grimoire119/PUBLICATION.md).
