@@ -13,9 +13,12 @@ try{
   page.on('pageerror',error=>errors.push(error.message));
   page.on('requestfailed',req=>{if(req.failure()?.errorText!=='net::ERR_ABORTED')errors.push(req.failure()?.errorText);});
   page.on('response',res=>{if(res.status()>=400)errors.push(res.status()+' '+new URL(res.url()).pathname);});
+  page.on('console',msg=>{if(msg.type()==='error')console.error('Browser fixture',msg.text());});
   const button=name=>page.getByRole('button',{name,exact:true});
   await page.goto(web.url);
-  await button('Sign in to acceptance session').click();
+  await button('Sign in to acceptance session').click({timeout:12000}).catch(error=>{
+   throw Error(JSON.stringify({errors,server:web.unexpected,url:page.url()}),{cause:error});
+  });
   await button('Add new orders').click();
   await page.getByRole('checkbox',{name:'Select '+sharesStock.orderId,exact:true}).waitFor();
 

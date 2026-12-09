@@ -196,7 +196,7 @@ export async function harness(webRoot){
     res.writeHead(200,{'Content-Type':'text/javascript'});
     res.end(`import {mountAdminWorkspace,createClient} from '/admin/marketplace/workspace.mjs';
      const auth={accessToken:async()=>{if(!sessionStorage.getItem('accepted'))throw new Error('Sign in to the isolated acceptance workspace');return ${JSON.stringify(token)};}};
-     document.addEventListener('DOMContentLoaded',async()=>{
+     const startFixture=async()=>{
       document.getElementById('fixture-sign-out')?.remove(); 
       const out=document.createElement('button');out.textContent='Sign out of acceptance session';out.id='fixture-sign-out';
       out.onclick=()=>{sessionStorage.removeItem('accepted');location.reload();};
@@ -204,7 +204,8 @@ export async function harness(webRoot){
       if(!sessionStorage.getItem('accepted')){out.remove();const start=document.createElement('button');start.textContent='Sign in to acceptance session';
        start.onclick=()=>{sessionStorage.setItem('accepted','1');location.reload();};document.body.prepend(start);return;}
       await mountAdminWorkspace({document,auth,services:{marketplace:createClient(auth,location.origin)}});
-     },{once:true});`);
+     };
+     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',startFixture,{once:true});else await startFixture();`);
     return;
    }
    if(u.pathname==='/admin/orders/'||u.pathname.startsWith('/admin/email-templates/')||u.pathname.startsWith('/admin/ironclad/')){
