@@ -1,0 +1,56 @@
+name: 119A operational acceptance
+on:
+  push:
+    branches: [engineering/operational119a]
+    paths: [.github/workflows/operational119a-verify.yml,runtime/operational119a/**]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify import and order-retention interactions from the accepted release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          path=runtime/operational119a/market
+          qm=runtime/operational119a/qm
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16268812822/zip" > accepted.zip
+          unzip -p accepted.zip marketplace116c-static.zip > baseline.zip
+          echo 'ef1007647a9e2c86225686be564f03dd2d3547e86b7cf9afe60e80c23376aba1  baseline.zip' | sha256sum -c
+          mkdir candidate
+          unzip -q baseline.zip -d candidate
+          node "$qm/overlay.mjs" candidate
+          deps="$RUNNER_TEMP/marketplace116c-continuation-test"
+          npm install --prefix "$deps" --no-save --no-package-lock --no-audit --no-fund @electric-sql/pglite@0.3.15 playwright@1.56.1
+          ln -s "$deps/node_modules" "$path/node_modules"
+          ln -s "$deps/node_modules" "$qm/node_modules"
+          node "$qm/database.mjs"
+          node "$path/test.mjs" "$PWD/candidate"
+          node "$deps/node_modules/playwright/cli.js" install --with-deps chromium --only-shell
+          node "$qm/browser.mjs" candidate
+          (cd candidate && zip -qr ../operational119a-qm.zip .)
+          cp "$qm/migration.sql" operational119a.sql
+          node "$path/overlay.mjs" candidate
+          node "$path/browser.mjs" candidate
+          (cd candidate && zip -qr ../marketplace116c-continuation-static.zip .)
+          cp -R "$path/functions" marketplace116
+          (cd marketplace116 && sha256sum *.mjs index.ts > SHA256SUMS)
+          tar -czf operational119a-edge.tar.gz marketplace116
+          sha256sum marketplace116c-continuation-static.zip operational119a-qm.zip operational119a.sql operational119a-edge.tar.gz > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: operational119a-validated
+          path: |
+            marketplace116c-continuation-static.zip
+            operational119a-qm.zip
+            operational119a.sql
+            operational119a-edge.tar.gz
+            SHA256SUMS
