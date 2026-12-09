@@ -1,0 +1,9 @@
+# 119 Addendum A — operational stability
+
+The 12:22 production QUARTERMASTER request returned HTTP 400. PostgreSQL rejected a UUID for the generated bigint movement ID. The existing preview is read-only and succeeded before the movement write. Read-only checks show no historical evidence on AI-010064. The envelope batch had 48 remaining and an estimated 10p unit cost.
+
+Production Marketplace logs tie earlier failed imports to discount validation inside financial save. The candidate normalises the sign of the provider discount without changing the total paid. The regression fixture imports a signed £1 discount, verifies the saved £9.99 total, and exercises the previously accepted retry and shared stock paths.
+
+[Hosted acceptance 48320461312](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48320461312) passed signed-in browser and isolated database checks. [Protected database gate 48320876534](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48320876534) validated the sealed migration. Automatic approval review rejected direct replacement of the production security-definer database function. The Pages release depends on the database replacement and remains pending. Marketplace publication also awaits an independently approved deployment route. Review the staged Edge and Quartermaster workflow drafts, provision dedicated protected environments with independent review and credentials, and promote through the protected branch. The Quartermaster SQL workflow records the migration in the same transaction and checks the prior function before replacing it. Review credentials and rollback steps before dispatch.
+
+The exact v20 recovery source is retained here. Current Pages recovery baseline is 9ed4a23d-5e37-4794-ae38-4adaa0d48f82. The two readers were verified at 60 minutes and all four commercial writers were disabled. Production owner acceptance remains open.
