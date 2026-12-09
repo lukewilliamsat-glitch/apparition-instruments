@@ -1,0 +1,48 @@
+name: 119A QUARTERMASTER protected db
+on:
+  push:
+    branches: [engineering/phoenix66-preview]
+    paths: [.github/release-intents/operational119a-qm-db.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: phoenix66-pages-publisher
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: Validate release intent and exact acceptance receipt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          intent='.github/release-intents/operational119a-qm-db.json'
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/$intent?ref=$GITHUB_SHA" |
+            jq -e '.authorisation == "119 Addendum A QUARTERMASTER" and .publish == false and .source == "1225f0a881c3793a4d21ad0c5728572780dca701" and .artifact == 16293273220 and .acceptance == 48320461312 and .rollback == "9ed4a23d-5e37-4794-ae38-4adaa0d48f82" and .marketplace_version == 20 and .commercial_activation == false' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48320461312" |
+            jq -e '.conclusion == "success" and .head_sha == "1225f0a881c3793a4d21ad0c5728572780dca701" and .head_branch == "engineering/operational119a"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16293273220" |
+            jq -e '.expired == false and .workflow_run.id == 48320461312 and .workflow_run.head_sha == "1225f0a881c3793a4d21ad0c5728572780dca701"' >/dev/null
+  production_gate:
+    needs: verify
+    environment: phoenix66-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Verify the protected production target
+        env:
+          APPROVED_TARGET: ${{ vars.PHOENIX66_APPROVED_TARGET }}
+        run: test "$APPROVED_TARGET" = 'apparition-instruments:production:43845328622'
+      - name: Verify the sealed function replacement
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16293273220/zip" > sealed.zip
+          echo 'eff77690f48d6a7344968f748cb193e00bdb82dbbe102747981e549302633bed  sealed.zip' | sha256sum -c
+          unzip -p sealed.zip operational119a.sql > operational119a.sql
+          echo '4d187704e2cf452e0ebc4d68d24e3f6fabdb3ab16c09906ececf4e84281b892c  operational119a.sql' | sha256sum -c
