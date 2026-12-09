@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+const file=name=>pathToFileURL(resolve(process.argv[2],'admin/orders',name));
+const {financeDraft}=await import(file('finance-ui.mjs'));
+const {applyRecordedEvidence}=await import(file('evidence.mjs'));
+const {financeSummary}=await import(file('eclipse-model.mjs'));
+const {enrichFinancialRows}=await import(file('summary-acquisition.mjs'));
+const componentId='AI-Pot-SS-AlphaMini-A500K',sku='AI-POT-ALPHA-A500K-MINI-S01';
+const item={name:'Alpha Mini',type:'component',currency:'GBP',productId:componentId,sku,quantity:4,unitPrice:303,snapshot:{componentId,sku}};
+const order={id:'fixture',channel:'DIRECT',items:[item],pricing:{delivery:0,total:1212},paymentStatus:'paid'};
+const draft=financeDraft(order);
+const evidence={version:1,acquisition:[],estimate:[{line_index:0,component_id:componentId,quantity:4,unit_micro:1410000}]};
+const calculate=(basis=draft,rows=evidence,sale=order)=>applyRecordedEvidence(basis,rows,sale).document;
+let result=calculate();
+assert.equal(result.lines[0].costState,'estimated');
+assert.equal(financeSummary(result).calculation.cogsMinor,564);
+assert.equal(draft.lines[0].costState,'unknown');
+assert.equal(calculate(draft,{...evidence,weighted:[{...evidence.estimate[0],unit_micro:1300000}]}).lines[0].costState,'confirmed');
+assert.equal(calculate(draft,{...evidence,weighted:[{...evidence.estimate[0],unit_micro:1300000}]}).lines[0].unitCostMicro,1300000);
+const historical=structuredClone(draft);
+Object.assign(historical.lines[0],{unitCostMicro:1220000,costState:'confirmed',costSource:'Previously verified'});
+assert.deepEqual(calculate(historical).lines,historical.lines);
+for(const changes of [{sku:'AI-POT-ALPHA-A500K-MINI-M02'},{type:'assembly'},{snapshot:{...item.snapshot,matchedSetId:'set'}},{currency:'USD'}]){
+ assert.equal(calculate(draft,evidence,{items:[{...item,...changes}]}).lines[0].costState,'unknown');
+}
+assert.equal(calculate(draft,{...evidence,estimate:[{...evidence.estimate[0],quantity:2}]}).lines[0].costState,'unknown');
+assert.equal(calculate(draft,{...evidence,estimate:[]}).lines[0].costState,'unknown');
+const projection=await enrichFinancialRows(['fixture'],{records:[],complete:true},{evidence:async()=>evidence},[order],()=>true);
+assert.equal(financeSummary(projection.records[0].document).calculation.cogsMinor,564);
+let read=false;
+const stale={orderId:'fixture',document:draft,orderBasisMatches:false};
+await enrichFinancialRows(['fixture'],{records:[stale],complete:true},{evidence:async()=>{read=true;}},[order],()=>true);
+assert.equal(read,false);
+console.log('Exact and saved evidence precedence, ordinary estimates, matched exclusion, unknown values and stale revisions passed.');

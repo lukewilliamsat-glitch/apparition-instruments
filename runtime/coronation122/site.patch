@@ -1,0 +1,416 @@
+--- a/admin/orders/app.mjs
++++ b/admin/orders/app.mjs
+@@ -1,5 +1,6 @@
++import {enrichFinancialRows} from './summary-acquisition.mjs?build=coronation122';
+ import {orderRetention,mountOrderRetention} from './order-retention.mjs?build=marketplace116c-continuation';
+-import {createSummaryLoader,summaryState} from './summary-loader.mjs?build=marketplace116c';
++import {createSummaryLoader,summaryState} from './summary-loader.mjs?build=coronation122';
+ import {commercialOrderDay,selectOrdersByDay} from './commercial-date.mjs?build=sentinel77a-c1';
+ import {mountOrderDateCorrection} from './order-date-correction.mjs?build=sentinel77a-c1';
+ import {renderAftercareQueue,mountAftercarePanel} from './customer-aftercare.mjs?build=sentinel77a-c1';
+@@ -20,8 +21,8 @@
+ import {createFinancialRepository} from './financial-record.mjs?build=sentinel77a-c1';
+ import {createEclipseLibraryRepository} from './eclipse-repository.mjs?build=sentinel77a-c1';
+ import {mountEclipseSettings} from './eclipse-settings.mjs?build=sentinel77a-c1';
+-import {financeSummary} from './eclipse-model.mjs?build=sentinel77a-c1';
+-import {mountFinancialOrder as mountFinanceWorkbench} from './financial-order.mjs?build=quartermaster116b';
++import {financeSummary,partialContribution} from './eclipse-model.mjs?build=coronation122';
++import {mountFinancialOrder as mountFinanceWorkbench} from './financial-order.mjs?build=coronation122';
+ import {mountFulfilmentTable} from './fulfilment-table.mjs?build=nocturne91-orders';
+ const $=selector=>document.querySelector(selector);
+ let fulfilmentTable, listEpoch=0;
+@@ -45,9 +46,16 @@
+ let financeFilter=null,financeLoad=null,financeMessage=null;
+ const summaryLoader=createSummaryLoader({
+  read:()=>createFinancialRepository(),
++ enrich:(ids,value,repository,active)=>enrichFinancialRows(ids,value,repository,records,active),
+  onStatus:message=>{if(financeMessage)financeMessage.textContent=message;},
+  onRows:(ids,records,complete)=>{
+-  const byId=new Map(records.map(row=>[row.orderId,financeSummary(row.document,row.orderBasisMatches)]));
++  const byId=new Map(records.map(row=>{
++   if(row.attention)return [row.orderId,{status:'Requires attention'}];
++   const summary=financeSummary(row.document,row.orderBasisMatches);
++   if(row.orderBasisMatches&&summary.contribution===null)
++    summary.partial=partialContribution(row.document,summary.calculation);
++   return [row.orderId,summary];
++  }));
+   for(const id of ids)orderFinancials.set(id,byId.get(id)||{status:complete?'Not recorded':'Requires attention'});
+   render();
+  }
+@@ -182,6 +190,10 @@
+  const summary=orderFinancials.get(order.id);
+  summaryCell.append(el('span',attempts?'Not applicable':summary?summaryState(summary):'Loading financials…'));
+  if(summary?.contribution!=null)summaryCell.append(el('small',money(summary.contribution)+' contribution'+(summary.margin!=null?' · '+summary.margin+'% margin':'')));
++ else if(summary?.partial?.estimated){
++  const detail=el('small',money(summary.partial.amount)+' partial contribution · estimated costs');
++  detail.title='Excludes '+summary.partial.missing.join(', ');summaryCell.append(detail);
++ }
+  row.insertBefore(summaryCell,row.children[5]);$('#order-rows').append(row);}
+  fulfilmentTable?.sync(rows);
+ }
+--- a/admin/orders/eclipse-model.mjs
++++ b/admin/orders/eclipse-model.mjs
+@@ -67,3 +67,23 @@
+  }
+  return draft;
+ }
++
++export function partialContribution(draft,c){
++ if(!c)return null;
++ const grossEstimate=c.netRevenueMinor==null;
++ const gross=draft.actualPaidMinor;
++ const missing=[];
++ const reliableGross=draft.paymentBreakdownBasis==='customer_gross'&&Number.isSafeInteger(gross);
++ const net=grossEstimate&&reliableGross?gross-c.refundMinor+c.revenueAdjustmentMinor-(draft.tax.state==='confirmed'?draft.tax.minor:0):c?.netRevenueMinor;
++ if(!Number.isSafeInteger(net))return null;
++ if(grossEstimate)missing.push('marketplace-collected tax');
++ if(!draft.feesComplete)missing.push('unverified eBay charges');
++ if(c.lines.some(x=>x.cogsMinor==null))missing.push('unavailable acquisition costs');
++ for(const [key,label] of [['shipping','actual postage'],['packaging','packaging'],['other','other charges']])
++  if(c.fulfilmentCosts[key]==null)missing.push(label);
++ if(!missing.length)return null;
++ const knownCost=(c.cogsMinor??c.lines.reduce((n,x)=>n+(x.cogsMinor??0),0))+c.knownFeesMinor+
++  Object.values(c.fulfilmentCosts).filter(Number.isSafeInteger).reduce((n,x)=>n+x,0);
++ return {amount:net-knownCost,missing,estimated:draft.lines.some(line=>line.costState==='estimated')};
++}
++
+--- a/admin/orders/evidence.mjs
++++ b/admin/orders/evidence.mjs
+@@ -1,6 +1,20 @@
+ import {draftAcquisition} from '../ironclad/model.mjs?build=nocturne89-nexus';
+ const known=row=>Number.isSafeInteger(row?.minor)&&row.minor>=0&&row.state!=='unknown';
+-export function applyRecordedEvidence(document,evidence){
++// The marketplace canonical S01 SKU represents an ordinary single component.
++export function isOrdinaryCostCandidate(line,item){
++ return line?.costState==='unknown'&&line.unitCostMicro===null&&item?.type==='component'&&
++  item.currency==='GBP'&&typeof item.sku==='string'&&/^AI-[A-Z0-9-]+-S01$/.test(item.sku)&&
++  item.snapshot?.sku===item.sku&&item.snapshot.componentId===item.productId&&
++  line.productId===item.productId&&line.quantity===item.quantity&&
++  !item.snapshot.stockRequirements&&!item.snapshot.exactUnitIds&&!item.snapshot.matchedSetId;
++}
++
++function applyOrdinaryEstimates(document,evidence,order){
++ const eligible=(evidence.estimate||[]).filter(row=>
++  isOrdinaryCostCandidate(document.lines[row.line_index],order.items?.[row.line_index]));
++ return applyWeightedCosts(document,eligible,true).document;
++}
++export function applyRecordedEvidence(document,evidence,order){
+  if(evidence?.version!==1||!Array.isArray(evidence.acquisition)||evidence.acquisition.length>100)throw Error('Order cost evidence is unavailable.');
+  const draft=structuredClone(document),conflicts=[],missing=[],byLine=new Map();
+  for(const row of evidence.acquisition){
+@@ -15,7 +29,6 @@
+    ?{...row,batch_total_minor:row.line_cost_minor,batch_quantity:row.quantity}:row;
+   const updated=allocated&&draftAcquisition(line,allocated);
+   if(updated)draft.lines[i]=updated;
+-  else missing.push('Missing order-specific acquisition evidence for '+line.label+'.');
+  }
+  for(const key of ['packaging','shipping']){
+   const recorded=evidence[key],current=draft.costs[key];
+@@ -29,8 +42,12 @@
+   }
+   draft.costs[key]=structuredClone(recorded);
+  }
+- const weighted=applyWeightedCosts(draft,evidence.weighted,false);
+- return {document:weighted.document,conflicts,missing:missing.filter(message=>!weighted.document.lines.some(line=>line.costState!=='unknown'&&message==='Missing order-specific acquisition evidence for '+line.label+'.'))};
++ const frozen=applyWeightedCosts(draft,evidence.weighted,false).document;
++ const result=order&&Array.isArray(evidence.estimate)&&evidence.estimate.length<=100
++  ?applyOrdinaryEstimates(frozen,evidence,order):frozen;
++ for(const line of result.lines)if(line.costState==='unknown')
++  missing.push('Missing order-specific acquisition evidence for '+line.label+'.');
++ return {document:result,conflicts,missing};
+ }
+ export function updateDiscount(document,minor,basis='included'){
+  const draft=structuredClone(document),reserved='eclipse115e-discount';
+--- a/admin/orders/financial-order.mjs
++++ b/admin/orders/financial-order.mjs
+@@ -1,4 +1,4 @@
+-import {mountProfitability} from './profitability.mjs?build=quartermaster116b';
++import {mountProfitability} from './profitability.mjs?build=coronation122';
+ import {financeActivation} from './finance-activation.mjs?build=sentinel77a-c1';
+ import {financeDraft,mountFinanceWorkbench} from './finance-ui.mjs?build=marketplace116';
+ import {createFinancialRepository,createFinancialSession} from './financial-record.mjs?build=marketplace116';
+--- a/admin/orders/profitability.mjs
++++ b/admin/orders/profitability.mjs
+@@ -1,42 +1,24 @@
+ import {action,breakdown,element,heading,metrics,statusRegion} from '../nocturne-ui.mjs?build=nocturne90';
+ import {commercialOrderDay} from './commercial-date.mjs?build=sentinel77a-c1';
+ import {mountFinancialInputs, signedFee} from './financial-inputs.mjs?build=marketplace116b-sync-eclipse';
+-import {financeSummary} from './eclipse-model.mjs?build=marketplace116';
++import {financeSummary,partialContribution} from './eclipse-model.mjs?build=coronation122';
+ import {deploymentPath} from '../../deployment.mjs?build=sentinel77a-c1';
+-import {applyRecordedEvidence,applyWeightedCosts} from './evidence.mjs?build=eclipse115ea';
++import {applyRecordedEvidence} from './evidence.mjs?build=coronation122';
+ 
+-
+-function partialContribution(draft,c){
+- const grossEstimate=c?.netRevenueMinor==null;
+- const gross=draft.actualPaidMinor;
+- const missing=[];
+- const reliableGross=draft.paymentBreakdownBasis==='customer_gross'&&Number.isSafeInteger(gross);
+- const net=grossEstimate&&reliableGross?gross-c.refundMinor+c.revenueAdjustmentMinor-(draft.tax.state==='confirmed'?draft.tax.minor:0):c?.netRevenueMinor;
+- if(!c||!Number.isSafeInteger(net))return null;
+- if(grossEstimate)missing.push('marketplace-collected tax');
+- if(!draft.feesComplete)missing.push('unverified eBay charges');
+- if(c.lines.some(x=>x.cogsMinor==null))missing.push('unavailable acquisition costs');
+- for(const [key,label] of [['shipping','actual postage'],['packaging','packaging'],['other','other charges']])
+-  if(c.fulfilmentCosts[key]==null)missing.push(label);
+- if(!missing.length)return null;
+- const knownCost=(c.cogsMinor??c.lines.reduce((n,x)=>n+(x.cogsMinor??0),0))+c.knownFeesMinor+
+-  Object.values(c.fulfilmentCosts).filter(Number.isSafeInteger).reduce((n,x)=>n+x,0);
+- return {amount:net-knownCost,missing};
+-}
+ 
+ export function mountProfitability({root,order,document:d,initialDocument,recordedEvidence,persistence}){
+  const panel=element(d,'section',null,'nocturne-panel');
+  const title=heading(d,'ECLIPSE','Order profitability',order.reference+' · '+commercialOrderDay(order));
+  const primary=action(d,'Save financial record',()=>submit(),true),status=statusRegion(d);
+  const cards=element(d,'div'),columns=element(d,'div',null,'nocturne-columns'),review=element(d,'p',null,'nocturne-review');
+- const inputsHost=element(d,'div'),estimateArea=element(d,'div');
++ const inputsHost=element(d,'div');
+  const packing=element(d,'a','Review workshop packing','button');
+  packing.href=deploymentPath('/admin/quartermaster/?order='+encodeURIComponent(order.id));
+  let draft=structuredClone(initialDocument),snapshot,locked=true,disposed=false,loading=false,busy=false;
+- let evidence=null,missing=[],conflicts=[],message='';
++ let missing=[],conflicts=[],message='';
+  const inputs=mountFinancialInputs({document:d,root:inputsHost,order,getDraft:()=>draft,edit:editDraft,feedbackChanged:paint});
+  inputs.rebuild();title.actions.append(primary);
+- panel.append(title.header,cards,columns,packing,review,estimateArea,inputsHost,status);root.append(panel);
++ panel.append(title.header,cards,columns,packing,review,inputsHost,status);root.append(panel);
+  function editDraft(value){draft=value;persistence.update(value,!!financeSummary(value).calculation);paint();}
+  function paint(){
+   if(disposed)return;
+@@ -54,7 +36,7 @@
+   cards.replaceChildren(metrics(d,'Profitability summary',[
+    ['Net sales revenue',amount(c?.netRevenueMinor),c?.provisional?.some(x=>x.includes('pass-through'))?'Estimated':''],['Contribution profit',amount(result.contribution),state],
+    ['Contribution margin',result.margin==null?'Unavailable':result.margin+'%'],
+-   ...(partial?[['Partial contribution',amount(partial.amount),'Excludes '+partial.missing.join(', ')]]:[])
++   ...(partial?[[partial.estimated?'Partial contribution (includes estimated costs)':'Partial contribution',amount(partial.amount),'Excludes '+partial.missing.join(', ')]]:[])
+   ]));
+   const discounts=draft.discount.kind==='included'?draft.discount.minor:c?.orderDiscountMinor;
+   const lineDiscounts=draft.lines.reduce((n,line)=>n+(line.discountMinor??0),0);
+@@ -63,7 +45,7 @@
+    ['Discounts',amount(discounts==null?null:discounts+lineDiscounts),draft.adjustments.some(a=>a.id==='eclipse115e-discount')?'Additional revenue reduction':'Already reflected in recorded prices'],
+    ['Refunds',amount(c?.refundMinor)],['Net sales revenue',amount(c?.netRevenueMinor),c?.provisional?.some(x=>x.includes('pass-through'))?'Estimated':'']
+   ]),breakdown(d,'Direct costs',[
+-   ['Component acquisition costs',amount(c?.cogsMinor),draft.lines.some(l=>l.costState==='unknown')?'No verified historical acquisition cost':draft.lines.some(l=>l.costState==='estimated')?'Includes estimated acquisition costs':'Recorded order acquisition snapshots'],
++   ['Component acquisition costs',amount(c?.cogsMinor),draft.lines.some(l=>l.costState==='unknown')?'No verified historical acquisition cost':draft.lines.some(l=>l.costState==='estimated')?'Estimated historical cost from current IRONCLAD acquisition evidence':'Recorded order acquisition snapshots'],
+    ['Packaging costs',amount(c?.fulfilmentCosts.packaging),source(draft.costs.packaging)],
+    ['Actual postage',amount(c?.fulfilmentCosts.shipping),source(draft.costs.shipping)],
+    ['Transaction fees',amount(transactionTotal),historicalCombined?'Historical selling charges require separation in advanced reconciliation':''],
+@@ -73,15 +55,6 @@
+   ]));
+   const qualifiers=[...missing,...conflicts,...(c?.unknown??[]),...(c?.provisional?.filter(x=>x.includes('pass-through'))??[]),...(result.error?[result.error]:[])];
+   review.textContent=loading?'Loading recorded order costs…':state+(qualifiers.length?' · '+qualifiers[0]:'');
+-  estimateArea.replaceChildren();
+-  const estimate=applyWeightedCosts(draft,evidence?.estimate,true);
+-  if(estimate.changed){
+-   const button=action(d,'Use current acquisition cost as a historical estimate',()=>{
+-    const confirmed=d.defaultView.confirm('Use today’s evidenced weighted average as an estimate for this order? The original acquisition cost remains unverified.');
+-    if(confirmed)editDraft(estimate.document);
+-   },locked||busy||loading);
+-   button.disabled=locked||busy||loading;estimateArea.append(button);
+-  }
+   status.textContent=message;
+   const disabled=locked||busy||loading;
+   inputs.setDisabled(disabled);
+@@ -100,8 +73,8 @@
+    const value=await recordedEvidence();
+    if(disposed)return;
+    if(value.orderBasisHash!==snapshot.record.orderBasisHash)throw Error('The order changed while loading cost evidence.');
+-   evidence=value;
+-   const result=applyRecordedEvidence(draft,value);draft=result.document;missing=result.missing;conflicts=result.conflicts;
++   if(snapshot.record.orderBasisMatches===false)return;
++   const result=applyRecordedEvidence(draft,value,order);draft=result.document;missing=result.missing;conflicts=result.conflicts;
+    persistence.update(draft,!!financeSummary(draft).calculation);
+   }catch{if(!disposed)message='Recorded costs could not be retrieved. Saved snapshots and unknown values are retained.';}
+   finally{loading=false;if(!disposed){inputs.rebuild();paint();}}
+--- /dev/null
++++ b/admin/orders/summary-acquisition.mjs
+@@ -0,0 +1,30 @@
++import {applyRecordedEvidence,isOrdinaryCostCandidate} from './evidence.mjs?build=coronation122';
++import {financeDraft} from './finance-ui.mjs?build=marketplace116';
++import {withTrustedFacts} from './eclipse-model.mjs?build=sentinel77a-c1';
++
++export async function enrichFinancialRows(ids,value,repository,orders,isActive){
++ const byId=new Map(value.records.map(row=>[row.orderId,row]));
++ const matchingOrders=orders.filter(order=>ids.includes(order.id));
++ const pending=[];
++ for(const order of matchingOrders){
++  const existing=byId.get(order.id);
++  if(existing?.orderBasisMatches===false||(!existing&&!value.complete))continue;
++  const document=existing?.document||withTrustedFacts(financeDraft(order),order);
++  if(document.lines.some((line,index)=>isOrdinaryCostCandidate(line,order.items[index])))
++   pending.push({order,existing,document});
++ }
++ // Reuse the private evidence reader with bounded concurrency. No writes occur.
++ for(let start=0;start<pending.length&&isActive();start+=4){
++  await Promise.all(pending.slice(start,start+4).map(async ({order,existing,document})=>{
++   try{
++    const evidence=await repository.evidence(order.id);
++    const result=applyRecordedEvidence(document,evidence,order);
++    if(existing||result.document.lines.some(line=>line.costState!=='unknown'))
++     byId.set(order.id,{...existing,orderId:order.id,document:result.document,orderBasisMatches:true});
++   }catch{
++    if(!existing)byId.set(order.id,{orderId:order.id,attention:true});
++   }
++  }));
++ }
++ return {...value,records:[...byId.values()]};
++}
+--- a/admin/orders/summary-loader.mjs
++++ b/admin/orders/summary-loader.mjs
+@@ -4,7 +4,7 @@
+  if(summary.calculation?.status==='incomplete')return 'Incomplete';
+  return summary.status;
+ }
+-export function createSummaryLoader({read,onRows,onStatus}){
++export function createSummaryLoader({read,onRows,onStatus,enrich=async (_ids,value)=>value}){
+  let generation=0,controller=null,scope='',ended=false;
+  return {
+   async load(ids){
+@@ -17,7 +17,9 @@
+     for(let offset=0;offset<ids.length;offset+=50){
+      const selected=ids.slice(offset,offset+50),value=await repository.batch(selected);
+      if(ended||generation!==current)return;
+-     onRows(selected,value.records,value.complete);
++     const enriched=await enrich(selected,value,repository,()=>!ended&&generation===current);
++     if(ended||generation!==current)return;
++     onRows(selected,enriched.records,enriched.complete);
+     }
+     onStatus('Financial summaries loaded.');
+    }catch(error){
+--- a/commerce.mjs
++++ b/commerce.mjs
+@@ -33,11 +33,12 @@
+ export function basketCount(items=readBasket()){return items.reduce((n,item)=>n+item.quantity,0);}
+ 
+ function checkStock(product,quantity){if(!product)throw new Error('This component is no longer listed.');if(!Number.isSafeInteger(product.price)||product.price<=0)throw new Error('This component does not have a checkout price yet.');if(product.stock!==null&&quantity>product.stock)throw new Error(product.stock===0?'This component is out of stock.':`Only ${product.stock} are listed in stock. Your basket quantity cannot exceed this.`);}
+-export function addComponent(sku){
+- const product=productById(sku),items=readBasket(),existing=items.find(x=>x.product==='component'&&x.sku===sku),quantity=(existing?.quantity||0)+1;
++export function addComponent(sku,increment=1){
++ if(!Number.isInteger(increment)||increment<1||increment>MAX_QUANTITY)throw new Error('Enter a whole quantity between 1 and 99.');
++ const product=productById(sku),items=readBasket(),existing=items.find(x=>x.product==='component'&&x.sku===sku),quantity=(existing?.quantity||0)+increment;
+  checkStock(product,quantity);if(quantity>MAX_QUANTITY)throw new Error('The maximum quantity per component is 99.');
+  if(existing){existing.quantity=quantity;save(items);return existing.id;}
+  if(items.length>=50)throw new Error('Your basket holds 50 different items. Remove an item before adding another.');
+  const id=globalThis.crypto?.randomUUID?.()||`part-${Date.now()}-${Math.random().toString(36).slice(2,10)}`;
+- items.push({id,product:'component',sku,quantity:1});save(items);return id;
++ items.push({id,product:'component',sku,quantity});save(items);return id;
+ }
+--- a/products/app.mjs
++++ b/products/app.mjs
+@@ -1,8 +1,9 @@
+-import {refineProductPresentation} from './presentation.mjs?build=afbac1358e782b588d222960eebb03f170a026bb';
++import {mountProductComparison} from './compare.mjs?build=coronation122';
++import {refineProductPresentation} from './presentation.mjs?build=coronation122';
+ import {catalogue,refreshCatalogue,money} from '../components/catalogue.mjs?build=afbac1358e782b588d222960eebb03f170a026bb';
+ import {imageSource} from '../admin/images.mjs?build=afbac1358e782b588d222960eebb03f170a026bb';
+ import {isDemandImage,mountDemandImage,disposeDemandImages} from '../backend/demand-image-presentation.mjs?build=afbac1358e782b588d222960eebb03f170a026bb';
+-import {addComponent} from '../commerce.mjs?build=afbac1358e782b588d222960eebb03f170a026bb';
++import {addComponent,MAX_QUANTITY} from '../commerce.mjs?build=coronation122';
+ import {bindPurchaseControl,assertPurchaseAllowed} from '../operations/purchase-controls.mjs?build=afbac1358e782b588d222960eebb03f170a026bb';
+ import {createPublicComponentRepository} from '../backend/component-data.mjs?v=p11ef&build=afbac1358e782b588d222960eebb03f170a026bb';
+ import {createPublicOptionRepository} from '../backend/catalogue-options.mjs?build=afbac1358e782b588d222960eebb03f170a026bb';
+@@ -19,9 +20,12 @@
+  const description=product.fullDescription?.trim()||product.shortDescription?.trim()||product.description?.trim();if(description)info.append(e('p','product-description',description));
+  const stock=e('p','product-stock',product.stock===0?'Out of stock':'In stock'),price=e('p','product-price',money(product.price));
+  const button=e('button','button','Add to basket');button.type='button';button.disabled=product.stock===0;button.setAttribute('aria-describedby','product-stock');stock.id='product-stock';
++ const orderQuantity=e('label','product-quantity','Quantity '),quantity=e('input');
++ quantity.type='number';quantity.min='1';quantity.max=String(Math.min(MAX_QUANTITY,product.stock));quantity.step='1';quantity.value='1';quantity.disabled=product.stock===0;
++ orderQuantity.append(quantity);
+  const feedback=e('p','product-feedback');feedback.setAttribute('role','status');feedback.setAttribute('aria-live','polite');
+- button.addEventListener('click',()=>{try{assertPurchaseAllowed(doc.defaultView);add(product.id);feedback.replaceChildren(doc.createTextNode('Added to your basket. '));const basket=e('a','','View basket →');basket.href='/basket/';feedback.append(basket);}catch(error){feedback.textContent=error.message;}});
+- info.append(stock,price,button,feedback);
++ button.addEventListener('click',()=>{try{assertPurchaseAllowed(doc.defaultView);if(!quantity.reportValidity())return;add(product.id,quantity.valueAsNumber);feedback.replaceChildren(doc.createTextNode('Added to your basket. '));const basket=e('a','','View basket →');basket.href='/basket/';feedback.append(basket);}catch(error){feedback.textContent=error.message;}});
++ info.append(stock,price,orderQuantity,button,feedback);
+  const details=productDetails(product,options);if(details.length){const section=e('section','product-specifications'),dl=e('dl');section.append(e('h2','','Product specification'));for(const {label,value} of details){const row=e('div');row.append(e('dt','',label),e('dd','',value));dl.append(row);}section.append(dl);info.append(section);}
+  const physical=physicalRows(product);if(physical.length){const section=e('section','product-specifications'),dl=e('dl');section.append(e('h2','','Physical / fitment specifications'));for(const {label,value} of physical){const row=e('div');row.append(e('dt','',label),e('dd','',value));dl.append(row);}section.append(dl);info.append(section);}
+  const fitment=e('section','product-fitment');fitment.append(e('h2','','Before you choose'),e('p','',product.fitmentGuidance?.trim()||context.fitment));info.append(fitment);
+@@ -29,8 +33,9 @@
+  if(product.qcStatement?.trim()){const section=e('section','product-fitment');section.append(e('h2','','Testing and QC'),e('p','',product.qcStatement.trim()));info.append(section);}
+  const links=e('section','product-learning');links.append(e('h2','','Explore the circuit'));for(const [label,url] of context.links){const a=e('a','',label+' →');a.href=url;links.append(a);}info.append(links);
+  layout.append(visual,info);root.replaceChildren(back,layout);
+- const alternatives=relatedProducts(product,related);if(alternatives.length){const section=e('section','product-related');section.append(e('h2','','Related '+category));const list=e('ul');for(const item of alternatives){const li=e('li'),link=e('a','',item.name);link.href=productURL(item.id);li.append(link,e('span','',item.stock===0?' · Out of stock':' · '+money(item.price)));list.append(li);}section.append(list);root.append(section);}
++ const alternatives=relatedProducts(product,related);if(alternatives.length){const section=e('section','product-related');section.append(e('h2','','Other '+category.toLowerCase()));const list=e('ul');for(const item of alternatives){const li=e('li'),link=e('a','',item.name);link.href=productURL(item.id);li.append(link,e('span','',item.stock===0?' · Out of stock':' · '+money(item.price)));list.append(li);}section.append(list);root.append(section);}
+  refineProductPresentation(root,product);
++ mountProductComparison(root,product,related,options);
+  root.hidden=false;
+  bindPurchaseControl(button,{available:()=>product.stock>0&&Number.isSafeInteger(product.price)&&product.price>0});
+  return {button,feedback};
+--- /dev/null
++++ b/products/compare.mjs
+@@ -0,0 +1,40 @@
++import {money} from '../components/catalogue.mjs?build=afbac1358e782b588d222960eebb03f170a026bb';
++import {categoryName,eligibleProduct,physicalRows,productDetails,productURL} from './model.mjs?v=p11ef&build=afbac1358e782b588d222960eebb03f170a026bb';
++
++export function mountProductComparison(root,product,records,options){
++ const alternatives=records.filter(item=>item.id!==product.id&&item.category===product.category&&eligibleProduct(item))
++  .sort((a,b)=>a.name.localeCompare(b.name,'en-GB'));
++ if(!alternatives.length)return;
++ const doc=root.ownerDocument,e=(tag,text)=>{const node=doc.createElement(tag);if(text!==undefined)node.textContent=text;return node;};
++ const section=e('section');section.className='product-related product-comparison';
++ const label=e('label','Compare with '),select=e('select'),placeholder=e('option','Choose a component');
++ placeholder.value='';select.append(placeholder);
++ for(const item of alternatives){const option=e('option',item.productTitle?.trim()||item.name);option.value=item.id;select.append(option);}
++ label.append(select);
++ const results=e('div');results.className='product-comparison-result';
++ section.append(e('h2','Compare '+categoryName(product.category).toLowerCase()),label,results);
++ const fields=item=>new Map([
++  ['Price',money(item.price)],['Availability',item.stock>0?'In stock':'Out of stock'],
++  ...productDetails(item,options).filter(row=>row.label!=='SKU').map(row=>[row.label,row.value]),
++  ...physicalRows(item).map(row=>[row.label,row.value])
++ ]);
++ select.addEventListener('change',()=>{
++  results.replaceChildren();
++  const other=alternatives.find(item=>item.id===select.value);if(!other)return;
++  const left=fields(product),right=fields(other),table=e('table'),header=e('thead'),row=e('tr'),body=e('tbody');
++  table.append(e('caption','Listed specifications and prices'),header,body);
++  for(const item of [null,product,other]){
++   const cell=e('th');cell.scope='col';
++   if(item){const link=e('a',item.productTitle?.trim()||item.name);link.href=productURL(item.id);cell.append(link);}
++   else cell.textContent='Specification';
++   row.append(cell);
++  }
++  header.append(row);
++  for(const field of new Set([...left.keys(),...right.keys()])){
++   const line=e('tr'),heading=e('th',field);heading.scope='row';
++   line.append(heading,e('td',left.get(field)??'Unspecified'),e('td',right.get(field)??'Unspecified'));body.append(line);
++  }
++  results.append(table);
++ });
++ root.append(section);
++}
+--- a/products/presentation.mjs
++++ b/products/presentation.mjs
+@@ -13,7 +13,7 @@
+  const identity=e('header','product-identity'),purchase=e('div','product-purchase');
+  for(const el of [...info.children])if(el.matches('.eyebrow,h1'))identity.append(el);
+  identity.append(e('p','product-purpose',product.shortDescription?.trim()||componentPurpose[product.category]));
+- for(const el of [...info.children])if(el.matches('.product-stock,.product-price,button,.product-feedback'))purchase.append(el);
++ for(const el of [...info.children])if(el.matches('.product-stock,.product-price,.product-quantity,button,.product-feedback'))purchase.append(el);
+  const stock=purchase.querySelector('.product-stock'),button=purchase.querySelector('button');if(stock&&button){stock.id='product-stock';button.setAttribute('aria-describedby',stock.id);}
+  const details=e('div','product-details'),about=e('section','product-about');about.append(e('h2','','About this component'));
+  const description=info.querySelector('.product-description');if(description)about.append(description);else about.append(e('p','',componentPurpose[product.category]));details.append(about);
+--- a/products/product.css
++++ b/products/product.css
+@@ -1,2 +1,9 @@
+ .product-breadcrumb{display:flex;flex-wrap:wrap;gap:.4em;align-items:center;margin:0 0 24px;color:var(--muted);font-size:.9rem}.product-breadcrumb a{color:var(--gold)}.product-breadcrumb [aria-current]{color:var(--ink)}.product-main{max-width:1200px;margin:auto;padding:42px 5% 90px;min-height:55vh}.product-main [hidden]{display:none!important}.product-main a:focus-visible,.product-main button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}.product-back{display:inline-block;color:var(--gold);margin:0 0 32px}.product-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}.product-visual{min-height:300px;background:var(--panel);display:grid;place-items:center;align-self:start}.product-image{display:block;width:100%;max-height:600px;object-fit:contain}.product-image-fallback{padding:50px 18px;text-align:center;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}.product-info{min-width:0;overflow-wrap:anywhere}.product-info h1{font:500 clamp(30px,4vw,54px)/1.12 var(--serif);margin:12px 0 20px}.product-description,.product-fitment p{line-height:1.7;color:var(--muted)}.product-stock{color:var(--ink);margin:24px 0 4px}.product-price{font-size:26px;margin:0 0 18px}.product-info button{min-height:44px}.product-info button:disabled{opacity:.55;cursor:not-allowed}.product-feedback{min-height:1.6em}.product-info section{border-top:1px solid var(--line);padding:25px 0}.product-info h2{font:500 23px/1.25 var(--serif);margin:0 0 18px}.product-specifications dl{margin:0}.product-specifications dl>div{display:grid;grid-template-columns:minmax(110px,40%) minmax(0,1fr);gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.product-specifications dt{color:var(--muted)}.product-specifications dd{margin:0;overflow-wrap:anywhere}.product-learning a{display:block;width:fit-content;padding:7px 0;color:var(--gold)}#product-status{line-height:1.6}@media(max-width:760px){.product-layout{grid-template-columns:1fr}.product-visual{min-height:220px}.product-main{padding:28px 16px 55px}.product-info h1{font-size:34px}}
+ .product-related{margin-top:46px;border-top:1px solid var(--line);padding-top:25px}.product-related h2{font:500 23px/1.25 var(--serif)}.product-related ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}.product-related li{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.product-related a{color:var(--gold)}.product-related span{color:var(--muted)}
++
++.product-quantity{display:flex;align-items:center;gap:.65rem;margin:.7rem 0}
++.product-quantity input{width:5rem}
++.product-comparison-result table{width:100%;table-layout:fixed;text-align:left;border-collapse:collapse;margin-top:1rem}
++.product-comparison-result caption{text-align:left;margin-bottom:.75rem}
++.product-comparison-result th,.product-comparison-result td{padding:.6rem .45rem;border-bottom:1px solid currentColor;overflow-wrap:anywhere;vertical-align:top}
++.product-comparison select{max-width:100%}
+--- a/storefront/entry.mjs
++++ b/storefront/entry.mjs
+@@ -2,7 +2,7 @@
+ // Closed route map: no user-controlled module URL and no extra catalogue read.
+ const routes=[
+  ['components','component-status',()=>import('../components/components.mjs?v=p11&build=0f4b82d6f618ecc7e661c3b3ff13ca1b58b66ca4')],
+- ['product','product-status',()=>import('../products/app.mjs?v=p11ef&build=0f4b82d6f618ecc7e661c3b3ff13ca1b58b66ca4')],
++ ['product','product-status',()=>import('../products/app.mjs?build=coronation122')],
+  ['basket','basket-content',()=>import('../basket/basket.mjs?build=0f4b82d6f618ecc7e661c3b3ff13ca1b58b66ca4')],
+  ['checkout','checkout-content',()=>import('../checkout/checkout.mjs?v=overseer68')]
+ ];
