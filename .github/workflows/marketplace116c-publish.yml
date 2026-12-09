@@ -1,0 +1,120 @@
+name: MARKETPLACE 116C financial summaries publication
+on:
+  push:
+    branches: [engineering/phoenix66-preview]
+    paths: [.github/release-intents/marketplace116c-ui.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: phoenix66-pages-publisher
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: Validate release intent and exact acceptance receipt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          intent='.github/release-intents/marketplace116c-ui.json'
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/$intent?ref=$GITHUB_SHA" |
+            jq -e '.authorisation == "116C MARKETPLACE" and .publish == true and .source == "5d4dc4aefc70c6071052ed0ac45817e0cfb37d35" and .artifact == 16268812822 and .rollback == "0666c035-6029-4108-89f2-50d43e2f388d" and .migration == "artificer120_typed_precision_workshop" and .marketplace_version == 20 and .commercial_activation == false and .migration_version == "20261208160642"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48276553777" |
+            jq -e '.conclusion == "success" and .head_sha == "5d4dc4aefc70c6071052ed0ac45817e0cfb37d35" and .head_branch == "engineering/marketplace116c"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16268812822" |
+            jq -e '.expired == false and .workflow_run.id == 48276553777 and .workflow_run.head_sha == "5d4dc4aefc70c6071052ed0ac45817e0cfb37d35"' >/dev/null
+  production_gate:
+    needs: verify
+    environment: phoenix66-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Verify the protected production target
+        env:
+          APPROVED_TARGET: ${{ vars.PHOENIX66_APPROVED_TARGET }}
+        run: test "$APPROVED_TARGET" = 'apparition-instruments:production:43845328622'
+  publish:
+    needs: production_gate
+    environment: phoenix66-preview
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Download and verify the sealed acceptance artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/artificer120"
+          mkdir -p "$work"
+          cd "$work"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16268812822/zip" > sealed.zip
+          unset GH_TOKEN
+          unzip -q sealed.zip
+          sha256sum --check <<'SUMS'
+          ef1007647a9e2c86225686be564f03dd2d3547e86b7cf9afe60e80c23376aba1  marketplace116c-static.zip
+          SUMS
+          unzip -q marketplace116c-static.zip -d static
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.20.0'
+      - name: Prepare the approved Pages uploader
+        run: npm install --prefix "$RUNNER_TEMP/cloudflare-uploader" --ignore-scripts --no-audit --no-fund --package-lock=false --save=false wrangler@4.162.0
+      - name: Verify rollback, publish once and compare the served bytes
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.PHOENIX66_PAGES_EDIT_TOKEN }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/artificer120"
+          endpoint="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/apparition-instruments"
+          prior='0666c035-6029-4108-89f2-50d43e2f388d'
+          prior_source='4cdded81442455c6701ecae91414b32909abe6ea'
+          candidate='5d4dc4aefc70c6071052ed0ac45817e0cfb37d35'
+          project() { curl -fsS --max-time 12 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint"; }
+          project | jq -e --arg id "$prior" --arg source "$prior_source" \
+            '.success and (.result.domains|index("apparitioninstruments.co.uk")!=null) and .result.production_branch=="production" and .result.canonical_deployment.id==$id and .result.canonical_deployment.environment=="production" and .result.canonical_deployment.latest_stage.status=="success" and .result.canonical_deployment.deployment_trigger.metadata.commit_hash==$source' >/dev/null
+          curl -fsS --max-time 12 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint/deployments/$prior" |
+            jq -e --arg id "$prior" '.success and .result.id==$id and .result.environment=="production" and .result.latest_stage.status=="success"' >/dev/null
+          cd "$work"
+          node --input-type=module <<'PROBE'
+          import assert from 'node:assert/strict';
+          import {pathToFileURL} from 'node:url';
+          const file=path=>pathToFileURL(process.cwd()+'/static/'+path).href;
+          const {publicBackendConfig:config}=await import(file('backend/public-config.mjs'));
+          const headers={apikey:config.publishableKey,'Content-Type':'application/json'};
+          const db=await fetch(config.url+'/rest/v1/rpc/artificer120_admin',{method:'POST',headers,body:'{"p_action":"catalogue","p_data":{}}',signal:AbortSignal.timeout(12000)});
+          assert([401,403].includes(db.status));assert.equal((await db.json()).code,'42501');
+          const market=await fetch(config.url+'/functions/v1/marketplace116',{method:'POST',headers,body:'{"action":"settingsStatus"}',signal:AbortSignal.timeout(12000)});
+          assert.equal(market.status,401);
+          console.log('Production anonymous ARTIFICER and MARKETPLACE access denied.');
+          PROBE
+          "$RUNNER_TEMP/cloudflare-uploader/node_modules/.bin/wrangler" pages deploy "$work/static" \
+            --project-name=apparition-instruments --branch=production --commit-hash="$candidate" \
+            --commit-dirty=true --commit-message="ARTIFICER 120 typed precision workshop"
+          project | jq -e --arg old "$prior" --arg source "$candidate" \
+            'select(.success) | .result.canonical_deployment | select(.id!=$old and .environment=="production" and .latest_stage.status=="success" and .deployment_trigger.metadata.commit_hash==$source) | {id,environment,source:.deployment_trigger.metadata.commit_hash}' >> "$GITHUB_STEP_SUMMARY"
+          readback() {
+            local route="$1" expected="$2" attempt status
+            for attempt in {1..6}; do
+              status=$(curl --silent --show-error --max-time 14 --max-filesize 3000000 --output served --write-out '%{http_code}' "https://apparitioninstruments.co.uk$route") || true
+              if [[ "$status" = "200" ]] && cmp -s "$work/static/$expected" served; then
+                printf 'MATCH %s\n' "$route"
+                return
+              fi
+              if [[ "$attempt" != 6 ]]; then sleep 6; fi
+            done
+            printf 'Readback differs for %s (HTTP %s)\n' "$route" "$status" >&2
+            return 1
+          }
+          for route in / /checkout/ /admin/marketplace/ /admin/orders/ /admin/quartermaster/ /admin/artificer/ /admin/ironclad/; do
+            readback "$route" "${route#/}index.html"
+          done
+          for path in admin/orders/app.mjs admin/orders/summary-loader.mjs; do
+            readback "/$path?build=marketplace116c" "$path"
+          done
+          readback "/admin/marketplace/workspace.mjs?build=marketplace116b-rectification" admin/marketplace/workspace.mjs
+          echo 'Verified ARTIFICER workshop and the IRONCLAD handoff, prior MARKETPLACE v20, and anonymous denial.' >> "$GITHUB_STEP_SUMMARY"

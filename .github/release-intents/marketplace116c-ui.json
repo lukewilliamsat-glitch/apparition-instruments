@@ -1,0 +1,11 @@
+{
+  "authorisation": "116C MARKETPLACE",
+  "publish": true,
+  "source": "5d4dc4aefc70c6071052ed0ac45817e0cfb37d35",
+  "artifact": 16268812822,
+  "rollback": "0666c035-6029-4108-89f2-50d43e2f388d",
+  "migration": "artificer120_typed_precision_workshop",
+  "migration_version": "20261208160642",
+  "marketplace_version": 20,
+  "commercial_activation": false
+}
