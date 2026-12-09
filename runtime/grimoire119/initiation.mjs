@@ -22,6 +22,7 @@ try{
   }catch{code.textContent='QR generation is unavailable. Use the installation link above.';}
  };
  document.querySelector('#installation-print').onclick=()=>window.print();
+ for(const button of document.querySelectorAll('button'))button.disabled=false;
 }catch(error){
  summary.textContent='This configuration could not be read. Open the kit builder and create a supported installation reference.';
  for(const button of document.querySelectorAll('button'))button.disabled=true;

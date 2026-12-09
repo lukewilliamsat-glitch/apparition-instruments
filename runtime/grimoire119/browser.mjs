@@ -30,7 +30,7 @@ try{
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
  await page.goto(origin+'/initiation/?g='+encodeURIComponent(JSON.stringify({guitar:'les-paul',wiring:'50s',neckCap:'0.022',bridgeCap:'0.047',bleed:'none'}))+'&order=private');
  await page.getByRole('button',{name:'Show installation QR code'}).click();
- await page.locator('#installation-code canvas').waitFor();
+ await page.locator('#installation-code canvas').waitFor({timeout:10000}).catch(async error=>{throw Error(JSON.stringify({text:await page.locator('main').innerText(),errors}),{cause:error});});
  const target=await page.locator('#installation-article').getAttribute('href');
  assert(!target.includes('private'));
  assert(target.includes('50s'));
