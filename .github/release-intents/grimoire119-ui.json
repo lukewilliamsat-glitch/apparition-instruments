@@ -1,0 +1,11 @@
+{
+  "authorisation": "119 GRIMOIRE",
+  "publish": true,
+  "source": "e073cdb1927122d51111875357eccb178a8386bc",
+  "artifact": 16298899516,
+  "acceptance": 48334676729,
+  "rollback": "075246e4-5af9-4f25-a5f4-60d88a34aca6",
+  "marketplace_version": 21,
+  "commercial_activation": false,
+  "migration_version": "20261209141031"
+}
