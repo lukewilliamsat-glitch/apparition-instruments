@@ -1,0 +1,44 @@
+name: GRIMOIRE 119 functional acceptance
+on:
+  push:
+    branches: [engineering/grimoire119]
+    paths: [.github/workflows/grimoire119-verify.yml,runtime/grimoire119/**]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build from the sealed operational production release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16293273220/zip" > accepted.zip
+          echo 'eff77690f48d6a7344968f748cb193e00bdb82dbbe102747981e549302633bed  accepted.zip' | sha256sum -c
+          unzip -p accepted.zip marketplace116c-continuation-static.zip > base.zip
+          mkdir candidate
+          unzip -q base.zip -d candidate
+          deps="$RUNNER_TEMP/grimoire119"
+          npm install --prefix "$deps" --no-save --no-package-lock --no-audit --no-fund qrcode@1.5.4 esbuild@0.25.12 playwright@1.56.1
+          path=runtime/grimoire119
+          ln -s "$deps/node_modules" "$path/node_modules"
+          echo "export {default} from 'qrcode';" > "$path/qr-entry.mjs"
+          "$deps/node_modules/.bin/esbuild" "$path/qr-entry.mjs" --bundle --format=esm --platform=browser --outfile="$path/qr.mjs"
+          node "$path/overlay.mjs" candidate
+          node "$deps/node_modules/playwright/cli.js" install --with-deps chromium --only-shell
+          node "$path/browser.mjs" candidate
+          (cd candidate && zip -qr ../grimoire119-static.zip .)
+          sha256sum grimoire119-static.zip > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grimoire119-validated
+          path: |
+            grimoire119-static.zip
+            SHA256SUMS
