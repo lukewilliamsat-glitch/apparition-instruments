@@ -99,3 +99,12 @@ The browser must not request provider credentials or use a privileged backend id
 - For browser-driven jobs, test interruption, resume and duplicate prevention. For settings, verify server persistence and a fresh browser load. Track unexpected exceptions, console errors and failed requests and resolve them before authorising the candidate.
 - Tie the protected publication to the exact artefact that passed. Record compilation, backend checks, served-byte integrity, isolated browser acceptance, authenticated production verification and owner-approved commercial activity separately. A successful deployment supplies publication evidence only.
 - Use an authorised authenticated live session for safe verification when available. Keep owner acceptance open if an authenticated live session is unavailable. Preserve recovery references and reproducible interaction tests.
+
+## Economical delivery · Authorisation 120 · 9 December 2026
+
+- Complete related authorised implementation, acceptance, protected publication, live verification and continuity updates in consolidated passes.
+- Reuse current source findings and accepted evidence. Repeat investigation only when changed inputs, failed checks or material drift require it.
+- Keep testing proportionate to the changed behaviour and its risks. Reuse successful tests for an identical candidate and retain mandatory security, stock, payment, privacy and financial checks.
+- Continue independently through authorised steps. Group essential owner authentication, consent, physical evidence and business decisions into fewer handoffs.
+- Keep completion receipts concise, with direct inspection links, verified publication and recovery references, and material limitations.
+- Defer nonessential refinements and separately authorised integrations explicitly in CURRENT-STATE and the task register. Preserve the owner's requested stopping point.
