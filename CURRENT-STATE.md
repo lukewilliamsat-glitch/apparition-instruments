@@ -1,56 +1,15 @@
-# CURRENT STATE — Apparition Instruments
+# CURRENT STATE — start here
 
-Updated 9 December 2026. Read this file first for verified production and the next operational action.
+[Authoritative rolling state](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/marketplace116b-consolidated/CURRENT-STATE.md) · [ARTIFICER receipt](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/artificer120/docs/operations/artificer120/README.md)
 
-| Reference | Verified production |
-| --- | --- |
-| Canonical publication branch | `engineering/phoenix66-preview` |
-| Storefront and Admin | `0666c035-6029-4108-89f2-50d43e2f388d` on `4cdded81442455c6701ecae91414b32909abe6ea`, [publication and live verification 48274424962](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48274424962) |
-| Immediate recovery | Pages `5d4dc215-c932-4326-b12f-72e88cdba228`. Retain the additive schema and legitimate evidence. |
-| Marketplace Admin and scheduler | Admin v20, [48083239814](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48083239814). Scheduler v15. |
-| Marketplace callback | `marketplace116a-deletion` v15 (same signed callback source as v13), source `34aadadc821bafc16d2cc4bde7ea3b55464f9b6f`, [protected gate 47857990476](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/47857990476). Temporary challenge diagnostics removed. The live challenge matched the independently verified previous response. |
-| Database | `20261208160642 artificer120_typed_precision_workshop` installed. No unpublished migration. |
+ARTIFICER workshop is published. Pages `0666c035-6029-4108-89f2-50d43e2f388d`, source `4cdded81442455c6701ecae91414b32909abe6ea`, [protected publication and live verification 48274424962](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48274424962). Installed migration `20261208160642` retained. Immediate recovery `5d4dc215-c932-4326-b12f-72e88cdba228`.
 
-## Active authorisation and next action
+Accepted browser and PostgreSQL concurrency evidence [48101026532](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48101026532) reused. The two Marketplace readers remain enabled at 60 minutes and all four automatic writers remain disabled. Marketplace exact-unit allocation and consumption, ECLIPSE exact-cost posting and QUARTERMASTER exact picking are deferred to the subsequent Marketplace completion programme. Workshop physical owner review remains open.
 
-**120 ARTIFICER workshop is published and live-verified.** Production `0666c035-6029-4108-89f2-50d43e2f388d` serves accepted source `4cdded81442455c6701ecae91414b32909abe6ea`. [Protected publication 48274424962](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48274424962) reused acceptance `48101026532` and installed migration `20261208160642`. Exact-order Marketplace allocation and consumption, ECLIPSE exact costs and QUARTERMASTER exact picking are deferred to Marketplace completion. Owner workshop review remains open. Standing economical delivery policy adopted. Both readers remain at 60 minutes and all four writers remain disabled.
+Individual QUARTERMASTER historical packaging and its ECLIPSE calculation are owner-accepted. Bulk and active fulfilment checks remain open. Standing operating policy now includes consolidated passes, proportionate tests, minimal repeated investigation, fewer handoffs, concise receipts and explicit deferrals. Master roadmap v20 and task register v26 are current. Engineering stops after this publication.
 
-**116B QUARTERMASTER Integration Rectification is live.** SQL and desktop/mobile Chromium acceptance passed on the sealed v20 package. Production readback and anonymous denial passed. Completed orders without verified packing open historical review. Paid unshipped orders continue through active packing. ECLIPSE distinguishes verified and estimated packaging evidence. Both Marketplace readers remain active at 60 minutes. All four automatic commercial writers remain disabled.
+## Active 116C finalisation
 
-**116B Marketplace v20 is published and owner-accepted for manual import, single-order synchronisation and the 60-minute retrieval settings.** The owner rejected v19. The new release fixes MP-01 through MP-04, signed billing routing and manual exception classification. Isolated browser acceptance passed across all ten tabs at desktop and mobile widths. Progress was verified in a production read-only transaction. The failed 11:17:54 UTC run expired with 29 selected and zero observed, prepared or processed.
+Owner accepted ARTIFICER visual presentation. Physical measurements remain deferred until genuine workshop use. Source investigation found the scheduler dispatches only the two readers. Four commercial capabilities are absent from the provider-verified register. Production has zero typed measurements and zero prepared sets. Precision commercial restrictions remain required. The privacy queue has 2,801 pending cases, zero order-linked cases and one legacy eBay order without buyer evidence. This does not establish absence of personal data.
 
-**116B Commercial Completion is published.** The manual import workflow supports reviewed historical and unfulfilled orders. Existing-order synchronisation continues server-side and applies verified financial and eligible fulfilment evidence. ECLIPSE shows a partial contribution when specific inputs are unavailable. Both scheduled readers remain active and all four automatic writers remain disabled.
-
-**Next action.** Owner inspects the published ARTIFICER workshop using real physical measurements. Exact-order integrations are deferred to the subsequent Marketplace completion programme. Stop engineering following this publication receipt.
-
-116B operational retrieval remains live. The seller `apparitioninstruments` is bound to `EBAY_GB`. Consent was recorded at 20:31:52 UTC on 7 December 2026 and expires at 08:31:52 UTC on 7 June 2028. Production refresh and identity, Fulfillment and Finance scope use all passed. A genuine eBay Ed25519 signing key and JWE are stored in Vault with expiry 6 December 2029 at 20:41:29 UTC. The scheduler checks renewal within 30 days and throttles creation attempts to one per day. Renewal checks a candidate key with one bounded signed Finance GET before swapping the stored key. A failed candidate leaves any usable prior key in place. The active production key was reused.
-
-Order retrieval and Financial retrieval are enabled at the owner’s saved 60-minute cadence. Both completed two real scheduled runs on 7 December. Order retrieval succeeded at 20:44:03 and 20:50:03 UTC, and Financial retrieval at 20:43:03 and 20:49:04 UTC. Existing protected scheduler lease recovery acceptance [46702274767](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/46702274767) applies to the same lease, retry and backoff SQL. No forced production failure was introduced. Order import, financial reconciliation, listing stock and dispatch remain disabled.
-
-Production reconciliation run `1bd25fa6-7d0e-4cc2-8d19-cba595b757c2` compared all 29 local eBay orders by exact reference. The 28 returned by eBay agree on totals and fulfilment. AI-010037 was unavailable from eBay. The recent window contained 16 fulfilled provider orders without exact local matches; they were left outside the order book. The financial preview checked all 29 local orders: one unchanged transaction fee and the remaining requested fields blocked by existing evidence and historical-basis safeguards. Only one local order falls inside the initial Finance window, so the earlier financial amounts remain unverified. No historical import or posting occurred.
-
-
-
-The QUARTERMASTER source is `daa708b4a8016172d05813c4df6d1fa56627d41d` on `engineering/quartermaster116b-rectification`. [Hosted acceptance 48091035812](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48091035812) sealed artifact `16181518638`. Migration gate [48092007271](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48092007271) and Pages publication [48092348372](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48092348372) passed. ARTIFICER publication is complete. No unpublished application candidate remains.
-
-## Operational state
-
-| Area | Status |
-| --- | --- |
-| MARKETPLACE | UK seller bound. Order and signed Finance readers are live and scheduled. Commercial writers remain disabled. Manual new and historical import, resumed sync, audit and exception handling are live. Manual import, single-order synchronisation and settings accepted; QUARTERMASTER historical packing is tracked separately. |
-| Inventory | Exact eBay-only Alpha mini path passes eligibility and stock guards in fixtures. Its individual website restriction remains. Both 0.047 µF singles share one pool. The pair requires two accepted measured capacitors and ordinary import remains blocked. |
-| Dispatch and privacy | Outbound dispatch disabled. Signed intake and provider test verified. Privacy triage shows coverage gaps. Unresolved cases are retained for private review. |
-| IRONCLAD | Procurement editing supports unreceived, partial and received purchases. The financial preview, cost revisions, remaining weighted valuation and consumed-stock reconciliation preserve receipt identities and frozen order costs. Purchase `3078407803444611` unchanged, read-only cost £14.08, postage £3.15, duty £3.34 and total £20.57. |
-| ECLIPSE | Owner accepted AI-010044 at £1.45 estimated contribution and 36.34% margin. Isolated regression passed. Estimated sale-time acquisition remains labelled. |
-| QUARTERMASTER | Active packing and private historical evidence. Individual and bulk previews, explicit stock treatment and independent packaging and postage evidence. Historical browser owner review is open. |
-| ARCHITECT | Les Paul Harness, Installed, X-ray and 2D. Existing 50s, 60s and Modern product configurations and prices. Cavity and switch/jack locations are illustrative. Unverified push/pull, partial splits and private CAD remain restricted. |
-| SIGNAL FORGE | Live homepage and full Signal Lab share the circuit and fixed-source model. Responsive volume, tone, nominal bleeds and comparison. Non-Modern combinations, combined pickups and unverified coil-level response are outside the current solver scope. |
-| Existing outstanding verification | Existing 3D rights, physical switch continuity, push/pull and partial-split activation and Workshop condition photography remain outstanding. |
-
-## Homepage and roadmap
-
-- The owner accepted 118 homepage and full Signal Forge and PHANTASM grounding. HOME-01 through HOME-05 remain live. ARCHITECT practical Installed and X-ray review is deferred.
-- 119 GRIMOIRE, 120 ARTIFICER and 121 PASSPORT remain. The typed capacitance QC and exact-unit allocation prerequisites for matched eBay pairs remain with ARTIFICER.
-- [Master roadmap v20](https://chatgpt.com/library?file_id=libfile_e3d96a3b7d248191a386b68ac3db5787&account_id=personal) and [task workbook v26](https://chatgpt.com/library?file_id=libfile_de3688448b9c819185e6a98dd0d9dbf7&account_id=personal) record this release and the remaining acceptance and precision allocation work.
-
-[QUARTERMASTER receipt](docs/operations/marketplace116b/QUARTERMASTER-RECTIFICATION.md) · [116B activation](docs/operations/marketplace116b/ACTIVATION.md) · [118 release](docs/operations/synthesis118/README.md) · [Phase A setup and case review](docs/operations/marketplace116b/PHASE-A.md) · [Release register](docs/operations/astra-succession/02-RELEASE-QUEUE.md) · [Task register](docs/operations/astra-succession/03-ENGINEERING-WORKSTREAMS.md) · [Operating directive](docs/operations/astra-succession/07-OPERATING-POLICY.md).
+Automatic Orders financial summaries are in isolated acceptance on engineering/marketplace116c. Other 116C engineering and integrated acceptance remain open. The production baseline above remains current. Next inspect acceptance and continue commercial transaction integration, scope validation and privacy coverage. GRIMOIRE, CORONATION and THE HERALD are the next owner priorities.
