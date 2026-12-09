@@ -1,0 +1,11 @@
+{
+  "authorisation": "116C MARKETPLACE continuation",
+  "source": "8f54ff0dd6a5051e05f6490c7e4d00ed9ca2dc7c",
+  "artifact": 16271342924,
+  "acceptance": 48281916757,
+  "rollback": "9ed4a23d-5e37-4794-ae38-4adaa0d48f82",
+  "edge_recovery_version": 20,
+  "migration": "marketplace116c_import_receipts_order_retention",
+  "commercial_activation": false,
+  "publish": false
+}

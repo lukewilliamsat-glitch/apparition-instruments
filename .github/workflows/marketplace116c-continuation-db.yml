@@ -1,0 +1,43 @@
+name: MARKETPLACE 116C protected backend gate
+on:
+  push:
+    branches: [engineering/phoenix66-preview]
+    paths: [.github/release-intents/marketplace116c-continuation-db.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: phoenix66-pages-publisher
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: Verify exact continuation acceptance and deployment scope
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/.github/release-intents/marketplace116c-continuation-db.json?ref=$GITHUB_SHA" | jq -e '.authorisation == "116C MARKETPLACE continuation" and .source == "8f54ff0dd6a5051e05f6490c7e4d00ed9ca2dc7c" and .artifact == 16271342924 and .acceptance == 48281916757 and .rollback == "9ed4a23d-5e37-4794-ae38-4adaa0d48f82" and .edge_recovery_version == 20 and .migration == "marketplace116c_import_receipts_order_retention" and .commercial_activation == false and .publish == false' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48281916757" | jq -e '.conclusion == "success" and .head_sha == "8f54ff0dd6a5051e05f6490c7e4d00ed9ca2dc7c" and .head_branch == "engineering/marketplace116c"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16271342924" | jq -e '.expired == false and .workflow_run.id == 48281916757 and .workflow_run.head_sha == "8f54ff0dd6a5051e05f6490c7e4d00ed9ca2dc7c" and .digest == "sha256:486f13f93b393cfaf9658a73b6e2ffd0c4a2947204580ecdeaaf47f13d726b48"' >/dev/null
+  production_gate:
+    needs: verify
+    environment: phoenix66-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: Verify the protected target and tested database files
+        env:
+          APPROVED_TARGET: ${{ vars.PHOENIX66_APPROVED_TARGET }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$APPROVED_TARGET" = 'apparition-instruments:production:43845328622'
+          for file in import-receipts order-retention; do gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/runtime/marketplace116c-continuation/$file.sql?ref=8f54ff0dd6a5051e05f6490c7e4d00ed9ca2dc7c" > "$file.sql"; done
+          sha256sum -c <<'SUMS'
+          77fd336b98e44f0c35f15705b84cfb6709f50f2da41bd820e88245d47a617c9b  import-receipts.sql
+          bb3d69547c5ef3c7eba29ffbc62c4508f4e99b0c289b9e26593073c2abfbc643  order-retention.sql
+          SUMS
