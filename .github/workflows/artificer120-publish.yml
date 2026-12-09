@@ -22,7 +22,9 @@ jobs:
           set -euo pipefail
           intent='.github/release-intents/artificer120-ui.json'
           gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/$intent?ref=$GITHUB_SHA" |
-            jq -e '.authorisation == "120 ARTIFICER" and .publish == true and .source == "4cdded81442455c6701ecae91414b32909abe6ea" and .artifact == 16186750646 and .rollback == "5d4dc215-c932-4326-b12f-72e88cdba228" and .migration == "artificer120_typed_precision_workshop" and .marketplace_version == 20 and .commercial_activation == false' >/dev/null
+            jq -e '.authorisation == "120 ARTIFICER" and .publish == true and .source == "4cdded81442455c6701ecae91414b32909abe6ea" and .artifact == 16186750646 and .rollback == "5d4dc215-c932-4326-b12f-72e88cdba228" and .migration == "artificer120_typed_precision_workshop" and .marketplace_version == 20 and .commercial_activation == false and .migration_version == "20261208160642" and .backend_gate == 48101614766' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48101614766" |
+            jq -e '.conclusion=="success" and .head_sha=="1e531017e15e752740c89329ca92ec8529080fb4"' >/dev/null
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/48101026532" |
             jq -e '.conclusion == "success" and .head_sha == "4cdded81442455c6701ecae91414b32909abe6ea" and .head_branch == "engineering/artificer120"' >/dev/null
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16186750646" |

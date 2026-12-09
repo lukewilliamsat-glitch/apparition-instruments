@@ -1,0 +1,12 @@
+{
+  "authorisation": "120 ARTIFICER",
+  "publish": true,
+  "source": "4cdded81442455c6701ecae91414b32909abe6ea",
+  "artifact": 16186750646,
+  "rollback": "5d4dc215-c932-4326-b12f-72e88cdba228",
+  "migration": "artificer120_typed_precision_workshop",
+  "marketplace_version": 20,
+  "commercial_activation": false,
+  "migration_version": "20261208160642",
+  "backend_gate": 48101614766
+}
