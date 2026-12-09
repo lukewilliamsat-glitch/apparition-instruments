@@ -1,0 +1,7 @@
+# 116C ongoing implementation
+
+Orders automatic financial summaries are published in deployment `9ed4a23d-5e37-4794-ae38-4adaa0d48f82`, source `5d4dc4aefc70c6071052ed0ac45817e0cfb37d35`, [acceptance 48276553777](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48276553777), [protected publication and live verification 48276978416](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48276978416). Existing ECLIPSE batch API supplies the figures. Loading covers filtered records in batches of 50 and exposes retry and failure feedback. No financial writes or migrations were required.
+
+116C remains open. Four scheduler writers, exact-unit commercial allocation, exact-cost posting and packing integration remain unfinished. Privacy coverage and account-specific review implementation also remain unfinished. Production has zero physical readings and prepared sets. All four writers remain disabled, while readers remain enabled at 60 minutes. AI-010037 retains its unmatched reference. The privacy queue observed 2,801 pending cases and one legacy order without buyer-link evidence. No cases were closed.
+
+Recovery is deployment `0666c035-6029-4108-89f2-50d43e2f388d`. Next implement and test commercial transaction paths without activating external writers, then prepare required provider scopes and consolidated owner consent. Owner ARTIFICER visual acceptance is recorded, physical acceptance remains deferred. GRIMOIRE, CORONATION and THE HERALD remain next priorities.
