@@ -1,0 +1,7 @@
+# Protected Marketplace Edge publication
+
+The workflow is staged for review. Repository administration must provision a GitHub environment named marketplace-edge-production with an independent required reviewer, prevent self-review and bypass, and restrict deployments to engineering/phoenix66-preview. Confirm the repository plan supports these protections before enabling the workflow. Set environment variable MARKETPLACE_EDGE_APPROVED_TARGET to acdxpxvksvdwfajntzfx:marketplace116. Keep a deployment credential in the environment secret MARKETPLACE_EDGE_DEPLOY_TOKEN. Use a managed deployment identity with the minimum access necessary for the target.
+
+Promote the reviewed workflow through the publication branch. Commit its release manifest there after acceptance. Record the artifact digest, accepted source and run, prior live version, and commit containing the recovery files. Dispatch against that exact publication commit and obtain the independent environment approval. The workflow verifies the artifact again before publication and checks the target, previous function version and JWT verification. Publish the matching Pages artifact only after Edge verification.
+
+The recovery directory retains all eleven source files retrieved from production Edge v20 with JWT verification enabled. Keep the current Pages release as the frontend rollback reference. Recovery must be executed through protected review, with the retained code and matching Pages deployment. No recovery writes have been exercised against production.
