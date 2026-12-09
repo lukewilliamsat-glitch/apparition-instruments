@@ -1,4 +1,4 @@
-name: 119A QUARTERMASTER protected db
+name: 119A protected QUARTERMASTER database publication
 on:
   push:
     branches: [engineering/phoenix66-preview]
@@ -46,3 +46,52 @@ jobs:
           echo 'eff77690f48d6a7344968f748cb193e00bdb82dbbe102747981e549302633bed  sealed.zip' | sha256sum -c
           unzip -p sealed.zip operational119a.sql > operational119a.sql
           echo '4d187704e2cf452e0ebc4d68d24e3f6fabdb3ab16c09906ececf4e84281b892c  operational119a.sql' | sha256sum -c
+
+  publish:
+    needs: production_gate
+    environment: quartermaster-db-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Verify and prepare the accepted migration
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16293273220/zip" > sealed.zip
+          echo 'eff77690f48d6a7344968f748cb193e00bdb82dbbe102747981e549302633bed  sealed.zip' | sha256sum -c
+          unzip -p sealed.zip operational119a.sql > operational119a.sql
+          echo '4d187704e2cf452e0ebc4d68d24e3f6fabdb3ab16c09906ececf4e84281b892c  operational119a.sql' | sha256sum -c
+      - name: Apply the reviewed function replacement atomically
+        env:
+          QUARTERMASTER_DSN: ${{ secrets.QUARTERMASTER_PRODUCTION_DATABASE_URL }}
+          APPROVED_TARGET: ${{ vars.QUARTERMASTER_DB_APPROVED_TARGET }}
+        run: |
+          set -euo pipefail
+          test "$APPROVED_TARGET" = 'acdxpxvksvdwfajntzfx:quartermaster116b_history'
+          test -n "$QUARTERMASTER_DSN"
+          export PGCONNECT_TIMEOUT=10
+          {
+            cat <<'SQL'
+          select pg_advisory_xact_lock(hashtextextended('quartermaster119a-deploy',0));
+          do $guard$ begin
+            if not exists (select 1 from pg_proc where oid='public.quartermaster116b_history(text,jsonb)'::regprocedure and md5(prosrc)='a4a843cb8f53cec51c777436e5257747') then
+              raise exception 'Production function has changed since review';
+            end if;
+          end $guard$;
+          SQL
+            cat operational119a.sql
+            printf '\n'
+            cat <<'SQL'
+          do $verify$ begin
+            if has_function_privilege('anon','public.quartermaster116b_history(text,jsonb)','execute')
+               or not has_function_privilege('authenticated','public.quartermaster116b_history(text,jsonb)','execute')
+               or not exists (select 1 from pg_proc where oid='public.quartermaster116b_history(text,jsonb)'::regprocedure
+                 and position('insert into quartermaster79.movement(sku,' in prosrc)>0) then
+              raise exception 'Function identity or access verification failed';
+            end if;
+          end $verify$;
+          insert into supabase_migrations.schema_migrations(version,name) values('20261209141031','operational119a_historical_packaging_movement_identity');
+          SQL
+          } > transaction.sql
+          psql "$QUARTERMASTER_DSN" -X --set=ON_ERROR_STOP=1 --single-transaction --file=transaction.sql

@@ -1,0 +1,95 @@
+name: Protected Marketplace Edge publication
+on:
+  push:
+    branches: [engineering/phoenix66-preview]
+    paths: [.github/release-intents/marketplace-edge-production.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: marketplace-edge-production
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      artifact: ${{ steps.verify.outputs.artifact }}
+      digest: ${{ steps.verify.outputs.digest }}
+      recovery: ${{ steps.verify.outputs.recovery }}
+      prior_version: ${{ steps.verify.outputs.prior_version }}
+    steps:
+      - name: Verify release intent and accepted artifact
+        id: verify
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          test "$RELEASE" = "$GITHUB_SHA"
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/.github/release-intents/marketplace-edge-production.json?ref=$GITHUB_SHA" > intent.json
+          jq -e '
+            .target == "acdxpxvksvdwfajntzfx" and .function == "marketplace116" and
+            .verify_jwt == true and .commercial_activation == false and
+            (.artifact | type == "number") and (.acceptance | type == "number") and
+            (.prior_version | type == "number") and
+            (.digest | test("^sha256:[0-9a-f]{64}$")) and
+            (.source | test("^[0-9a-f]{40}$")) and (.recovery | test("^[0-9a-f]{40}$"))
+          ' intent.json >/dev/null
+          artifact=$(jq -r .artifact intent.json)
+          run=$(jq -r .acceptance intent.json)
+          source=$(jq -r .source intent.json)
+          digest=$(jq -r .digest intent.json)
+          recovery=$(jq -r .recovery intent.json)
+          prior_version=$(jq -r .prior_version intent.json)
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" |
+            jq -e --arg source "$source" '.conclusion=="success" and .head_sha==$source and .path==".github/workflows/operational119a-verify.yml"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact" |
+            jq -e --argjson run "$run" --arg source "$source" --arg digest "$digest" '.expired==false and .workflow_run.id==$run and .workflow_run.head_sha==$source and .digest==$digest' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/contents/docs/operations/marketplace116c/recovery/edge-v20?ref=$recovery" |
+            jq -e 'length==11 and any(.[]; .name=="index.ts") and any(.[]; .name=="handler.mjs")' >/dev/null
+          for key in artifact digest recovery prior_version; do printf '%s=%s\n' "$key" "${!key}" >> "$GITHUB_OUTPUT"; done
+  publish:
+    needs: verify
+    environment: marketplace-edge-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Verify and extract sealed Edge files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT: ${{ needs.verify.outputs.artifact }}
+          DIGEST: ${{ needs.verify.outputs.digest }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT/zip" > sealed.zip
+          echo "${DIGEST#sha256:}  sealed.zip" | sha256sum -c
+          unzip -p sealed.zip operational119a-edge.tar.gz > bundle.tar.gz
+          mkdir -p supabase/functions
+          tar -xzf bundle.tar.gz -C supabase/functions
+          (cd supabase/functions/marketplace116 && sha256sum -c SHA256SUMS)
+          printf '[functions.marketplace116]\nverify_jwt = true\n' > supabase/config.toml
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.20.0'
+      - name: Install the pinned publication CLI in the isolated runner
+        run: npm install --no-save --no-package-lock --no-audit --no-fund supabase@2.72.7
+      - name: Deploy to the independently approved Supabase environment
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.MARKETPLACE_EDGE_DEPLOY_TOKEN }}
+          APPROVED_TARGET: ${{ vars.MARKETPLACE_EDGE_APPROVED_TARGET }}
+          PRIOR_VERSION: ${{ needs.verify.outputs.prior_version }}
+        run: |
+          set -euo pipefail
+          project=acdxpxvksvdwfajntzfx
+          test "$APPROVED_TARGET" = "$project:marketplace116"
+          test -n "$SUPABASE_ACCESS_TOKEN"
+          metadata() {
+            curl -fsS --max-time 15 -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" "https://api.supabase.com/v1/projects/$project/functions/marketplace116"
+          }
+          metadata | jq -e --argjson version "$PRIOR_VERSION" '.version==$version and .verify_jwt==true' >/dev/null
+          ./node_modules/.bin/supabase functions deploy marketplace116 --project-ref "$project"
+          metadata | jq -e --argjson version "$PRIOR_VERSION" '.version>$version and .verify_jwt==true' >/dev/null
+          status=$(curl -sS --max-time 15 -o /dev/null -w '%{http_code}' -X POST "https://$project.supabase.co/functions/v1/marketplace116")
+          test "$status" = 401

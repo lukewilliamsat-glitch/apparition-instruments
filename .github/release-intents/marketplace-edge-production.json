@@ -1,0 +1,12 @@
+{
+  "target": "acdxpxvksvdwfajntzfx",
+  "function": "marketplace116",
+  "verify_jwt": true,
+  "commercial_activation": false,
+  "artifact": 16293273220,
+  "acceptance": 48320461312,
+  "prior_version": 20,
+  "digest": "sha256:eff77690f48d6a7344968f748cb193e00bdb82dbbe102747981e549302633bed",
+  "source": "1225f0a881c3793a4d21ad0c5728572780dca701",
+  "recovery": "9eab8bf2c79c10c6f6b2c190fad425f5e5af7d6e"
+}
