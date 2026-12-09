@@ -1,13 +1,12 @@
 # Apparition engineering task register
 
-## 120 ARTIFICER · workshop candidate
+## 120 ARTIFICER · workshop published · 9 December 2026
 
-ARTIFICER takes priority ahead of 119 GRIMOIRE and 121 PASSPORT. The owner accepted individual QUARTERMASTER historical packaging and its resulting ECLIPSE calculation. Bulk historical packaging and active fulfilment remain open for owner acceptance.
+The owner explicitly authorised publication of the tested workshop candidate. [Protected publication and live verification 48274424962](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48274424962) succeeded. Production Pages `0666c035-6029-4108-89f2-50d43e2f388d` serves source `4cdded81442455c6701ecae91414b32909abe6ea`. The release reused [acceptance 48101026532](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48101026532) and sealed artifact `16186750646`. Migration `20261208160642 artificer120_typed_precision_workshop` was already installed and was retained.
 
-- Workshop candidate `4cdded81442455c6701ecae91414b32909abe6ea` passed [functional acceptance 48101026532](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48101026532). Artifact `16186750646` includes the tested application, SQL and a fixture QC card.
-- [Protected schema gate 48101614766](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48101614766) passed. Migration `20261208160642 artificer120_typed_precision_workshop` is installed. The private RPC denied anonymous access and there were no typed production readings at verification.
-- Automatic approval review rejected the Pages trigger because it recognised only 116B authorisation. Publication is awaiting direct ARTIFICER production authorisation. The canonical Pages deployment remains `5d4dc215-c932-4326-b12f-72e88cdba228`, also the recovery point for the candidate.
-- The candidate covers typed measurements, history, QC, stock protection for prepared pairs and quartets, and printable cards. Marketplace exact-unit reservation and consumption, exact-cost posting to ECLIPSE, QUARTERMASTER pick handoff and production owner acceptance remain open. The two Marketplace readers are enabled at 60 minutes and the four commercial writers are disabled.
+The workshop provides typed capacitor and potentiometer measurements, resumable sessions, QC and retest history, physical pair and quartet preparation, set release and printable cards. Served bytes for ARTIFICER, the IRONCLAD handoff and the preserved Marketplace workspace matched the accepted artifact. Anonymous ARTIFICER and Marketplace requests were rejected. The two readers remain enabled at 60 minutes. All four commercial writers remain disabled.
+
+Immediate recovery is Pages `5d4dc215-c932-4326-b12f-72e88cdba228`. Retain the additive schema and legitimate measurement history when rolling back application files. Marketplace exact-unit allocation and consumption, ECLIPSE exact-cost posting and QUARTERMASTER exact picking are deferred to the subsequent Marketplace completion programme. Workshop physical owner acceptance remains open. Individual historical packaging and ECLIPSE review are owner-accepted. Bulk historical packaging and active fulfilment owner checks remain open.
 
 ## 116B QUARTERMASTER Integration Rectification — live on 8 December 2026
 
