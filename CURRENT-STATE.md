@@ -11,6 +11,10 @@ Updated 9 December 2026. [Permanent operating continuity](https://github.com/luk
 | Edge | `marketplace116` v20, JWT verification on. Scheduler v15. The attempted replacement was rejected by automatic approval review, which requires a sanctioned protected Edge deployment route. |
 | Automations | Order retrieval and Financial retrieval enabled at 60 minutes. Automatic order import, automatic financial reconciliation, listing stock and dispatch disabled. |
 
+## 119 Addendum A — operational stability
+
+Production remains on Pages `9ed4a23d-5e37-4794-ae38-4adaa0d48f82` and Marketplace Edge v20. The historical packaging movement ID mismatch and the Marketplace discount validation rollback have tested corrections on `engineering/operational119a`. [Hosted acceptance 48320461312](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48320461312) passed. [Database gate 48320876534](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48320876534) passed. Automatic approval review blocked direct replacement of the live Quartermaster database function. The staged protected workflows require independently reviewed environments and credential custody before release. AI-010064 remains unassigned. [Operational receipt](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/operational119a/docs/operations/operational119a/RECEIPT.md).
+
 ## Active Authorisation 116C
 
 The existing Orders financial summaries are published. Manual import and Orders retention continuation passed isolated transactions and desktop/mobile Chromium interactions in [48281916757](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48281916757). Accepted candidate `8f54ff0dd6a5051e05f6490c7e4d00ed9ca2dc7c`, artifact `16271342924`. The migration is installed. The new Edge handler and Pages frontend await release together. The tested deletion path requires specific evidence-backed owner approval and zero linked commercial effects. No production order was deleted or archived.
