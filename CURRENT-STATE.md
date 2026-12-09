@@ -1,6 +1,13 @@
 # CURRENT STATE — Apparition Instruments
 
-Updated 9 December 2026. [Permanent operating continuity](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/marketplace116b-consolidated/CURRENT-STATE.md) · [116C release and work register](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/marketplace116c/docs/operations/marketplace116c/PROGRESS.md) · [ARTIFICER receipt](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/artificer120/docs/operations/artificer120/README.md)
+Updated 9 December 2026.
+
+## Verified operational publication
+
+Pages `075246e4-5af9-4f25-a5f4-60d88a34aca6`, accepted source `1225f0a881c3793a4d21ad0c5728572780dca701`. Frontend publication and live verification `48330970582`. Marketplace Edge v21, JWT enabled, publication `48330363751`. Quartermaster migration `20261209141031`, protected publication `48330363235`. Immediate Pages recovery `9ed4a23d-5e37-4794-ae38-4adaa0d48f82`. Owner acceptance pending. Remove the temporary Quartermaster database deployment secret following successful verification. Both readers enabled at 60 minutes and all four writers disabled. See [publication receipt](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/main/docs/operations/operational119a/PUBLICATION.md).
+
+The following continuity entries describe the preceding checkpoint and are superseded by the verified publication above.
+ [Permanent operating continuity](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/marketplace116b-consolidated/CURRENT-STATE.md) · [116C release and work register](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/marketplace116c/docs/operations/marketplace116c/PROGRESS.md) · [ARTIFICER receipt](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/artificer120/docs/operations/artificer120/README.md)
 
 | Area | Verified production |
 | --- | --- |
