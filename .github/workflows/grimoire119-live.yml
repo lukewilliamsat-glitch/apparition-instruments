@@ -1,0 +1,33 @@
+name: GRIMOIRE 119 live verification
+on:
+  push:
+    branches: [engineering/phoenix66-preview]
+    paths: [.github/release-intents/grimoire119-live.json]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Compare canonical production routes with the accepted artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16298899516/zip" > sealed.zip
+          echo 'e166766fd7e670bb275613ff750881d662c3b03bb7b0b6f93b448dfe9fb44708  sealed.zip' | sha256sum -c
+          unzip -p sealed.zip grimoire119-static.zip > static.zip
+          unzip -q static.zip -d static
+          check() {
+            curl -fsS --max-time 20 --max-filesize 3000000 "https://apparitioninstruments.co.uk$1" > served
+            cmp "static/$2" served
+            printf 'MATCH %s\n' "$1"
+          }
+          check /grimoire/ grimoire/index.html
+          check /initiation/ initiation/index.html
+          check /admin/hub-cms/ admin/hub-cms/index.html
+          for path in grimoire/library.mjs grimoire/grimoire.css initiation/app.mjs initiation/qr.mjs les-paul-kits/kits.mjs sitemap.xml; do check "/$path" "$path"; done
+          status=$(curl -sS --max-time 20 -o /dev/null -w '%{http_code}' https://apparitioninstruments.co.uk/admin/scribe/)
+          test "$status" = 302
