@@ -22,7 +22,11 @@ try{
    const auth={accessToken:async()=> 'isolated-admin-acceptance-token'};
    await mountAdminWorkspace({document,auth,services:{marketplace:createClient(auth,location.origin)}});
   });
-  await button('Add new orders').click();
+  const navigation=page.locator('nav[aria-label="Marketplace sections"]');
+  const add=navigation.locator('button').filter({hasText:'Add new orders'});
+  await add.click({timeout:10000}).catch(async error=>{
+   throw Error(JSON.stringify({errors,dom:await page.locator('body').innerText(),server:web.unexpected}),{cause:error});
+  });
   await page.getByRole('checkbox',{name:'Select '+sharesStock.orderId,exact:true}).waitFor();
 
   if(viewport.width>500){
@@ -30,12 +34,12 @@ try{
    await button('Import selected orders').click();
    await button('Confirm import').click();
    await page.getByText('3 selected · 2 imported · 0 already recorded · 1 failed · 0 unconfirmed · 0 not attempted',{exact:true}).first().waitFor();
-   await page.getByText(/There is insufficient available stock/).waitFor();
+   await page.getByText(/There is insufficient available stock/).waitFor({timeout:12000});
    assert.equal((await web.counts()).stock,6);
    assert.equal((await web.counts()).financial,2);
   }
   await button('Check saved import outcomes').click();
-  await page.getByText(/There is insufficient available stock/).waitFor();
+  await page.getByText(/There is insufficient available stock/).waitFor({timeout:12000});
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   assert.deepEqual(errors,[]);
   await page.close();
