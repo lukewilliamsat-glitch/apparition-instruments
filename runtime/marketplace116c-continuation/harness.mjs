@@ -201,8 +201,9 @@ export async function harness(webRoot){
       const out=document.createElement('button');out.textContent='Sign out of acceptance session';out.id='fixture-sign-out';
       out.onclick=()=>{sessionStorage.removeItem('accepted');location.reload();};
       document.body.prepend(out);
-      if(!sessionStorage.getItem('accepted')){out.remove();const start=document.createElement('button');start.textContent='Sign in to acceptance session';
+      if(!sessionStorage.getItem('accepted')){out.remove();const start=document.createElement('button');start.textContent='Sign in to acceptance session';start.className='admin-access-gate';
        start.onclick=()=>{sessionStorage.setItem('accepted','1');location.reload();};document.body.prepend(start);return;}
+      document.body.classList.add('admin-authorized');
       await mountAdminWorkspace({document,auth,services:{marketplace:createClient(auth,location.origin)}});
      };
      if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',startFixture,{once:true});else await startFixture();`);
