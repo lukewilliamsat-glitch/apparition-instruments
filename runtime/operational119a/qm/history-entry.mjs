@@ -70,6 +70,7 @@ export function mountAdminWorkspace(context) {
   const previewButton=el('button','Preview assignment',{type:'submit'});
   let pending=false;
   const clearPreview=()=>previewBox.replaceChildren();
+  let loadList;
   if(!id){
    const search=el('input','',{type:'search',maxLength:100,placeholder:'Order reference, product or SKU'});
    const channel=el('select');
@@ -77,7 +78,7 @@ export function mountAdminWorkspace(context) {
    const filters=el('form','',{className:'qm-history-form'});
    filters.append(field('Search',search),field('Sales channel',channel),el('button','Filter',{type:'submit'}));
    content.append(filters,list);
-   async function loadList() {
+   loadList=async()=>{
     list.replaceChildren(el('p','Loading completed orders…'));
     const orders=await call('list',{search:search.value,channel:channel.value,page});
     if(stop.signal.aborted)return;
@@ -98,7 +99,7 @@ export function mountAdminWorkspace(context) {
     if(orders.length===50){
      const next=button('Next page');next.onclick=()=>{page++;void loadList().catch(report);};list.append(next);
     }
-   }
+   };
    filters.onsubmit=event=>{event.preventDefault();page=0;chosen.clear();clearPreview();void loadList().catch(report);};
    void loadList().catch(report);
   }
