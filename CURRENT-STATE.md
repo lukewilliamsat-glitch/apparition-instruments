@@ -13,14 +13,7 @@ Updated 9 December 2026. Read this file first for verified production and the ne
 
 ## Active authorisation and next action
 
-ARTIFICER takes priority ahead of 119 GRIMOIRE and 121 PASSPORT. The owner accepted individual QUARTERMASTER historical packaging and its resulting ECLIPSE calculation. Bulk historical packaging and active fulfilment remain open for owner acceptance.
-
-- Workshop candidate `4cdded81442455c6701ecae91414b32909abe6ea` passed [functional acceptance 48101026532](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48101026532). Artifact `16186750646` includes the tested application, SQL and a fixture QC card.
-- [Protected schema gate 48101614766](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48101614766) passed. Migration `20261208160642 artificer120_typed_precision_workshop` is installed. The private RPC denied anonymous access and there were no typed production readings at verification.
-- The owner resolved the earlier publication authorisation blocker through explicit Authorisation 120.
-- The candidate covers typed measurements, history, QC, stock protection for prepared pairs and quartets, and printable cards. Marketplace exact-unit reservation and consumption, exact-cost posting to ECLIPSE, QUARTERMASTER pick handoff and production owner acceptance remain open. The two Marketplace readers are enabled at 60 minutes and the four commercial writers are disabled.
-
-
+**120 ARTIFICER workshop is published and live-verified.** Production `0666c035-6029-4108-89f2-50d43e2f388d` serves accepted source `4cdded81442455c6701ecae91414b32909abe6ea`. [Protected publication 48274424962](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48274424962) reused acceptance `48101026532` and installed migration `20261208160642`. Exact-order Marketplace allocation and consumption, ECLIPSE exact costs and QUARTERMASTER exact picking are deferred to Marketplace completion. Owner workshop review remains open. Standing economical delivery policy adopted. Both readers remain at 60 minutes and all four writers remain disabled.
 
 **116B QUARTERMASTER Integration Rectification is live.** SQL and desktop/mobile Chromium acceptance passed on the sealed v20 package. Production readback and anonymous denial passed. Completed orders without verified packing open historical review. Paid unshipped orders continue through active packing. ECLIPSE distinguishes verified and estimated packaging evidence. Both Marketplace readers remain active at 60 minutes. All four automatic commercial writers remain disabled.
 
