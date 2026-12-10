@@ -1,0 +1,11 @@
+{
+  "authorisation": "122A CORONATION",
+  "publish": true,
+  "source": "6d05ca6502b459aa3fde78f96ab6a4d0ee7ba959",
+  "artifact": 16393065188,
+  "acceptance": 48521056718,
+  "rollback": "8c58cb3d-0746-43d0-a652-2c9b5b0ed389",
+  "marketplace_version": 21,
+  "commercial_activation": false,
+  "migration_version": "20261209141031"
+}
