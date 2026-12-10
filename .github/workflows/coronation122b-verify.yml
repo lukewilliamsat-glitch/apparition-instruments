@@ -1,0 +1,79 @@
+name: CORONATION 122B functional acceptance
+on:
+  push:
+    branches: [engineering/coronation122b]
+    paths: [runtime/coronation122b/**,.github/workflows/coronation122b-verify.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  application:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify checkout transaction, ECLIPSE and offer administration
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3; do
+            if gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16391898526/zip" > accepted.zip; then break; fi
+            test "$attempt" != 3
+            sleep 4
+          done
+          echo '4f9097a3e5264c6cd6e777f7355b5d97c945f5b2b6bd9b6667fa3b61d89b06e8  accepted.zip' | sha256sum -c
+          unzip -q accepted.zip
+          sha256sum -c SHA256SUMS
+          unzip -q coronation122a-static.zip -d candidate
+          path=runtime/coronation122b
+          deps="$RUNNER_TEMP/coronation122b"
+          npm install --prefix "$deps" --no-save --no-package-lock --no-audit --no-fund playwright@1.56.1 @electric-sql/pglite@0.3.15
+          ln -s "$deps/node_modules" "$path/node_modules"
+          node "$path/test.mjs"
+          node "$path/overlay.mjs" candidate
+          node "$path/acceptance/finance.mjs" candidate
+          node "$deps/node_modules/playwright/cli.js" install --with-deps chromium --only-shell
+          node "$path/acceptance/browser.mjs" candidate
+          (cd candidate && zip -qr ../coronation122b-static.zip .)
+          tar -czf coronation122b-edge.tar.gz -C "$path" prod recovery
+          cp "$path/sql/122b.sql" coronation122b.sql
+          sha256sum coronation122b-static.zip coronation122b-edge.tar.gz coronation122b.sql > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coronation122b-release
+          path: |
+            coronation122b-static.zip
+            coronation122b-edge.tar.gz
+            coronation122b.sql
+            SHA256SUMS
+  staging_provider:
+    if: contains(github.event.head_commit.message, '[sandbox]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test signed Sandbox expiry and checkout
+        run: |
+          set -euo pipefail
+          path=runtime/coronation122b
+          deps="$RUNNER_TEMP/coronation122b-provider"
+          npm install --prefix "$deps" --no-save --no-package-lock --no-audit --no-fund playwright@1.56.1
+          ln -s "$deps/node_modules" "$path/node_modules"
+          node "$deps/node_modules/playwright/cli.js" install --with-deps chromium --only-shell
+          node "$path/acceptance/provider.mjs"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coronation122b-provider-receipt
+          path: provider-receipt.json
