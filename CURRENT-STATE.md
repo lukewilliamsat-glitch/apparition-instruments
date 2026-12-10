@@ -1,26 +1,28 @@
 # CURRENT STATE — Apparition Instruments
-Updated 9 December 2026. Start here for current production and outstanding work.
+Updated 10 December 2026. Start here for current production and outstanding work.
 
 | Area | Verified state |
 | --- | --- |
-| Production Pages | `8c58cb3d-0746-43d0-a652-2c9b5b0ed389` |
-| Application source | `9e4a83b8c8fad6185362665e40f6d49e557683e5` on `engineering/coronation122` |
+| Production Pages | `abf3fdc0-45b0-4a34-9e70-61f4b855deb3` |
+| Application source | `d4b9dd2066ce5be39a6237c8ea8ad7fd72022da0` on `engineering/coronation122a-links` |
 | Canonical publication branch | `engineering/phoenix66-preview` |
-| Publication and live verification | [48352405475](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48352405475), protected workflow published and matched canonical routes and changed assets against the sealed artifact. |
-| Acceptance | [48351681220](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48351681220). Private Orders and ECLIPSE evidence, historical preservation, mobile component comparison and basket quantity. |
-| Immediate Pages recovery | `d414a4f6-ca6b-4cc1-ba65-c4a779fbf98a`, GRIMOIRE 119. |
+| Protected publication and live verification | [48522172511](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48522172511), canonical routes and changed files matched the sealed artifact. |
+| Acceptance | [48521056718](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48521056718) initial browser and native transaction checks. [48521881139](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48521881139) catalogue routing and mixed checkout handoff. |
+| Immediate Pages recovery | `97c8d121-5e87-44aa-91e3-7d6c498fa132`. Original owner-accepted 122 recovery `8c58cb3d-0746-43d0-a652-2c9b5b0ed389`. |
 | Marketplace Edge | v21, JWT enabled. Protected publication [48330363751](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48330363751). |
 | Latest database migration | `20261209141031 operational119a_historical_packaging_movement_identity`, protected publication [48330363235](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48330363235). |
 | Automations | Both readers at 60 minutes. All four commercial writers disabled. |
 | Recovery source | Exact Edge v20 files retained in `engineering/operational119a`, commit `9eab8bf2c79c10c6f6b2c190fad425f5e5af7d6e`, directory `docs/operations/marketplace116c/recovery/edge-v20`. |
 
-## Authorisation 122 — CORONATION
+## Authorisations 122 and 122A — CORONATION
 
-The ECLIPSE and storefront candidate on `engineering/coronation122` is `9e4a83b8c8fad6185362665e40f6d49e557683e5`. Isolated browser and costing acceptance [48351681220](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48351681220) passed. Sealed artifact `16308444547`. Protected publication and live verification [48352405475](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48352405475) passed. The Cloudflare production deployment matched the accepted source. Immediate recovery is `d414a4f6-ca6b-4cc1-ba65-c4a779fbf98a`.
+The owner accepted the 122 acquisition costing, component comparison and quantity selection release. 122A publishes Les Paul harness comparisons with a saved reference, live Builder differences, and links to the exact selected catalogue components. The link correction uses the dynamic catalogue for eligible products without dedicated pages. In a browser fixture, one checkout request carried a configured kit, its original BOM and an ordinary component together.
 
-The released application fills eligible missing ordinary component costs from current evidenced IRONCLAD weighted averages as historical estimates. Verified snapshots and precision-matched restrictions take precedence. It adds side-by-side comparison on published capacitor, potentiometer and treble bleed pages and quantity selection using existing basket validation. AI-010093 read-only production evidence confirms four units, £1.41 each and an existing saved estimate of £5.64. No production order was edited. No migration is required.
+The commercial backend remains an isolated candidate at `6d05ca6502b459aa3fde78f96ab6a4d0ee7ba959`. Scheduled, tiered and code pricing, bundle and add-on price resolution and audited rule RPCs ran against the isolated catalogue. Native PostgreSQL proved one winner for competing uses of a single-use code and one winner for stocks shared between a bundle and a single product. Stripe HOMECOMING Sandbox independently confirmed £9.70 merchandise, £3.99 delivery and £13.69 payable for the fixture. The test Session remained unpaid. Staging was restored and its UNITY preparation and receiver functions are visible.
 
-Next action: inspect AI-010093 in ECLIPSE and the storefront comparison and quantity controls. Continue commercial pricing as a separate tested slice. Promotions, multibuy, codes, bundles and configured-kit checkout remain open. A server-side quote must bind discounts, commercial eligibility, stock reservation, Stripe totals and ECLIPSE evidence. Code limits and shared stock need concurrent checkout tests. Harness comparison and owner-managed compatibility associations remain open.
+Next action: wire authoritative quotes and claims into one UNITY checkout transaction. Verify claim release only after signed expiry or confirmed never-sent reconciliation, persist discount evidence for ECLIPSE, exercise real signed Sandbox settlement, and connect owner offer administration. Live promotions, multibuy, codes, bundles, broader managed compatibility and checkout combining new promotional baskets with configured kits remain open. No production checkout backend or migration was installed for 122A.
+
+[122A release](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/main/docs/operations/coronation122a/PUBLICATION.md) and [task register](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/main/docs/operations/coronation122a/TASK-REGISTER.md). Both master workbooks were updated in place.
 
 ## Authorisation 119 programme
 
@@ -42,7 +44,7 @@ Owner confirms QUARTERMASTER packaging works. Latest Marketplace inspection show
 | SCRIBE | New reusable installation-step authoring, duplication and advanced model/terminal camera editing. |
 | INITIATION | Immutable guide revisions, per-product installation composition and expanded validated 3D focus. |
 | Application integrations | Deeper ARCHITECT, Signal Forge and Specimen Vault contextual integration beyond existing links and kit reference. |
-| Storefront | Component comparisons are live. Harness comparison and verified compatibility associations remain open. |
+| Storefront | Component and Les Paul harness comparisons are live. Wider verified compatibility associations remain open. |
 | THE HERALD | Deferred foundation. |
 | Wider 116C | Exact-unit Marketplace/ECLIPSE/QUARTERMASTER integration and automatic commercial writers remain deferred and gated. |
 | Records | Roadmap and task workbook rows record the 119 provisional acceptance and the 122 partial release. |
