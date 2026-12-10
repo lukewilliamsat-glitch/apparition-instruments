@@ -1,5 +1,7 @@
 import {specLabels,formatKitPrice} from './config.mjs?build=afbac1358e782b588d222960eebb03f170a026bb';
-import {eligibleProduct,productURL} from '../products/model.mjs?v=p11ef&build=afbac1358e782b588d222960eebb03f170a026bb';
+import {eligibleProduct} from '../products/model.mjs?v=p11ef&build=afbac1358e782b588d222960eebb03f170a026bb';
+
+import {deploymentPath} from '../deployment.mjs?build=afbac1358e782b588d222960eebb03f170a026bb';
 
 export function mountHarnessComparison(before,{catalogue}){
  const doc=before.ownerDocument;
@@ -51,7 +53,7 @@ export function mountHarnessComparison(before,{catalogue}){
   products.replaceChildren();
   for(const product of visible){
    const li=el('li'),link=el('a',product.name);
-   link.href=productURL(product.id);li.append(link);products.append(li);
+   link.href=deploymentPath('/products/?id='+encodeURIComponent(product.id));li.append(link);products.append(li);
   }
   parts.hidden=!visible.length;
   show();

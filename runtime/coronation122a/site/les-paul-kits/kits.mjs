@@ -1,4 +1,4 @@
-import {mountHarnessComparison} from './compare.mjs?build=coronation122a';
+import {mountHarnessComparison} from './compare.mjs?build=coronation122a-links';
 import {readProject,projectURL} from '../electronics/state/project.mjs?build=afbac1358e782b588d222960eebb03f170a026bb';
 import {kitProjectLink,reconcileKitProject} from '../knowledge/kit-project.mjs?build=afbac1358e782b588d222960eebb03f170a026bb';
 import {generatorURL,installationGuideURL,readGeneratorURL,builderDiagramURL} from '../wiring-generator/session.mjs?build=afbac1358e782b588d222960eebb03f170a026bb';

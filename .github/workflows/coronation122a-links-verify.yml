@@ -1,0 +1,46 @@
+name: CORONATION 122A catalogue link acceptance
+on:
+  push:
+    branches: [engineering/coronation122a-links]
+    paths: [runtime/coronation122a/**,.github/workflows/coronation122a-links-verify.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Exercise the Les Paul builder and seal the storefront candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for i in 1 2 3; do
+            if gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16308444547/zip" > accepted.zip; then break; fi
+            test "$i" != 3
+            sleep 4
+          done
+          echo '497399d84005364bc0b8b41b8f057e618eed44735d3942097c15908e274ca4bb  accepted.zip' | sha256sum -c
+          unzip -q accepted.zip
+          sha256sum -c SHA256SUMS
+          unzip -q coronation122-static.zip -d candidate
+          path=runtime/coronation122a
+          node "$path/overlay.mjs" candidate
+          deps="$RUNNER_TEMP/coronation122a"
+          npm install --prefix "$deps" --no-save --no-package-lock --no-audit --no-fund playwright@1.56.1
+          ln -s "$deps/node_modules" "$path/node_modules"
+          node "$deps/node_modules/playwright/cli.js" install --with-deps chromium --only-shell
+          node "$path/harness-browser.mjs" candidate
+          (cd candidate && zip -qr ../coronation122a-static.zip .)
+          sha256sum coronation122a-static.zip > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coronation122a-catalogue-links
+          path: |
+            coronation122a-static.zip
+            SHA256SUMS

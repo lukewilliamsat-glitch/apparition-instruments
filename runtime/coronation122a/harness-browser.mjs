@@ -16,7 +16,7 @@ const kitRow={...kit,assembly_id:kit.id,family:definition.family,slug:definition
 const products=initialComponents().map(p=>({id:p.id,sku:p.sku,manufacturer:p.manufacturer,name:p.name,category:p.category,
  description:p.description,specs:p.specs,product_content:{},individually:true,in_kits:true,stock:20,sale_price:p.salePrice||500,
  kit_price:p.kitPrice??200,kit_price_quantity:1,image:null}));
-const errors=[];
+const errors=[];let checkout;
 const types={'.mjs':'text/javascript','.js':'text/javascript','.html':'text/html','.css':'text/css','.png':'image/png','.svg':'image/svg+xml','.json':'application/json','.woff2':'font/woff2'};
 const server=createServer(async(req,res)=>{
  const path=new URL(req.url,'http://localhost').pathname;
@@ -38,8 +38,18 @@ try{
   if(url.hostname==='apparitioninstruments.co.uk'&&url.pathname.endsWith('.png'))
    return route.fulfill({status:200,body:await readFile(resolve(root,'.'+url.pathname)),contentType:'image/png'});
   const json=v=>route.fulfill({status:200,json:v,headers:{'Access-Control-Allow-Origin':'*'}});
+  if(url.hostname==='checkout.stripe.com'){
+   assert.equal(url.pathname,'/fixture-122a');return route.fulfill({status:200,body:'Isolated payment handoff'});
+  }
   if(url.origin===provider){
    const path=url.pathname.split('/').pop();
+   if(path==='create-checkout'){
+    checkout=req.postDataJSON();
+    const merchandise=checkout.items.reduce((n,line)=>n+line.quantity*(line.product==='component'
+     ?products.find(x=>x.sku===line.sku).sale_price:line.record.pricing.total),0);
+    return json({url:'https://checkout.stripe.com/fixture-122a',reference:'AI-990122',totalPence:merchandise+399});
+   }
+   if(path==='overseer_delivery_options')return json([{id:'standard',price:399,name:'UK Delivery',description:'Standard dispatch'}]);
    if(path==='catalogue_components')return json(products);
    if(path==='catalogue_wiring_kits')return json([kitRow]);
    if(path==='kit_permitted_components')return json(definition.permittedComponentIds.map(component_id=>({assembly_id:kit.id,component_id})));
@@ -65,10 +75,22 @@ try{
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
  await page.getByText('Shop parts in this configuration',{exact:true}).click();
  const part=page.locator('.harness-comparison ul a').first();
- assert.match(await part.getAttribute('href'),/^\/products\/[a-z0-9-]+\/$/);
- const literal=await page.evaluate(()=>localStorage.getItem('apparition.basket.v1'));
- assert.equal(literal,null);
+ assert.match(await part.getAttribute('href'),/^\/products\/\?id=/);
+ await page.locator('#add-to-basket').click();
+ const savedKit=JSON.parse(await page.evaluate(()=>localStorage.getItem('apparition.basket.v1'))).items[0];
+ assert.equal(savedKit.product,'les-paul');
+ assert(savedKit.record.stockRequirements.length>0);
+ await page.goto(origin+await part.getAttribute('href'));
+ await page.getByLabel('Quantity').fill('2');
+ await page.getByRole('button',{name:'Add to basket'}).click();
+ await page.getByRole('link',{name:'View basket'}).click();
+ await page.getByRole('link',{name:'Review checkout'}).click();
+ await page.getByRole('button',{name:'Proceed to Secure Checkout'}).click();
+ await page.getByText('Isolated payment handoff').waitFor();
+ assert.equal(checkout.items.length,2);
+ assert.equal(checkout.items.find(i=>i.product==='component').quantity,2);
+ assert.deepEqual(checkout.items.find(i=>i.product==='les-paul').record.stockRequirements,savedKit.record.stockRequirements);
  assert.deepEqual(errors,[]);
- console.log('Mobile harness reference, live variant comparison and links to selected catalogue parts passed.');
+ console.log('Configured Les Paul kit and ordinary part reached one checkout request with the preserved kit BOM.');
 }catch(error){console.error(errors);throw error;}
 finally{await browser?.close();await new Promise(done=>server.close(done));}

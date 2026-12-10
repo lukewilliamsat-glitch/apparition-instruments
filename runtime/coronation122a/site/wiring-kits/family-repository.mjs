@@ -7,7 +7,7 @@ export const familyAdapters=Object.freeze({
   route:'/les-paul-kits/',
   collection:'Gibson / Epiphone',
   capabilities:Object.freeze({optionGroups:['wiring','pots','shaft','matching','caps','bleed','jack','selector'],diagram:true,basket:true}),
-  async load(){const domain=await import('../les-paul-kits/config.mjs?build=afbac1358e782b588d222960eebb03f170a026bb');return {resolve:domain.resolveLesPaulKit,mount:async context=>{if(domain.lesPaul.id!==context.id)throw new Error('Kit Definition changed during Builder loading.');await import('../les-paul-kits/kits.mjs?build=coronation122a');}};}
+  async load(){const domain=await import('../les-paul-kits/config.mjs?build=afbac1358e782b588d222960eebb03f170a026bb');return {resolve:domain.resolveLesPaulKit,mount:async context=>{if(domain.lesPaul.id!==context.id)throw new Error('Kit Definition changed during Builder loading.');await import('../les-paul-kits/kits.mjs?build=coronation122a-links');}};}
  })
 });
 
