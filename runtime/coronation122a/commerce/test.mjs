@@ -1,10 +1,8 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
-import {resolve} from 'node:path';
 
 const mode=process.env.CORONATION_DB_MODE;
-const root=process.argv[2];
 let pool,db,client;
 if(mode==='native'){
  const {Pool}=createRequire(import.meta.url)(process.env.CORONATION_PG_MODULE);
@@ -19,7 +17,7 @@ const statement=async query=>mode==='native'?db.query(query):db.exec(query);
 const value=async (query,params=[]) => (await db.query(query,params)).rows[0]?.value;
 const id='10000000-0000-4000-8000-000000000001';
 const customer='10000000-0000-4000-8000-000000000002';
-const paths=[resolve(root,'tests/dominion78c/unity.fixture.sql'),new URL('./candidate.sql',import.meta.url)];
+const paths=[new URL('./reservation.fixture.sql',import.meta.url),new URL('./candidate.sql',import.meta.url)];
 const cap={productId:'cap',type:'component',currency:'GBP',sku:'AI-TEST-CAP-S01',quantity:4,unitPrice:303,
  snapshot:{componentId:'cap',specification:{Value:'0.047 µF'}}};
 const quote=(items,code=null)=>value('select coronation122a.price($1,$2) value',[JSON.stringify(items),code]);
