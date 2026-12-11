@@ -1,0 +1,11 @@
+{
+  "authorisation": "122 ECLIPSE treble bleed costing correction",
+  "publish": true,
+  "source": "1ce2c6dd7ce08c9b4eeb8ab0a28ae12545b11bd8",
+  "artifact": 16537280895,
+  "acceptance": 48809628606,
+  "rollback": "abf3fdc0-45b0-4a34-9e70-61f4b855deb3",
+  "marketplace_version": 21,
+  "commercial_activation": false,
+  "migration_version": "20261209141031"
+}

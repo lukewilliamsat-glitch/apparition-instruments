@@ -1,0 +1,118 @@
+name: ECLIPSE treble bleed costing protected publication
+on:
+  push:
+    branches: [engineering/phoenix66-preview]
+    paths: [.github/release-intents/eclipse122-cost-eligibility.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: phoenix66-pages-publisher
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: Validate release intent and exact acceptance receipt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          intent='.github/release-intents/eclipse122-cost-eligibility.json'
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/$intent?ref=$GITHUB_SHA" |
+            jq -e '.authorisation == "122 ECLIPSE treble bleed costing correction" and .publish == true and .source == "1ce2c6dd7ce08c9b4eeb8ab0a28ae12545b11bd8" and .artifact == 16537280895 and .acceptance == 48809628606 and .rollback == "abf3fdc0-45b0-4a34-9e70-61f4b855deb3" and .marketplace_version == 21 and .commercial_activation == false and .migration_version == "20261209141031"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48809628606" |
+            jq -e '.conclusion == "success" and .head_sha == "1ce2c6dd7ce08c9b4eeb8ab0a28ae12545b11bd8" and .head_branch == "engineering/eclipse122-cost-eligibility"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16537280895" |
+            jq -e '.expired == false and .workflow_run.id == 48809628606 and .workflow_run.head_sha == "1ce2c6dd7ce08c9b4eeb8ab0a28ae12545b11bd8"' >/dev/null
+  production_gate:
+    needs: verify
+    environment: phoenix66-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Verify the protected production target
+        env:
+          APPROVED_TARGET: ${{ vars.PHOENIX66_APPROVED_TARGET }}
+        run: test "$APPROVED_TARGET" = 'apparition-instruments:production:43845328622'
+  publish:
+    needs: production_gate
+    environment: phoenix66-preview
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Download and verify the sealed acceptance artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/eclipse122"
+          mkdir -p "$work"
+          cd "$work"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16537280895/zip" > sealed.zip
+          echo '1134f111035776a63e01a4724678e2541883583fc4e0cd94a329a1c280cf7bb0  sealed.zip' | sha256sum -c
+          unset GH_TOKEN
+          unzip -q sealed.zip
+          sha256sum -c SHA256SUMS
+          unzip -q eclipse122-static.zip -d static
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.20.0'
+      - name: Prepare the approved Pages uploader
+        run: npm install --prefix "$RUNNER_TEMP/cloudflare-uploader" --ignore-scripts --no-audit --no-fund --package-lock=false --save=false wrangler@4.162.0
+      - name: Verify rollback, publish once and compare the served bytes
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.PHOENIX66_PAGES_EDIT_TOKEN }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/eclipse122"
+          endpoint="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/apparition-instruments"
+          prior='abf3fdc0-45b0-4a34-9e70-61f4b855deb3'
+          prior_source='d4b9dd2066ce5be39a6237c8ea8ad7fd72022da0'
+          candidate='1ce2c6dd7ce08c9b4eeb8ab0a28ae12545b11bd8'
+          project() { curl -fsS --max-time 12 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint"; }
+          project | jq -e --arg id "$prior" --arg source "$prior_source" \
+            '.success and (.result.domains|index("apparitioninstruments.co.uk")!=null) and .result.production_branch=="production" and .result.canonical_deployment.id==$id and .result.canonical_deployment.environment=="production" and .result.canonical_deployment.latest_stage.status=="success" and .result.canonical_deployment.deployment_trigger.metadata.commit_hash==$source' >/dev/null
+          curl -fsS --max-time 12 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint/deployments/$prior" |
+            jq -e --arg id "$prior" '.success and .result.id==$id and .result.environment=="production" and .result.latest_stage.status=="success"' >/dev/null
+          cd "$work"
+          node --input-type=module <<'PROBE'
+          import assert from 'node:assert/strict';
+          import {pathToFileURL} from 'node:url';
+          const file=path=>pathToFileURL(process.cwd()+'/static/'+path).href;
+          const {publicBackendConfig:config}=await import(file('backend/public-config.mjs'));
+          const headers={apikey:config.publishableKey,'Content-Type':'application/json'};
+          const db=await fetch(config.url+'/rest/v1/rpc/artificer120_admin',{method:'POST',headers,body:'{"p_action":"catalogue","p_data":{}}',signal:AbortSignal.timeout(12000)});
+          assert([401,403].includes(db.status));assert.equal((await db.json()).code,'42501');
+          const market=await fetch(config.url+'/functions/v1/marketplace116',{method:'POST',headers,body:'{"action":"settingsStatus"}',signal:AbortSignal.timeout(12000)});
+          assert.equal(market.status,401);
+          console.log('Production anonymous ARTIFICER and MARKETPLACE access denied.');
+          PROBE
+          "$RUNNER_TEMP/cloudflare-uploader/node_modules/.bin/wrangler" pages deploy "$work/static" \
+            --project-name=apparition-instruments --branch=production --commit-hash="$candidate" \
+            --commit-dirty=true --commit-message="ECLIPSE ordinary treble bleed acquisition cost correction"
+          project | jq -e --arg old "$prior" --arg source "$candidate" \
+            'select(.success) | .result.canonical_deployment | select(.id!=$old and .environment=="production" and .latest_stage.status=="success" and .deployment_trigger.metadata.commit_hash==$source) | {id,environment,source:.deployment_trigger.metadata.commit_hash}' >> "$GITHUB_STEP_SUMMARY"
+          readback() {
+            local route="$1" expected="$2" attempt status
+            for attempt in {1..6}; do
+              status=$(curl --silent --show-error --max-time 14 --max-filesize 3000000 --output served --write-out '%{http_code}' "https://apparitioninstruments.co.uk$route") || true
+              if [[ "$status" = "200" ]] && cmp -s "$work/static/$expected" served; then
+                printf 'MATCH %s\n' "$route"
+                return
+              fi
+              if [[ "$attempt" != 6 ]]; then sleep 6; fi
+            done
+            printf 'Readback differs for %s (HTTP %s)\n' "$route" "$status" >&2
+            return 1
+          }
+          for route in / /checkout/ /basket/ /admin/marketplace/ /admin/orders/ /les-paul-kits/ /products/ai-pot-ss-alphamini-a500k/; do
+            readback "$route" "${route#/}index.html"
+          done
+          for path in admin/orders/evidence.mjs admin/orders/profitability.mjs admin/orders/summary-acquisition.mjs admin/orders/financial-order.mjs admin/orders/app.mjs; do
+            readback "/$path?build=eclipse122-cost-eligibility" "$path"
+          done
+          echo 'Canonical routes and corrected Orders and ECLIPSE assets match the accepted bundle.' >> "$GITHUB_STEP_SUMMARY"
