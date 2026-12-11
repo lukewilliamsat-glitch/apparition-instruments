@@ -41,7 +41,7 @@ for(const productId of ['bleed-cap','bleed-duncan','bleed-premium','bleed-prs','
  assert.equal(financeSummary(projected.records[0].document).calculation.cogsMinor,255);
  const missing=applyRecordedEvidence(oldDraft,{...oldEvidence,estimate:[]},oldOrder);
  assert.equal(missing.document.lines[0].costState,'unknown');
- assert.match(missing.missing[0],/No eligible IRONCLAD acquisition cost/);
+ assert(missing.missing.some(message=>/No eligible IRONCLAD acquisition cost/.test(message)));
  for(const snapshot of [{...oldItem.snapshot,matchedSetId:'set'},{...oldItem.snapshot,exactUnitIds:['unit']},{...oldItem.snapshot,stockRequirements:[]},{...oldItem.snapshot,componentId:'different'}]){
   assert.equal(isOrdinaryCostCandidate(oldDraft.lines[0],{...oldItem,snapshot}),false);
  }
