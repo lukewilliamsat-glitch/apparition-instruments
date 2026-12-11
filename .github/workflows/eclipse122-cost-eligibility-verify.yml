@@ -1,0 +1,43 @@
+name: ECLIPSE treble bleed costing acceptance
+on:
+  push:
+    branches: [engineering/eclipse122-cost-eligibility]
+    paths: [runtime/eclipse122-cost-eligibility/**,.github/workflows/eclipse122-cost-eligibility-verify.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify sealed baseline and test targeted correction
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16391898526/zip" > accepted.zip
+          echo '4f9097a3e5264c6cd6e777f7355b5d97c945f5b2b6bd9b6667fa3b61d89b06e8  accepted.zip' | sha256sum -c
+          unzip -q accepted.zip
+          sha256sum -c SHA256SUMS
+          unzip -q coronation122a-static.zip -d candidate
+          path=runtime/eclipse122-cost-eligibility
+          node "$path/overlay.mjs" candidate
+          node "$path/evidence-test.mjs" candidate
+          deps="$RUNNER_TEMP/eclipse122"
+          npm install --prefix "$deps" --no-save --no-package-lock --no-audit --no-fund playwright@1.56.1
+          ln -s "$deps/node_modules" "$path/node_modules"
+          node "$deps/node_modules/playwright/cli.js" install --with-deps chromium --only-shell
+          node "$path/browser.mjs" candidate
+          (cd candidate && zip -qr ../eclipse122-static.zip .)
+          sha256sum eclipse122-static.zip > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eclipse122-cost-eligibility
+          path: |
+            eclipse122-static.zip
+            SHA256SUMS
