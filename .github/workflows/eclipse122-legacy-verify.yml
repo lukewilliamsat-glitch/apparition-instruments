@@ -1,0 +1,43 @@
+name: ECLIPSE legacy costing acceptance
+on:
+  push:
+    branches: [engineering/eclipse122-cost-eligibility]
+    paths: [runtime/eclipse122-cost-eligibility/**,.github/workflows/eclipse122-legacy-verify.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify prior sealed release and exercise legacy costing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16537280895/zip" > accepted.zip
+          echo '1134f111035776a63e01a4724678e2541883583fc4e0cd94a329a1c280cf7bb0  accepted.zip' | sha256sum -c
+          unzip -q accepted.zip
+          sha256sum -c SHA256SUMS
+          unzip -q eclipse122-static.zip -d candidate
+          path=runtime/eclipse122-cost-eligibility
+          node "$path/legacy-overlay.mjs" candidate
+          node "$path/legacy-evidence-test.mjs" candidate
+          deps="$RUNNER_TEMP/eclipse122legacy"
+          npm install --prefix "$deps" --no-save --no-package-lock --no-audit --no-fund playwright@1.56.1
+          ln -s "$deps/node_modules" "$path/node_modules"
+          node "$deps/node_modules/playwright/cli.js" install --with-deps chromium --only-shell
+          node "$path/legacy-browser.mjs" candidate
+          (cd candidate && zip -qr ../eclipse122-legacy-static.zip .)
+          sha256sum eclipse122-legacy-static.zip > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eclipse122-legacy-cost
+          path: |
+            eclipse122-legacy-static.zip
+            SHA256SUMS
