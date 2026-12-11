@@ -1,0 +1,11 @@
+{
+  "authorisation": "122 ECLIPSE legacy costing correction",
+  "publish": true,
+  "source": "7720696f36a58bd05f23479e3321a6174a90de1c",
+  "artifact": 16536827744,
+  "acceptance": 48812549824,
+  "rollback": "803212f3-60c9-4a3b-b6df-5b3ca6e84fda",
+  "marketplace_version": 21,
+  "commercial_activation": false,
+  "migration_version": "20261209141031"
+}
