@@ -1,18 +1,24 @@
 # CURRENT STATE — Apparition Instruments
-Updated 10 December 2026. Start here for current production and outstanding work.
+Updated 11 December 2026. Start here for current production and outstanding work.
 
 | Area | Verified state |
 | --- | --- |
-| Production Pages | `abf3fdc0-45b0-4a34-9e70-61f4b855deb3` |
-| Application source | `d4b9dd2066ce5be39a6237c8ea8ad7fd72022da0` on `engineering/coronation122a-links` |
+| Production Pages | `803212f3-60c9-4a3b-b6df-5b3ca6e84fda` |
+| Application source | `1ce2c6dd7ce08c9b4eeb8ab0a28ae12545b11bd8` on `engineering/eclipse122-cost-eligibility` |
 | Canonical publication branch | `engineering/phoenix66-preview` |
-| Protected publication and live verification | [48522172511](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48522172511), canonical routes and changed files matched the sealed artifact. |
-| Acceptance | [48521056718](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48521056718) initial browser and native transaction checks. [48521881139](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48521881139) catalogue routing and mixed checkout handoff. |
-| Immediate Pages recovery | `97c8d121-5e87-44aa-91e3-7d6c498fa132`. Original owner-accepted 122 recovery `8c58cb3d-0746-43d0-a652-2c9b5b0ed389`. |
+| Protected publication and live verification | [48809969657](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48809969657), ordinary treble bleed costing eligibility and canonical file readback passed. |
+| Acceptance | [48809628606](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48809628606) treble bleed costing, Orders summary, verified cost protection and browser acceptance. |
+| Immediate Pages recovery | `abf3fdc0-45b0-4a34-9e70-61f4b855deb3` (owner-accepted 122A). |
 | Marketplace Edge | v21, JWT enabled. Protected publication [48330363751](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48330363751). |
 | Latest database migration | `20261209141031 operational119a_historical_packaging_movement_identity`, protected publication [48330363235](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48330363235). |
 | Automations | Both readers at 60 minutes. All four commercial writers disabled. |
 | Recovery source | Exact Edge v20 files retained in `engineering/operational119a`, commit `9eab8bf2c79c10c6f6b2c190fad425f5e5af7d6e`, directory `docs/operations/marketplace116c/recovery/edge-v20`. |
+
+## ECLIPSE operational costing correction — 11 December
+
+The canonical treble bleed SKU fix is live, with no database or inventory mutation. A second candidate adds explicitly verified legacy component identifiers (four treble bleed products and three CDE capacitor products), maintains exact-unit and verified-cost protections and explains missing acquisition evidence. Acceptance [48812549824](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48812549824) succeeded; protected publication [48812953933](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48812953933) is initiated, not yet verified. Candidate source `7720696f36a58bd05f23479e3321a6174a90de1c`. Recovery is the current live deployment above.
+
+Read-only production audit: 14 eBay treble bleed lines; eight standard Duncan lines have no costed inventory pool; four historical premium lines use legacy identifiers and have a valid £2.549 current estimate; two canonical premium lines have eligible estimates. Classic (200), standard Duncan (71) and PRS (42) existing inventory is not enrolled in acquisition tracking; no purchase/batch cost is recorded for those products. Do not create fictitious purchases or increment physical inventory. The owner previously supplied material costs: Classic £7.47/300, Duncan £7.47/300 + £2.65/300, PRS £1.30/50, not verified invoices or complete landed/assembly cost. Confirm appropriate basis and record existing-stock cost evidence via authorised workflow; no financial evidence or stock changes have been made. Missing data remains open independently of the code correction. Preserve all 122B pending work; no checkout changes.
 
 ## Authorisations 122 and 122A — CORONATION
 
