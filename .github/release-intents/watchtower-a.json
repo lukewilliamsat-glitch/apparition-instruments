@@ -1,0 +1,11 @@
+{
+  "authorisation": "WATCHTOWER A financial evidence and acquisition coverage",
+  "publish": true,
+  "source": "44475291c9b8c493b6f5a9a8ad362f5cf8ac0ceb",
+  "artifact": 16541900030,
+  "acceptance": 48819770447,
+  "rollback": "1c17990f-b80d-40de-b5fa-2f128b5ea1b4",
+  "marketplace_version": 21,
+  "commercial_activation": false,
+  "migration_version": "20261209141031"
+}
