@@ -1,0 +1,41 @@
+name: ASCENSION E1 staging compatibility review
+on:
+  push:
+    branches: [engineering/nexus-ascension]
+    paths: ['runtime/nexus-ascension/e1/**','.github/workflows/nexus-ascension-e1.yml']
+permissions:
+  contents: read
+jobs:
+  metadata:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: nexus_fixture
+          POSTGRES_PASSWORD: fixture_only
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: 127.0.0.1
+      PGDATABASE: nexus_fixture
+      PGUSER: postgres
+      PGPASSWORD: fixture_only
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Execute review-only metadata delta on disposable staging-shaped bases
+        run: |
+          set -euo pipefail
+          test "$PGHOST" = 127.0.0.1
+          test "$PGDATABASE" = nexus_fixture
+          d=runtime/nexus-ascension/e1
+          psql -X -v ON_ERROR_STOP=1 -f "$d/fixture.sql"
+          psql -X -v ON_ERROR_STOP=1 -f "$d/compatibility-review.sql"
+          psql -X -v ON_ERROR_STOP=1 -f "$d/test.sql" | tee e1-acceptance.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-ascension-e1-metadata-review
+          path: e1-acceptance.txt

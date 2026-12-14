@@ -1,0 +1,655 @@
+{
+  "scope": "exact missing table metadata and function definitions; staging-shaped synthetic bases; not a live migration",
+  "tables": [
+    {
+      "name": "ironclad69.constituent_snapshots",
+      "owner": "postgres",
+      "rls": true,
+      "force_rls": false,
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "default": "gen_random_uuid()",
+          "notnull": true,
+          "identity": "",
+          "generated": ""
+        },
+        {
+          "name": "order_id",
+          "type": "uuid",
+          "default": null,
+          "notnull": true,
+          "identity": "",
+          "generated": ""
+        },
+        {
+          "name": "line_index",
+          "type": "integer",
+          "default": null,
+          "notnull": true,
+          "identity": "",
+          "generated": ""
+        },
+        {
+          "name": "component_id",
+          "type": "text",
+          "default": null,
+          "notnull": true,
+          "identity": "",
+          "generated": ""
+        },
+        {
+          "name": "batch_id",
+          "type": "uuid",
+          "default": null,
+          "notnull": true,
+          "identity": "",
+          "generated": ""
+        },
+        {
+          "name": "quantity",
+          "type": "integer",
+          "default": null,
+          "notnull": true,
+          "identity": "",
+          "generated": ""
+        },
+        {
+          "name": "batch_total_minor",
+          "type": "bigint",
+          "default": null,
+          "notnull": true,
+          "identity": "",
+          "generated": ""
+        },
+        {
+          "name": "batch_quantity",
+          "type": "bigint",
+          "default": null,
+          "notnull": true,
+          "identity": "",
+          "generated": ""
+        },
+        {
+          "name": "basis",
+          "type": "text",
+          "default": null,
+          "notnull": true,
+          "identity": "",
+          "generated": ""
+        },
+        {
+          "name": "evidence",
+          "type": "text",
+          "default": null,
+          "notnull": true,
+          "identity": "",
+          "generated": ""
+        },
+        {
+          "name": "actor",
+          "type": "uuid",
+          "default": null,
+          "notnull": true,
+          "identity": "",
+          "generated": ""
+        },
+        {
+          "name": "captured_at",
+          "type": "timestamp with time zone",
+          "default": "clock_timestamp()",
+          "notnull": true,
+          "identity": "",
+          "generated": ""
+        },
+        {
+          "name": "items_hash",
+          "type": "bytea",
+          "default": null,
+          "notnull": true,
+          "identity": "",
+          "generated": ""
+        }
+      ],
+      "constraints": [
+        {
+          "def": "CHECK ((basis = ANY (ARRAY['allocated_batch'::text, 'verified_physical_trace'::text])))",
+          "name": "constituent_snapshots_basis_check"
+        },
+        {
+          "def": "FOREIGN KEY (batch_id) REFERENCES ironclad69.batches(id)",
+          "name": "constituent_snapshots_batch_id_fkey"
+        },
+        {
+          "def": "CHECK ((batch_quantity > 0))",
+          "name": "constituent_snapshots_batch_quantity_check"
+        },
+        {
+          "def": "CHECK (((batch_total_minor >= 0) AND (batch_total_minor <= '1000000000000'::bigint)))",
+          "name": "constituent_snapshots_batch_total_minor_check"
+        },
+        {
+          "def": "FOREIGN KEY (component_id) REFERENCES components(id)",
+          "name": "constituent_snapshots_component_id_fkey"
+        },
+        {
+          "def": "CHECK (((length(evidence) >= 8) AND (length(evidence) <= 300)))",
+          "name": "constituent_snapshots_evidence_check"
+        },
+        {
+          "def": "CHECK (((line_index >= 0) AND (line_index <= 99)))",
+          "name": "constituent_snapshots_line_index_check"
+        },
+        {
+          "def": "FOREIGN KEY (order_id) REFERENCES orders(id)",
+          "name": "constituent_snapshots_order_id_fkey"
+        },
+        {
+          "def": "UNIQUE (order_id, line_index, component_id, batch_id)",
+          "name": "constituent_snapshots_order_id_line_index_component_id_batc_key"
+        },
+        {
+          "def": "PRIMARY KEY (id)",
+          "name": "constituent_snapshots_pkey"
+        },
+        {
+          "def": "CHECK (((quantity >= 1) AND (quantity <= 10000)))",
+          "name": "constituent_snapshots_quantity_check"
+        }
+      ],
+      "triggers": [
+        "CREATE TRIGGER immutable BEFORE DELETE OR UPDATE ON ironclad69.constituent_snapshots FOR EACH ROW EXECUTE FUNCTION ironclad69.constituent_immutable()"
+      ],
+      "indexes": null,
+      "policies": 0,
+      "other_grants": 0
+    },
+    {
+      "name": "ironclad69.order_average_cost",
+      "owner": "postgres",
+      "rls": true,
+      "force_rls": false,
+      "columns": [
+        {
+          "name": "order_id",
+          "type": "uuid",
+          "default": null,
+          "notnull": true,
+          "identity": "",
+          "generated": ""
+        },
+        {
+          "name": "items_hash",
+          "type": "bytea",
+          "default": null,
+          "notnull": true,
+          "identity": "",
+          "generated": ""
+        },
+        {
+          "name": "costs",
+          "type": "jsonb",
+          "default": null,
+          "notnull": true,
+          "identity": "",
+          "generated": ""
+        }
+      ],
+      "constraints": [
+        {
+          "def": "FOREIGN KEY (order_id) REFERENCES orders(id)",
+          "name": "order_average_cost_order_id_fkey"
+        },
+        {
+          "def": "PRIMARY KEY (order_id, items_hash)",
+          "name": "order_average_cost_pkey"
+        }
+      ],
+      "triggers": null,
+      "indexes": null,
+      "policies": 0,
+      "other_grants": 0
+    },
+    {
+      "name": "ironclad69.pool_before_change",
+      "owner": "postgres",
+      "rls": true,
+      "force_rls": false,
+      "columns": [
+        {
+          "name": "transaction_id",
+          "type": "xid8",
+          "default": null,
+          "notnull": true,
+          "identity": "",
+          "generated": ""
+        },
+        {
+          "name": "component_id",
+          "type": "text",
+          "default": null,
+          "notnull": true,
+          "identity": "",
+          "generated": ""
+        },
+        {
+          "name": "pool",
+          "type": "jsonb",
+          "default": null,
+          "notnull": true,
+          "identity": "",
+          "generated": ""
+        },
+        {
+          "name": "captured_at",
+          "type": "timestamp with time zone",
+          "default": "statement_timestamp()",
+          "notnull": true,
+          "identity": "",
+          "generated": ""
+        }
+      ],
+      "constraints": [
+        {
+          "def": "PRIMARY KEY (transaction_id, component_id)",
+          "name": "pool_before_change_pkey"
+        }
+      ],
+      "triggers": null,
+      "indexes": null,
+      "policies": 0,
+      "other_grants": 0
+    },
+    {
+      "name": "marketplace116.link",
+      "owner": "postgres",
+      "rls": true,
+      "force_rls": false,
+      "columns": [
+        {
+          "name": "env",
+          "type": "text",
+          "default": null,
+          "notnull": true,
+          "identity": "",
+          "generated": ""
+        },
+        {
+          "name": "subject",
+          "type": "text",
+          "default": null,
+          "notnull": true,
+          "identity": "",
+          "generated": ""
+        },
+        {
+          "name": "ref",
+          "type": "text",
+          "default": null,
+          "notnull": true,
+          "identity": "",
+          "generated": ""
+        },
+        {
+          "name": "order_id",
+          "type": "uuid",
+          "default": null,
+          "notnull": true,
+          "identity": "",
+          "generated": ""
+        },
+        {
+          "name": "evidence",
+          "type": "jsonb",
+          "default": null,
+          "notnull": true,
+          "identity": "",
+          "generated": ""
+        }
+      ],
+      "constraints": [
+        {
+          "def": "FOREIGN KEY (order_id) REFERENCES orders(id)",
+          "name": "link_order_id_fkey"
+        },
+        {
+          "def": "UNIQUE (order_id)",
+          "name": "link_order_id_key"
+        },
+        {
+          "def": "PRIMARY KEY (env, subject, ref)",
+          "name": "link_pkey"
+        }
+      ],
+      "triggers": null,
+      "indexes": null,
+      "policies": 0,
+      "other_grants": 0
+    },
+    {
+      "name": "marketplace116a.buyer_links",
+      "owner": "postgres",
+      "rls": true,
+      "force_rls": false,
+      "columns": [
+        {
+          "name": "order_id",
+          "type": "uuid",
+          "default": null,
+          "notnull": true,
+          "identity": "",
+          "generated": ""
+        },
+        {
+          "name": "identity_key",
+          "type": "text",
+          "default": null,
+          "notnull": true,
+          "identity": "",
+          "generated": ""
+        }
+      ],
+      "constraints": [
+        {
+          "def": "CHECK ((identity_key ~ '^[0-9a-f]{64}$'::text))",
+          "name": "buyer_links_identity_key_check"
+        },
+        {
+          "def": "FOREIGN KEY (order_id) REFERENCES orders(id)",
+          "name": "buyer_links_order_id_fkey"
+        },
+        {
+          "def": "PRIMARY KEY (order_id, identity_key)",
+          "name": "buyer_links_pkey"
+        }
+      ],
+      "triggers": null,
+      "indexes": null,
+      "policies": 0,
+      "other_grants": 0
+    },
+    {
+      "name": "marketplace116a.order_archive",
+      "owner": "postgres",
+      "rls": true,
+      "force_rls": false,
+      "columns": [
+        {
+          "name": "order_id",
+          "type": "uuid",
+          "default": null,
+          "notnull": true,
+          "identity": "",
+          "generated": ""
+        },
+        {
+          "name": "archived_at",
+          "type": "timestamp with time zone",
+          "default": "clock_timestamp()",
+          "notnull": true,
+          "identity": "",
+          "generated": ""
+        },
+        {
+          "name": "actor",
+          "type": "uuid",
+          "default": null,
+          "notnull": true,
+          "identity": "",
+          "generated": ""
+        }
+      ],
+      "constraints": [
+        {
+          "def": "FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE RESTRICT",
+          "name": "order_archive_order_id_fkey"
+        },
+        {
+          "def": "PRIMARY KEY (order_id)",
+          "name": "order_archive_pkey"
+        }
+      ],
+      "triggers": null,
+      "indexes": null,
+      "policies": 0,
+      "other_grants": 0
+    },
+    {
+      "name": "quartermaster79.historical_packaging",
+      "owner": "postgres",
+      "rls": true,
+      "force_rls": false,
+      "columns": [
+        {
+          "name": "order_id",
+          "type": "uuid",
+          "default": null,
+          "notnull": true,
+          "identity": "",
+          "generated": ""
+        },
+        {
+          "name": "materials",
+          "type": "jsonb",
+          "default": null,
+          "notnull": true,
+          "identity": "",
+          "generated": ""
+        },
+        {
+          "name": "packaging_minor",
+          "type": "bigint",
+          "default": null,
+          "notnull": false,
+          "identity": "",
+          "generated": ""
+        },
+        {
+          "name": "cost_state",
+          "type": "text",
+          "default": null,
+          "notnull": true,
+          "identity": "",
+          "generated": ""
+        },
+        {
+          "name": "stock_treatment",
+          "type": "text",
+          "default": null,
+          "notnull": true,
+          "identity": "",
+          "generated": ""
+        },
+        {
+          "name": "postage_minor",
+          "type": "bigint",
+          "default": null,
+          "notnull": false,
+          "identity": "",
+          "generated": ""
+        },
+        {
+          "name": "evidence",
+          "type": "text",
+          "default": null,
+          "notnull": true,
+          "identity": "",
+          "generated": ""
+        },
+        {
+          "name": "actor",
+          "type": "uuid",
+          "default": null,
+          "notnull": true,
+          "identity": "",
+          "generated": ""
+        },
+        {
+          "name": "recorded_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "notnull": true,
+          "identity": "",
+          "generated": ""
+        }
+      ],
+      "constraints": [
+        {
+          "def": "CHECK (((packaging_minor IS NULL) = (cost_state = 'unknown'::text)))",
+          "name": "historical_packaging_check"
+        },
+        {
+          "def": "CHECK ((cost_state = ANY (ARRAY['confirmed'::text, 'estimated'::text, 'unknown'::text])))",
+          "name": "historical_packaging_cost_state_check"
+        },
+        {
+          "def": "CHECK (((length(evidence) >= 3) AND (length(evidence) <= 500)))",
+          "name": "historical_packaging_evidence_check"
+        },
+        {
+          "def": "CHECK ((jsonb_typeof(materials) = 'array'::text))",
+          "name": "historical_packaging_materials_check"
+        },
+        {
+          "def": "FOREIGN KEY (order_id) REFERENCES orders(id)",
+          "name": "historical_packaging_order_id_fkey"
+        },
+        {
+          "def": "CHECK (((packaging_minor >= 0) AND (packaging_minor <= 10000000)))",
+          "name": "historical_packaging_packaging_minor_check"
+        },
+        {
+          "def": "PRIMARY KEY (order_id)",
+          "name": "historical_packaging_pkey"
+        },
+        {
+          "def": "CHECK (((postage_minor >= 0) AND (postage_minor <= 10000000)))",
+          "name": "historical_packaging_postage_minor_check"
+        },
+        {
+          "def": "CHECK ((stock_treatment = ANY (ARRAY['accounted'::text, 'adjust'::text, 'review'::text])))",
+          "name": "historical_packaging_stock_treatment_check"
+        }
+      ],
+      "triggers": null,
+      "indexes": null,
+      "policies": 0,
+      "other_grants": 0
+    },
+    {
+      "name": "watchtower_b.test_orders",
+      "owner": "postgres",
+      "rls": true,
+      "force_rls": false,
+      "columns": [
+        {
+          "name": "order_id",
+          "type": "uuid",
+          "default": null,
+          "notnull": true,
+          "identity": "",
+          "generated": ""
+        },
+        {
+          "name": "actor",
+          "type": "uuid",
+          "default": null,
+          "notnull": true,
+          "identity": "",
+          "generated": ""
+        },
+        {
+          "name": "marked_at",
+          "type": "timestamp with time zone",
+          "default": "clock_timestamp()",
+          "notnull": true,
+          "identity": "",
+          "generated": ""
+        }
+      ],
+      "constraints": [
+        {
+          "def": "FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE",
+          "name": "test_orders_order_id_fkey"
+        },
+        {
+          "def": "PRIMARY KEY (order_id)",
+          "name": "test_orders_pkey"
+        }
+      ],
+      "triggers": null,
+      "indexes": null,
+      "policies": 0,
+      "other_grants": 0
+    }
+  ],
+  "functions": [
+    {
+      "name": "ironclad69.constituent_immutable",
+      "args": "",
+      "hash": "b9e2748302cd4231f0e53f0bf61cdf7e",
+      "grants": [
+        {
+          "role": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ]
+    },
+    {
+      "name": "ironclad69.weighted_pool",
+      "args": "p_component text",
+      "hash": "98238633f2b08aaee104dd97224a0aee",
+      "grants": [
+        {
+          "role": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ]
+    },
+    {
+      "name": "ironclad69.constituent_projection",
+      "args": "items jsonb, traces jsonb",
+      "hash": "d474881426cba2729b77e5dd6c6b3cac",
+      "grants": [
+        {
+          "role": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ]
+    },
+    {
+      "name": "ironclad69.average_order_lines",
+      "args": "p_items jsonb, p_transaction xid8, p_estimate boolean",
+      "hash": "62947388571d52bb74e3b958f4d633f0",
+      "grants": [
+        {
+          "role": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ]
+    },
+    {
+      "name": "public.ironclad69_cost_read",
+      "args": "p_order uuid",
+      "hash": "02707b061ea7557e9a04ecbe45ba19db",
+      "grants": [
+        {
+          "role": "postgres",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        },
+        {
+          "role": "authenticated",
+          "grantable": false,
+          "privilege": "EXECUTE"
+        }
+      ]
+    }
+  ],
+  "stagingCostRead": "b2a227f3633e202843d3363b9d3fb3e8"
+}
