@@ -1,0 +1,38 @@
+[
+  {
+    "name": "public.record_order_dispatch_details",
+    "hash": "da7b7c38e3b1ae378702ad9659cf0495"
+  },
+  {
+    "name": "public.claim_external_dispatch",
+    "hash": "80561914bde324779ae535bc967cfe58"
+  },
+  {
+    "name": "public.external_dispatch_recipient_allowed",
+    "hash": "ffc74b4b883cbe39cda1365222eb0ee2"
+  },
+  {
+    "name": "public.request_dispatch_resend",
+    "hash": "2cfc70585c4a6bef890cb1776a81b3f8"
+  },
+  {
+    "name": "public.request_external_dispatch",
+    "hash": "f5b731f284712fd5e48d8455b518f7f4"
+  },
+  {
+    "name": "public.dispatch_preview_state",
+    "hash": "cbda7090c19ef9ba6bc3f55e1f83bb01"
+  },
+  {
+    "name": "public.get_dispatch_preview_context",
+    "hash": "d5c6b7dece235a0b9908706197d6e0c2"
+  },
+  {
+    "name": "public.confirm_dispatch_preview",
+    "hash": "cfd23c87fe4238aa4b3637196d14c945"
+  },
+  {
+    "name": "marketplace116a.create_commercial_order",
+    "hash": "71c23d521a37bd4f4ca4dcf8ac3f5fb7"
+  }
+]

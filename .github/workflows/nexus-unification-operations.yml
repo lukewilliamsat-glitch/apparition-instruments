@@ -1,0 +1,50 @@
+name: NEXUS UNIFICATION dispatch and external import
+on:
+  push:
+    branches: [engineering/nexus-ascension]
+    paths: ['runtime/nexus-ascension/unification-operations/**','.github/workflows/nexus-unification-operations.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      matrix:
+        package: [dispatch, import]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: commerce_fixture
+          POSTGRES_PASSWORD: fixture_only
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: 127.0.0.1
+      PGDATABASE: commerce_fixture
+      PGUSER: postgres
+      PGPASSWORD: fixture_only
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test actual existing commands with guarded candidates
+        env:
+          PACKAGE: ${{ matrix.package }}
+        run: |
+          set -euo pipefail
+          test "$PGHOST" = 127.0.0.1
+          test "$PGDATABASE" = commerce_fixture
+          d=runtime/nexus-ascension
+          p="$d/unification-operations/$PACKAGE"
+          psql -X -v ON_ERROR_STOP=1 -c 'set check_function_bodies=false' -f "$d/commerce-bridge/fixture.sql" -f "$d/commerce-bridge/original.sql" -f "$d/commerce-bridge/candidate.sql" -f "$p/fixture.sql" -f "$p/original.sql" -f "$p/candidate.sql"
+          mkdir seal
+          psql -X -v ON_ERROR_STOP=1 -f "$p/test.sql" | tee seal/acceptance.txt
+          cp "$p"/{original.sql,candidate.sql,test.sql} seal/
+          echo "$GITHUB_SHA" > seal/SOURCE
+          (cd seal && sha256sum * > ../manifest && mv ../manifest SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-unification-${{ matrix.package }}-review
+          path: seal/
