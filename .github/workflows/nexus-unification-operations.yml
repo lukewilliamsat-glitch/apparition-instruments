@@ -8,6 +8,7 @@ permissions:
 jobs:
   native:
     strategy:
+      fail-fast: false
       matrix:
         package: [dispatch, import]
     runs-on: ubuntu-24.04

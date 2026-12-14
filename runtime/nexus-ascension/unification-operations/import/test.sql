@@ -8,7 +8,7 @@ begin
  begin perform marketplace116a.create_commercial_order(r,p,null);raise exception 'missing stock choice accepted';exception when invalid_parameter_value then null;end;
  begin perform marketplace116a.create_commercial_order(r,p-'total','deduct');raise exception 'missing total accepted';exception when invalid_parameter_value then null;end;
  begin perform marketplace116a.create_commercial_order(r,p||'{"mode":"unknown"}','deduct');raise exception 'invalid mode accepted';exception when invalid_parameter_value then null;end;
- begin perform marketplace116a.create_commercial_order(jsonb_set(r,'{items,0}',r#>'{items,0}'-'lineTotal'),p,'deduct');raise exception 'missing line total accepted';exception when invalid_parameter_value then null;end;
+ begin perform marketplace116a.create_commercial_order(jsonb_set(r,'{items,0}',(r#>'{items,0}')-'lineTotal'::text),p,'deduct');raise exception 'missing line total accepted';exception when invalid_parameter_value then null;end;
  begin perform marketplace116a.create_commercial_order(r,p,'accounted');raise exception 'new order stock bypass';exception when invalid_parameter_value then null;end;
  assert (select n=before_stock from public.fixture_inventory);
  v:=marketplace116a.create_commercial_order(r,p,'deduct');oid:=(v->>'id')::uuid;assert v->>'duplicate'='false';

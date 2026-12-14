@@ -1,3 +1,4 @@
+drop function public.request_external_dispatch(uuid,boolean,boolean,text);
 alter table public.orders add customer jsonb default '{}',add dispatch_details jsonb default '{}';
 alter table public.order_email_deliveries add id uuid default gen_random_uuid() primary key,add created_at timestamptz default clock_timestamp(),add claim_id uuid,add claimed_at timestamptz,add recipient_email text,add order_snapshot jsonb,add operation_id uuid unique,add resend_reason text;
 -- The live schema computes automatic eligibility for external requests; emulate this in the fixture.
