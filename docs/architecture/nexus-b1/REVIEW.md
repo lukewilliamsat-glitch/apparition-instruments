@@ -116,3 +116,7 @@ The corrected branch runs the Wizard’s four unchanged tests and added controls
 - Source `1e517a36470b132517cf55fba82142e3790fd235`, native PostgreSQL 17 and Chromium job `151733710242`. [Acceptance run](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49312544622)
 - Artifact `16765600763`, archive SHA-256 `98313e83bfa23b4c6591faf1df3ff347187f8c7c157dbdc813624e3efa645837`. Download verified against the outer digest, inner manifest, source commit, byte-identical migration and eligibility files and all static files. [Archive](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49312544622/artifacts/16765600763)
 - Wizard regression output recorded four passed. The package includes acceptance.txt with the W1 and W2 partial results, the W3 material-only result and the W4 unknown acquisition result. The original seal and logs are retained in the record above.
+
+## Addendum B · 14 December 2026
+
+[Operational Core register](../nexus-operational-core/REGISTER.md) records the isolated comparison, independent B2 and B3 seals, hosted dependencies and recovery. Original corrected seal preserved. Hand back to Wizard V5 for independent review. No production approval or publication.
