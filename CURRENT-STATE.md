@@ -9,10 +9,14 @@ Updated 14 December 2026. Start here for current production and outstanding work
 | Protected publication and live verification | [49278912033](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49278912033), recorded owner approval and canonical deployment confirmed; live readback passed. |
 | Acceptance | [49276671648](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49276671648) real transport and isolated browser acceptance; B1 native database and prior CORONATION acceptance retained. |
 | Immediate Pages recovery | `4b086a15-0524-4fdd-a3fa-18ea550559ba` (WATCHTOWER B1 before transport fix); CORONATION recovery `4d38376e-fccb-445c-ad33-963121dbd8fd` retained. |
-| Marketplace Edge | v25 (source byte-identical to v22), JWT enabled, diagnostic disabled at last owner confirmation. Protected publication [49327066435](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49327066435); exact v21 recovery retained. |
+| Marketplace Edge | v26, JWT enabled, D1 diagnostic disabled at deployment. Protected publication [49332161849](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49332161849); exact v22/v25 and v21 recovery retained. |
 | Latest database migration | `20261214155006 nexus_ascension_d_billing_diagnostic_lookup`; prior `20261214112258 watchtower_b1_test_order_management`; checkout Edge v30 retained. WATCHTOWER B1 backend verified, Pages publication [49274945016](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49274945016) canonical deployment confirmed successful; final live readback passed. |
 | Automations | Both readers at 60 minutes. All four commercial writers disabled. |
 | Recovery source | Exact Edge v20 files retained in `engineering/operational119a`, commit `9eab8bf2c79c10c6f6b2c190fad425f5e5af7d6e`, directory `docs/operations/marketplace116c/recovery/edge-v20`. |
+
+## NEXUS ASCENSION D1 — CORRECTED DIAGNOSTIC LIVE (14 December)
+
+Protected replacement [run 49332161849](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49332161849) completed success, recorded owner approval for marketplace-edge-production. Marketplace Edge v26 JWT true, all 12 live source SHA256 hashes independently match sealed D1 artifact 16776646952 manifest; no SQL or Pages deployment. Workflow verified enable secret absent pre/post and anonymous HTTP 401. Both readers at 60 minutes and four commercial writers disabled, fresh readback verified. Owner UID retained; next bounded two-order authenticated diagnostic requires temporary NEXUS_BILLING_DIAGNOSTIC_ENABLED=true, return redacted coverage/entries/minor/zeroConfirmed/failureStage/providerStatus and remove flag immediately even on failure. No new provider call yet; genuine signed acceptance and hosted/live comparison remain outstanding. Do not interpret unavailable or unknown as zero. Prior v25 source identical to v22 recovery; D1 seal and recovery retained.
 
 ## NEXUS ASCENSION D1 — VERIFIED BASELINE DRIFT (14 December)
 
