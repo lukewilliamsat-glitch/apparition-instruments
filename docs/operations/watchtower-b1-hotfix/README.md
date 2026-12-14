@@ -1,0 +1,2 @@
+# WATCHTOWER B1 — authenticated request integration hotfix
+Owner screenshot shows test classification unavailable on website order AI-010015. Original browser fixture mocked the action callbacks, missing the real transport allowlist. Patch the exact deployed B1 artifact, confirm missing resources, allow only three exact RPC names, version the consuming modules, and exercise real request transport with isolated fixture credentials. No database change or live order mutation. Protected production approval required for new artifact.

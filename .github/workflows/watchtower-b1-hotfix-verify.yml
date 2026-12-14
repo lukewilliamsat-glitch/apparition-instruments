@@ -1,0 +1,48 @@
+name: WATCHTOWER B1 hotfix acceptance
+on:
+  push:
+    branches: [engineering/watchtower-b1-hotfix]
+    paths: [runtime/watchtower-b1-hotfix/**,.github/workflows/watchtower-b1-hotfix-verify.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Patch exact deployed artifact and exercise real authenticated request transport
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16742263880/zip" > accepted.zip
+          echo 'feb3fda0db13d52f120fcf3712c3838e00137c2cea2e4491c377f6c3068cdc2d  accepted.zip' | sha256sum -c
+          unzip -q accepted.zip
+          sha256sum -c WATCHTOWER-SHA256SUMS
+          unzip -q watchtower-b1-static.zip -d candidate
+          path=runtime/watchtower-b1-hotfix
+          (cd candidate && find . -type f ! -path './backend/providers.mjs' ! -path './admin/orders/index.html' ! -path './admin/orders/app.mjs' ! -path './admin/orders/order-retention.mjs' ! -path './admin/orders/watchtower-b-test-orders.mjs' -print0 | sort -z | xargs -0 sha256sum) > preserved.sha
+          node "$path/overlay.mjs" candidate
+          (cd candidate && sha256sum -c ../preserved.sha --quiet)
+          node "$path/transport-test.mjs" candidate
+          for file in candidate/backend/providers.mjs candidate/admin/orders/{app,order-retention,watchtower-b-test-orders}.mjs; do node --check "$file"; done
+          deps="$RUNNER_TEMP/watchtower-hotfix"
+          npm install --prefix "$deps" --no-save --no-package-lock --no-audit --no-fund playwright@1.56.1
+          ln -s "$deps/node_modules" "$path/node_modules"
+          node "$deps/node_modules/playwright/cli.js" install --with-deps chromium --only-shell
+          node "$path/browser.mjs" candidate
+          (cd candidate && zip -qr ../watchtower-b1-hotfix-static.zip .)
+          sha256sum watchtower-b1-hotfix-static.zip > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: watchtower-b1-hotfix
+          path: |
+            watchtower-b1-hotfix-static.zip
+            SHA256SUMS
