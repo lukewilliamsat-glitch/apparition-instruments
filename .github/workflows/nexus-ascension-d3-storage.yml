@@ -1,0 +1,48 @@
+name: ASCENSION D3 isolated evidence storage contract
+on:
+  push:
+    branches: [engineering/nexus-ascension]
+    paths: ['runtime/nexus-ascension/d3-storage/**','.github/workflows/nexus-ascension-d3-storage.yml']
+permissions:
+  contents: read
+jobs:
+  storage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: evidence_fixture
+          POSTGRES_PASSWORD: fixture_only
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: 127.0.0.1
+      PGDATABASE: evidence_fixture
+      PGUSER: postgres
+      PGPASSWORD: fixture_only
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test native isolated storage contract
+        run: |
+          set -euo pipefail
+          test "$PGDATABASE" = evidence_fixture
+          test "$PGHOST" = 127.0.0.1
+          psql -X -v ON_ERROR_STOP=1 -f runtime/nexus-ascension/d3-storage/prototype.sql
+          psql -X -v ON_ERROR_STOP=1 -f runtime/nexus-ascension/d3-storage/test.sql | tee storage-acceptance.txt
+          # Two competing exact verified claims must serialize and leave a sticky conflict.
+          psql -X -v ON_ERROR_STOP=1 -c "begin; select evidence_fixture.observe('production','race','fee-2','{\"id\":\"fee-2\",\"ref\":\"11-11111-11111\",\"amount\":24}', '11-11111-11111'); select pg_sleep(1); commit;" > /tmp/d3-left &
+          left=$!
+          psql -X -v ON_ERROR_STOP=1 -c "select evidence_fixture.observe('production','race','fee-2','{\"id\":\"fee-2\",\"ref\":\"22-22222-22222\",\"amount\":24}', '22-22222-22222');" > /tmp/d3-right &
+          right=$!
+          wait "$left"; wait "$right"
+          test "$(psql -XAt -c "select attribution from evidence_fixture.current_evidence where subject='race'")" = conflict
+          test "$(psql -XAt -c "select count(*) from evidence_fixture.observation where subject='race'")" = 2
+          echo 'D3 STORAGE concurrent opposing claims preserved both observations and flagged conflict' | tee -a storage-acceptance.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-ascension-d3-storage-prototype
+          path: storage-acceptance.txt
