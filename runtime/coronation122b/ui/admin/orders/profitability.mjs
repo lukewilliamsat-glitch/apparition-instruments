@@ -3,7 +3,7 @@ import {commercialOrderDay} from './commercial-date.mjs?build=sentinel77a-c1';
 import {mountFinancialInputs, signedFee} from './financial-inputs.mjs?build=coronation122b';
 import {financeSummary,partialContribution} from './eclipse-model.mjs?build=coronation122';
 import {deploymentPath} from '../../deployment.mjs?build=sentinel77a-c1';
-import {applyRecordedEvidence} from './evidence.mjs?build=coronation122';
+import {applyRecordedEvidence} from './evidence.mjs?build=eclipse122-legacy-cost';
 
 
 export function mountProfitability({root,order,document:d,initialDocument,recordedEvidence,persistence}){

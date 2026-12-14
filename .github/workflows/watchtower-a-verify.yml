@@ -1,0 +1,45 @@
+name: WATCHTOWER A financial evidence acceptance
+on:
+  push:
+    branches: [engineering/watchtower-a]
+    paths: [runtime/watchtower-a/**,.github/workflows/watchtower-a-verify.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Apply candidate to sealed production bundle and run regressions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16536827744/zip" > accepted.zip
+          echo 'bfed524b586d09d2dabd4905f7ab681c231770c961f7fffb849485068eca0dae  accepted.zip' | sha256sum -c
+          unzip -q accepted.zip
+          sha256sum -c SHA256SUMS
+          unzip -q eclipse122-legacy-static.zip -d candidate
+          path=runtime/watchtower-a
+          node "$path/overlay.mjs" candidate
+          node "$path/test.mjs" candidate
+          for file in candidate/admin/ironclad/{app,entry,acquisition-coverage}.mjs candidate/admin/omniscience/{entry,current-evidence,watchtower-repository}.mjs; do node --check "$file"; done
+          node runtime/eclipse122-cost-eligibility/legacy-evidence-test.mjs candidate
+          deps="$RUNNER_TEMP/watchtower"
+          npm install --prefix "$deps" --no-save --no-package-lock --no-audit --no-fund playwright@1.56.1
+          ln -s "$deps/node_modules" "$path/node_modules"
+          node "$deps/node_modules/playwright/cli.js" install --with-deps chromium --only-shell
+          node "$path/browser.mjs" candidate
+          (cd candidate && zip -qr ../watchtower-a-static.zip .)
+          sha256sum watchtower-a-static.zip > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: watchtower-a
+          path: |
+            watchtower-a-static.zip
+            SHA256SUMS

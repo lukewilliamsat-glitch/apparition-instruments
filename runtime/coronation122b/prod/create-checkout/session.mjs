@@ -33,6 +33,7 @@ export async function reservedSession({database,serviceKey,stripeKey,order,owner
  }else{
   if(plan.expiration-Math.floor(Date.now()/1000)<1800)throw Error('Checkout deadline needs reconciliation.');
   const body=new URLSearchParams(form);
+  if(preparedPlan)body.set('adaptive_pricing[enabled]','false');
   body.set('client_reference_id',order.id);
   body.set('metadata[dominion_binding]',plan.binding);
   body.set('expires_at',String(plan.expiration));

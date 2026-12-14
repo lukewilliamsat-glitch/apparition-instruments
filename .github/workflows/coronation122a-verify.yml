@@ -1,0 +1,68 @@
+name: CORONATION 122A functional acceptance
+on:
+  push:
+    branches: [engineering/coronation122a]
+    paths: [runtime/coronation122a/**,.github/workflows/coronation122a-verify.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Exercise the Les Paul builder and seal the storefront candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for i in 1 2 3; do
+            if gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16308444547/zip" > accepted.zip; then break; fi
+            test "$i" != 3
+            sleep 4
+          done
+          echo '497399d84005364bc0b8b41b8f057e618eed44735d3942097c15908e274ca4bb  accepted.zip' | sha256sum -c
+          unzip -q accepted.zip
+          sha256sum -c SHA256SUMS
+          unzip -q coronation122-static.zip -d candidate
+          path=runtime/coronation122a
+          node "$path/overlay.mjs" candidate
+          deps="$RUNNER_TEMP/coronation122a"
+          npm install --prefix "$deps" --no-save --no-package-lock --no-audit --no-fund playwright@1.56.1
+          ln -s "$deps/node_modules" "$path/node_modules"
+          node "$deps/node_modules/playwright/cli.js" install --with-deps chromium --only-shell
+          node "$path/harness-browser.mjs" candidate
+          (cd candidate && zip -qr ../coronation122a-static.zip .)
+          sha256sum coronation122a-static.zip > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coronation122a-storefront
+          path: |
+            coronation122a-static.zip
+            SHA256SUMS
+  isolated_checkout:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    services:
+      postgres:
+        image: postgres:17.6
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+          POSTGRES_DB: dominion78c_fixture
+        ports: ['127.0.0.1:55478:5432']
+        options: --health-cmd "pg_isready -U postgres -d dominion78c_fixture" --health-interval 5s --health-timeout 4s --health-retries 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test the isolated pricing candidate with concurrent UNITY fixture reservations
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/coronation122a-pg" --ignore-scripts --no-save --no-package-lock --no-audit --no-fund pg@8.16.3
+          CORONATION_DB_MODE=native CORONATION_PG_MODULE="$RUNNER_TEMP/coronation122a-pg/node_modules/pg" \
+            node runtime/coronation122a/commerce/test.mjs .

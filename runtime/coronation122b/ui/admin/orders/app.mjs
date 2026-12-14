@@ -1,4 +1,4 @@
-import {enrichFinancialRows} from './summary-acquisition.mjs?build=coronation122';
+import {enrichFinancialRows} from './summary-acquisition.mjs?build=eclipse122-legacy-cost';
 import {orderRetention,mountOrderRetention} from './order-retention.mjs?build=marketplace116c-continuation';
 import {createSummaryLoader,summaryState} from './summary-loader.mjs?build=coronation122';
 import {commercialOrderDay,selectOrdersByDay} from './commercial-date.mjs?build=sentinel77a-c1';

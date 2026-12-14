@@ -23,20 +23,27 @@ jobs:
         run: |
           set -euo pipefail
           for attempt in 1 2 3; do
-            if gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16391898526/zip" > accepted.zip; then break; fi
+            if gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16541900030/zip" > accepted.zip; then break; fi
             test "$attempt" != 3
             sleep 4
           done
-          echo '4f9097a3e5264c6cd6e777f7355b5d97c945f5b2b6bd9b6667fa3b61d89b06e8  accepted.zip' | sha256sum -c
+          echo 'e617132b000aa65613540bf43886e362a662ee9b426803d910fc6933fc8d83d9  accepted.zip' | sha256sum -c
           unzip -q accepted.zip
           sha256sum -c SHA256SUMS
-          unzip -q coronation122a-static.zip -d candidate
+          unzip -q watchtower-a-static.zip -d candidate
           path=runtime/coronation122b
           deps="$RUNNER_TEMP/coronation122b"
           npm install --prefix "$deps" --no-save --no-package-lock --no-audit --no-fund playwright@1.56.1 @electric-sql/pglite@0.3.15
           ln -s "$deps/node_modules" "$path/node_modules"
           node "$path/test.mjs"
+          for directory in admin/omniscience admin/ironclad; do
+            (cd candidate && find "$directory" -type f -print0 | sort -z | xargs -0 sha256sum) >> preserved.sha
+          done
+          (cd candidate && sha256sum admin/orders/evidence.mjs admin/orders/summary-acquisition.mjs) >> preserved.sha
           node "$path/overlay.mjs" candidate
+          (cd candidate && sha256sum -c ../preserved.sha)
+          node runtime/watchtower-a/test.mjs candidate
+          node runtime/eclipse122-cost-eligibility/legacy-evidence-test.mjs candidate
           node "$path/acceptance/finance.mjs" candidate
           node "$deps/node_modules/playwright/cli.js" install --with-deps chromium --only-shell
           node "$path/acceptance/browser.mjs" candidate

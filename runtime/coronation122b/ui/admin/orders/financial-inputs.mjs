@@ -1,7 +1,7 @@
 import {websiteDiscount} from './checkout-discount.mjs?build=coronation122b';
 import {decimal,decimalText} from './economics.mjs?build=sentinel77a-c1';
 import {updateFee} from './eclipse-model.mjs?build=sentinel77a-c1';
-import {updateDiscount} from './evidence.mjs?build=eclipse115ea';
+import {updateDiscount} from './evidence.mjs?build=eclipse122-legacy-cost';
 import {element} from '../nocturne-ui.mjs?build=nocturne90';
 export const manualFee='Admin recorded this separated fee for the order.';
 export const signedFee=row=>row?.source?.startsWith('Signed eBay Finances evidence · ')&&row?.chargeReference?.startsWith('ebay116:');

@@ -20,4 +20,4 @@ function replace(file,old,next){
 replace('checkout/index.html','/storefront/entry.mjs?v=overseer68','/storefront/entry.mjs?build=coronation122b');
 replace('basket/index.html','/storefront/entry.mjs?build=afbac1358e782b588d222960eebb03f170a026bb','/storefront/entry.mjs?build=coronation122b');
 replace('admin/site-operations/index.html','../../commercial/offers-admin.mjs?build=sentinel77a-c1','../../commercial/offers-admin.mjs?build=coronation122b');
-replace('admin/orders/index.html','./app.mjs?build=coronation122','./app.mjs?build=coronation122b');
+replace('admin/orders/index.html','./app.mjs?build=eclipse122-legacy-cost','./app.mjs?build=coronation122b');
