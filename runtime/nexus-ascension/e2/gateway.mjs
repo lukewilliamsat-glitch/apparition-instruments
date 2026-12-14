@@ -10,8 +10,8 @@ try{
  const one=await rpc({p_order_ids:[id]});assert.equal(one.status,200,JSON.stringify(one));const row=one.body.records[0];assert.equal(row.kind,'estimated',JSON.stringify(row));assert.equal(row.calculation.contributionMinor,145);
  const report=await rpc({p_from:'2026-12-01',p_to:'2026-12-31'});assert.equal(report.status,200,JSON.stringify(report));assert.equal(report.body.records.length,260);
  assert.equal(report.body.records.find(x=>x.orderId===id).evidenceVersion,row.evidenceVersion);
- assert.equal(report.body.records.filter(x=>x.calculation.contributionMinor===145).length,260);
- assert.equal(report.body.records.filter(x=>x.savedDocument.costs.packaging.state==='unknown').length,38);
+ assert.equal(report.body.records.filter(x=>x.contribution===145).length,260);
+ assert.equal((await q("select count(*)::int n from public.order_financial_records where document#>>'{costs,packaging,state}'='unknown'")).rows[0].n,38);
  const stale=await rpc({p_order_ids:[id],p_expected:'0'.repeat(64)});assert.equal(stale.status,409);assert.equal(stale.body.code,'PT409');
  for(const t of [null,jwt(other)])assert.ok([401,403,404].includes((await rpc({p_order_ids:[id]},t)).status));
  const after=(await q("select md5(string_agg(document::text,',' order by order_id)) hash from public.order_financial_records")).rows[0].hash;assert.equal(after,before);
