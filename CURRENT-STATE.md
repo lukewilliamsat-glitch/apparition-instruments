@@ -3,16 +3,20 @@ Updated 14 December 2026. Start here for current production and outstanding work
 
 | Area | Verified state |
 | --- | --- |
-| Production Pages | `4b086a15-0524-4fdd-a3fa-18ea550559ba` (Cloudflare canonical deployment confirmed successful, final live readback passed) |
-| Application source | `6286337cf5b15ecc8409156f5c1854251adabd07` on `engineering/watchtower-b` |
+| Production Pages | `ca8ad19e-ed1f-4fbe-9944-25e0f15f29c1` (Cloudflare canonical deployment confirmed successful; final live readback passed) |
+| Application source | `a50f0facf2585ce95ea11bb1a4e8239e208d97d1` on `engineering/watchtower-b1-hotfix` |
 | Canonical publication branch | `engineering/phoenix66-preview` |
-| Protected publication and live verification | [49274945016](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49274945016), [recorded owner approval 49274604932](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49274604932); Cloudflare canonical confirmed; workflow live readback passed. |
-| Acceptance | [49272830653](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49272830653) B1 native database and browser interaction acceptance; prior CORONATION application and Stripe acceptance retained. |
-| Immediate Pages recovery | `4d38376e-fccb-445c-ad33-963121dbd8fd` (CORONATION 122B); checkout v30 retained, exact checkout Edge v29 recovery retained from CORONATION. |
+| Protected publication and live verification | [49278912033](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49278912033), recorded owner approval and canonical deployment confirmed; live readback passed. |
+| Acceptance | [49276671648](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49276671648) real transport and isolated browser acceptance; B1 native database and prior CORONATION acceptance retained. |
+| Immediate Pages recovery | `4b086a15-0524-4fdd-a3fa-18ea550559ba` (WATCHTOWER B1 before transport fix); CORONATION recovery `4d38376e-fccb-445c-ad33-963121dbd8fd` retained. |
 | Marketplace Edge | v21, JWT enabled. Protected publication [48330363751](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48330363751). |
 | Latest database migration | `20261214112258 watchtower_b1_test_order_management`; checkout Edge v30 retained. WATCHTOWER B1 backend verified, Pages publication [49274945016](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49274945016) canonical deployment confirmed successful; final live readback passed. |
 | Automations | Both readers at 60 minutes. All four commercial writers disabled. |
 | Recovery source | Exact Edge v20 files retained in `engineering/operational119a`, commit `9eab8bf2c79c10c6f6b2c190fad425f5e5af7d6e`, directory `docs/operations/marketplace116c/recovery/edge-v20`. |
+
+## WATCHTOWER B1 — authenticated transport hotfix (14 December)
+
+Owner reported test classification unavailable and missing archive controls on AI-010015. Exact deployed artifact inspection confirmed three missing authenticated transport allowlist entries: `rpc/marketplace116c_order_retention`, `rpc/watchtower_b_test_orders`, `rpc/watchtower_b_archive_tests`. Fixed exact entries only; unknown resources remain rejected. Earlier UI fixture had mocked request callbacks, missing the transport layer. [49276671648](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49276671648) real request transport and isolated browser acceptance passed. Source `a50f0facf2585ce95ea11bb1a4e8239e208d97d1`, artifact `16745166879`. [49278912033](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49278912033) protected publication has recorded owner approval; canonical deployment `ca8ad19e-ed1f-4fbe-9944-25e0f15f29c1` independently verified successful; final live readback passed. Static-only release; no database migration or order modification. Owner interactive acceptance remains outstanding; verify AI-010015 classification and retention controls before B2. Master workbook reconciliation still outstanding.
 
 ## WATCHTOWER B1 — THE PURGE (14 December)
 
