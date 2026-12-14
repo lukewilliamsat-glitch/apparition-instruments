@@ -20,7 +20,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/.github/release-intents/nexus-ascension-d1-edge.json?ref=$GITHUB_SHA" | jq -e '. == {"authorisation":"ASCENSION D1 diagnostic correction only","target":"acdxpxvksvdwfajntzfx","function":"marketplace116","prior_version":22,"prior_publication":49327066435,"prior_artifact":16774131214,"lookup_migration":"20261214155006","source":"a2a871b827ec04e249b7cbf2173df7738aa88b79","acceptance":49329698901,"artifact":16776646952,"digest":"sha256:6512fe031b87fadc51490df9ad266b235ad316ed7f6ec3c048b0708ab3c41200","verify_jwt":true,"diagnostic_enabled":false,"commercial_activation":false,"pages":false}' >/dev/null
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/.github/release-intents/nexus-ascension-d1-edge.json?ref=$GITHUB_SHA" | jq -e '. == {"authorisation":"ASCENSION D1 diagnostic correction only","target":"acdxpxvksvdwfajntzfx","function":"marketplace116","prior_version":25,"prior_publication":49327066435,"prior_artifact":16774131214,"lookup_migration":"20261214155006","source":"a2a871b827ec04e249b7cbf2173df7738aa88b79","acceptance":49329698901,"artifact":16776646952,"digest":"sha256:6512fe031b87fadc51490df9ad266b235ad316ed7f6ec3c048b0708ab3c41200","verify_jwt":true,"diagnostic_enabled":false,"commercial_activation":false,"pages":false}' >/dev/null
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/49329698901" | jq -e '.conclusion=="success" and .head_sha=="a2a871b827ec04e249b7cbf2173df7738aa88b79" and .head_branch=="engineering/nexus-ascension"' >/dev/null
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16776646952" | jq -e '.expired==false and .workflow_run.id==49329698901 and .workflow_run.head_sha=="a2a871b827ec04e249b7cbf2173df7738aa88b79" and .digest=="sha256:6512fe031b87fadc51490df9ad266b235ad316ed7f6ec3c048b0708ab3c41200"' >/dev/null
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/49327066435" | jq -e '.conclusion=="success" and .head_sha=="ddeb7c1ecb4695200e54f71783d25e57a6e7ccee" and .head_branch=="engineering/phoenix66-preview"' >/dev/null
@@ -74,10 +74,10 @@ jobs:
             curl -fsS --max-time 15 -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" "https://api.supabase.com/v1/projects/$project/secrets" |
               jq -e 'type=="array" and all(.[]; (.name|type)=="string") and all(.[]; .name!="NEXUS_BILLING_DIAGNOSTIC_ENABLED")' >/dev/null
           }
-          metadata | jq -e '.version==22 and .verify_jwt==true' >/dev/null
+          metadata | jq -e '.version==25 and .verify_jwt==true' >/dev/null
           if ! disabled; then echo 'Cannot prove the diagnostic enable variable is absent. No deployment performed.' >&2; exit 1; fi
           ./node_modules/.bin/supabase functions deploy marketplace116 --project-ref "$project"
-          metadata | jq -e 'select(.version>22 and .verify_jwt==true) | {version,verify_jwt}' >> "$GITHUB_STEP_SUMMARY"
+          metadata | jq -e 'select(.version>25 and .verify_jwt==true) | {version,verify_jwt}' >> "$GITHUB_STEP_SUMMARY"
           disabled
           status=$(curl -sS --max-time 15 -o /dev/null -w '%{http_code}' -X POST "https://$project.supabase.co/functions/v1/marketplace116")
           test "$status" = 401
