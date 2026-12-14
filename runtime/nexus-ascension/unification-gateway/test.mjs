@@ -12,7 +12,7 @@ try{
  for(const token of [null,jwt(other)]){const r=await rpc('nocturne91_advance_order',advance,token);assert.ok([401,403,404].includes(r.status),JSON.stringify(r));}
  let r=await rpc('nocturne91_advance_order',advance);assert.equal(r.status,400,JSON.stringify(r));
  assert.deepEqual(await state(),initial);
- r=await rpc('acknowledge_partial_refund',{p_order_id:id,p_refunded_pence:100,p_refund_at:initial.refund_at});
+ r=await rpc('acknowledge_partial_refund',{p_order_id:id,p_expected_pence:100,p_expected_refund_at:initial.refund_at});
  assert.ok([200,204].includes(r.status),JSON.stringify(r));
  r=await rpc('nocturne91_advance_order',advance);assert.equal(r.status,200,JSON.stringify(r));assert.equal(r.body.status,'in_production');
  const moved=await state();assert.equal(moved.finance,initial.finance);
