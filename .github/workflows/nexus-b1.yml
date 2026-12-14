@@ -1,0 +1,90 @@
+name: NEXUS B1 isolated financial acceptance
+on:
+  push:
+    branches: [engineering/nexus-b1-financial-core]
+    paths: ['runtime/nexus-b1/**','.github/workflows/nexus-b1.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fixture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: nexus_fixture
+          POSTGRES_PASSWORD: fixture_only
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact held B2 and compile isolated candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16751805994/zip" > b2.zip
+          echo '74753b36294b47d044fa41c4eb37268765c52a873cf253903ca0e4b7e2e2d533  b2.zip' | sha256sum -c
+          unzip -qo b2.zip
+          sha256sum -c SHA256SUMS
+          unzip -qo watchtower-b2-static.zip -d runtime/build
+          cd runtime/nexus-b1
+          cmp eligibility.sql ../../watchtower-b2.sql
+          python build.py
+          git diff --exit-code -- candidate.sql
+          python overlay.py ../build
+          for f in ../build/admin/{orders/{app,profitability,financial-order,financial-record,nexus,summary-loader},marketplace/workspace,omniscience/{entry,watchtower-repository}}.mjs ../build/backend/providers.mjs; do node --check "$f"; done
+      - name: Native database, browser transport and fee fixtures
+        env:
+          PGHOST: 127.0.0.1
+          PGDATABASE: nexus_fixture
+          PGUSER: postgres
+          PGPASSWORD: fixture_only
+        run: |
+          set -euo pipefail
+          cd runtime/nexus-b1
+          npm install --prefix "$RUNNER_TEMP/nexus" --no-save --no-package-lock --no-audit --no-fund pg@8.13.3 playwright@1.56.1
+          ln -s "$RUNNER_TEMP/nexus/node_modules" node_modules
+          node checks.mjs | tee acceptance.txt
+          node node_modules/playwright/cli.js install chromium --only-shell
+          node browser.mjs | tee -a acceptance.txt
+          node fees-test.mjs | tee -a acceptance.txt
+          (cd ../build && find . -type f -print0 | sort -z | xargs -0 sha256sum) > FILES.sha256
+          (cd ../build && zip -qr ../nexus-b1/nexus-static.zip .)
+          echo "$GITHUB_SHA" > SOURCE
+          sha256sum SOURCE nexus-static.zip candidate.sql eligibility.sql acceptance.txt FILES.sha256 > SHA256SUMS
+          cat SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-b1-review-only
+          retention-days: 90
+          path: |
+            runtime/nexus-b1/SOURCE
+            runtime/nexus-b1/nexus-static.zip
+            runtime/nexus-b1/candidate.sql
+            runtime/nexus-b1/eligibility.sql
+            runtime/nexus-b1/acceptance.txt
+            runtime/nexus-b1/FILES.sha256
+            runtime/nexus-b1/SHA256SUMS
+      - name: Public documentation check only (no seller API)
+        if: always()
+        run: |
+          python - <<'PY'
+          import urllib.request,json,re
+          u='https://developer.ebay.com/api-docs/sell/finances/openapi/3/sell_finances_v1_oas3.json'
+          try:
+              spec=json.load(urllib.request.urlopen(u,timeout=12))
+              for path in ['/billing_activity','/transaction']:
+                  for p in spec['paths'][path]['get']['parameters']:
+                      if p.get('name')=='filter':
+                          s=re.sub('<[^>]*>',' ',p['description'])
+                          print(path,s[:4200])
+          except Exception as error: print('Official documentation unavailable',type(error).__name__)
+          PY
