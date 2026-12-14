@@ -1,0 +1,74 @@
+name: WATCHTOWER B2 consolidated acceptance
+on:
+  push:
+    branches: [engineering/watchtower-b2]
+    paths: [runtime/watchtower-b2/**,.github/workflows/watchtower-b2-verify.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: fixture_only
+          POSTGRES_DB: watchtower_fixture
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Channel eligibility and deletion regression
+        env:
+          PGHOST: localhost
+          PGPORT: '5432'
+          PGUSER: postgres
+          PGPASSWORD: fixture_only
+          PGDATABASE: watchtower_fixture
+        run: |
+          set -euo pipefail
+          old=runtime/watchtower-b
+          path=runtime/watchtower-b2
+          psql -v ON_ERROR_STOP=1 -f "$old/fixture.sql" -f "$old/original-retention-fixture.sql" -f "$old/test-orders.sql" -f "$old/native-test.sql" -f "$path/eligibility.sql" -f "$path/native-test.sql"
+      - name: Verify sealed storefront overlay and fee attribution
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16745166879/zip" > accepted.zip
+          echo 'b990c532b82a4a4a7a8aaf981726040b794ebb75c6be81f57d004ee1a28ec4cc  accepted.zip' | sha256sum -c
+          unzip -q accepted.zip
+          sha256sum -c SHA256SUMS
+          unzip -q watchtower-b1-hotfix-static.zip -d candidate
+          path=runtime/watchtower-b2
+          (cd candidate && find . -type f ! -path './admin/orders/app.mjs' ! -path './admin/orders/index.html' ! -path './admin/orders/order-retention.mjs' ! -path './admin/orders/watchtower-b-test-orders.mjs' ! -path './admin/orders/financial-order.mjs' ! -path './admin/orders/profitability.mjs' -print0 | sort -z | xargs -0 sha256sum) > preserved.sha
+          node "$path/overlay.mjs" candidate
+          (cd candidate && sha256sum -c ../preserved.sha --quiet)
+          node "$path/finance-test.mjs"
+          node --check "$path/edge/handler.mjs"
+          node runtime/watchtower-b1-hotfix/transport-test.mjs candidate
+          for file in candidate/admin/orders/{app,order-retention,watchtower-b-test-orders,financial-order,profitability}.mjs; do node --check "$file"; done
+          deps="$RUNNER_TEMP/watchtower-b2"
+          npm install --prefix "$deps" --no-save --no-package-lock --no-audit --no-fund playwright@1.56.1
+          ln -s "$deps/node_modules" "$path/node_modules"
+          node "$deps/node_modules/playwright/cli.js" install --with-deps chromium --only-shell
+          node "$path/browser.mjs" candidate
+          (cd candidate && zip -qr ../watchtower-b2-static.zip .)
+          cp "$path/eligibility.sql" watchtower-b2.sql
+          tar -czf watchtower-b2-edge.tar.gz -C "$path" edge recovery
+          sha256sum watchtower-b2-static.zip watchtower-b2.sql watchtower-b2-edge.tar.gz > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: watchtower-b2-candidate
+          path: |
+            watchtower-b2-static.zip
+            watchtower-b2.sql
+            watchtower-b2-edge.tar.gz
+            SHA256SUMS

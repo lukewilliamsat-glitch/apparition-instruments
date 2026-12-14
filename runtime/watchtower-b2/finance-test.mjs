@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {exactAdvertisingReference,billingAdvertising,scopedBillingAdvertising} from './edge/commercial.mjs';
+const a='17-15254-76838',b='26-15471-90697',refs=new Set([a,b]),lines=new Map([['line-a',a]]);
+assert.equal(exactAdvertisingReference({references:[{referenceType:'ORDER_ID',referenceId:a}]},refs,lines),a);
+assert.equal(exactAdvertisingReference({orderId:a,references:[{referenceType:'ORDER_ID',referenceId:b}]},refs,lines),null);
+assert.equal(exactAdvertisingReference({references:[{referenceType:'ITEM_ID',referenceId:'listing-1'}]},refs,lines),null);
+assert.equal(exactAdvertisingReference({references:[{referenceType:'ORDER_LINE_ITEM_ID',referenceId:'line-a'}]},refs,lines),a);
+const ad={feeType:'AdFee',orderId:a,billingTransactionId:'billing-1',bookingEntry:'DEBIT',amount:{currency:'GBP',value:'0.42'}};
+assert.equal(billingAdvertising(ad).amount,42);
+assert.equal(scopedBillingAdvertising([ad,ad],a).length,1);
+assert.throws(()=>scopedBillingAdvertising([{...ad,orderId:b}],a));
+assert.throws(()=>scopedBillingAdvertising([{...ad,orderId:undefined}],a));
+assert.throws(()=>scopedBillingAdvertising([ad,{...ad,amount:{currency:'GBP',value:'0.50'}}],a));
+assert.throws(()=>scopedBillingAdvertising([{...ad,amount:{currency:'USD',value:'0.42'}}],a));
+assert.deepEqual(scopedBillingAdvertising([],a),[]);
+console.log('Exact attribution, camel-case billing code, currency, duplicates and ambiguity passed. Absence is not a zero fee.');
