@@ -1,0 +1,75 @@
+name: CORONATION 122B owner approval
+on:
+  push:
+    branches: [engineering/phoenix66-preview]
+    paths: [.github/release-intents/coronation122b.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: coronation122b-owner-approval
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: Validate release intent and exact acceptance receipt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          intent='.github/release-intents/coronation122b.json'
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/$intent?ref=$GITHUB_SHA" |
+            jq -e '.authorisation == "CORONATION 122B converged commercial release" and .publish == true and .recovery_attempt == 1 and .source == "5ca971d4cb047b76dd1de7f6fa9fd1f6d7978d06" and .artifact == 16735306175 and .acceptance == 49253485235 and .provider_acceptance == 49256823993 and .provider_replay_verified == true and .rollback == "c8f347cb-fc6d-4042-9857-cc5404aa0bcf" and .marketplace_version == 21 and .commercial_activation == false and .migration_version == "20261209141031"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49253485235" |
+            jq -e '.head_sha == "5ca971d4cb047b76dd1de7f6fa9fd1f6d7978d06" and .head_branch == "engineering/coronation122b"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/jobs/151530308608" |
+            jq -e '.name == "application" and .conclusion == "success" and .run_id == 49253485235' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49256823993" |
+            jq -e '.conclusion == "success" and .head_sha == "432a04af34dd83f10d885b8758cfced578dffa30" and .head_branch == "engineering/coronation122b"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/jobs/151540493262" |
+            jq -e '.name == "staging_provider" and .conclusion == "success" and .run_id == 49256823993' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16737140160" |
+            jq -e '.expired == false and .workflow_run.id == 49256823993 and .digest == "sha256:3216067629267c0064232c3f3f89c3a92cd5d1cc7576ad0b0bd4eb12863d3c64"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16735306175" |
+            jq -e '.expired == false and .workflow_run.id == 49253485235 and .workflow_run.head_sha == "5ca971d4cb047b76dd1de7f6fa9fd1f6d7978d06"' >/dev/null
+      - name: Require a configured production owner reviewer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production" |
+            jq -e '.name == "phoenix66-production" and .can_admins_bypass == false
+              and .deployment_branch_policy.custom_branch_policies == true
+              and any(.protection_rules[]; .type == "required_reviewers"
+                and any(.reviewers[]; .type == "User" and .reviewer.login == "lukewilliamsat-glitch"))' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production/deployment-branch-policies" |
+            jq -e 'any(.branch_policies[]; .type == "branch" and .name == "engineering/phoenix66-preview")' >/dev/null
+  production_gate:
+    needs: verify
+    environment: phoenix66-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Verify the protected production target
+        env:
+          APPROVED_TARGET: ${{ vars.PHOENIX66_APPROVED_TARGET }}
+        run: test "$APPROVED_TARGET" = 'apparition-instruments:production:43845328622'
+      - name: Require a recorded GitHub owner approval
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for attempt in {1..6}; do
+            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" |
+              jq -e 'any(.[]; .state == "approved" and .user.login == "lukewilliamsat-glitch"
+                and any(.environments[]; .name == "phoenix66-production"))' >/dev/null; then
+              echo "GitHub recorded the owner approval for this sealed release." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo 'No recorded owner approval for phoenix66-production.' >&2
+          exit 1
