@@ -1,0 +1,29 @@
+name: ASCENSION isolated diagnostic host acceptance
+on:
+  push:
+    branches: [engineering/nexus-ascension]
+    paths: ['runtime/nexus-ascension/diagnostic/**','.github/workflows/nexus-ascension-diagnostic.yml']
+permissions:
+  contents: read
+jobs:
+  host:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          node runtime/nexus-ascension/diagnostic/overlay.mjs "$RUNNER_TEMP/diagnostic"
+          node --check "$RUNNER_TEMP/diagnostic/handler.mjs"
+          node runtime/nexus-ascension/diagnostic/test.mjs "$RUNNER_TEMP/diagnostic"
+          mkdir seal
+          cp -R "$RUNNER_TEMP/diagnostic" seal/edge
+          cp runtime/nexus-ascension/diagnostic/{lookup,rollback}.sql seal/
+          echo "$GITHUB_SHA" > seal/SOURCE
+          (cd seal && find . -type f -print0 | sort -z | xargs -0 sha256sum > ../manifest && mv ../manifest SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-ascension-diagnostic-review-only
+          path: seal/
