@@ -1,0 +1,4691 @@
+{
+  "scope": "Metadata and lexical source markers only. Write candidates miss indirect, unqualified and dynamic writes; authorization markers do not certify actual guards. Policies and grants are live read-only metadata. Do not infer vulnerability or remove privileges without runtime tests.",
+  "functions": [
+    {
+      "schema": "artificer120",
+      "name": "quantity",
+      "args": "value text, symbol text, kind text",
+      "security_definer": false,
+      "anon_execute": true,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "coronation122b",
+      "name": "admin_actor",
+      "args": "",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [
+        "auth.uid",
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "coronation122b",
+      "name": "apply_offer",
+      "args": "p_units jsonb, r coronation122b.rules",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "coronation122b",
+      "name": "catalogue_lines",
+      "args": "p_request jsonb",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "coronation122b",
+      "name": "claim_code",
+      "args": "p_order uuid, p_rule uuid, p_revision integer",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "coronation122b.claims"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "coronation122b",
+      "name": "fingerprint",
+      "args": "p_quote jsonb",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "coronation122b",
+      "name": "price",
+      "args": "p_items jsonb, p_code text",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "coronation122b",
+      "name": "quote",
+      "args": "p_items jsonb, p_code text",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "coronation122b",
+      "name": "release_redemption",
+      "args": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "coronation122b.claims"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "coronation122b",
+      "name": "require_int",
+      "args": "p jsonb, low integer, high integer",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "coronation122b",
+      "name": "resolve_pack",
+      "args": "p_rule uuid, p_quantity integer, p_base text",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "dominion79",
+      "name": "consume",
+      "args": "p_order uuid, p_account text, p_event text, p_ref text, p_session text, p_intent text, p_amount bigint, p_currency text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "dominion79.active_units",
+        "dominion79.consuming",
+        "dominion79.holds",
+        "dominion79.provenance",
+        "dominion79.provider_events",
+        "ironclad69.set_members",
+        "ironclad69.sets"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "dominion79",
+      "name": "guard_inventory",
+      "args": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "dominion79",
+      "name": "guard_measurement",
+      "args": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "dominion79",
+      "name": "locks",
+      "args": "wanted jsonb",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "dominion79",
+      "name": "release_verified",
+      "args": "p_order uuid, p_session text, p_provider_state text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "dominion79.active_units",
+        "dominion79.holds"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "dominion79",
+      "name": "requirements",
+      "args": "items jsonb",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "dominion79",
+      "name": "reserve",
+      "args": "p_order uuid, p_owner text, p_until timestamp with time zone",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "dominion79.active_units",
+        "dominion79.hold_lines",
+        "dominion79.holds"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "dominion79",
+      "name": "unavailable",
+      "args": "c text, own uuid",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "eclipse_finance",
+      "name": "check_recorded_costs",
+      "args": "p_order uuid, p_document jsonb",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "eclipse_finance",
+      "name": "item_id",
+      "args": "val text",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "eclipse_finance",
+      "name": "valid_snapshot",
+      "args": "p_document jsonb",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "eclipse_finance",
+      "name": "whole",
+      "args": "val jsonb, lowest integer, highest integer",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "forge_private",
+      "name": "command",
+      "args": "p_action text, p_data jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "public.forge_documents",
+        "public.forge_measurements",
+        "public.forge_projects",
+        "public.forge_revisions",
+        "public.forge_templates"
+      ],
+      "auth_markers": [
+        "auth.uid"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "forge_private",
+      "name": "effective_capabilities",
+      "args": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [
+        "auth.uid"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "forge_private",
+      "name": "has_capability",
+      "args": "p_capability text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [
+        "auth.uid"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "forge_private",
+      "name": "instrument_command",
+      "args": "p_action text, p_data jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "forge_private.instrument_requests",
+        "public.forge_instrument_versions"
+      ],
+      "auth_markers": [
+        "auth.uid"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "forge_private",
+      "name": "instrument_fields",
+      "args": "input jsonb, spec jsonb",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "forge_private",
+      "name": "instrument_immutable",
+      "args": "",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "forge_private",
+      "name": "validate_instrument",
+      "args": "w jsonb, s jsonb",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "forge_private",
+      "name": "validate_snapshot",
+      "args": "s jsonb",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "ironclad69",
+      "name": "actor",
+      "args": "",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [
+        "auth.uid",
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "ironclad69",
+      "name": "average_order_lines",
+      "args": "p_items jsonb, p_transaction xid8, p_estimate boolean",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "ironclad69",
+      "name": "business_date",
+      "args": "value text",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "ironclad69",
+      "name": "capture_constituent",
+      "args": "a uuid, d jsonb",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "ironclad69.constituent_snapshots"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "ironclad69",
+      "name": "capture_cost",
+      "args": "a uuid, d jsonb",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "ironclad69.cost_snapshots"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "ironclad69",
+      "name": "capture_pool_before_change",
+      "args": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "ironclad69.pool_before_change"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "ironclad69",
+      "name": "change_qty",
+      "args": "c text, expected bigint, n bigint, kind text, why text, a uuid, src uuid, line uuid, cost bigint, lot text, evidence text",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "ironclad69.stock_context",
+        "public.inventory"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "ironclad69",
+      "name": "clean",
+      "args": "p text, lo integer, hi integer",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "ironclad69",
+      "name": "commerce_enabled",
+      "args": "",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "ironclad69",
+      "name": "constituent_immutable",
+      "args": "",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "ironclad69",
+      "name": "constituent_projection",
+      "args": "items jsonb, traces jsonb",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "ironclad69",
+      "name": "enrol",
+      "args": "c text",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "ironclad69.batches",
+        "ironclad69.movements",
+        "ironclad69.tracking"
+      ],
+      "auth_markers": [
+        "auth.uid"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "ironclad69",
+      "name": "freeze_order_average",
+      "args": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "ironclad69.order_average_cost"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "ironclad69",
+      "name": "integer",
+      "args": "p jsonb, lo bigint, hi bigint",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "ironclad69",
+      "name": "no_unreviewed_relist",
+      "args": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "ironclad69",
+      "name": "purchase_plan116a",
+      "args": "p_purchase uuid, p_edit jsonb, p_before jsonb",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "ironclad69",
+      "name": "purchase_revision116a",
+      "args": "p_purchase uuid",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "ironclad69",
+      "name": "require_bench",
+      "args": "c text",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "ironclad69",
+      "name": "reservations",
+      "args": "c text",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "ironclad69",
+      "name": "track_inventory",
+      "args": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "ironclad69.batches",
+        "ironclad69.measurements",
+        "ironclad69.movements",
+        "ironclad69.stock_context",
+        "ironclad69.tracking"
+      ],
+      "auth_markers": [
+        "auth.uid"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "ironclad69",
+      "name": "weighted_pool",
+      "args": "p_component text",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "marketplace116a",
+      "name": "alpha_allowed",
+      "args": "p_component text, p_channel text, p_ref text, p_actor uuid, p_request uuid",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "marketplace116a",
+      "name": "claim_due",
+      "args": "clock_at timestamp with time zone",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "marketplace116.automation",
+        "marketplace116a.jobs"
+      ],
+      "auth_markers": [
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "marketplace116a",
+      "name": "close_privacy_case",
+      "args": "p_event text, p_result text, p_reference text",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "marketplace116a.privacy_events"
+      ],
+      "auth_markers": [
+        "session_user"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "marketplace116a",
+      "name": "create_commercial_order",
+      "args": "p_request jsonb, p_proof jsonb, p_stock text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "public.orders"
+      ],
+      "auth_markers": [
+        "auth.uid",
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "marketplace116a",
+      "name": "import_attempt_result",
+      "args": "a marketplace116a.import_attempts",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "marketplace116a",
+      "name": "import_reviewed",
+      "args": "p_actor uuid, p_env text, p_data jsonb",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "marketplace116a.alpha_context",
+        "marketplace116a.buyer_links"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "marketplace116a",
+      "name": "manual_sync_scope",
+      "args": "p_subject text, p_data jsonb",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "marketplace116a",
+      "name": "privacy_case",
+      "args": "p_event text",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "marketplace116a",
+      "name": "redact_completed_ebay_order",
+      "args": "p_event text, p_order uuid, p_external_reference text, p_reference text",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "marketplace116a.buyer_links",
+        "marketplace116a.privacy_events",
+        "public.order_email_deliveries",
+        "public.orders"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "marketplace116a",
+      "name": "test_deletion_checks",
+      "args": "o orders",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "marketplace116a",
+      "name": "tick",
+      "args": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "omniscience74",
+      "name": "clean",
+      "args": "p text, p_min integer, p_max integer",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "overseer_aftercare",
+      "name": "context",
+      "args": "p_order uuid, p_actor uuid, p_mode text",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "overseer_delivery",
+      "name": "admin",
+      "args": "",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [
+        "auth.uid",
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "overseer_delivery",
+      "name": "legacy",
+      "args": "",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "overseer_delivery",
+      "name": "number",
+      "args": "v jsonb, high integer",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "overseer_delivery",
+      "name": "quote",
+      "args": "c jsonb, subtotal bigint, items jsonb, at_time timestamp with time zone",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "overseer_delivery",
+      "name": "resolve",
+      "args": "subtotal bigint, items jsonb, requested text",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "overseer_delivery",
+      "name": "validate",
+      "args": "c jsonb",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "overseer_order_dates",
+      "name": "require_admin",
+      "args": "",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [
+        "auth.uid",
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "acknowledge_partial_refund",
+      "args": "p_order_id uuid, p_expected_pence bigint, p_expected_refund_at timestamp with time zone",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "public.partial_refund_reviews"
+      ],
+      "auth_markers": [
+        "auth.uid",
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "advance_order_fulfilment",
+      "args": "p_order_id uuid, p_next_status text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "public.order_email_deliveries",
+        "public.orders"
+      ],
+      "auth_markers": [
+        "auth.uid",
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "aftercare_dispatch_at",
+      "args": "p_history jsonb",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "aftercare_state",
+      "args": "p_order_id uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "aftercare_summary",
+      "args": "p_context jsonb",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "apply_order_inventory",
+      "args": "p_items jsonb",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "public.inventory"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "artificer120_admin",
+      "args": "p_action text, p_data jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\";statement_timeout=12s",
+      "write_candidates": [
+        "artificer120.current_reading",
+        "artificer120.readings",
+        "artificer120.requests",
+        "artificer120.sessions",
+        "artificer120.set_evidence",
+        "ironclad69.measurements",
+        "ironclad69.set_members",
+        "ironclad69.sets"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "assert_store_accepting_orders",
+      "args": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "attach_verified_contact_order",
+      "args": "p_submission_id uuid, p_owner uuid, p_reference text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "public.contact_enquiry_attempts"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "catalogue_option_protect_identity",
+      "args": "",
+      "security_definer": false,
+      "anon_execute": true,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "claim_email_template_preview",
+      "args": "p_key text, p_version uuid, p_kind text, p_order_id uuid, p_actor uuid, p_context jsonb, p_operation_id uuid, p_resend boolean, p_reason text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "public.email_template_uses"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "claim_external_dispatch",
+      "args": "p_delivery_id uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "public.order_email_deliveries"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "claim_legacy_test_order_confirmation",
+      "args": "p_order_id uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "public.orders"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "claim_order_email_delivery",
+      "args": "p_order_id uuid, p_kind text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "public.order_email_deliveries"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "claim_paid_order_confirmation",
+      "args": "p_order_id uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "public.orders"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "claim_verified_email_guest_orders",
+      "args": "p_owner uuid, p_email text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "public.orders"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "command63_finance_actor",
+      "args": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=pg_catalog, pg_temp",
+      "write_candidates": [],
+      "auth_markers": [
+        "auth.uid",
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "command63_finance_basis",
+      "args": "p_order orders",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=pg_catalog, pg_temp",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "command63_finance_evidence",
+      "args": "p_state jsonb, p_source jsonb, p_excluded boolean",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=pg_catalog, pg_temp",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "command63_finance_keys",
+      "args": "p_object jsonb, p_allowed text[]",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=pg_catalog, pg_temp",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "command63_finance_number",
+      "args": "p_value jsonb, p_nullable boolean, p_signed boolean, p_micro boolean",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=pg_catalog, pg_temp",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "command63_finance_text",
+      "args": "p_value jsonb, p_max integer, p_required boolean",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=pg_catalog, pg_temp",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "command63_finance_validate",
+      "args": "p_document jsonb, p_items jsonb, p_currency text",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=pg_catalog, pg_temp",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "command63_financial_batch",
+      "args": "p_order_ids uuid[]",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=pg_catalog, pg_temp;statement_timeout=5s",
+      "write_candidates": [],
+      "auth_markers": [
+        "finance_actor"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "command63_financial_evidence",
+      "args": "p_order_id uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\";statement_timeout=5s",
+      "write_candidates": [],
+      "auth_markers": [
+        "finance_actor"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "command63_financial_read",
+      "args": "p_order_id uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=pg_catalog, pg_temp;lock_timeout=1s;statement_timeout=5s",
+      "write_candidates": [],
+      "auth_markers": [
+        "finance_actor"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "command63_financial_save",
+      "args": "p_order_id uuid, p_expected_revision bigint, p_order_basis_hash text, p_request_id uuid, p_document jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=pg_catalog, pg_temp;lock_timeout=1s;statement_timeout=5s",
+      "write_candidates": [
+        "public.order_financial_records",
+        "public.order_financial_requests",
+        "public.order_financial_revisions"
+      ],
+      "auth_markers": [
+        "finance_actor"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "command63_financial_status",
+      "args": "p_request_id uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=pg_catalog, pg_temp",
+      "write_candidates": [],
+      "auth_markers": [
+        "finance_actor"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "confirm_aftercare_preview",
+      "args": "p_order_id uuid, p_actor uuid, p_context jsonb, p_operation_id uuid, p_template text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "public.order_aftercare",
+        "public.order_email_deliveries"
+      ],
+      "auth_markers": [
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "confirm_dispatch_preview",
+      "args": "p_order_id uuid, p_actor uuid, p_resend boolean, p_context jsonb, p_operation_id uuid, p_reason text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "public.order_email_deliveries"
+      ],
+      "auth_markers": [
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "convergence92_attach",
+      "args": "p_order uuid, p_binding text, p_session text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\";statement_timeout=5s",
+      "write_candidates": [
+        "convergence87.checkout_plans",
+        "public.orders"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "convergence92_prepare",
+      "args": "p_order uuid, p_owner text, p_expiration bigint",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\";statement_timeout=5s",
+      "write_candidates": [
+        "convergence87.checkout_plans"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "convergence92_receive",
+      "args": "p_raw text, p_signature text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\";statement_timeout=10s",
+      "write_candidates": [
+        "convergence87.checkout_plans",
+        "convergence92.receipts"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "coronation122b_admin_preview",
+      "args": "p_id uuid, p_product text, p_quantity integer",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\";statement_timeout=5s",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "coronation122b_checkout",
+      "args": "p_request jsonb, p_owner text, p_expiration bigint",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\";statement_timeout=8s",
+      "write_candidates": [
+        "coronation122b.checkout_quotes",
+        "public.orders"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "coronation122b_has_active",
+      "args": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "coronation122b_packs",
+      "args": "",
+      "security_definer": true,
+      "anon_execute": true,
+      "authenticated_execute": true,
+      "config": "search_path=\"\";statement_timeout=5s",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "coronation122b_quote",
+      "args": "p_items jsonb, p_code text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\";statement_timeout=5s",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "coronation122b_save_rule",
+      "args": "p_id uuid, p_expected integer, p_rule jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "coronation122b.rule_versions",
+        "coronation122b.rules"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "coronation122b_workspace",
+      "args": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "correct_order_fulfilment",
+      "args": "p_order_id uuid, p_expected_updated_at timestamp with time zone, p_previous text, p_target text, p_reason text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "public.orders"
+      ],
+      "auth_markers": [
+        "auth.uid",
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "create_external_order",
+      "args": "p_request jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "public.orders"
+      ],
+      "auth_markers": [
+        "auth.uid",
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "create_guest_kit_order",
+      "args": "p_request jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "public.orders"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "delete_unused_catalogue_option",
+      "args": "p_set text, p_key text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "public.catalogue_options"
+      ],
+      "auth_markers": [
+        "auth.uid",
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "delete_unused_component",
+      "args": "p_component_id text",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "public.components",
+        "public.inventory"
+      ],
+      "auth_markers": [
+        "auth.uid",
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "dispatch_preview_state",
+      "args": "p_order_id uuid, p_resend boolean",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "dominion81_status",
+      "args": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "eclipse_fulfilment_library",
+      "args": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [
+        "finance_actor"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "eclipse_save_fulfilment_library",
+      "args": "p_revision integer, p_items jsonb, p_presets jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\";lock_timeout=2s;statement_timeout=6s",
+      "write_candidates": [
+        "eclipse_finance.fulfilment_settings"
+      ],
+      "auth_markers": [
+        "finance_actor"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "edit_external_order",
+      "args": "p_order_id uuid, p_expected_updated_at timestamp with time zone, p_change jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "public.orders"
+      ],
+      "auth_markers": [
+        "auth.uid",
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "email_template_immutable",
+      "args": "",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "external_dispatch_recipient_allowed",
+      "args": "p_email text, p_channel text",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "finish_aftercare_delivery",
+      "args": "p_order_id uuid, p_claim uuid, p_state text, p_reason text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "public.order_aftercare"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "finish_contact_enquiry",
+      "args": "p_submission_id uuid, p_outcome text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "public.contact_enquiry_attempts"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "finish_order_email_delivery",
+      "args": "p_order_id uuid, p_kind text, p_claim uuid, p_state text, p_reason text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "public.order_email_deliveries"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "finish_paid_order_confirmation",
+      "args": "p_order_id uuid, p_claim uuid, p_state text, p_reason text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "public.orders"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "forge_capabilities",
+      "args": "",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "forge_command",
+      "args": "p_action text, p_data jsonb",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "forge_instrument_command",
+      "args": "p_action text, p_data jsonb",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "fulfil_paid_stripe_checkout",
+      "args": "p_event_id text, p_event_type text, p_order_id uuid, p_reference text, p_session_id text, p_payment_intent_id text, p_amount bigint, p_currency text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "public.orders",
+        "public.stripe_webhook_events"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "get_admin_email_templates",
+      "args": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [
+        "auth.uid",
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "get_aftercare_preview_context",
+      "args": "p_order_id uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [
+        "auth.uid",
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "get_customer_aftercare",
+      "args": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [
+        "auth.uid",
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "get_dispatch_preview_context",
+      "args": "p_order_id uuid, p_resend boolean",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [
+        "auth.uid",
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "get_published_email_template",
+      "args": "p_key text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "get_site_operations",
+      "args": "",
+      "security_definer": true,
+      "anon_execute": true,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "get_transactional_dispatch_token",
+      "args": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "hub_manifest_integer",
+      "args": "v jsonb, lo integer, hi integer",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "hub_revision_immutable",
+      "args": "",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "hub_save_manifest_core",
+      "args": "p_id uuid, p_expected_version bigint, p_content jsonb, p_action text, p_restore_revision bigint, p_manifest jsonb, p_provided boolean",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "public.hub_article_revisions",
+        "public.hub_articles"
+      ],
+      "auth_markers": [
+        "auth.uid",
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "hub_validate_content",
+      "args": "p jsonb, ctx jsonb, publishing boolean",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "hub_validate_manifest",
+      "args": "m jsonb, c jsonb, article_id uuid",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "hub_validate_node",
+      "args": "n jsonb, refs jsonb, depth integer",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "ironclad116_purchase",
+      "args": "p_id uuid, p_action text, p_body jsonb, p_payment jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "ironclad69.payment116"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "ironclad116a_purchase_edit",
+      "args": "p_purchase uuid, p_request uuid, p_edit jsonb, p_preview text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\";statement_timeout=8s",
+      "write_candidates": [
+        "ironclad69.batches",
+        "ironclad69.purchase_correction116a",
+        "ironclad69.purchase_lines",
+        "ironclad69.purchase_orders",
+        "ironclad69.supplier_parts"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "ironclad116a_purchase_read",
+      "args": "p_purchase uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "ironclad116a_purchase_summary",
+      "args": "p_ids uuid[]",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "ironclad116a_reconcile",
+      "args": "p_correction uuid, p_disposition text, p_evidence text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "ironclad69.purchase_reconciliation116a"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "ironclad69_cost_read",
+      "args": "p_order uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\";statement_timeout=5s",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "ironclad69_read",
+      "args": "p_view text, p_filter jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "ironclad69_weighted",
+      "args": "p_components text[]",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "ironclad69_write",
+      "args": "p_id uuid, p_action text, p_body jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "ironclad69.batches",
+        "ironclad69.measurements",
+        "ironclad69.movements",
+        "ironclad69.opening_evidence",
+        "ironclad69.purchase_lines",
+        "ironclad69.purchase_orders",
+        "ironclad69.receipts",
+        "ironclad69.requests",
+        "ironclad69.set_members",
+        "ironclad69.sets",
+        "ironclad69.stocktake_lines",
+        "ironclad69.stocktakes",
+        "ironclad69.supplier_parts",
+        "ironclad69.suppliers",
+        "ironclad69.tracking"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "manifest_validate_document",
+      "args": "m jsonb, c jsonb, document_id text",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "mark_contact_enquiry_attempt",
+      "args": "p_submission_id uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "public.contact_enquiry_attempts"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "mark_order_email_attempt",
+      "args": "p_order_id uuid, p_kind text, p_claim uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "public.order_email_deliveries"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "marketplace116_server",
+      "args": "p_actor uuid, p_env text, p_action text, p_data jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\";statement_timeout=8s",
+      "write_candidates": [
+        "marketplace116.activity",
+        "marketplace116.connection",
+        "marketplace116.consent",
+        "marketplace116.financial_evidence",
+        "marketplace116.link",
+        "marketplace116.mapping",
+        "marketplace116.notification",
+        "marketplace116.observed_dispatch",
+        "marketplace116.sync_state",
+        "public.orders"
+      ],
+      "auth_markers": [
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "marketplace116a_admin",
+      "args": "p_actor uuid, p_env text, p_action text, p_data jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\";statement_timeout=8s",
+      "write_candidates": [
+        "marketplace116.activity",
+        "marketplace116.automation",
+        "marketplace116.mapping",
+        "marketplace116a.issues",
+        "marketplace116a.mapping_history",
+        "marketplace116a.variations"
+      ],
+      "auth_markers": [
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "marketplace116a_job",
+      "args": "p_job uuid, p_action text, p_code text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\";statement_timeout=8s",
+      "write_candidates": [
+        "marketplace116.automation",
+        "marketplace116a.jobs"
+      ],
+      "auth_markers": [
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "marketplace116a_privacy_event",
+      "args": "p_event text, p_identifiers text[]",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\";statement_timeout=8s",
+      "write_candidates": [
+        "marketplace116a.privacy_events"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "marketplace116b_apply_fulfilment",
+      "args": "p_run uuid, p_order uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\";statement_timeout=5s",
+      "write_candidates": [
+        "public.orders"
+      ],
+      "auth_markers": [
+        "auth.uid",
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "marketplace116b_commit_commercial",
+      "args": "p_id uuid, p_stock text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\";statement_timeout=12s",
+      "write_candidates": [
+        "marketplace116.activity",
+        "marketplace116.link",
+        "marketplace116a.alpha_context",
+        "marketplace116a.buyer_links",
+        "marketplace116a.commercial_tickets"
+      ],
+      "auth_markers": [
+        "auth.uid",
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "marketplace116b_discard_commercial",
+      "args": "p_actor uuid, p_id uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "marketplace116a.commercial_tickets"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "marketplace116b_finance_refs",
+      "args": "p_actor uuid, p_run uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "marketplace116b_manual_sync",
+      "args": "p_actor uuid, p_action text, p_run uuid, p_lease uuid, p_data jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\";statement_timeout=8s",
+      "write_candidates": [
+        "marketplace116a.buyer_links",
+        "marketplace116a.manual_sync_evidence",
+        "marketplace116a.manual_sync_orders",
+        "marketplace116a.manual_sync_runs"
+      ],
+      "auth_markers": [
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "marketplace116b_operational",
+      "args": "p_action text, p_run uuid, p_payload jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\";statement_timeout=8s",
+      "write_candidates": [
+        "marketplace116a.finance_signing",
+        "marketplace116a.operational_runs"
+      ],
+      "auth_markers": [
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "marketplace116b_privacy_intake",
+      "args": "p_event text, p_identifiers text[], p_identity jsonb, p_schema text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\";statement_timeout=8s",
+      "write_candidates": [
+        "marketplace116a.privacy_events"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "marketplace116b_privacy_operator",
+      "args": "p_actor uuid, p_action text, p_event text, p_reference text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\";statement_timeout=8s",
+      "write_candidates": [
+        "marketplace116.activity",
+        "marketplace116a.privacy_events"
+      ],
+      "auth_markers": [
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "marketplace116b_progress",
+      "args": "p_actor uuid, p_run uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\";statement_timeout=5s",
+      "write_candidates": [],
+      "auth_markers": [
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "marketplace116b_stage_commercial",
+      "args": "p_actor uuid, p_id uuid, p_subject text, p_proof jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\";statement_timeout=5s",
+      "write_candidates": [
+        "marketplace116a.commercial_tickets"
+      ],
+      "auth_markers": [
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "marketplace116c_commit_import",
+      "args": "p_attempt uuid, p_ticket uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\";statement_timeout=12s;lock_timeout=3s",
+      "write_candidates": [
+        "marketplace116a.commercial_tickets",
+        "marketplace116a.import_attempts"
+      ],
+      "auth_markers": [
+        "auth.uid",
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "marketplace116c_import_attempts",
+      "args": "p_actor uuid, p_subject text, p_action text, p_rows jsonb, p_id uuid, p_code text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\";statement_timeout=5s",
+      "write_candidates": [
+        "marketplace116a.import_attempts"
+      ],
+      "auth_markers": [
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "marketplace116c_order_retention",
+      "args": "p_action text, p_order uuid, p_confirmation text, p_expected text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\";statement_timeout=6s;lock_timeout=2s",
+      "write_candidates": [
+        "marketplace116a.approved_test_deletions",
+        "marketplace116a.order_archive",
+        "marketplace116a.order_retention_audit",
+        "public.orders"
+      ],
+      "auth_markers": [
+        "auth.uid",
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "mutate_email_template",
+      "args": "p_key text, p_expected_revision bigint, p_action text, p_content jsonb, p_version uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "public.email_template_audit",
+        "public.email_template_versions",
+        "public.email_templates"
+      ],
+      "auth_markers": [
+        "auth.uid",
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "nocturne91_advance_order",
+      "args": "p_order_id uuid, p_expected_updated_at timestamp with time zone, p_previous text, p_target text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [
+        "auth.uid",
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "nocturne91_complete_external_orders",
+      "args": "p_orders jsonb, p_reason text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "public.orders"
+      ],
+      "auth_markers": [
+        "auth.uid",
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "omniscience74_orders",
+      "args": "p_from date, p_to date, p_cursor_day date, p_cursor_id uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\";statement_timeout=5s",
+      "write_candidates": [],
+      "auth_markers": [
+        "finance_actor"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "omniscience74_outlays",
+      "args": "p_from date, p_to date, p_cursor_day date, p_cursor_id uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\";statement_timeout=5s",
+      "write_candidates": [],
+      "auth_markers": [
+        "finance_actor"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "omniscience74_record_outlay",
+      "args": "p_id uuid, p_data jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\";statement_timeout=5s;lock_timeout=2s",
+      "write_candidates": [
+        "omniscience74.outlays"
+      ],
+      "auth_markers": [
+        "finance_actor"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "omniscience74_reimburse",
+      "args": "p_id uuid, p_outlay uuid, p_date date, p_gbp bigint, p_evidence text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\";statement_timeout=5s;lock_timeout=2s",
+      "write_candidates": [
+        "omniscience74.reimbursements"
+      ],
+      "auth_markers": [
+        "finance_actor"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "omniscience92_orders",
+      "args": "p_from date, p_to date, p_cursor_day date, p_cursor_id uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\";statement_timeout=5s",
+      "write_candidates": [],
+      "auth_markers": [
+        "finance_actor"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "omniscience92_outlays",
+      "args": "p_from date, p_to date, p_cursor_day date, p_cursor_id uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\";statement_timeout=5s",
+      "write_candidates": [],
+      "auth_markers": [
+        "finance_actor"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "omniscience92_scope",
+      "args": "p_from date, p_to date",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\";statement_timeout=5s",
+      "write_candidates": [],
+      "auth_markers": [
+        "finance_actor"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "overseer_aftercare_claim",
+      "args": "p_order uuid, p_actor uuid, p_mode text, p_id uuid, p_context jsonb, p_subject text, p_hash text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "overseer_aftercare.messages",
+        "public.order_aftercare"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "overseer_aftercare_context",
+      "args": "p_order uuid, p_actor uuid, p_mode text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "overseer_aftercare_finish",
+      "args": "p_order uuid, p_id uuid, p_mode text, p_state text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "overseer_aftercare.messages",
+        "public.order_aftercare"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "overseer_aftercare_history",
+      "args": "p_order uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [
+        "auth.uid",
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "overseer_correct_order_date",
+      "args": "p_order_id uuid, p_expected_updated_at timestamp with time zone, p_new_date date, p_reason text, p_request_id uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\";lock_timeout=2s;statement_timeout=6s",
+      "write_candidates": [
+        "overseer_order_dates.corrections",
+        "public.orders"
+      ],
+      "auth_markers": [
+        "require_admin"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "overseer_delivery_admin_preview",
+      "args": "p_config jsonb, p_subtotal bigint, p_items jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "overseer_delivery_admin_read",
+      "args": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "overseer_delivery_admin_write",
+      "args": "p_revision integer, p_action text, p_config jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "overseer_delivery.history",
+        "overseer_delivery.settings"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "overseer_delivery_options",
+      "args": "p_subtotal bigint, p_items jsonb",
+      "security_definer": true,
+      "anon_execute": true,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "overseer_order_date_history",
+      "args": "p_order_id uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [
+        "require_admin"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "protect_automatic_email_eligibility",
+      "args": "",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "public_commercial_destinations",
+      "args": "",
+      "security_definer": true,
+      "anon_execute": true,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "public_hub_articles",
+      "args": "",
+      "security_definer": true,
+      "anon_execute": true,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "public_news",
+      "args": "",
+      "security_definer": true,
+      "anon_execute": true,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "quartermaster116b_history",
+      "args": "p_action text, p_data jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\";statement_timeout=12s",
+      "write_candidates": [
+        "quartermaster79.historical_packaging",
+        "quartermaster79.historical_requests",
+        "quartermaster79.material",
+        "quartermaster79.movement",
+        "quartermaster79.purchase"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "quartermaster84_review",
+      "args": "p_order uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "quartermaster84d_access",
+      "args": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "quartermaster84d_finance_proposal",
+      "args": "p_order uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "quartermaster84d_finance_save",
+      "args": "p_order uuid, p_revision bigint, p_basis text, p_evidence text, p_request uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "quartermaster84w.finance_receipts"
+      ],
+      "auth_markers": [
+        "finance_actor"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "quartermaster84d_finance_status",
+      "args": "p_order uuid, p_request uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [
+        "finance_actor"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "quartermaster84d_suppliers",
+      "args": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "quartermaster84w_command_result",
+      "args": "p_request uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "quartermaster84w_create_material",
+      "args": "p_sku text, p_title text, p_inner integer[], p_outer integer[], p_tare integer, p_reorder integer",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "quartermaster79.material"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "quartermaster84w_pack",
+      "args": "p_order uuid, p_request uuid, p_generation bigint, p_revision bigint, p_action jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "quartermaster79.packing",
+        "quartermaster79.pick_events",
+        "quartermaster79.pick_progress",
+        "quartermaster79.postage_evidence",
+        "quartermaster84w.command_log",
+        "quartermaster84w.revision"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "quartermaster84w_receive",
+      "args": "p_id uuid, p_sku text, p_supplier uuid, p_ref text, p_qty integer, p_total bigint",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "quartermaster84w.receipt_actor"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "quartermaster84w_workspace",
+      "args": "p_order uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "quartermaster86_page",
+      "args": "p_section text, p_query text, p_filter text, p_sort text, p_page integer, p_sku text, p_supplier uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "quartermaster86_register",
+      "args": "p_sku text, p_title text, p_inner integer[], p_outer integer[], p_tare integer, p_reorder integer, p_description text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "quartermaster86.descriptions"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "quartermaster86a_change",
+      "args": "p_request uuid, p_sku text, p_batch uuid, p_expected text, p_action text, p_reason text, p_values jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "quartermaster79.material",
+        "quartermaster79.purchase",
+        "quartermaster86.descriptions",
+        "quartermaster86.inventory_audit",
+        "quartermaster86.material_state",
+        "quartermaster86.sku_names"
+      ],
+      "auth_markers": [
+        "finance_actor"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "quartermaster86a_detail",
+      "args": "p_sku text, p_batch uuid, p_page integer",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "record_order_dispatch_details",
+      "args": "p_order_id uuid, p_carrier text, p_tracking_reference text, p_tracking_url text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "public.orders"
+      ],
+      "auth_markers": [
+        "auth.uid",
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "record_verified_stripe_refund",
+      "args": "p_event_id text, p_event_type text, p_refund_id text, p_payment_intent_id text, p_amount bigint, p_currency text, p_status text, p_created_at timestamp with time zone, p_observed_at timestamp with time zone",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "public.order_email_deliveries",
+        "public.orders",
+        "public.stripe_refund_events",
+        "public.stripe_refunds"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "request_dispatch_resend",
+      "args": "p_order_id uuid, p_operation_id uuid, p_previous_delivery uuid, p_expected_updated_at timestamp with time zone, p_expected_email text, p_reason text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "public.order_email_deliveries"
+      ],
+      "auth_markers": [
+        "auth.uid",
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "request_external_dispatch",
+      "args": "p_order_id uuid, p_dispatch boolean, p_send boolean, p_expected_email text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "public.order_email_deliveries",
+        "public.orders"
+      ],
+      "auth_markers": [
+        "auth.uid",
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "reserve_contact_enquiry",
+      "args": "p_submission_id uuid, p_email text, p_ip text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "public.contact_enquiry_attempts"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "save_hub_article",
+      "args": "p_id uuid, p_expected_version bigint, p_content jsonb, p_action text, p_restore_revision bigint",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "save_hub_article_manifest",
+      "args": "p_id uuid, p_expected_version bigint, p_content jsonb, p_manifest jsonb, p_action text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "save_hub_docx_import",
+      "args": "p_id uuid, p_expected_version bigint, p_content jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "public.hub_article_draft_imports"
+      ],
+      "auth_markers": [
+        "auth.uid",
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "save_hub_media_reference",
+      "args": "p_article_id uuid, p_asset_id uuid, p_block_ref text, p_alt_text text, p_caption text, p_decorative boolean, p_expected_version bigint",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "public.hub_article_media"
+      ],
+      "auth_markers": [
+        "auth.uid",
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "save_manifest_document",
+      "args": "p_key text, p_route text, p_type text, p_source_hash text, p_expected_version bigint, p_content jsonb, p_manifest jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "public.manifest_document_revisions",
+        "public.manifest_documents"
+      ],
+      "auth_markers": [
+        "auth.uid",
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "save_news_post",
+      "args": "p_post jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "public.news_posts",
+        "public.site_operations_audit"
+      ],
+      "auth_markers": [
+        "auth.uid",
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "save_stripe_order_contact",
+      "args": "p_order_id uuid, p_reference text, p_session_id text, p_payment_intent_id text, p_customer jsonb, p_delivery jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "public.orders"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "set_automatic_email_eligibility",
+      "args": "",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "set_store_operations",
+      "args": "p_change jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "public.site_operations",
+        "public.site_operations_audit"
+      ],
+      "auth_markers": [
+        "auth.uid",
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "specimen115b_ingest",
+      "args": "p_specimen text, p_kind text, p_path text, p_sha text, p_bytes bigint, p_format text, p_metadata jsonb, p_actor uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "specimen115b.asset",
+        "specimen115b.audit",
+        "specimen115b.specimen"
+      ],
+      "auth_markers": [
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "specimen115b_public",
+      "args": "p_product_ids text[]",
+      "security_definer": true,
+      "anon_execute": true,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "specimen115b_read",
+      "args": "p_id text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "specimen115b_ticket",
+      "args": "p_hash text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "specimen115b.ticket"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "specimen115b_write",
+      "args": "p_action text, p_data jsonb, p_request uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "specimen115b.association",
+        "specimen115b.audit",
+        "specimen115b.specimen"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "unity93_unavailable",
+      "args": "p_component text",
+      "security_definer": true,
+      "anon_execute": true,
+      "authenticated_execute": true,
+      "config": "search_path=\"\";statement_timeout=2s",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "update_customer_aftercare",
+      "args": "p_order_id uuid, p_expected jsonb, p_action text, p_due_date date, p_reason text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "public.aftercare_email_suppressions",
+        "public.order_aftercare"
+      ],
+      "auth_markers": [
+        "auth.uid",
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "validate_email_template",
+      "args": "p_key text, p_content jsonb",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "watchtower_b_archive_tests",
+      "args": "p_orders jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\";statement_timeout=6s;lock_timeout=2s",
+      "write_candidates": [],
+      "auth_markers": [
+        "auth.uid",
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "watchtower_b_test_orders",
+      "args": "p_action text, p_order uuid, p_confirmation text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\";statement_timeout=6s;lock_timeout=2s",
+      "write_candidates": [
+        "watchtower_b.test_order_audit",
+        "watchtower_b.test_orders"
+      ],
+      "auth_markers": [
+        "auth.uid",
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "workshop114a_admin_catalogue",
+      "args": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [
+        "auth.uid",
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "workshop114a_catalogue",
+      "args": "",
+      "security_definer": true,
+      "anon_execute": true,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "workshop114a_service_save",
+      "args": "p_id text, p_expected_revision integer, p_service jsonb, p_request_id uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "workshop114b_capture",
+      "args": "p_submission_id uuid, p_name text, p_email text, p_message text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "workshop114b.audit",
+        "workshop114b.record"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "workshop114b_read",
+      "args": "p_kind text, p_id uuid, p_offset integer, p_search text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "workshop114b_write",
+      "args": "p_id uuid, p_revision integer, p_action text, p_record jsonb, p_request_id uuid, p_reason text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "workshop114b.audit",
+        "workshop114b.record"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "workshop114c_delete",
+      "args": "p_id text, p_revision integer, p_request_id uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "workshop114a.service",
+        "workshop114c.receipt",
+        "workshop114c.removal"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "public",
+      "name": "workshop114c_order",
+      "args": "p_orders jsonb, p_request_id uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "workshop114c.receipt"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "quartermaster79",
+      "name": "complete",
+      "args": "p_order uuid, p_request uuid, p_purchase uuid, p_mm integer[], p_grams integer, p_service text, p_tracking text, p_estimate bigint",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "public.orders",
+        "quartermaster79.material",
+        "quartermaster79.movement",
+        "quartermaster79.packing",
+        "quartermaster79.purchase"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "quartermaster79",
+      "name": "history_route",
+      "args": "o orders",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "quartermaster79",
+      "name": "receive",
+      "args": "p_id uuid, p_sku text, p_supplier uuid, p_ref text, p_qty integer, p_total bigint",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "quartermaster79.material",
+        "quartermaster79.movement",
+        "quartermaster79.purchase"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "quartermaster79",
+      "name": "saved_bom",
+      "args": "items jsonb",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "quartermaster84w",
+      "name": "actor",
+      "args": "required_capability text",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "quartermaster84w",
+      "name": "check_mode",
+      "args": "release_only boolean",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "quartermaster84w",
+      "name": "finance_actor",
+      "args": "",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "quartermaster84w",
+      "name": "finance_proposal",
+      "args": "p_order uuid",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [
+        "finance_actor"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "quartermaster86",
+      "name": "check_active_reservation",
+      "args": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "quartermaster86",
+      "name": "reserve_names",
+      "args": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "quartermaster86.purchase_names",
+        "quartermaster86.sku_names"
+      ],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "quartermaster86",
+      "name": "snapshot",
+      "args": "p_sku text, p_batch uuid",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "specimen115b",
+      "name": "actor",
+      "args": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [
+        "auth.uid",
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "workshop114b",
+      "name": "actor",
+      "args": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [
+        "auth.uid",
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "workshop114b",
+      "name": "validate",
+      "args": "k text, s text, d jsonb, c uuid, i uuid",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [],
+      "auth_markers": [],
+      "dynamic_sql": false
+    },
+    {
+      "schema": "workshop114c",
+      "name": "workshop114a_service_save",
+      "args": "p_id text, p_expected_revision integer, p_service jsonb, p_request_id uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "config": "search_path=\"\"",
+      "write_candidates": [
+        "workshop114a.change",
+        "workshop114a.service"
+      ],
+      "auth_markers": [
+        "auth.uid",
+        "admin_members"
+      ],
+      "dynamic_sql": false
+    }
+  ],
+  "policies": [
+    {
+      "schemaname": "public",
+      "tablename": "admin_members",
+      "policyname": "admin_members_self",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "SELECT",
+      "qual": "(user_id = ( SELECT auth.uid() AS uid))",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "aftercare_email_suppressions",
+      "policyname": "aftercare_suppression_admin_read",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM admin_members\n  WHERE (admin_members.user_id = ( SELECT auth.uid() AS uid))))",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "assemblies",
+      "policyname": "assemblies_admin_read",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM admin_members\n  WHERE (admin_members.user_id = ( SELECT auth.uid() AS uid))))",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "assemblies",
+      "policyname": "assemblies_admin_write",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "ALL",
+      "qual": "(EXISTS ( SELECT 1\n   FROM admin_members\n  WHERE (admin_members.user_id = ( SELECT auth.uid() AS uid))))",
+      "with_check": "(EXISTS ( SELECT 1\n   FROM admin_members\n  WHERE (admin_members.user_id = ( SELECT auth.uid() AS uid))))"
+    },
+    {
+      "schemaname": "public",
+      "tablename": "assemblies",
+      "policyname": "assemblies_public_read",
+      "permissive": "PERMISSIVE",
+      "roles": "{anon,authenticated}",
+      "cmd": "SELECT",
+      "qual": "(active AND (kind = 'wiring-kit'::text))",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "assembly_bom",
+      "policyname": "bom_admin",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "ALL",
+      "qual": "(EXISTS ( SELECT 1\n   FROM admin_members\n  WHERE (admin_members.user_id = ( SELECT auth.uid() AS uid))))",
+      "with_check": "(EXISTS ( SELECT 1\n   FROM admin_members\n  WHERE (admin_members.user_id = ( SELECT auth.uid() AS uid))))"
+    },
+    {
+      "schemaname": "public",
+      "tablename": "catalogue_options",
+      "policyname": "catalogue_options_admin_insert",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "INSERT",
+      "qual": null,
+      "with_check": "(EXISTS ( SELECT 1\n   FROM admin_members\n  WHERE (admin_members.user_id = ( SELECT auth.uid() AS uid))))"
+    },
+    {
+      "schemaname": "public",
+      "tablename": "catalogue_options",
+      "policyname": "catalogue_options_admin_update",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "UPDATE",
+      "qual": "(EXISTS ( SELECT 1\n   FROM admin_members\n  WHERE (admin_members.user_id = ( SELECT auth.uid() AS uid))))",
+      "with_check": "(EXISTS ( SELECT 1\n   FROM admin_members\n  WHERE (admin_members.user_id = ( SELECT auth.uid() AS uid))))"
+    },
+    {
+      "schemaname": "public",
+      "tablename": "catalogue_options",
+      "policyname": "catalogue_options_public_read",
+      "permissive": "PERMISSIVE",
+      "roles": "{anon,authenticated}",
+      "cmd": "SELECT",
+      "qual": "true",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "commerce_shipping",
+      "policyname": "commerce_shipping_public_read",
+      "permissive": "PERMISSIVE",
+      "roles": "{anon,authenticated}",
+      "cmd": "SELECT",
+      "qual": "true",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "commercial_destinations",
+      "policyname": "commercial_admin",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "ALL",
+      "qual": "(EXISTS ( SELECT 1\n   FROM admin_members\n  WHERE (admin_members.user_id = ( SELECT auth.uid() AS uid))))",
+      "with_check": "(EXISTS ( SELECT 1\n   FROM admin_members\n  WHERE (admin_members.user_id = ( SELECT auth.uid() AS uid))))"
+    },
+    {
+      "schemaname": "public",
+      "tablename": "component_internal",
+      "policyname": "component_internal_admin",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "ALL",
+      "qual": "(EXISTS ( SELECT 1\n   FROM admin_members\n  WHERE (admin_members.user_id = ( SELECT auth.uid() AS uid))))",
+      "with_check": "(EXISTS ( SELECT 1\n   FROM admin_members\n  WHERE (admin_members.user_id = ( SELECT auth.uid() AS uid))))"
+    },
+    {
+      "schemaname": "public",
+      "tablename": "components",
+      "policyname": "components_admin_delete",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "DELETE",
+      "qual": "((EXISTS ( SELECT 1\n   FROM admin_members\n  WHERE (admin_members.user_id = ( SELECT auth.uid() AS uid)))) AND (NOT (EXISTS ( SELECT 1\n   FROM assembly_bom b\n  WHERE (b.component_id = components.id)))) AND (NOT (EXISTS ( SELECT 1\n   FROM kit_permitted_components p\n  WHERE (p.component_id = components.id)))) AND (NOT (EXISTS ( SELECT 1\n   FROM kit_definitions k,\n    LATERAL jsonb_each_text(COALESCE((k.defaults -> 'componentIds'::text), '{}'::jsonb)) v(key, value)\n  WHERE (v.value = components.id)))) AND (NOT (EXISTS ( SELECT 1\n   FROM kit_definitions k,\n    LATERAL jsonb_array_elements(k.component_resolvers) r(value),\n    LATERAL jsonb_array_elements((r.value -> 'mappings'::text)) m(value)\n  WHERE ((m.value ->> 'componentId'::text) = components.id)))))",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "components",
+      "policyname": "components_admin_insert",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "INSERT",
+      "qual": null,
+      "with_check": "(EXISTS ( SELECT 1\n   FROM admin_members\n  WHERE (admin_members.user_id = ( SELECT auth.uid() AS uid))))"
+    },
+    {
+      "schemaname": "public",
+      "tablename": "components",
+      "policyname": "components_admin_read",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM admin_members\n  WHERE (admin_members.user_id = ( SELECT auth.uid() AS uid))))",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "components",
+      "policyname": "components_admin_update",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "UPDATE",
+      "qual": "(EXISTS ( SELECT 1\n   FROM admin_members\n  WHERE (admin_members.user_id = ( SELECT auth.uid() AS uid))))",
+      "with_check": "(EXISTS ( SELECT 1\n   FROM admin_members\n  WHERE (admin_members.user_id = ( SELECT auth.uid() AS uid))))"
+    },
+    {
+      "schemaname": "public",
+      "tablename": "components",
+      "policyname": "components_public_read",
+      "permissive": "PERMISSIVE",
+      "roles": "{anon,authenticated}",
+      "cmd": "SELECT",
+      "qual": "(active AND (individually OR in_kits))",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "email_template_audit",
+      "policyname": "email_template_admin_read",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM admin_members\n  WHERE (admin_members.user_id = auth.uid())))",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "email_template_versions",
+      "policyname": "email_template_admin_read",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM admin_members\n  WHERE (admin_members.user_id = auth.uid())))",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "email_templates",
+      "policyname": "email_template_admin_read",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM admin_members\n  WHERE (admin_members.user_id = auth.uid())))",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "forge_capability_grants",
+      "policyname": "forge_grants_owner",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "SELECT",
+      "qual": "(owner_id = ( SELECT auth.uid() AS uid))",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "forge_documents",
+      "policyname": "forge_documents_owner",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "SELECT",
+      "qual": "(( SELECT forge_private.has_capability('forge.documents.professional'::text) AS has_capability) AND (EXISTS ( SELECT 1\n   FROM forge_projects p\n  WHERE ((p.id = forge_documents.project_id) AND (p.owner_id = ( SELECT auth.uid() AS uid))))))",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "forge_instrument_versions",
+      "policyname": "forge_instrument_versions_owner",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM forge_revisions r\n  WHERE ((r.id = forge_instrument_versions.revision_id) AND (r.project_id = forge_instrument_versions.project_id))))",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "forge_measurements",
+      "policyname": "forge_measurements_owner",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "SELECT",
+      "qual": "(( SELECT forge_private.has_capability('forge.measurements'::text) AS has_capability) AND (EXISTS ( SELECT 1\n   FROM forge_projects p\n  WHERE ((p.id = forge_measurements.project_id) AND (p.owner_id = ( SELECT auth.uid() AS uid))))))",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "forge_projects",
+      "policyname": "forge_projects_owner",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "SELECT",
+      "qual": "((owner_id = ( SELECT auth.uid() AS uid)) AND ( SELECT forge_private.has_capability('forge.projects.cloud'::text) AS has_capability))",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "forge_revisions",
+      "policyname": "forge_revisions_owner",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM forge_projects p\n  WHERE ((p.id = forge_revisions.project_id) AND (p.owner_id = ( SELECT auth.uid() AS uid)) AND ((p.current_revision_id = forge_revisions.id) OR ( SELECT forge_private.has_capability('forge.projects.history'::text) AS has_capability)))))",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "forge_templates",
+      "policyname": "forge_templates_owner",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "SELECT",
+      "qual": "((owner_id = ( SELECT auth.uid() AS uid)) AND ( SELECT forge_private.has_capability('forge.projects.cloud'::text) AS has_capability) AND ( SELECT forge_private.has_capability('forge.templates.personal'::text) AS has_capability))",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "hub_article_draft_imports",
+      "policyname": "hub_draft_import_admin_read",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM admin_members\n  WHERE (admin_members.user_id = ( SELECT auth.uid() AS uid))))",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "hub_article_media",
+      "policyname": "hub_media_usage_admin_read",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM admin_members\n  WHERE (admin_members.user_id = ( SELECT auth.uid() AS uid))))",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "hub_article_revisions",
+      "policyname": "hub_revision_admin_read",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM admin_members\n  WHERE (admin_members.user_id = ( SELECT auth.uid() AS uid))))",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "hub_articles",
+      "policyname": "hub_admin_read",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM admin_members\n  WHERE (admin_members.user_id = ( SELECT auth.uid() AS uid))))",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "hub_media_assets",
+      "policyname": "hub_media_admin_read",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM admin_members\n  WHERE (admin_members.user_id = ( SELECT auth.uid() AS uid))))",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "inventory",
+      "policyname": "inventory_admin",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "ALL",
+      "qual": "(EXISTS ( SELECT 1\n   FROM admin_members\n  WHERE (admin_members.user_id = ( SELECT auth.uid() AS uid))))",
+      "with_check": "(EXISTS ( SELECT 1\n   FROM admin_members\n  WHERE (admin_members.user_id = ( SELECT auth.uid() AS uid))))"
+    },
+    {
+      "schemaname": "public",
+      "tablename": "inventory",
+      "policyname": "inventory_public_availability",
+      "permissive": "PERMISSIVE",
+      "roles": "{anon,authenticated}",
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM components c\n  WHERE ((c.id = inventory.component_id) AND c.active AND (c.individually OR c.in_kits))))",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "kit_definition_internal",
+      "policyname": "kit_internal_admin",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "ALL",
+      "qual": "(EXISTS ( SELECT 1\n   FROM admin_members\n  WHERE (admin_members.user_id = ( SELECT auth.uid() AS uid))))",
+      "with_check": "(EXISTS ( SELECT 1\n   FROM admin_members\n  WHERE (admin_members.user_id = ( SELECT auth.uid() AS uid))))"
+    },
+    {
+      "schemaname": "public",
+      "tablename": "kit_definitions",
+      "policyname": "kits_admin_read",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM admin_members\n  WHERE (admin_members.user_id = ( SELECT auth.uid() AS uid))))",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "kit_definitions",
+      "policyname": "kits_admin_write",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "ALL",
+      "qual": "(EXISTS ( SELECT 1\n   FROM admin_members\n  WHERE (admin_members.user_id = ( SELECT auth.uid() AS uid))))",
+      "with_check": "(EXISTS ( SELECT 1\n   FROM admin_members\n  WHERE (admin_members.user_id = ( SELECT auth.uid() AS uid))))"
+    },
+    {
+      "schemaname": "public",
+      "tablename": "kit_definitions",
+      "policyname": "kits_public_read",
+      "permissive": "PERMISSIVE",
+      "roles": "{anon,authenticated}",
+      "cmd": "SELECT",
+      "qual": "((show_on_wiring_kits OR builder_enabled) AND (EXISTS ( SELECT 1\n   FROM assemblies a\n  WHERE ((a.id = kit_definitions.assembly_id) AND a.active))))",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "kit_permitted_components",
+      "policyname": "permitted_admin_read",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM admin_members\n  WHERE (admin_members.user_id = ( SELECT auth.uid() AS uid))))",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "kit_permitted_components",
+      "policyname": "permitted_admin_write",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "ALL",
+      "qual": "(EXISTS ( SELECT 1\n   FROM admin_members\n  WHERE (admin_members.user_id = ( SELECT auth.uid() AS uid))))",
+      "with_check": "(EXISTS ( SELECT 1\n   FROM admin_members\n  WHERE (admin_members.user_id = ( SELECT auth.uid() AS uid))))"
+    },
+    {
+      "schemaname": "public",
+      "tablename": "kit_permitted_components",
+      "policyname": "permitted_public_read",
+      "permissive": "PERMISSIVE",
+      "roles": "{anon,authenticated}",
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM kit_definitions k\n  WHERE (k.assembly_id = kit_permitted_components.assembly_id)))",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "manifest_document_revisions",
+      "policyname": "manifest_revision_admin_read",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM admin_members\n  WHERE (admin_members.user_id = ( SELECT auth.uid() AS uid))))",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "manifest_documents",
+      "policyname": "manifest_admin_read",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM admin_members\n  WHERE (admin_members.user_id = ( SELECT auth.uid() AS uid))))",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "news_posts",
+      "policyname": "news_admin_read",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM admin_members\n  WHERE (admin_members.user_id = auth.uid())))",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "order_aftercare",
+      "policyname": "aftercare_admin_read",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM admin_members\n  WHERE (admin_members.user_id = ( SELECT auth.uid() AS uid))))",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "order_email_deliveries",
+      "policyname": "admin_reads_order_email_deliveries",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM admin_members\n  WHERE (admin_members.user_id = ( SELECT auth.uid() AS uid))))",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "order_financial_records",
+      "policyname": "order_financial_records_admin_read",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM admin_members m\n  WHERE (m.user_id = ( SELECT auth.uid() AS uid))))",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "order_financial_revisions",
+      "policyname": "order_financial_revisions_admin_read",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM admin_members m\n  WHERE (m.user_id = ( SELECT auth.uid() AS uid))))",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "orders",
+      "policyname": "orders_admin_read",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM admin_members\n  WHERE (admin_members.user_id = ( SELECT auth.uid() AS uid))))",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "partial_refund_reviews",
+      "policyname": "admin_reads_partial_refund_reviews",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM admin_members\n  WHERE (admin_members.user_id = ( SELECT auth.uid() AS uid))))",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "site_operations",
+      "policyname": "operations_admin_read",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM admin_members\n  WHERE (admin_members.user_id = auth.uid())))",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "site_operations_audit",
+      "policyname": "operations_audit_admin_read",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM admin_members\n  WHERE (admin_members.user_id = auth.uid())))",
+      "with_check": null
+    }
+  ],
+  "grants": [
+    {
+      "table_schema": "public",
+      "table_name": "admin_members",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "aftercare_email_suppressions",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "assemblies",
+      "grantee": "authenticated",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "assemblies",
+      "grantee": "authenticated",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "assemblies",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "assemblies",
+      "grantee": "authenticated",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "assembly_bom",
+      "grantee": "authenticated",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "assembly_bom",
+      "grantee": "authenticated",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "assembly_bom",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "assembly_bom",
+      "grantee": "authenticated",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "catalogue_components",
+      "grantee": "anon",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "catalogue_components",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "catalogue_delivery_v2",
+      "grantee": "anon",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "catalogue_delivery_v2",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "catalogue_options",
+      "grantee": "anon",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "catalogue_options",
+      "grantee": "authenticated",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "catalogue_options",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "catalogue_options",
+      "grantee": "authenticated",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "catalogue_wiring_kits",
+      "grantee": "anon",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "catalogue_wiring_kits",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "commerce_shipping",
+      "grantee": "anon",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "commerce_shipping",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "commercial_destinations",
+      "grantee": "authenticated",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "commercial_destinations",
+      "grantee": "authenticated",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "commercial_destinations",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "commercial_destinations",
+      "grantee": "authenticated",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "component_internal",
+      "grantee": "authenticated",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "component_internal",
+      "grantee": "authenticated",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "component_internal",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "component_internal",
+      "grantee": "authenticated",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "components",
+      "grantee": "authenticated",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "components",
+      "grantee": "authenticated",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "components",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "components",
+      "grantee": "authenticated",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "email_template_audit",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "email_template_versions",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "email_templates",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "forge_capability_grants",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "forge_documents",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "forge_instrument_versions",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "forge_measurements",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "forge_projects",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "forge_revisions",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "forge_templates",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "hub_article_draft_imports",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "hub_article_library",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "hub_article_media",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "hub_article_revisions",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "hub_articles",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "hub_media_assets",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "inventory",
+      "grantee": "authenticated",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "inventory",
+      "grantee": "authenticated",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "inventory",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "inventory",
+      "grantee": "authenticated",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "kit_definition_internal",
+      "grantee": "authenticated",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "kit_definition_internal",
+      "grantee": "authenticated",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "kit_definition_internal",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "kit_definition_internal",
+      "grantee": "authenticated",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "kit_definitions",
+      "grantee": "authenticated",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "kit_definitions",
+      "grantee": "authenticated",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "kit_definitions",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "kit_definitions",
+      "grantee": "authenticated",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "kit_permitted_components",
+      "grantee": "anon",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "kit_permitted_components",
+      "grantee": "authenticated",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "kit_permitted_components",
+      "grantee": "authenticated",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "kit_permitted_components",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "kit_permitted_components",
+      "grantee": "authenticated",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "manifest_document_revisions",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "manifest_documents",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "news_posts",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "order_aftercare",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "order_email_deliveries",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "order_financial_records",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "order_financial_revisions",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "orders",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "partial_refund_reviews",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "site_operations",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "site_operations_audit",
+      "grantee": "authenticated",
+      "privilege_type": "SELECT"
+    }
+  ]
+}
