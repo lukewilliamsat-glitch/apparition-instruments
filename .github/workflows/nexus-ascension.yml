@@ -55,7 +55,7 @@ jobs:
           node runtime/nexus-ascension/gateway.mjs | tee gateway-acceptance.txt
       - name: Gateway log
         if: always()
-        run: docker logs nexus-gateway || true
+        run: docker logs --tail 50 nexus-gateway || true
       - uses: actions/upload-artifact@v4
         if: success()
         with:

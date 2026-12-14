@@ -9,7 +9,7 @@ function jwt(sub,expired=false){
  return body+'.'+createHmac('sha256',secret).update(body).digest('base64url');
 }
 const call=async(path,token,body)=>{
- const response=await fetch(base+path,{method:body===undefined?'GET':'POST',headers:{...(token?{Authorization:'Bearer '+token}:{}),'Content-Type':'application/json'},...(body===undefined?{}:{body:JSON.stringify(body)})});
+ const response=await fetch(base+path,{signal:AbortSignal.timeout(8000),method:body===undefined?'GET':'POST',headers:{...(token?{Authorization:'Bearer '+token}:{}),'Content-Type':'application/json'},...(body===undefined?{}:{body:JSON.stringify(body)})});
  return {status:response.status,body:await response.json()};
 };
 const rpc=(token,body)=>call('/rpc/command63_financial_nexus',token,body);
@@ -21,7 +21,7 @@ const report=await rpc(token,{p_from:'2026-12-01',p_to:'2026-12-31'});
 assert.equal(report.status,200,JSON.stringify(report.body));assert.equal(report.body.records.length,260);
 assert.equal(report.body.records.find(x=>x.orderId===id).evidenceVersion,row.evidenceVersion);
 const next=await rpc(token,{...params,p_expected:r.body.scopeRevision});assert.equal(next.status,200);
-const stale=await rpc(token,{...params,p_expected:'0'.repeat(64)});assert.ok(stale.status>=400);assert.equal(stale.body.code,'40001');
+const stale=await rpc(token,{...params,p_expected:'0'.repeat(64)});assert.equal(stale.status,409);assert.equal(stale.body.code,'PT409');console.log('ASCENSION_CONFLICT HTTP 409 returned without retry');
 for(const [name,t] of [['anonymous',null],['nonmember',jwt(other)],['expired',jwt(admin,true)],['tampered',token.slice(0,-6)+'AAAAAA']]){
  const v=await rpc(t,params);assert.ok([401,403,404].includes(v.status),name+' '+JSON.stringify(v));console.log('ASCENSION_DENIAL',name,v.status,v.body.code);
 }

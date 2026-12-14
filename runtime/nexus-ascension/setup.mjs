@@ -4,6 +4,7 @@ assert.equal(process.env.PGDATABASE,'nexus_fixture');assert.equal(process.env.PG
 try{
  for(const p of ['forge','chain'])await exec(read(p+'/fixture.sql'));
  for(const p of ['forge','chain'])await exec(read(p+'/candidate.sql'));
+ await exec(read('../nexus-ascension/conflicts.sql'));
  await exec(`create role authenticator login noinherit password 'fixture_gateway_only';
  grant anon,authenticated to authenticator;
  create or replace function auth.uid() returns uuid language sql stable as $$
