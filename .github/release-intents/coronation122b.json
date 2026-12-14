@@ -20,5 +20,6 @@
   "recovery_checkout_edge_version": 29,
   "marketplace_version": 21,
   "commercial_activation": false,
-  "migration_version": "20261209141031"
+  "migration_version": "20261209141031",
+  "recovery_attempt": 1
 }
