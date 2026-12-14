@@ -1,0 +1,40 @@
+name: ASCENSION D1 isolated diagnostic contract correction
+on:
+  push:
+    branches: [engineering/nexus-ascension]
+    paths: ['runtime/nexus-ascension/d1/**','.github/workflows/nexus-ascension-d1.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify and exercise exact prior sealed host
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16774131214/zip" > v22.zip
+          echo 'f054483f64c5eb4f6b3052e1237810b152940715f3d28bfb0206bb124e92459f  v22.zip' | sha256sum -c
+          unzip -q v22.zip -d prior
+          (cd prior && sha256sum -c SHA256SUMS && test "$(cat SOURCE)" = 'b0a77a6e83d6fa7d658aa7f676e11ca228901895')
+          node runtime/nexus-ascension/d1/overlay.mjs prior/edge seal/edge
+          node --check seal/edge/handler.mjs
+          node --check seal/edge/sign.mjs
+          node runtime/nexus-ascension/d1/test.mjs seal/edge | tee seal/acceptance.txt
+          diff -qr prior/edge seal/edge > diff.txt || test "$?" = 1
+          test "$(wc -l < diff.txt)" -eq 3
+          for file in handler.mjs sign.mjs billing-diagnostic.mjs; do grep -F "prior/edge/$file and seal/edge/$file differ" diff.txt; done
+          cp prior/{lookup,rollback}.sql seal/
+          cp diff.txt seal/
+          echo "$GITHUB_SHA" > seal/SOURCE
+          (cd seal && find . -type f -print0 | sort -z | xargs -0 sha256sum > ../manifest && mv ../manifest SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-ascension-d1-review-only
+          path: seal/
