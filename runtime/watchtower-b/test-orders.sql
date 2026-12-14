@@ -48,7 +48,7 @@ end $$;
 revoke all on function public.watchtower_b_test_orders(text,uuid,text) from public,anon,authenticated,service_role;
 grant execute on function public.watchtower_b_test_orders(text,uuid,text) to authenticated;
 create or replace function marketplace116a.test_deletion_checks(o public.orders)
-returns jsonb language sql stable set search_path='' as $
+returns jsonb language sql stable set search_path='' as $$
  select jsonb_build_object(
   'payment', o.payment_status::text not in ('unpaid','failed','cancelled') or o.paid_at is not null or
    o.refunded_pence<>0 or o.stripe_checkout_session_id is not null or o.stripe_payment_intent_id is not null or
@@ -94,11 +94,11 @@ returns jsonb language sql stable set search_path='' as $
    exists(select 1 from public.order_aftercare where order_id=o.id),
   'fulfilment',o.status::text not in ('pending','cancelled')
  )
-$;
+$$;
 
 -- Batch archive is deliberately limited to previously classified test orders.
 create function public.watchtower_b_archive_tests(p_orders jsonb)
-returns jsonb language plpgsql security definer set search_path='' set statement_timeout='6s' set lock_timeout='2s' as $
+returns jsonb language plpgsql security definer set search_path='' set statement_timeout='6s' set lock_timeout='2s' as $$
 declare actor_id uuid:=auth.uid(); item record; o public.orders%rowtype; n integer; count_new integer:=0; receipt jsonb;
 begin
  if actor_id is null or not exists(select 1 from public.admin_members where user_id=actor_id)
@@ -122,7 +122,7 @@ begin
   end if;
  end loop;
  return jsonb_build_object('selected',n,'newlyArchived',count_new);
-end $;
+end $$;
 revoke all on function public.watchtower_b_archive_tests(jsonb) from public,anon,authenticated,service_role;
 grant execute on function public.watchtower_b_archive_tests(jsonb) to authenticated;
 

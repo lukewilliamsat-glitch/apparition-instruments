@@ -52,6 +52,11 @@ jobs:
           (cd candidate && sha256sum -c ../preserved.sha --quiet)
           node "$path/test.mjs"
           for file in candidate/admin/orders/{app,order-retention,watchtower-b-test-orders,watchtower-b-order-view}.mjs; do node --check "$file"; done
+          deps="$RUNNER_TEMP/watchtower-b"
+          npm install --prefix "$deps" --no-save --no-package-lock --no-audit --no-fund playwright@1.56.1
+          ln -s "$deps/node_modules" "$path/node_modules"
+          node "$deps/node_modules/playwright/cli.js" install --with-deps chromium --only-shell
+          node "$path/browser.mjs" candidate
           (cd candidate && zip -qr ../watchtower-b1-static.zip .)
           cp "$path/test-orders.sql" watchtower-b1.sql
           sha256sum watchtower-b1-static.zip watchtower-b1.sql > WATCHTOWER-SHA256SUMS

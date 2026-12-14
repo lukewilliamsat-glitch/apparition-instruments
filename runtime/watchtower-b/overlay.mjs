@@ -20,6 +20,7 @@ replace("  $('#order-message').textContent=archiveView&&!archivedOrders?'Archive
 replace("if(!creating&&!aftercareView&&!attempts){financeReport","if(!creating&&!aftercareView&&!attempts&&!testView){financeReport");
 replace(" $('#order-rows').replaceChildren();"," if(testView)mountBulkArchive({root:$('#order-create-actions'),orders:rows,archived:archivedOrders,refresh,message:$('#order-message')});\n $('#order-rows').replaceChildren();");
 replace("cell.append(link);if(order.externalReference)","cell.append(link);if(testView&&archivedOrders?.has(order.id))cell.append(el('small',' · Archived'));if(order.externalReference)");
+replace("./order-retention.mjs?build=marketplace116c-continuation","./order-retention.mjs?build=watchtower-b");
 const index=join(root,'admin/orders/index.html');let html=readFileSync(index,'utf8');
 assert.equal(html.split('./app.mjs?build=coronation122b').length,2);
 html=html.replace('./app.mjs?build=coronation122b','./app.mjs?build=watchtower-b');
