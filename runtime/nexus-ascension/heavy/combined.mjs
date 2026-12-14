@@ -37,7 +37,7 @@ try{
  await q("insert into ironclad69.measurements select gen_random_uuid(),id,'accepted',i from ironclad69.batches,generate_series(1,2)i where component_id='matched-heavy'");
  await q("insert into ironclad69.set_members select m.id,$1,true from ironclad69.measurements m join ironclad69.batches b on b.id=m.batch_id where b.component_id='matched-heavy'",[set]);
  await q("insert into orders(id,reference,items,currency,total_pence,payment_status,sales_channel,stripe_checkout_session_id) values($1,'fixture',$2,'GBP',100,'unpaid','WEBSITE','cs_fixture')",[pair,JSON.stringify([{type:'component',productId:'matched-heavy',quantity:2,snapshot:{dominionSetId:set}}])]);
- await q("select dominion79.reserve($1,$1,$2)",[pair,new Date(Date.now()+600000).toISOString()]);
+ await q("select dominion79.reserve($1::uuid,$1::uuid::text,$2)",[pair,new Date(Date.now()+600000).toISOString()]);
  const stock=()=>value("public.ironclad69_weighted(array['matched-heavy'])->'matched-heavy'");
  let s=await stock();assert.deepEqual([s.available,s.reserved,s.protected,s.exactPicked,s.reservationIntegrity],[0,2,0,2,'consistent']);
  await exec('begin');
