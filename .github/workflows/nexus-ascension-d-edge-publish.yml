@@ -1,0 +1,76 @@
+name: ASCENSION D protected disabled diagnostic Edge publication
+on:
+  push:
+    branches: [engineering/phoenix66-preview]
+    paths: [.github/release-intents/nexus-ascension-d-backend-ready.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: marketplace-edge-production
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: Verify exact owner approval and accepted backend scope
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/.github/release-intents/nexus-ascension-d-backend-ready.json?ref=$GITHUB_SHA" | jq -e '. == {"authorisation":"ASCENSION D diagnostic only","approval_run":49326244142,"approval_head":"096e05f311986fa9a1a652cc1ace564dbf83bb29","lookup_migration":"20261214155006","source":"b0a77a6e83d6fa7d658aa7f676e11ca228901895","artifact":16774131214,"prior_version":21,"verify_jwt":true,"diagnostic_enabled":false,"commercial_activation":false,"pages":false}' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49326244142" | jq -e '.conclusion=="success" and .head_sha=="096e05f311986fa9a1a652cc1ace564dbf83bb29" and .head_branch=="engineering/phoenix66-preview" and .path==".github/workflows/nexus-ascension-d-owner-approval.yml"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49326244142/approvals" | jq -e 'any(.[]; .state=="approved" and .user.login=="lukewilliamsat-glitch" and any(.environments[]; .name=="phoenix66-production"))' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16774131214" | jq -e '.expired==false and .workflow_run.id==49321859992 and .workflow_run.head_sha=="b0a77a6e83d6fa7d658aa7f676e11ca228901895" and .digest=="sha256:f054483f64c5eb4f6b3052e1237810b152940715f3d28bfb0206bb124e92459f"' >/dev/null
+  publish:
+    needs: verify
+    environment: marketplace-edge-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Verify exact sealed diagnostic files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          umask 077
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16774131214/zip" > sealed.zip
+          echo 'f054483f64c5eb4f6b3052e1237810b152940715f3d28bfb0206bb124e92459f  sealed.zip' | sha256sum -c
+          unzip -q sealed.zip -d sealed
+          (cd sealed && sha256sum -c SHA256SUMS && test "$(cat SOURCE)" = 'b0a77a6e83d6fa7d658aa7f676e11ca228901895')
+          test "$(find sealed/edge -type f | wc -l)" -eq 12
+          mkdir -p supabase/functions/marketplace116
+          cp -R sealed/edge/. supabase/functions/marketplace116/
+          printf '[functions.marketplace116]\nverify_jwt = true\n' > supabase/config.toml
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.20.0'
+      - name: Install previously approved pinned publication CLI
+        run: npm install --no-save --no-package-lock --no-audit --no-fund supabase@2.72.7
+      - name: Require diagnostic disabled, verify current version, deploy and probe
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.MARKETPLACE_EDGE_DEPLOY_TOKEN }}
+          APPROVED_TARGET: ${{ vars.MARKETPLACE_EDGE_APPROVED_TARGET }}
+        run: |
+          set -euo pipefail
+          project=acdxpxvksvdwfajntzfx
+          test "$APPROVED_TARGET" = "$project:marketplace116"
+          test -n "$SUPABASE_ACCESS_TOKEN"
+          metadata() {
+            curl -fsS --max-time 15 -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" "https://api.supabase.com/v1/projects/$project/functions/marketplace116"
+          }
+          disabled() {
+            # No secret values printed, saved or changed. Require enable variable absent.
+            curl -fsS --max-time 15 -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" "https://api.supabase.com/v1/projects/$project/secrets" |
+              jq -e 'type=="array" and all(.[]; (.name|type)=="string") and all(.[]; .name!="NEXUS_BILLING_DIAGNOSTIC_ENABLED")' >/dev/null
+          }
+          metadata | jq -e '.version==21 and .verify_jwt==true' >/dev/null
+          if ! disabled; then echo 'Cannot prove the diagnostic enable variable is absent. No deployment performed.' >&2; exit 1; fi
+          ./node_modules/.bin/supabase functions deploy marketplace116 --project-ref "$project"
+          metadata | jq -e 'select(.version>21 and .verify_jwt==true) | {version,verify_jwt}' >> "$GITHUB_STEP_SUMMARY"
+          disabled
+          status=$(curl -sS --max-time 15 -o /dev/null -w '%{http_code}' -X POST "https://$project.supabase.co/functions/v1/marketplace116")
+          test "$status" = 401
+          echo 'Exact diagnostic host installed with enable flag absent, JWT preserved and anonymous request denied. No eBay calls or commercial changes.' >> "$GITHUB_STEP_SUMMARY"

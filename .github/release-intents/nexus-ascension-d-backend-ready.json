@@ -1,0 +1,13 @@
+{
+  "authorisation": "ASCENSION D diagnostic only",
+  "approval_run": 49326244142,
+  "approval_head": "096e05f311986fa9a1a652cc1ace564dbf83bb29",
+  "lookup_migration": "20261214155006",
+  "source": "b0a77a6e83d6fa7d658aa7f676e11ca228901895",
+  "artifact": 16774131214,
+  "prior_version": 21,
+  "verify_jwt": true,
+  "diagnostic_enabled": false,
+  "commercial_activation": false,
+  "pages": false
+}
