@@ -1,0 +1,46 @@
+name: NEXUS Bridge signed receiver integration
+on:
+  push:
+    branches: [engineering/nexus-ascension]
+    paths: ['runtime/nexus-ascension/bridge-signed/**','.github/workflows/nexus-bridge-signed.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: commerce_fixture
+          POSTGRES_PASSWORD: fixture_only
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: 127.0.0.1
+      PGDATABASE: commerce_fixture
+      PGUSER: postgres
+      PGPASSWORD: fixture_only
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Exercise actual signed receiver and settlement with fake events
+        run: |
+          set -euo pipefail
+          test "$PGHOST" = 127.0.0.1
+          test "$PGDATABASE" = commerce_fixture
+          a=runtime/nexus-ascension/commerce-bridge
+          d=runtime/nexus-ascension/bridge-signed
+          psql -X -v ON_ERROR_STOP=1 -c 'set check_function_bodies=false' -f "$a/fixture.sql" -f "$a/original.sql" -f "$a/acl.sql" -f "$a/candidate.sql" -f "$d/fixture.sql" -f "$d/actual.sql"
+          mkdir seal
+          psql -X -v ON_ERROR_STOP=1 -f "$d/test.sql" | tee seal/acceptance.txt
+          cp "$d"/{actual.sql,baseline.json} seal/
+          cp "$a/candidate.sql" seal/settlement-candidate.sql
+          echo "$GITHUB_SHA" > seal/SOURCE
+          (cd seal && sha256sum * > ../manifest && mv ../manifest SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-bridge-signed-integration-review
+          path: seal/
