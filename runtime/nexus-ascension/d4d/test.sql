@@ -1,8 +1,10 @@
 do $$
-declare a uuid:='11000000-1111-4111-8111-111111111111';id uuid:='11000000-1111-4111-8111-000000000106';v jsonb;
+declare a uuid:='11000000-1111-4111-8111-111111111111';id uuid:='11000000-1111-4111-8111-000000000108';v jsonb;
  f jsonb:='{"id":"fixture-ad","category":"advertising","direction":"charge","state":"confirmed","actualMinor":24,"includes":[],"source":"Signed eBay Finances evidence · overview-fee"}';
- b jsonb:='{"id":"overview-fee","ref":"11-11111-11111","amount":24,"kind":"NON_SALE_CHARGE","type":"Ad fee","feeType":"AD_FEE","direction":"DEBIT","d4Proof":{"state":"typed-order","refs":["11-11111-11111"]}}';
+ b jsonb:='{"id":"overview-fee","ref":"33-33333-33333","amount":24,"kind":"NON_SALE_CHARGE","type":"Ad fee","feeType":"AD_FEE","direction":"DEBIT","d4Proof":{"state":"typed-order","refs":["33-33333-33333"]}}';
 begin
+ insert into public.orders(id,reference,external_reference,sales_channel) values(id,'AI-OVERVIEW-FIXTURE','33-33333-33333','EBAY');
+ insert into marketplace116.link(env,subject,ref,order_id,evidence) values('production','seller-A','33-33333-33333',id,'{}');
  insert into public.order_financial_records values(id,jsonb_build_object('fees',jsonb_build_array(f)));
  v:=public.marketplace116a_admin(a,'production','locals',jsonb_build_object('ids',jsonb_build_array(id)));
  assert v->'rows'->0->>'reconciliation'='attention';

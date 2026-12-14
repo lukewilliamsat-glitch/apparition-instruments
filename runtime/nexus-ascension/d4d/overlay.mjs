@@ -16,7 +16,7 @@ edit('manual-sync.mjs',(once,s)=>{
  if(start<0||end<0)throw Error('automatic completeness anchor missing');
  once(s.slice(start,end)," // Advertising coverage is not proven: do not promote feesComplete from provider sync.\n");
  once("  advertising:!ads.length?'No signed advertising charge with an exact order link; absence unverified':\n   ads.some(x=>x.amount===null)?'Incomplete signed advertising evidence':'Signed advertising evidence',","  advertising:ads.reason??'Linked advertising amount; full coverage remains unverified',");
- once("const unavailable=saleValue===null||!ads.length||","const unavailable=saleValue===null||true||");
+ once("const unavailable=saleValue===null||!ads.length||draft.costs.shipping.state===\'unknown\'||provider.trackingUnavailable===true||\n  draft.costs.packaging.state===\'unknown\'||draft.lines.some(l=>l.costState===\'unknown\');","const unavailable=true; // Complete advertising coverage remains unverified.");
 });
 edit('reconciliation.mjs',once=>{
  once("  result.push({name,prior,value,reason,ids:sourceIds(matches),state:reason?'blocked':prior===value?'unchanged':prior===null?'missing':'different'});","  if(name==='Ad fee')reason='Advertising completeness and credit coverage require independent review';\n  result.push({name,prior,value,reason,ids:sourceIds(matches),state:reason?'blocked':prior===value?'unchanged':prior===null?'missing':'different'});");
