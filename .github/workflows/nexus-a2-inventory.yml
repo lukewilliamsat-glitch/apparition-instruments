@@ -1,0 +1,32 @@
+name: NEXUS A2 sealed production dependency inventory
+on:
+  push:
+    branches: [engineering/nexus-a]
+    paths: [runtime/nexus-a2/**,.github/workflows/nexus-a2-inventory.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify and inspect exact accepted production bundle
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16745166879/zip" > accepted.zip
+          echo 'b990c532b82a4a4a7a8aaf981726040b794ebb75c6be81f57d004ee1a28ec4cc  accepted.zip' | sha256sum -c
+          unzip -q accepted.zip
+          sha256sum -c SHA256SUMS
+          unzip -q watchtower-b1-hotfix-static.zip -d deployed
+          node runtime/nexus-a2/scan.mjs deployed application-dependencies.json docs/architecture/nexus-a/production-inventory.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-a2-application-dependencies
+          path: application-dependencies.json
+          retention-days: 90
