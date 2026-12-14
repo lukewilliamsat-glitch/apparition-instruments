@@ -14,6 +14,10 @@ Updated 14 December 2026. Start here for current production and outstanding work
 | Automations | Both readers at 60 minutes. All four commercial writers disabled. |
 | Recovery source | Exact Edge v20 files retained in `engineering/operational119a`, commit `9eab8bf2c79c10c6f6b2c190fad425f5e5af7d6e`, directory `docs/operations/marketplace116c/recovery/edge-v20`. |
 
+## NEXUS ASCENSION D3 — OWNER DISABLE CONFIRMATION (14 December)
+
+Owner confirmed NEXUS_BILLING_DIAGNOSTIC_ENABLED deleted after successful D3 positive control. Do not repeat confirmation or positive-control read. Owner attestation, not independent secret inventory. D4 isolated writer integration and E compatibility next; no live writer changes authorised.
+
 ## NEXUS ASCENSION D3 — LIVE POSITIVE CONTROL PASSED (14 December)
 
 Owner supplied screenshot of authenticated nexusTransactionDiagnostic result for AI-010106, exact fixed transaction FEE-8037035125110_11. HTTP 200, coverage linked, entries 1, minor 24, observedMinor 24, identityMatch true, direction DEBIT, zeroConfirmed false, failureStage null; attribution displayed truncated as typed-… (typed-order or typed-line, exact subtype not visible). Saved advertising fee 24p reproduced, variance 0p. Genuine signed transaction identity, typed order association and positive-control amount accepted for this one transaction. Not proof of complete order fee/credit coverage, historical attribution for other orders or AI-010055. Owner requested to remove NEXUS_BILLING_DIAGNOSTIC_ENABLED after this retest; latest removal not yet confirmed. No financial amendments. Do not repeat positive-control request. Next: integrate provenance-preserving storage with actual financialStage and manual sync paths, canonical evidence readers and conflict/duplicate safeguards, then read-only historical reconciliation; independently advance E staging delta and comparison. Preserve all existing saved amounts and original seals. No production writer changes authorized.
