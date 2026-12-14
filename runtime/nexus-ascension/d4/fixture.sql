@@ -1,0 +1,16 @@
+create role anon;create role authenticated;create role service_role;
+create schema marketplace116;
+create table public.admin_members(user_id uuid primary key);
+create table public.orders(id uuid primary key,reference text,external_reference text,sales_channel text);
+create table marketplace116.connection(env text primary key,subject text,seller text,secret uuid,expires_at timestamptz);
+create table marketplace116.mapping(env text,subject text,listing text,sku text,kind text,target text,active boolean,revision int,variation_id text);
+create table marketplace116.link(env text,subject text,ref text,order_id uuid unique references public.orders,evidence jsonb,primary key(env,subject,ref));
+create table marketplace116.financial_evidence(env text,subject text,transaction_id text,source jsonb not null,observed_at timestamptz not null default now(),primary key(env,subject,transaction_id));
+alter table marketplace116.financial_evidence enable row level security;
+create table marketplace116.activity(id bigint generated always as identity primary key,at timestamptz default now(),actor uuid,env text,action text,data jsonb);
+create function public.command63_financial_read(uuid) returns jsonb language sql as $$select '{"fixture":true}'::jsonb$$;
+insert into public.admin_members values('11000000-1111-4111-8111-111111111111');
+insert into public.orders values('11000000-1111-4111-8111-000000000106','AI-FIXTURE','11-11111-11111','EBAY'),('11000000-1111-4111-8111-000000000107','AI-OTHER','22-22222-22222','EBAY');
+insert into marketplace116.connection values('production','seller-A','fixture',null,now()+interval '1 day');
+insert into marketplace116.link values('production','seller-A','11-11111-11111','11000000-1111-4111-8111-000000000106','{}'),('production','seller-A','22-22222-22222','11000000-1111-4111-8111-000000000107','{}');
+insert into marketplace116.financial_evidence values('production','seller-A','legacy-1','{"id":"legacy-1","ref":"11-11111-11111","amount":24,"type":"Ad fee","kind":"NON_SALE_CHARGE","feeType":"AD_FEE","direction":"DEBIT"}',now()-interval '1 hour');

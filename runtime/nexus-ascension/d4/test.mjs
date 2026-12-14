@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';import {withAttribution} from './normalize.mjs';
+const n={id:'fee',kind:'NON_SALE_CHARGE',feeType:'AD_FEE',ref:'',amount:24};
+const r='11-11111-11111',other='22-22222-22222';
+assert.equal(withAttribution({references:[{referenceType:'ORDER_ID',referenceId:r}]},n).ref,r);
+assert.equal(withAttribution({orderId:r,references:[{referenceType:'ORDER_ID',referenceId:other}]},n).d4Proof.state,'conflict');
+assert.equal(withAttribution({references:[{referenceType:'ORDER_LINE_ITEM_ID',referenceId:'line'}]},n).d4Proof.state,'line-unverified');
+assert.equal(withAttribution({references:[{referenceType:'ITEM_ID',referenceId:r}]},n).d4Proof.state,'absent');
+assert.equal(withAttribution({orderId:r},n).d4Proof.state,'direct');
+assert.deepEqual(withAttribution({orderId:r},{...n,kind:'SALE'}),{...n,kind:'SALE'});
+console.log('D4 normalizer direct, typed-order, conflicting, unverified line, listing-only and non-ad preservation passed');
