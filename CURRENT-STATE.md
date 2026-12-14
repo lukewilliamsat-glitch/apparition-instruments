@@ -14,13 +14,19 @@ Updated 14 December 2026. Start here for current production and outstanding work
 | Automations | Both readers at 60 minutes. All four commercial writers disabled. |
 | Recovery source | Exact Edge v20 files retained in `engineering/operational119a`, commit `9eab8bf2c79c10c6f6b2c190fad425f5e5af7d6e`, directory `docs/operations/marketplace116c/recovery/edge-v20`. |
 
-## NEXUS B1 — isolated review only (14 December)
+## NEXUS B1 — Addendum A review candidate (14 December)
+
+W1–W4 corrected on `engineering/nexus-b1-financial-core`. Sealed source `1e517a36470b132517cf55fba82142e3790fd235`, artifact `16765600763`, SHA-256 `98313e83bfa23b4c6591faf1df3ff347187f8c7c157dbdc813624e3efa645837`. The Wizard’s four unchanged regressions, additional boundary controls, 20 legacy parity cases and the affected Chromium, concurrency and access checks passed. The 260-order fixture report took 200 ms. The original B1 seal remains archived under artifact `16763138008`. [Acceptance](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49312544622) · [Corrected artifact](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49312544622/artifacts/16765600763) · [Engineering register](docs/architecture/nexus-b1/REVIEW.md).
+
+Production remains at the baseline shown above. This pass involved isolated testing and read-only function metadata inspection. No production migration, deployment, historical data repair or provider mutation. Next action is Wizard V5 review of the corrected seal. Full hosted acceptance, live all-order comparison, signed provider validation and owner cutover approval remain outstanding. The feature freeze remains active.
+
+## NEXUS B1 — original seal (14 December)
 
 [Sealed review candidate](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49310322660/artifacts/16763138008) · [isolated acceptance](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49310322660) · [engineering log and review plan](docs/architecture/nexus-b1/REVIEW.md).
 
 Branch `engineering/nexus-b1-financial-core`, source `eac9603f16b908fa5567418a23285d2703beeda0`. Artifact 16763138008, SHA-256 `b3dd8b794926b28693e96bd4549620d6ebcf11c25cca8401ba07905a5a6c1871`. Unpublished. PostgreSQL 17 and Chromium transport fixture passed. One backend effective projection for Orders, ECLIPSE, OMNISCIENCE and Marketplace contribution preview. Replayed 38 synthetic gaps. AI-010051 returned 145p estimated or 155p partial without packing. 260-order fixture report 190 ms. No production migration or deployment, no stock, provider or financial edits. Recovery remains the accepted B1 hotfix and held B2 package. Discard isolated database after use.
 
-Next action is independent Wizard V5 review against [the authorisation](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/nexus-a/docs/architecture/nexus-a/AUTHORISATION-NEXUS-B1.md). Full live comparison, signed fee validation, provenance review, owner acceptance and any cutover remain open. Eight missing fee categories and 27 unattributed charges remain separate. Freeze active. ANCHOR and workbook reconciliation remain with Wizard.
+Next action is independent Wizard V5 review against [the authorisation](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/nexus-a/docs/architecture/nexus-a/AUTHORISATION-NEXUS-B1.md). Full live comparison, signed fee validation, provenance review, owner acceptance and any cutover remain open. The original snapshot identified eight missing fee categories and 27 unattributed charges. The Wizard subsequently counted 28 unattributed charges. Freeze active. ANCHOR and workbook reconciliation remain with Wizard.
 
 ## NEXUS A2 — THE BLUEPRINT (14 December)
 

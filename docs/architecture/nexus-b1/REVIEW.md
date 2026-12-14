@@ -97,3 +97,22 @@ The PostgreSQL fixture uses actual pinned definitions for the actor, basis, save
 | Independent package and access review, all-order comparison, signed provider evidence | Wizard pending |
 | B2 fallback, historical repairs, stocktake and provenance reconciliation | Held |
 | Production migration, deployment, owner acceptance, later engines | Outside B1 execution authority |
+
+## Addendum A · Financial integrity
+
+The Wizard’s independent review accepted the architecture in principle and reproduced four financial boundary defects. The original source, first seal and acceptance evidence remain in the preceding sections. The 14 December read-only review counted eight missing advertising categories and **28** unattributed charges. These are distinct populations. [Independent review](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/nexus-b1-independent-review/docs/architecture/nexus-b1/WIZARD-REVIEW.md)
+
+| Finding | Correction |
+| --- | --- |
+| W1 · Transaction coverage | A charge must cover marketplace and advertising for eBay, payment for Website, and payment or marketplace for Direct. Supported combined charge evidence contributes once. Credits alone and legacy completeness flags cannot complete the fee basis. |
+| W2 · Unreferenced zero | A zero requires a confirmed amount and a specific operator-supplied statement or receipt reference in the existing audited financial revision. The editor makes this reference a condition of saving a newly entered zero. Generic, inferred and incomplete provider zeros suppress complete contribution. Validation of sold-order results remains server-side in the projection. The existing write RPC and its permissions are retained. |
+| W3 · Material-only cost | Keep the saved cost intact. The effective projection reports the material-only subtotal separately and marks full landed acquisition unknown. Partial contribution excludes that subtotal alongside unresolved landed costs. |
+| W4 · Constituent provenance | A synthetic constituent digest identifies the allocation but cannot prove the original landed basis. The effective projection checks the sold BOM against opening evidence even when the trace is verified. If an affected BOM contains untyped opening evidence, landed acquisition remains unknown. This conservative rule can flag an otherwise costed allocation where overlapping opening stock cannot be ruled out from the available trace. |
+
+The corrected branch runs the Wizard’s four unchanged tests and added controls for Website and Direct, combined charges, credits alone, supported manual zero, retained saved evidence and mixed versus clean constituent provenance. The fixture uses the actual `ironclad69.constituent_projection` definition to create the assembly trace digest. Chromium verifies that an unsupported zero blocks saving and a referenced zero goes through the existing audited save path. Real provider zero coverage and full hosted acceptance are still separate review items.
+
+### Corrected seal
+
+- Source `1e517a36470b132517cf55fba82142e3790fd235`, native PostgreSQL 17 and Chromium job `151733710242`. [Acceptance run](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49312544622)
+- Artifact `16765600763`, archive SHA-256 `98313e83bfa23b4c6591faf1df3ff347187f8c7c157dbdc813624e3efa645837`. Download verified against the outer digest, inner manifest, source commit, byte-identical migration and eligibility files and all static files. [Archive](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49312544622/artifacts/16765600763)
+- Wizard regression output recorded four passed. The package includes acceptance.txt with the W1 and W2 partial results, the W3 material-only result and the W4 unknown acquisition result. The original seal and logs are retained in the record above.
