@@ -1,0 +1,17 @@
+{
+  "authorisation": "ASCENSION D1 diagnostic correction only",
+  "target": "acdxpxvksvdwfajntzfx",
+  "function": "marketplace116",
+  "prior_version": 22,
+  "prior_publication": 49327066435,
+  "prior_artifact": 16774131214,
+  "lookup_migration": "20261214155006",
+  "source": "a2a871b827ec04e249b7cbf2173df7738aa88b79",
+  "acceptance": 49329698901,
+  "artifact": 16776646952,
+  "digest": "sha256:6512fe031b87fadc51490df9ad266b235ad316ed7f6ec3c048b0708ab3c41200",
+  "verify_jwt": true,
+  "diagnostic_enabled": false,
+  "commercial_activation": false,
+  "pages": false
+}
