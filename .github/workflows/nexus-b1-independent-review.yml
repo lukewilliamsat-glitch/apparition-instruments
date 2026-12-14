@@ -1,0 +1,51 @@
+name: NEXUS B1 independent targeted boundary review
+on:
+  push:
+    branches: [engineering/nexus-b1-independent-review]
+    paths: ['runtime/nexus-b1/wizard-review.mjs','.github/workflows/nexus-b1-independent-review.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: nexus_fixture
+          POSTGRES_PASSWORD: fixture_only
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify exact sealed candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16763138008/zip" > review.zip
+          echo 'b3dd8b794926b28693e96bd4549620d6ebcf11c25cca8401ba07905a5a6c1871  review.zip' | sha256sum -c
+          unzip -q review.zip -d sealed
+          cd sealed
+          sha256sum -c SHA256SUMS
+          test "$(cat SOURCE)" = 'eac9603f16b908fa5567418a23285d2703beeda0'
+          cmp candidate.sql ../runtime/nexus-b1/candidate.sql
+          cmp eligibility.sql ../runtime/nexus-b1/eligibility.sql
+          unzip -q nexus-static.zip -d static
+          (cd static && sha256sum -c ../FILES.sha256 --quiet)
+      - name: Independent boundary cases only
+        env:
+          PGHOST: 127.0.0.1
+          PGDATABASE: nexus_fixture
+          PGUSER: postgres
+          PGPASSWORD: fixture_only
+        run: |
+          set -euo pipefail
+          cd runtime/nexus-b1
+          npm install --prefix "$RUNNER_TEMP/wizard" --no-save --no-package-lock --no-audit --no-fund pg@8.13.3
+          ln -s "$RUNNER_TEMP/wizard/node_modules" node_modules
+          node wizard-review.mjs
