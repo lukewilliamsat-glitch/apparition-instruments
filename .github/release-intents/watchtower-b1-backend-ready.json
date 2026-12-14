@@ -1,0 +1,12 @@
+{
+  "source": "6286337cf5b15ecc8409156f5c1854251adabd07",
+  "artifact": 16742263880,
+  "rollback": "4d38376e-fccb-445c-ad33-963121dbd8fd",
+  "commercial_activation": false,
+  "backend_ready": true,
+  "approval_run": 49274604932,
+  "approval_head": "1e785d87fbee0f927ae98b427f1877aa58bac6f9",
+  "migration": "20261214112258",
+  "checkout_edge": 30,
+  "marketplace_edge": 21
+}
