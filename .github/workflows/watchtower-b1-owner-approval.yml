@@ -1,0 +1,67 @@
+name: WATCHTOWER B1 owner approval
+on:
+  push:
+    branches: [engineering/phoenix66-preview]
+    paths: [.github/release-intents/watchtower-b1.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: watchtower-b1-owner-approval
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: Validate release intent and exact acceptance receipt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          intent='.github/release-intents/watchtower-b1.json'
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/$intent?ref=$GITHUB_SHA" |
+            jq -e '.authorisation == "WATCHTOWER B1 order management" and .publish == true and .source == "6286337cf5b15ecc8409156f5c1854251adabd07" and .artifact == 16742263880 and .acceptance == 49272830653 and .rollback == "4d38376e-fccb-445c-ad33-963121dbd8fd" and .checkout_edge == 30 and .marketplace_version == 21 and .commercial_activation == false' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49272830653" |
+            jq -e '.head_sha == "6286337cf5b15ecc8409156f5c1854251adabd07" and .head_branch == "engineering/watchtower-b" and .conclusion == "success"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16742263880" |
+            jq -e '.expired == false and .workflow_run.id == 49272830653 and .workflow_run.head_sha == "6286337cf5b15ecc8409156f5c1854251adabd07" and .digest == "sha256:feb3fda0db13d52f120fcf3712c3838e00137c2cea2e4491c377f6c3068cdc2d"' >/dev/null
+      - name: Require a configured production owner reviewer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production" |
+            jq -e '.name == "phoenix66-production" and .can_admins_bypass == false
+              and .deployment_branch_policy.custom_branch_policies == true
+              and any(.protection_rules[]; .type == "required_reviewers"
+                and any(.reviewers[]; .type == "User" and .reviewer.login == "lukewilliamsat-glitch"))' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production/deployment-branch-policies" |
+            jq -e 'any(.branch_policies[]; .type == "branch" and .name == "engineering/phoenix66-preview")' >/dev/null
+  production_gate:
+    needs: verify
+    environment: phoenix66-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Verify the protected production target
+        env:
+          APPROVED_TARGET: ${{ vars.PHOENIX66_APPROVED_TARGET }}
+        run: test "$APPROVED_TARGET" = 'apparition-instruments:production:43845328622'
+      - name: Require a recorded GitHub owner approval
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for attempt in {1..6}; do
+            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" |
+              jq -e 'any(.[]; .state == "approved" and .user.login == "lukewilliamsat-glitch"
+                and any(.environments[]; .name == "phoenix66-production"))' >/dev/null; then
+              echo "GitHub recorded the owner approval for this sealed release." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo 'No recorded owner approval for phoenix66-production.' >&2
+          exit 1
