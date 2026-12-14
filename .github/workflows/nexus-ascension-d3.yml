@@ -1,0 +1,41 @@
+name: ASCENSION D3 isolated transaction identity
+on:
+  push:
+    branches: [engineering/nexus-ascension]
+    paths: ['runtime/nexus-ascension/d3/**','.github/workflows/nexus-ascension-d3.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify D1 and test bounded D3
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16776646952/zip" > prior.zip
+          echo '6512fe031b87fadc51490df9ad266b235ad316ed7f6ec3c048b0708ab3c41200  prior.zip' | sha256sum -c
+          unzip -q prior.zip -d prior
+          (cd prior && sha256sum -c SHA256SUMS && test "$(cat SOURCE)" = 'a2a871b827ec04e249b7cbf2173df7738aa88b79')
+          node runtime/nexus-ascension/d3/overlay.mjs prior/edge seal/edge
+          node --check seal/edge/handler.mjs
+          node runtime/nexus-ascension/d1/test.mjs seal/edge | tee seal/d1-regression.txt
+          node runtime/nexus-ascension/d3/test.mjs seal/edge | tee seal/d3-acceptance.txt
+          diff -qr prior/edge seal/edge > diff.txt || test "$?" = 1
+          test "$(wc -l < diff.txt)" -eq 2
+          grep -F "prior/edge/handler.mjs and seal/edge/handler.mjs differ" diff.txt
+          grep -F "Only in seal/edge: transaction-diagnostic.mjs" diff.txt
+          cp prior/{lookup,rollback}.sql seal/
+          cp diff.txt seal/
+          echo "$GITHUB_SHA" > seal/SOURCE
+          (cd seal && find . -type f -print0 | sort -z | xargs -0 sha256sum > ../manifest && mv ../manifest SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-ascension-d3-transaction-review-only
+          path: seal/
