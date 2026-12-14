@@ -1,0 +1,283 @@
+{
+  "asOf": "2026-12-14",
+  "scope": "B1 direct and identified acquisition transitive dependencies; not exhaustive",
+  "summary": {
+    "match": 22,
+    "missing": 11,
+    "drift": 1
+  },
+  "objects": [
+    {
+      "kind": "function",
+      "name": "eclipse_finance.valid_snapshot",
+      "args": "p_document jsonb",
+      "fingerprint": "c55897e68b57c1a5007db18babbdad14",
+      "stagingFingerprint": "c55897e68b57c1a5007db18babbdad14",
+      "status": "match"
+    },
+    {
+      "kind": "function",
+      "name": "ironclad69.actor",
+      "args": "",
+      "fingerprint": "dfd0d21e2b3f4f16701b8deb7f5953c4",
+      "stagingFingerprint": "dfd0d21e2b3f4f16701b8deb7f5953c4",
+      "status": "match"
+    },
+    {
+      "kind": "function",
+      "name": "ironclad69.average_order_lines",
+      "args": "p_items jsonb, p_transaction xid8, p_estimate boolean",
+      "fingerprint": "62947388571d52bb74e3b958f4d633f0",
+      "stagingFingerprint": null,
+      "status": "missing"
+    },
+    {
+      "kind": "function",
+      "name": "ironclad69.constituent_projection",
+      "args": "items jsonb, traces jsonb",
+      "fingerprint": "d474881426cba2729b77e5dd6c6b3cac",
+      "stagingFingerprint": null,
+      "status": "missing"
+    },
+    {
+      "kind": "function",
+      "name": "ironclad69.integer",
+      "args": "p jsonb, lo bigint, hi bigint",
+      "fingerprint": "60701847ffe9a3146f802946e61b2272",
+      "stagingFingerprint": "60701847ffe9a3146f802946e61b2272",
+      "status": "match"
+    },
+    {
+      "kind": "function",
+      "name": "ironclad69.weighted_pool",
+      "args": "p_component text",
+      "fingerprint": "98238633f2b08aaee104dd97224a0aee",
+      "stagingFingerprint": null,
+      "status": "missing"
+    },
+    {
+      "kind": "function",
+      "name": "public.command63_finance_actor",
+      "args": "",
+      "fingerprint": "4fec29fdfcee486d932a877f31fb35e0",
+      "stagingFingerprint": "4fec29fdfcee486d932a877f31fb35e0",
+      "status": "match"
+    },
+    {
+      "kind": "function",
+      "name": "public.command63_finance_basis",
+      "args": "p_order orders",
+      "fingerprint": "ef0c67ffc256b1ba90e8a688a9c4bd75",
+      "stagingFingerprint": "ef0c67ffc256b1ba90e8a688a9c4bd75",
+      "status": "match"
+    },
+    {
+      "kind": "function",
+      "name": "public.command63_finance_evidence",
+      "args": "p_state jsonb, p_source jsonb, p_excluded boolean",
+      "fingerprint": "ea74883b831b86c183c36988f78aaad5",
+      "stagingFingerprint": "ea74883b831b86c183c36988f78aaad5",
+      "status": "match"
+    },
+    {
+      "kind": "function",
+      "name": "public.command63_finance_keys",
+      "args": "p_object jsonb, p_allowed text[]",
+      "fingerprint": "3fd741f35a68f400ae0f94dc3e4b0fd2",
+      "stagingFingerprint": "3fd741f35a68f400ae0f94dc3e4b0fd2",
+      "status": "match"
+    },
+    {
+      "kind": "function",
+      "name": "public.command63_finance_number",
+      "args": "p_value jsonb, p_nullable boolean, p_signed boolean, p_micro boolean",
+      "fingerprint": "ac6d10ffba7bbeaad17d3eb11736fa61",
+      "stagingFingerprint": "ac6d10ffba7bbeaad17d3eb11736fa61",
+      "status": "match"
+    },
+    {
+      "kind": "function",
+      "name": "public.command63_finance_text",
+      "args": "p_value jsonb, p_max integer, p_required boolean",
+      "fingerprint": "668883c4b4f5b09a594a8340599b2526",
+      "stagingFingerprint": "668883c4b4f5b09a594a8340599b2526",
+      "status": "match"
+    },
+    {
+      "kind": "function",
+      "name": "public.ironclad69_cost_read",
+      "args": "p_order uuid",
+      "fingerprint": "02707b061ea7557e9a04ecbe45ba19db",
+      "stagingFingerprint": "b2a227f3633e202843d3363b9d3fb3e8",
+      "status": "drift"
+    },
+    {
+      "kind": "function",
+      "name": "public.omniscience74_orders",
+      "args": "p_from date, p_to date, p_cursor_day date, p_cursor_id uuid",
+      "fingerprint": "b728d8e8b2a23d4a08319aa316684d7c",
+      "stagingFingerprint": "b728d8e8b2a23d4a08319aa316684d7c",
+      "status": "match"
+    },
+    {
+      "kind": "function",
+      "name": "public.omniscience92_scope",
+      "args": "p_from date, p_to date",
+      "fingerprint": "a2e4fb4af5d8e3304584e672ed00eda1",
+      "stagingFingerprint": "a2e4fb4af5d8e3304584e672ed00eda1",
+      "status": "match"
+    },
+    {
+      "kind": "relation",
+      "name": "dominion79.holds",
+      "args": "",
+      "fingerprint": "97889386799f3bb1449b030ee9d4f3d0",
+      "stagingFingerprint": "97889386799f3bb1449b030ee9d4f3d0",
+      "status": "match"
+    },
+    {
+      "kind": "relation",
+      "name": "dominion79.provenance",
+      "args": "",
+      "fingerprint": "22b47999eb864922b973c09b4a01c37d",
+      "stagingFingerprint": "22b47999eb864922b973c09b4a01c37d",
+      "status": "match"
+    },
+    {
+      "kind": "relation",
+      "name": "ironclad69.batches",
+      "args": "",
+      "fingerprint": "a75a1f1f72f6785fe7cea56b50023515",
+      "stagingFingerprint": "a75a1f1f72f6785fe7cea56b50023515",
+      "status": "match"
+    },
+    {
+      "kind": "relation",
+      "name": "ironclad69.constituent_snapshots",
+      "args": "",
+      "fingerprint": "7963a3b96e6ce5b95e349744dfe453da",
+      "stagingFingerprint": null,
+      "status": "missing"
+    },
+    {
+      "kind": "relation",
+      "name": "ironclad69.cost_snapshots",
+      "args": "",
+      "fingerprint": "b8ad493efe31aa34c7181ecb675be9f0",
+      "stagingFingerprint": "b8ad493efe31aa34c7181ecb675be9f0",
+      "status": "match"
+    },
+    {
+      "kind": "relation",
+      "name": "ironclad69.opening_evidence",
+      "args": "",
+      "fingerprint": "eba2e6a1666d99655190279743b7474c",
+      "stagingFingerprint": "eba2e6a1666d99655190279743b7474c",
+      "status": "match"
+    },
+    {
+      "kind": "relation",
+      "name": "ironclad69.order_average_cost",
+      "args": "",
+      "fingerprint": "8870bc614f17751d57c21a19b81b4a86",
+      "stagingFingerprint": null,
+      "status": "missing"
+    },
+    {
+      "kind": "relation",
+      "name": "ironclad69.pool_before_change",
+      "args": "",
+      "fingerprint": "71c2c2b732896abf7c4f24813605e054",
+      "stagingFingerprint": null,
+      "status": "missing"
+    },
+    {
+      "kind": "relation",
+      "name": "ironclad69.purchase_orders",
+      "args": "",
+      "fingerprint": "17d99dfd1774bfe220d3e9f44828f5db",
+      "stagingFingerprint": "17d99dfd1774bfe220d3e9f44828f5db",
+      "status": "match"
+    },
+    {
+      "kind": "relation",
+      "name": "ironclad69.receipts",
+      "args": "",
+      "fingerprint": "78d605381f6f01c5d542dc764af8b6d8",
+      "stagingFingerprint": "78d605381f6f01c5d542dc764af8b6d8",
+      "status": "match"
+    },
+    {
+      "kind": "relation",
+      "name": "marketplace116.link",
+      "args": "",
+      "fingerprint": "304692b9b6c953d78a94476baa41c4a1",
+      "stagingFingerprint": null,
+      "status": "missing"
+    },
+    {
+      "kind": "relation",
+      "name": "marketplace116a.buyer_links",
+      "args": "",
+      "fingerprint": "85ecfdceaba0869c23ee36ef1d9203ab",
+      "stagingFingerprint": null,
+      "status": "missing"
+    },
+    {
+      "kind": "relation",
+      "name": "marketplace116a.order_archive",
+      "args": "",
+      "fingerprint": "c68ea6c0443f72306db20f2366ae48c2",
+      "stagingFingerprint": null,
+      "status": "missing"
+    },
+    {
+      "kind": "relation",
+      "name": "public.order_financial_records",
+      "args": "",
+      "fingerprint": "a157c1196fcff583aebf5d3e059d12fc",
+      "stagingFingerprint": "a157c1196fcff583aebf5d3e059d12fc",
+      "status": "match"
+    },
+    {
+      "kind": "relation",
+      "name": "public.orders",
+      "args": "",
+      "fingerprint": "a51bbb8fd41f4521f4924427abcfca20",
+      "stagingFingerprint": "a51bbb8fd41f4521f4924427abcfca20",
+      "status": "match"
+    },
+    {
+      "kind": "relation",
+      "name": "quartermaster79.historical_packaging",
+      "args": "",
+      "fingerprint": "62da59ae2fc1ddedc1ad13e0fca0ce38",
+      "stagingFingerprint": null,
+      "status": "missing"
+    },
+    {
+      "kind": "relation",
+      "name": "quartermaster79.packing",
+      "args": "",
+      "fingerprint": "76376c32e96dc7437d6b93d504c33d89",
+      "stagingFingerprint": "76376c32e96dc7437d6b93d504c33d89",
+      "status": "match"
+    },
+    {
+      "kind": "relation",
+      "name": "quartermaster79.postage_evidence",
+      "args": "",
+      "fingerprint": "3380db0ff88782447023b6c5c141a0dc",
+      "stagingFingerprint": "3380db0ff88782447023b6c5c141a0dc",
+      "status": "match"
+    },
+    {
+      "kind": "relation",
+      "name": "watchtower_b.test_orders",
+      "args": "",
+      "fingerprint": "379805eb50391c80e73cb10ab42c1eef",
+      "stagingFingerprint": null,
+      "status": "missing"
+    }
+  ]
+}
