@@ -48,10 +48,12 @@ jobs:
           sha256sum -c SHA256SUMS
           unzip -q watchtower-b1-hotfix-static.zip -d candidate
           path=runtime/watchtower-b2
-          (cd candidate && find . -type f ! -path './admin/orders/app.mjs' ! -path './admin/orders/index.html' ! -path './admin/orders/order-retention.mjs' ! -path './admin/orders/watchtower-b-test-orders.mjs' ! -path './admin/orders/financial-order.mjs' ! -path './admin/orders/profitability.mjs' -print0 | sort -z | xargs -0 sha256sum) > preserved.sha
+          (cd candidate && find . -type f ! -path './admin/orders/app.mjs' ! -path './admin/orders/index.html' ! -path './admin/orders/order-retention.mjs' ! -path './admin/orders/watchtower-b-test-orders.mjs' ! -path './admin/orders/financial-order.mjs' ! -path './admin/orders/summary-acquisition.mjs' ! -path './admin/omniscience/current-evidence.mjs' ! -path './admin/omniscience/watchtower-repository.mjs' ! -path './admin/omniscience/entry.mjs' ! -path './admin/omniscience/index.html' ! -path './admin/orders/profitability.mjs' -print0 | sort -z | xargs -0 sha256sum) > preserved.sha
           node "$path/overlay.mjs" candidate
           (cd candidate && sha256sum -c ../preserved.sha --quiet)
           node "$path/finance-test.mjs"
+          node "$path/consistency-test.mjs" candidate
+          node runtime/watchtower-a/test.mjs candidate
           node --check "$path/edge/handler.mjs"
           node runtime/watchtower-b1-hotfix/transport-test.mjs candidate
           for file in candidate/admin/orders/{app,order-retention,watchtower-b-test-orders,financial-order,profitability}.mjs; do node --check "$file"; done

@@ -32,3 +32,24 @@ function profitMetrics(d,rows){
 const retention='admin/orders/order-retention.mjs';
 replace(retention," section.append(button('Review test order deletion'"," if(['WEBSITE','DIRECT'].includes(order.channel))section.append(button('Review test order deletion'");
 for(const name of ['watchtower-b-test-orders.mjs','watchtower-b2.css'])copyFileSync(join(here,name),join(root,'admin/orders',name));
+
+const version='watchtower-b2-consistency';
+for(const file of ['financial-projection.mjs','summary-acquisition.mjs'])copyFileSync(join(here,file),join(root,'admin/orders',file));
+copyFileSync(join(here,'current-evidence.mjs'),join(root,'admin/omniscience/current-evidence.mjs'));
+replace(app,"./summary-acquisition.mjs?build=eclipse122-legacy-cost","./summary-acquisition.mjs?build="+version);
+replace(app,"./financial-order.mjs?build=watchtower-b2","./financial-order.mjs?build="+version);
+replace(app,"   const summary=financeSummary(row.document,row.orderBasisMatches);","   const summary=row.summary||financeSummary(row.document,row.orderBasisMatches);");
+replace(app,"   if(row.orderBasisMatches&&summary.contribution===null)","   if(!row.summary&&row.orderBasisMatches&&summary.contribution===null)");
+replace(app,"  render();\n  if(!creating&&!aftercareView&&!attempts&&!testView)","  summaryLoader.invalidate();orderFinancials.clear();\n  render();\n  if(!creating&&!aftercareView&&!attempts&&!testView)");
+replace('admin/orders/index.html','./app.mjs?build=watchtower-b2','./app.mjs?build='+version);
+const detail='admin/orders/financial-order.mjs';
+replace(detail,"./profitability.mjs?build=watchtower-b2","./profitability.mjs?build="+version);
+replace(detail,"sourceItems:items,dispose,session","sourceItems:items,sourceBasis:basis,dispose,session");
+replace(profit,"import {applyRecordedEvidence} from './evidence.mjs?build=eclipse122-legacy-cost';","import {resolveFinancialEvidence,summariseFinancialEvidence} from './financial-projection.mjs?build="+version+"';");
+replace(profit,"const result=financeSummary(draft,snapshot?.record?.orderBasisMatches!==false),c=result.calculation;","const result=summariseFinancialEvidence(draft,snapshot?.record?.orderBasisMatches!==false,conflicts),c=result.calculation;");
+replace(profit,"const partial=result.contribution===null?partialContribution(draft,c):null;","const partial=result.partial;");
+replace(profit,"   const result=applyRecordedEvidence(draft,value,order);draft=result.document;missing=result.missing;conflicts=result.conflicts;\n   persistence.update(draft,!!financeSummary(draft).calculation);","   const result=resolveFinancialEvidence({order,record:snapshot.record,evidence:value,document:draft});draft=result.document;missing=result.missing;conflicts=result.conflicts;\n   if(result.derived)message='Current acquisition, packing and postage evidence applied for display. No manual save required; saved financial history is unchanged.';");
+replace(profit,"primary.disabled=disabled||!snapshot?.canSave||!c||!inputs.valid();","primary.disabled=disabled||conflicts.length>0||!snapshot?.canSave||!c||!inputs.valid();");
+replace('admin/omniscience/watchtower-repository.mjs','./current-evidence.mjs?build=watchtower-a','./current-evidence.mjs?build='+version);
+replace('admin/omniscience/entry.mjs','./watchtower-repository.mjs?build=watchtower-a','./watchtower-repository.mjs?build='+version);
+replace('admin/omniscience/index.html','./entry.mjs?build=watchtower-a','./entry.mjs?build='+version);
