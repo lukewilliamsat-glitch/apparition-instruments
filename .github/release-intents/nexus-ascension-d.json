@@ -1,0 +1,24 @@
+{
+  "authorisation": "ASCENSION D diagnostic only",
+  "target": "acdxpxvksvdwfajntzfx",
+  "function": "marketplace116",
+  "prior_version": 21,
+  "verify_jwt": true,
+  "source": "b0a77a6e83d6fa7d658aa7f676e11ca228901895",
+  "acceptance": 49321859992,
+  "artifact": 16774131214,
+  "digest": "sha256:f054483f64c5eb4f6b3052e1237810b152940715f3d28bfb0206bb124e92459f",
+  "sql_acceptance": 49324328081,
+  "sql_source": "d911186e4e295240a3505f18774eb6c4e1f12135",
+  "sql_evidence": 16773458660,
+  "sql_digest": "sha256:00c1ba848a25519932b34428a64ffd8bf014eb02e31a0a6bfcedff9664448cde",
+  "orders": [
+    "AI-010055",
+    "AI-010106"
+  ],
+  "commercial_activation": false,
+  "financial_mutations": false,
+  "diagnostic_enabled": false,
+  "pages": false,
+  "approval_only": true
+}

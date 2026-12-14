@@ -1,0 +1,68 @@
+name: ASCENSION D protected diagnostic owner approval
+on:
+  push:
+    branches: [engineering/phoenix66-preview]
+    paths: [.github/release-intents/nexus-ascension-d.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: phoenix66-pages-publisher
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Verify exact diagnostic intent and both accepted seals
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/.github/release-intents/nexus-ascension-d.json?ref=$GITHUB_SHA" > intent.json
+          jq -e '. == {"authorisation":"ASCENSION D diagnostic only","target":"acdxpxvksvdwfajntzfx","function":"marketplace116","prior_version":21,"verify_jwt":true,"source":"b0a77a6e83d6fa7d658aa7f676e11ca228901895","acceptance":49321859992,"artifact":16774131214,"digest":"sha256:f054483f64c5eb4f6b3052e1237810b152940715f3d28bfb0206bb124e92459f","sql_acceptance":49324328081,"sql_source":"d911186e4e295240a3505f18774eb6c4e1f12135","sql_evidence":16773458660,"sql_digest":"sha256:00c1ba848a25519932b34428a64ffd8bf014eb02e31a0a6bfcedff9664448cde","orders":["AI-010055","AI-010106"],"commercial_activation":false,"financial_mutations":false,"diagnostic_enabled":false,"pages":false,"approval_only":true}' intent.json >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49321859992" | jq -e '.conclusion=="success" and .head_sha=="b0a77a6e83d6fa7d658aa7f676e11ca228901895" and .head_branch=="engineering/nexus-ascension"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49324328081" | jq -e '.conclusion=="success" and .head_sha=="d911186e4e295240a3505f18774eb6c4e1f12135" and .head_branch=="engineering/nexus-ascension"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16774131214" | jq -e '.expired==false and .workflow_run.id==49321859992 and .workflow_run.head_sha=="b0a77a6e83d6fa7d658aa7f676e11ca228901895" and .digest=="sha256:f054483f64c5eb4f6b3052e1237810b152940715f3d28bfb0206bb124e92459f"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16773458660" | jq -e '.expired==false and .workflow_run.id==49324328081 and .workflow_run.head_sha=="d911186e4e295240a3505f18774eb6c4e1f12135" and .digest=="sha256:00c1ba848a25519932b34428a64ffd8bf014eb02e31a0a6bfcedff9664448cde"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16774131214/zip" > diagnostic.zip
+          echo 'f054483f64c5eb4f6b3052e1237810b152940715f3d28bfb0206bb124e92459f  diagnostic.zip' | sha256sum -c
+          unzip -q diagnostic.zip -d sealed
+          (cd sealed && sha256sum -c SHA256SUMS && test "$(cat SOURCE)" = 'b0a77a6e83d6fa7d658aa7f676e11ca228901895')
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16773458660/zip" > final-gates.zip
+          echo '00c1ba848a25519932b34428a64ffd8bf014eb02e31a0a6bfcedff9664448cde  final-gates.zip' | sha256sum -c
+          echo 'Exact diagnostic and SQL permission acceptance verified. No deployment or provider call performed.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Require existing protected production environment and owner reviewer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production" |
+            jq -e '.name=="phoenix66-production" and .can_admins_bypass==false and .deployment_branch_policy.custom_branch_policies==true and any(.protection_rules[]; .type=="required_reviewers" and any(.reviewers[]; .type=="User" and .reviewer.login=="lukewilliamsat-glitch"))' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production/deployment-branch-policies" |
+            jq -e 'any(.branch_policies[]; .type=="branch" and .name=="engineering/phoenix66-preview")' >/dev/null
+  production_gate:
+    needs: verify
+    environment: phoenix66-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Check existing protected target
+        env:
+          APPROVED_TARGET: ${{ vars.PHOENIX66_APPROVED_TARGET }}
+        run: test "$APPROVED_TARGET" = 'apparition-instruments:production:43845328622'
+      - name: Require recorded owner approval for diagnostic-only release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for attempt in {1..6}; do
+            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" |
+              jq -e 'any(.[]; .state=="approved" and .user.login=="lukewilliamsat-glitch" and any(.environments[]; .name=="phoenix66-production"))' >/dev/null; then
+              echo 'Owner approval recorded for the exact diagnostic-only intent. This workflow does not deploy, configure secrets, install SQL or invoke eBay.' >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
