@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {inOrderView} from './watchtower-b-order-view.mjs';
+const paid={id:'paid',paid:true},attempt={id:'attempt',paid:false},test={id:'test',paid:true},testAttempt={id:'test-attempt',paid:false},arch={id:'archive',paid:true};
+const common={tests:new Set(['test','test-attempt']),archived:new Set(['archive']),isAttempt:o=>!o.paid,isPaid:o=>o.paid};
+const all=[paid,attempt,test,testAttempt,arch];
+const ids=opts=>all.filter(o=>inOrderView(o,{...common,...opts})).map(o=>o.id);
+assert.deepEqual(ids({}),['paid']);
+assert.deepEqual(ids({attempts:true}),['attempt']);
+assert.deepEqual(ids({testView:true}),['test','test-attempt']);
+assert.deepEqual(ids({archiveView:true}),['archive']);
+assert.deepEqual(ids({tests:null}),['paid','test']);
+assert.deepEqual(ids({tests:null,testView:true}),[]);
+console.log('Order visibility fixture passed');
