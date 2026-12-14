@@ -1,0 +1,66 @@
+name: NEXUS heavy combined core acceptance
+on:
+  push:
+    branches: [engineering/nexus-ascension]
+    paths: ['runtime/nexus-ascension/heavy/**','.github/workflows/nexus-heavy.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  combined:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: nexus_fixture
+          POSTGRES_PASSWORD: fixture_only
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: 127.0.0.1
+      PGDATABASE: nexus_fixture
+      PGUSER: postgres
+      PGPASSWORD: fixture_only
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify original seals and exercise combined writer/read boundaries
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$PGDATABASE" = nexus_fixture
+          test "$PGHOST" = 127.0.0.1
+          d="$PWD/runtime/nexus-ascension"
+          for spec in '16769186284 together 7499b27a24fcea7a1c48321303ed9e156e8634d04e5e08dbfc9a882b779397b3' '16766408217 forge c2c05944095582efab29065159e8af34cc845a551148d112020929b763720a8a' '16767971854 chain de8792e6462d8e773b47573262e27bf2a9b89d56b6349d12772b432495b94205'; do
+            read -r aid name digest <<< "$spec"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid/zip" > "$name.zip"
+            echo "$digest  $name.zip" | sha256sum -c
+            unzip -q "$name.zip" -d "$name"
+            (cd "$name" && sha256sum -c SHA256SUMS)
+          done
+          mkdir -p review seal
+          tar -xzf together/fixture-source.tar.gz -C review
+          cmp forge/candidate.sql review/runtime/nexus-core/forge/candidate.sql
+          cmp chain/candidate.sql review/runtime/nexus-core/chain/candidate.sql
+          cmp "$d/../nexus-b1/candidate.sql" review/runtime/nexus-b1/candidate.sql
+          cp forge/candidate.sql "$d/forge-candidate.sql"
+          cp forge/rollback.sql "$d/forge-rollback.sql"
+          cp chain/candidate.sql "$d/chain-candidate.sql"
+          cp chain/rollback.sql "$d/chain-rollback.sql"
+          npm install --prefix "$RUNNER_TEMP/nexus" --no-save --no-package-lock --no-audit --no-fund --ignore-scripts pg@8.13.3
+          ln -s "$RUNNER_TEMP/nexus/node_modules" review/runtime/node_modules
+          mkdir -p review/runtime/nexus-heavy
+          cp "$d/heavy/combined.mjs" review/runtime/nexus-heavy/
+          export NEXUS_HEAVY="$d"
+          (cd review/runtime/nexus-b1 && node ../nexus-heavy/combined.mjs) | tee seal/acceptance.txt
+          cp "$d/heavy/"{forge-integrity,chain-reader}.sql seal/
+          echo "$GITHUB_SHA" > seal/SOURCE
+          (cd seal && sha256sum * > ../manifest && mv ../manifest SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-heavy-combined-review
+          path: seal/
