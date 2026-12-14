@@ -1,0 +1,61 @@
+name: ASCENSION D4B isolated sync evidence integration
+on:
+  push:
+    branches: [engineering/nexus-ascension]
+    paths: ['runtime/nexus-ascension/d4b/**','.github/workflows/nexus-ascension-d4b.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: evidence_fixture
+          POSTGRES_PASSWORD: fixture_only
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 10s --health-retries 10
+    env:
+      PGHOST: 127.0.0.1
+      PGDATABASE: evidence_fixture
+      PGUSER: postgres
+      PGPASSWORD: fixture_only
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Exercise canonical and actual manual sync evidence branches
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          d=runtime/nexus-ascension/d4b
+          a=runtime/nexus-ascension/d4
+          test "$PGDATABASE" = evidence_fixture
+          test "$PGHOST" = 127.0.0.1
+          psql -X -v ON_ERROR_STOP=1 -f "$a/fixture.sql" -f "$d/fixture.sql" -f "$d/storage.sql"
+          psql -X -v ON_ERROR_STOP=1 -c 'set check_function_bodies=false' -f "$a/server-candidate.sql" -f "$d/manual-candidate.sql"
+          psql -X -v ON_ERROR_STOP=1 -c 'revoke all on function public.marketplace116_server(uuid,text,text,jsonb),public.marketplace116b_manual_sync(uuid,text,uuid,uuid,jsonb) from public,anon,authenticated; grant execute on function public.marketplace116_server(uuid,text,text,jsonb),public.marketplace116b_manual_sync(uuid,text,uuid,uuid,jsonb) to service_role'
+          mkdir -p seal
+          psql -X -v ON_ERROR_STOP=1 -f "$a/test.sql" -f "$d/test.sql" | tee seal/sql-acceptance.txt
+          node "$d/test.mjs" | tee seal/identity-acceptance.txt
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16782109455/zip" > d4a.zip
+          echo 'e61380be0e8680d5ebf88248559fb47333847ccb156978b1da4785754dd785f9  d4a.zip' | sha256sum -c
+          unzip -q d4a.zip -d prior
+          (cd prior && sha256sum -c SHA256SUMS)
+          node "$d/overlay.mjs" prior/edge seal/edge
+          node --check seal/edge/handler.mjs
+          node --check seal/edge/manual-sync.mjs
+          node runtime/nexus-ascension/d1/test.mjs seal/edge | tee seal/d1-regression.txt
+          node runtime/nexus-ascension/d3/test.mjs seal/edge | tee seal/d3-regression.txt
+          cp "$d"/{storage,manual-candidate,manual-original}.sql seal/
+          cp "$a"/{server-candidate,server-original}.sql seal/
+          echo "$GITHUB_SHA" > seal/SOURCE
+          (cd seal && find . -type f -print0 | sort -z | xargs -0 sha256sum > ../manifest && mv ../manifest SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-ascension-d4b-review-only
+          path: seal/

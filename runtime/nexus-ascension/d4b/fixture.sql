@@ -1,0 +1,6 @@
+create schema marketplace116a;
+create table marketplace116a.manual_sync_runs(id uuid primary key,actor uuid,subject text,started_at timestamptz,finished_at timestamptz,finance_from timestamptz,finance_next timestamptz,finance_gaps timestamptz[],lease uuid,lease_until timestamptz);
+create table marketplace116a.manual_sync_orders(run_id uuid,order_id uuid,reference text,external_ref text,order_date date,provider jsonb,buyer_keys text[],outcome jsonb,finished_at timestamptz,request_id uuid,prepared jsonb,primary key(run_id,order_id));
+create table marketplace116a.manual_sync_evidence(run_id uuid,tx_id text,provider_ref text,evidence jsonb,primary key(run_id,tx_id));
+insert into marketplace116a.manual_sync_runs values('11000000-1111-4111-8111-000000000001','11000000-1111-4111-8111-111111111111','seller-A',now(),null,now()-interval '1 day',now(),array[]::timestamptz[],'11000000-1111-4111-8111-000000000002',now()+interval '5 minutes');
+insert into marketplace116a.manual_sync_orders(run_id,order_id,provider) values('11000000-1111-4111-8111-000000000001','11000000-1111-4111-8111-000000000106','{"ref":"11-11111-11111"}'),('11000000-1111-4111-8111-000000000001','11000000-1111-4111-8111-000000000107','{"ref":"22-22222-22222"}');

@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';import {withAttribution,uniqueLineMap,reviewAdvertising} from './normalize.mjs';
+const ref='11-11111-11111',other='22-22222-22222';
+const n={id:'fee-1',ref:'',kind:'NON_SALE_CHARGE',type:'Ad fee',feeType:'AD_FEE',direction:'DEBIT',amount:24};
+const proof=withAttribution({references:[{referenceType:'ORDER_LINE_ITEM_ID',referenceId:'l1'}]},n,uniqueLineMap([['l1',ref]]));
+assert.equal(proof.ref,ref);assert.equal(proof.d4Proof.state,'typed-line');
+assert.equal(withAttribution({orderId:other,references:[{referenceType:'ORDER_LINE_ITEM_ID',referenceId:'l1'}]},n,uniqueLineMap([['l1',ref]])).d4Proof.state,'conflict');
+assert.equal(withAttribution({references:[{referenceType:'ORDER_LINE_ITEM_ID',referenceId:'l1'}]},n,uniqueLineMap([['l1',ref],['l1',other]])).d4Proof.state,'line-unverified');
+assert.equal(reviewAdvertising([proof,proof],ref).value,24);
+assert.equal(reviewAdvertising([proof,{...proof,amount:25}],ref).value,null);
+assert.equal(reviewAdvertising([proof,{...proof,type:'Ad fee (billing)',id:'billing-1'}],ref).value,null);
+assert.equal(reviewAdvertising([{...proof,direction:'CREDIT'}],ref).value,null);
+assert.equal(reviewAdvertising([{...proof,d4Conflict:true}],ref).value,null);
+assert.equal(reviewAdvertising([n],ref).value,null);
+console.log('D4B typed-line identity, ambiguous mapping, duplicate/conflict, mixed endpoint, credit and unknown guards passed');
