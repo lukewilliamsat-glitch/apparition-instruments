@@ -114,3 +114,42 @@ patch(orders+'finance-ui.mjs',("Marketplace contribution & data coverage","Saved
  ("Already loaded external Orders only. Financial saving is not active. Unknown costs and fees are excluded from contribution totals, not assumed zero.","Loaded external orders only. Historical coverage includes test transactions. See OMNISCIENCE for current commercial performance."))
 patch(omni+'entry.mjs',("v==null?'Not available':display(v,c)","v==null?(kind==='test excluded'?'Test excluded':kind==='review'?'Requires review':'Not available'):display(v,c)"),
  ("}catch(error){if(!signal.aborted)errLine.textContent=error.message;}\n  finally{if(reading===read){reading=null;if(!stop.signal.aborted)paint();}}\n }\n rf.addEventListener","}catch(error){if(!signal.aborted){state.valid=false;errLine.textContent=error.message;}}\n  finally{if(reading===read){reading=null;if(!stop.signal.aborted)paint();}}\n }\n rf.addEventListener"))
+p=orders+'financial-inputs.mjs'
+patch(orders+'profitability.mjs',('financial-inputs.mjs?build=coronation122b','financial-inputs.mjs?build=nexus-b1-integrity'),
+ ("['Component acquisition costs',amount(c?.cogsMinor)", "['Material-only subtotal',amount(c?.materialOnlyMinor),'Excluded from landed acquisition and partial contribution'],\n   ['Component acquisition costs',amount(c?.cogsMinor)"))
+patch(p,("const manualPostage=", "const zeroPrefix='Admin verified zero fee against: ';\nconst zeroReference=/^[A-Za-z0-9][A-Za-z0-9 /._#-]{5,119}$/;\nconst manualSource=source=>source===manualFee||source?.startsWith(zeroPrefix);\nconst manualPostage="),
+ ("row.source!==manualFee","!manualSource(row.source)"),
+ ("f.source!==manualFee","!manualSource(f.source)"),
+ ("""   field(title,row?.actualMinor??row?.amountMinor??null,amount=>{
+    const next=updateFee(getDraft(),key,amount,amount===null?'unknown':'confirmed',manualFee);
+    next.feesComplete=[category,'advertising'].every(k=>next.fees.some(f=>f.category===k&&f.state==='confirmed'&&Number.isSafeInteger(f.actualMinor)))
+     &&next.fees.every(f=>f.state==='confirmed'&&Number.isSafeInteger(f.actualMinor));
+    edit(next);
+   });""","""   const label=element(d,'label',title+' zero-fee statement or receipt reference');
+   const reference=element(d,'input');
+   reference.type='text';reference.maxLength=120;
+   reference.value=row?.source?.startsWith(zeroPrefix)?row.source.slice(zeroPrefix.length):'';
+   label.append(reference);
+   let amount=row?.actualMinor??row?.amountMinor??null;
+   label.hidden=amount!==0;reference.hidden=label.hidden;
+   const apply=value=>{
+    amount=value;label.hidden=value!==0;reference.hidden=label.hidden;
+    const proof=reference.value.trim();
+    if(value===0&&!zeroReference.test(proof))throw Error('Enter a specific statement or receipt reference for the zero fee.');
+    const next=updateFee(getDraft(),key,value,value===null?'unknown':'confirmed',value===0?zeroPrefix+proof:manualFee);
+    const required=order.channel==='EBAY'?[category,'advertising']:[category];
+    next.feesComplete=required.every(k=>next.fees.some(f=>f.direction==='charge'&&(f.category===k||f.includes?.includes(k))&&
+     f.state==='confirmed'&&Number.isSafeInteger(f.actualMinor)))&&next.fees.every(f=>f.state==='confirmed'&&Number.isSafeInteger(f.actualMinor));
+    edit(next);
+   };
+   const amountInput=field(title,amount,apply);
+   sections.append(label);
+   reference.addEventListener('input',()=>amountInput.dispatchEvent(new Event('input')));
+"""),
+ ("  });\n }\n function rebuild", "  });\n  return input;\n }\n function rebuild"))
+# Keep cached copies of all affected entry modules separate from the sealed original.
+for file in root.rglob('*'):
+ if file.suffix not in ('.mjs','.html'):continue
+ source=file.read_text()
+ if '?build=nexus-b1' in source:
+  file.write_text(re.sub(r'\?build=nexus-b1(?![\w-])','?build=nexus-b1-integrity',source))

@@ -42,3 +42,13 @@ alter table public.order_financial_revisions add column request_id uuid,add colu
 alter table public.order_financial_revisions alter column recorded_at set default now();
 alter table public.order_financial_revisions enable row level security;
 alter table public.order_financial_requests enable row level security;
+-- Scalar fixture shim for the pinned constituent projection.
+create function ironclad69.integer(value jsonb, low bigint, high bigint) returns bigint
+language plpgsql immutable set search_path='' as $$
+declare n bigint;
+begin
+ if (value#>>'{}') !~ '^[0-9]+$' or value is null then raise exception 'Invalid fixture integer';end if;
+ n:=(value#>>'{}')::bigint;
+ if n not between low and high then raise exception 'Fixture integer outside bounds';end if;
+ return n;
+end $$;

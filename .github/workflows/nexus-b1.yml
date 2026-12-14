@@ -40,7 +40,7 @@ jobs:
           python build.py
           git diff --exit-code -- candidate.sql
           python overlay.py ../build
-          for f in ../build/admin/{orders/{app,profitability,financial-order,financial-record,finance-ui,nexus,summary-loader},marketplace/workspace,omniscience/{entry,watchtower-repository}}.mjs ../build/backend/providers.mjs; do node --check "$f"; done
+          for f in ../build/admin/{orders/{app,profitability,financial-order,financial-record,financial-inputs,finance-ui,nexus,summary-loader},marketplace/workspace,omniscience/{entry,watchtower-repository}}.mjs ../build/backend/providers.mjs; do node --check "$f"; done
       - name: Native database, browser transport and fee fixtures
         env:
           PGHOST: 127.0.0.1
@@ -53,6 +53,11 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/nexus" --no-save --no-package-lock --no-audit --no-fund pg@8.13.3 playwright@1.56.1
           ln -s "$RUNNER_TEMP/nexus/node_modules" node_modules
           node checks.mjs | tee acceptance.txt
+          dropdb nexus_fixture
+          psql -d postgres -v ON_ERROR_STOP=1 -c "DROP ROLE anon, authenticated, service_role"
+          createdb nexus_fixture
+          node wizard-review.mjs | tee -a acceptance.txt
+          node integrity-test.mjs | tee -a acceptance.txt
           node node_modules/playwright/cli.js install chromium --only-shell
           node browser.mjs | tee -a acceptance.txt
           node fees-test.mjs | tee -a acceptance.txt

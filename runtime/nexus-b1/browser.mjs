@@ -44,7 +44,7 @@ const server=createServer(async(req,res)=>{
 await new Promise(done=>server.listen(0,'127.0.0.1',done));
 let browser;
 try{
- if(!local){await exec("truncate order_financial_revisions,order_financial_requests,orders,order_financial_records,quartermaster79.historical_packaging,quartermaster79.packing,marketplace116a.order_archive,watchtower_b.test_orders,ironclad69.samples");await exec(setup.at(-1));}
+ if(!local){await exec("truncate ironclad69.opening_evidence,ironclad69.batches,order_financial_revisions,order_financial_requests,orders,order_financial_records,quartermaster79.historical_packaging,quartermaster79.packing,marketplace116a.order_archive,watchtower_b.test_orders,ironclad69.samples");await exec(setup.at(-1));}
  const item=await sql("select items->0 v from orders where id=$1",[id]);
  // Isolate one sale within its own report period. No change to financial basis.
  await db.query("update orders set order_date='2026-11-01' where id=$1",[id]);
@@ -96,7 +96,7 @@ try{
   assert.equal(calls.length-start,5);
   console.log(n,v.omni.kind,v.detail,'Orders, ECLIPSE, OMNISCIENCE, Marketplace preview, clean draft, 5 calls');
  }
- await page.getByLabel('Ad fee (£GBP)').fill('0.28');
+ await page.getByLabel('Ad fee (£GBP)',{exact:true}).fill('0.28');
  await page.waitForFunction(()=>detail.session.snapshot().dirty);
  assert.match(await page.locator('main').innerText(),/Local preview/);
  await page.getByRole('button',{name:'Save financial record'}).click();
@@ -104,11 +104,18 @@ try{
  await page.waitForFunction(()=>document.querySelector('[data-evidence]'));
  await page.getByRole('button',{name:'Reload saved record'}).click();
  await page.waitForFunction(()=>detail.session.snapshot().status==='ready'&&document.querySelector('[data-evidence]'));
- assert.equal(await page.getByLabel('Ad fee (£GBP)').inputValue(),'0.28');
+ assert.equal(await page.getByLabel('Ad fee (£GBP)',{exact:true}).inputValue(),'0.28');
  assert.equal(calls.filter(x=>x==='command63_financial_save').length,1);
+ await page.getByLabel('Ad fee (£GBP)',{exact:true}).fill('0.00');
+ assert.equal(await page.getByRole('button',{name:'Save financial record'}).isDisabled(),true);
+ await page.getByLabel('Ad fee (£GBP) zero-fee statement or receipt reference',{exact:true}).fill('Statement DEC-051');
+ await page.getByRole('button',{name:'Save financial record'}).click();
+ await page.waitForFunction(()=>detail.session.snapshot().record.revision===3&&!detail.session.snapshot().dirty);
+ assert.equal(await page.evaluate(()=>detail.session.snapshot().record.document.fees.find(f=>f.category==='advertising').source),
+  'Admin verified zero fee against: Statement DEC-051');
  await exec('reset role');
- assert.equal(await sql('select count(*)::int v from order_financial_revisions where order_id=$1',[id]),1);
- console.log('Authenticated save, single audit revision, persisted reload OK');
+ assert.equal(await sql('select count(*)::int v from order_financial_revisions where order_id=$1',[id]),2);
+ console.log('Authenticated save, audited zero, and persisted reload OK');
  assert.deepEqual(errors,[]);console.log('Explicit edit dirty, no browser exceptions or failed requests.');
 } catch(e){console.error(errors,calls);throw e;}
 finally{await browser?.close();server.close();if(local)await db.close();else await db.end();}

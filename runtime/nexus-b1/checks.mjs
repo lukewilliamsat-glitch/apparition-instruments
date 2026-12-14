@@ -110,14 +110,15 @@ try{
  Object.assign(known,{marketplaceTaxMinor:0,marketplaceTaxState:'confirmed',marketplaceTaxSource:'Invoice',tax:{state:'not_applicable',minor:null,source:''}});
  known.lines[0].costState='confirmed';known.lines[0].costSource='Invoice';
  known.costs.packaging={minor:10,state:'confirmed',source:'Manual invoice'};
- known.fees[1].actualMinor=0;
+ known.fees[1].actualMinor=0;known.fees[1].source='Admin verified zero fee against: Statement DEC-051';
  await docChange(known);
  assert.equal((await row()).kind,'complete');
  assert.equal((await report()).groups[0].completeMinor,169);
  known.feesComplete=false;await docChange(known);
- assert.equal((await row()).kind,'review');
+ assert.equal((await row()).kind,'partial');
  known.feesComplete=true;known.lines[0].costSource='Approved raw material only';await docChange(known);
- assert.equal((await row()).kind,'estimated');
+ assert.equal((await row()).kind,'partial');
+ assert.equal((await row()).calculation.materialOnlyMinor,40);
  assert.equal((await row()).savedDocument.lines[0].costState,'confirmed');
  await docChange(example);
  console.log('Real save/read, replay, stale revision, changed basis, packing race, separate confirmed/estimated, material only and zero controls passed');

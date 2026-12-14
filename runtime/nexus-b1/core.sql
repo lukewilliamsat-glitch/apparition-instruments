@@ -11,7 +11,8 @@ declare
  result jsonb; doc jsonb; calc jsonb; problems text[]:='{}'; idx int:=0;
  item jsonb; ln jsonb; exact jsonb; frozen jsonb; estimates jsonb; pick jsonb;
  micro numeric; quantity int; pid text; sku text; provenance text; confirmed boolean;
- material boolean; restricted boolean; traces jsonb:='[]'; a jsonb; key text;
+ material boolean; aggregate_trace boolean; material_minor numeric;
+ material_total numeric; required_fee text; fee_gaps text[]:='{}'; restricted boolean; traces jsonb:='[]'; a jsonb; key text;
  pack quartermaster79.packing%rowtype; post quartermaster79.postage_evidence%rowtype;
  hist quartermaster79.historical_packaging%rowtype; src jsonb; costs jsonb:='{}';
  blank jsonb:='{"state":"unknown","minor":null,"source":""}';
@@ -85,9 +86,12 @@ begin
     micro:=(pick->>'unit_micro')::numeric;
    elsif pick is not null then problems:=array_append(problems,'Weighted identity mismatch '||idx);end if;
   end if;
+  -- A constituent digest cannot identify individual source batches. If any
+  -- BOM constituent has untyped opening evidence, fail closed on landed cost.
+  aggregate_trace:=coalesce(pick->>'batch_id' like 'constituents:%',false);
   material:=exists(select from ironclad69.opening_evidence e join ironclad69.batches b on b.id=e.batch_id
    where (b.component_id=pid or exists(select from jsonb_array_elements(item#>'{snapshot,stockRequirements}') part where part->>'componentId'=b.component_id))
-   and (not confirmed or b.id::text=pick->>'batch_id'));
+   and (not confirmed or aggregate_trace or b.id::text=pick->>'batch_id'));
   if ln->>'costState'='unknown' and micro is not null then
    confirmed:=confirmed and not material;
    if material then provenance:='Opening basis unverified, possibly material only';end if;
@@ -96,11 +100,20 @@ begin
   elsif confirmed and micro is distinct from (ln->>'unitCostMicro')::numeric then
    problems:=array_append(problems,'Saved cost differs from exact allocation '||idx);
   end if;
-  if ln->>'costState'<>'unknown' and (coalesce(ln->>'costSource','') ~* 'material.only|raw material' or
-    (material and ln->>'costSource' like 'IRONCLAD weighted average%')) then
-   ln:=ln||'{"costState":"estimated"}'::jsonb;provenance:='material only';
+  material_minor:=null;
+  if concat_ws(' ',ln->>'costSource',ln#>>'{costProvenance,notes}') ~* 'material[ -]only|raw[ -]materials?' then
+   material_minor:=round((ln->>'unitCostMicro')::numeric*quantity/10000);
+   if material_minor is not null then material_total:=coalesce(material_total,0)+material_minor;end if;
+   provenance:='Material only; full landed acquisition unknown';
+  elsif (material and (ln->>'costSource' like 'IRONCLAD %' or aggregate_trace))
+    or (aggregate_trace and coalesce(jsonb_array_length(item#>'{snapshot,stockRequirements}'),0)=0) then
+   provenance:='Opening or constituent landed provenance unverified';
   end if;
-  traces:=traces||jsonb_build_array(jsonb_build_object('line',idx,'source',ln->>'costSource','basis',coalesce(provenance,ln#>>'{costProvenance,basis}','saved or unknown'),'batch',pick->'batch_id','allocationDigest',encode(sha256(convert_to(pick::text,'UTF8')),'hex')));
+  if provenance in ('Material only; full landed acquisition unknown','Opening or constituent landed provenance unverified') then
+   ln:=ln||jsonb_build_object('costState','unknown','unitCostMicro',null,'costSource',provenance,
+    'costProvenance',jsonb_build_object('basis','unknown'));
+  end if;
+  traces:=traces||jsonb_build_array(jsonb_build_object('line',idx,'materialOnlyMinor',material_minor,'source',ln->>'costSource','basis',coalesce(provenance,ln#>>'{costProvenance,basis}','saved or unknown'),'batch',pick->'batch_id','allocationDigest',encode(sha256(convert_to(pick::text,'UTF8')),'hex')));
   doc:=jsonb_set(doc,array['lines',idx::text],ln);idx:=idx+1;
  end loop;
  select * into pack from quartermaster79.packing where order_id=o.id and state='packed';
@@ -118,21 +131,48 @@ begin
    elsif a->'minor' is distinct from src->'minor' then problems:=array_append(problems,'Saved '||key||' differs from QUARTERMASTER');end if;
   end if;
  end loop;
+ -- Every supported channel requires a transaction charge or documented
+ -- zero. DIRECT accepts a payment fee or an evidenced marketplace selling fee.
+ foreach required_fee in array (case when o.sales_channel='EBAY'
+   then array['marketplace','advertising'] else array['payment'] end) loop
+  if not exists (
+   select from jsonb_array_elements(doc->'fees') fee
+   where fee->>'direction'='charge' and fee->>'state' in ('confirmed','estimated')
+     and (fee->>'category'=required_fee or (fee->'includes') ? required_fee
+      or (o.sales_channel='DIRECT' and required_fee='payment' and fee->>'category'='marketplace'))
+     and (coalesce(fee->>'actualMinor',fee->>'amountMinor') is not null
+      or (fee->>'method'='percentage' and nullif(fee->>'percentage','') is not null))
+  ) then
+   fee_gaps:=array_append(fee_gaps,'Missing '||required_fee||' charge coverage');
+  end if;
+ end loop;
  calc:=eclipse_finance.nexus_b1_calc(doc,o.items,o.currency);
+ -- Provider evidence of zero needs a verified completeness contract, which
+ -- the held provider adapter does not yet supply. Accept audited manual
+ -- statement references and preserve generic legacy zeros as unresolved.
+ if exists(select from jsonb_array_elements(doc->'fees') fee
+   where fee->>'direction'='charge'
+     and (fee->>'category'='advertising' or (fee->'includes') ? 'advertising'
+          or fee->>'category' in ('payment','marketplace'))
+     and (coalesce(fee->>'actualMinor',fee->>'amountMinor')='0' or exists(
+      select from jsonb_array_elements(calc->'fees') amount
+      where amount->>'id'=fee->>'id' and amount->>'minor'='0'))
+     and (fee->>'state' is distinct from 'confirmed' or fee->>'actualMinor' is distinct from '0'
+       or doc->>'feesComplete' is distinct from 'true'
+       or coalesce(fee->>'source','') !~ '^Admin verified zero fee against: [A-Za-z0-9][A-Za-z0-9 /._#-]{5,119}$'
+       or coalesce(jsonb_array_length(fee->'includes'),0)<>0)) then
+  fee_gaps:=array_append(fee_gaps,'Zero fee requires a specific statement or receipt reference');
+ end if;
  if (calc->>'refundMinor')::numeric<>coalesce(o.refunded_pence,0) or
     (o.payment_status='refunded' and o.refunded_pence is distinct from o.total_pence) or
     (o.payment_status='partially_refunded' and (coalesce(o.refunded_pence,0)<=0 or o.refunded_pence>=o.total_pence)) or (doc->>'actualPaidMinor')::numeric<>o.total_pence then
   problems:=array_append(problems,'Payment or refund differs from order');end if;
- if o.sales_channel='EBAY' and exists(select from jsonb_array_elements(doc->'fees') fee
-    where fee->>'category'='advertising' and fee->>'direction'='charge' and coalesce(fee->>'actualMinor',fee->>'amountMinor')='0'
-    and (fee->>'state'<>'confirmed' or doc->>'feesComplete'<>'true')) then
-  problems:=array_append(problems,'Advertising zero requires complete confirmed evidence');
+ if cardinality(fee_gaps)>0 then
+  calc:=calc||jsonb_build_object('unknown',(calc->'unknown')||to_jsonb(fee_gaps),
+   'partialMinor',coalesce(nullif(calc->'partialMinor','null'::jsonb),calc->'contributionMinor'),
+   'directCostsMinor',null,'feesMinor',null,'contributionMinor',null,'marginBps',null);
  end if;
- if o.sales_channel='EBAY' and not exists(select from jsonb_array_elements(doc->'fees') fee where
-  fee->>'category'='advertising' and fee->>'direction'='charge' or (fee->'includes')?'advertising') then
-   calc:=calc||jsonb_build_object('unknown',(calc->'unknown')||'["Missing advertising evidence"]'::jsonb,
-   'partialMinor',coalesce(nullif(calc->'partialMinor','null'::jsonb),calc->'contributionMinor'),'directCostsMinor',null,'feesMinor',null,'contributionMinor',null,'marginBps',null);
- end if;
+ calc:=calc||jsonb_build_object('materialOnlyMinor',material_total);
  calc:=calc||jsonb_build_object('transactionMinor',(select case when bool_and(c->>'minor' is not null) then sum((c->>'minor')::bigint) end
    from jsonb_array_elements(calc->'fees') c join jsonb_array_elements(doc->'fees') x on x->>'id'=c->>'id'
    where x->>'category' in ('marketplace','payment')),
