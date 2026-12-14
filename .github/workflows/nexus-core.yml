@@ -1,0 +1,61 @@
+name: NEXUS Operational Core isolated seals
+on:
+  push:
+    branches: [engineering/nexus-operational-core]
+    paths: ['runtime/nexus-core/**','.github/workflows/nexus-core.yml']
+permissions:
+  contents: read
+jobs:
+  fixture:
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [assurance, forge, chain, together]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: nexus_fixture
+          POSTGRES_PASSWORD: fixture_only
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Isolated native acceptance
+        env:
+          PGHOST: 127.0.0.1
+          PGDATABASE: nexus_fixture
+          PGUSER: postgres
+          PGPASSWORD: fixture_only
+          PACKAGE: ${{ matrix.package }}
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/nexus" --no-save --no-package-lock --no-audit --no-fund --ignore-scripts pg@8.13.3
+          ln -s "$RUNNER_TEMP/nexus/node_modules" runtime/node_modules
+          mkdir seal
+          echo "$GITHUB_SHA" > seal/SOURCE
+          export NEXUS_REPORT="$PWD/seal/comparison.json"
+          entry="$PACKAGE/test.mjs"
+          if [ "$PACKAGE" = together ]; then entry=together.mjs; fi
+          (cd runtime/nexus-b1 && node "../nexus-core/$entry") | tee seal/acceptance.txt
+          files=(runtime/nexus-core/db.mjs runtime/nexus-core/assurance/domain.sql runtime/nexus-b1 runtime/watchtower-b2/edge .github/workflows/nexus-core.yml)
+          if [ "$PACKAGE" = together ]; then
+            files+=(runtime/nexus-core)
+          else
+            files+=("runtime/nexus-core/$PACKAGE")
+            if [ "$PACKAGE" != assurance ]; then cp "runtime/nexus-core/$PACKAGE/"{candidate,rollback}.sql seal/; fi
+          fi
+          git archive --format=tar.gz -o seal/fixture-source.tar.gz HEAD -- "${files[@]}"
+          (cd seal && sha256sum * > ../manifest && mv ../manifest SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-core-${{ matrix.package }}-${{ github.sha }}
+          path: seal/
+          if-no-files-found: error

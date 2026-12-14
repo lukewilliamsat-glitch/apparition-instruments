@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {setup} from '../nexus-b1/setup.mjs';
+export const read=file=>readFileSync(new URL(file,import.meta.url),'utf8');
+export const native=process.env.PGDATABASE==='nexus_fixture' && process.env.PGHOST==='127.0.0.1';
+export const db=native?new (await import('pg')).default.Client():new (await import('@electric-sql/pglite')).PGlite();
+if(native)await db.connect();
+export const exec=s=>native?db.query(s):db.exec(s);
+export const value=async(s,...args)=>(await db.query('select '+s+' as v',args)).rows[0].v;
+export const id='11000000-1111-4111-8111-000000000001';
+export const order=async(key=id)=>(await value('public.command63_financial_nexus(array[$1::uuid])',key)).records[0];
+export const report=()=>value("public.command63_financial_nexus(null,'2026-12-01','2026-12-31')");
+export const end=()=>native?db.end():db.close();
+for(const sql of setup) await exec(sql);
+await exec(read('assurance/domain.sql'));
+assert.equal((await order()).calculation.contributionMinor,145);
