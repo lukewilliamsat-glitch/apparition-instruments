@@ -1,0 +1,47 @@
+name: ASCENSION E3 atomic compatibility rollback rehearsal
+on:
+  push:
+    branches: [engineering/nexus-ascension]
+    paths: ['runtime/nexus-ascension/e3/**','.github/workflows/nexus-ascension-e3.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  rollback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: nexus_fixture
+          POSTGRES_PASSWORD: fixture_only
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: 127.0.0.1
+      PGDATABASE: nexus_fixture
+      PGUSER: postgres
+      PGPASSWORD: fixture_only
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify exact sealed B1 and rehearse full transaction
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16765600763/zip" > b1.zip
+          echo '98313e83bfa23b4c6591faf1df3ff347187f8c7c157dbdc813624e3efa645837  b1.zip' | sha256sum -c
+          unzip -q b1.zip -d b1
+          (cd b1 && sha256sum -c SHA256SUMS)
+          cmp b1/candidate.sql runtime/nexus-b1/candidate.sql
+          cmp b1/eligibility.sql runtime/nexus-b1/eligibility.sql
+          npm install --prefix "$RUNNER_TEMP/nexus" --no-save --no-package-lock --no-audit --no-fund --ignore-scripts pg@8.13.3
+          ln -s "$RUNNER_TEMP/nexus/node_modules" runtime/node_modules
+          node runtime/nexus-ascension/e3/rehearsal.mjs | tee e3-acceptance.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-ascension-e3-rehearsal
+          path: e3-acceptance.txt
