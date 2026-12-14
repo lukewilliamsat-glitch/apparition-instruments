@@ -1,0 +1,18 @@
+{
+  "authorisation": "ASCENSION D3 exact positive-control diagnostic only",
+  "target": "acdxpxvksvdwfajntzfx",
+  "function": "marketplace116",
+  "prior_version": 30,
+  "prior_publication": 49332161849,
+  "prior_artifact": 16776646952,
+  "lookup_migration": "20261214155006",
+  "source": "197dfcf393b0f3aba421fa657a2e4458afa2f811",
+  "acceptance": 49335753566,
+  "artifact": 16779738139,
+  "digest": "sha256:93a5f17273f1f359c8ec4af1cf1b0319d65a270fef5dbdcd584e80978597ff29",
+  "verify_jwt": true,
+  "diagnostic_enabled": false,
+  "commercial_activation": false,
+  "financial_mutations": false,
+  "pages": false
+}
