@@ -1,0 +1,4403 @@
+{
+  "relations": [
+    {
+      "schema": "artificer120",
+      "name": "current_reading",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "artificer120",
+      "name": "readings",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "artificer120",
+      "name": "requests",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "artificer120",
+      "name": "sessions",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "artificer120",
+      "name": "set_evidence",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "convergence87",
+      "name": "checkout_plans",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "convergence92",
+      "name": "receipts",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "coronation122b",
+      "name": "checkout_quotes",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "coronation122b",
+      "name": "claims",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "coronation122b",
+      "name": "rule_versions",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "coronation122b",
+      "name": "rules",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "dominion79",
+      "name": "active_units",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "dominion79",
+      "name": "consuming",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "dominion79",
+      "name": "hold_lines",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "dominion79",
+      "name": "holds",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "dominion79",
+      "name": "lifecycle_control",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "dominion79",
+      "name": "provenance",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "dominion79",
+      "name": "provider_events",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "eclipse_finance",
+      "name": "fulfilment_settings",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "forge_private",
+      "name": "instrument_requests",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "forge_private",
+      "name": "preview_policy",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "ironclad69",
+      "name": "batches",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "ironclad69",
+      "name": "constituent_snapshots",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "ironclad69",
+      "name": "cost_snapshots",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "ironclad69",
+      "name": "measurements",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "ironclad69",
+      "name": "movements",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "ironclad69",
+      "name": "opening_evidence",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "ironclad69",
+      "name": "order_average_cost",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "ironclad69",
+      "name": "payment116",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "ironclad69",
+      "name": "pool_before_change",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "ironclad69",
+      "name": "purchase_correction116a",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "ironclad69",
+      "name": "purchase_lines",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "ironclad69",
+      "name": "purchase_orders",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "ironclad69",
+      "name": "purchase_reconciliation116a",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "ironclad69",
+      "name": "receipts",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "ironclad69",
+      "name": "requests",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "ironclad69",
+      "name": "set_members",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "ironclad69",
+      "name": "sets",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "ironclad69",
+      "name": "stock_context",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "ironclad69",
+      "name": "stocktake_lines",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "ironclad69",
+      "name": "stocktakes",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "ironclad69",
+      "name": "supplier_parts",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "ironclad69",
+      "name": "suppliers",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "ironclad69",
+      "name": "tracking",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "marketplace116",
+      "name": "activity",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "marketplace116",
+      "name": "automation",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "marketplace116",
+      "name": "catalogue",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "marketplace116",
+      "name": "connection",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "marketplace116",
+      "name": "consent",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "marketplace116",
+      "name": "financial_evidence",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "marketplace116",
+      "name": "link",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "marketplace116",
+      "name": "mapping",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "marketplace116",
+      "name": "notification",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "marketplace116",
+      "name": "observed_dispatch",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "marketplace116",
+      "name": "outbound",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "marketplace116",
+      "name": "sync_state",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "marketplace116a",
+      "name": "alpha_context",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "marketplace116a",
+      "name": "approved_test_deletions",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "marketplace116a",
+      "name": "buyer_links",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "marketplace116a",
+      "name": "capabilities",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "marketplace116a",
+      "name": "commercial_tickets",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "marketplace116a",
+      "name": "finance_signing",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "marketplace116a",
+      "name": "import_attempts",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "marketplace116a",
+      "name": "issues",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "marketplace116a",
+      "name": "jobs",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "marketplace116a",
+      "name": "manual_sync_evidence",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "marketplace116a",
+      "name": "manual_sync_orders",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "marketplace116a",
+      "name": "manual_sync_runs",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "marketplace116a",
+      "name": "mapping_history",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "marketplace116a",
+      "name": "operational_runs",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "marketplace116a",
+      "name": "order_archive",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "marketplace116a",
+      "name": "order_retention_audit",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "marketplace116a",
+      "name": "privacy_events",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "marketplace116a",
+      "name": "variations",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "omniscience74",
+      "name": "outlays",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "omniscience74",
+      "name": "reimbursements",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "overseer_aftercare",
+      "name": "control",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "overseer_aftercare",
+      "name": "messages",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "overseer_delivery",
+      "name": "history",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "overseer_delivery",
+      "name": "settings",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "overseer_order_dates",
+      "name": "corrections",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "admin_members",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "aftercare_email_suppressions",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "assemblies",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "assembly_bom",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "catalogue_components",
+      "kind": "v",
+      "rls": false
+    },
+    {
+      "schema": "public",
+      "name": "catalogue_delivery_v2",
+      "kind": "v",
+      "rls": false
+    },
+    {
+      "schema": "public",
+      "name": "catalogue_options",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "catalogue_wiring_kits",
+      "kind": "v",
+      "rls": false
+    },
+    {
+      "schema": "public",
+      "name": "commerce_shipping",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "commercial_destinations",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "component_internal",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "components",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "contact_enquiry_attempts",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "email_template_audit",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "email_template_uses",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "email_template_versions",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "email_templates",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "forge_capability_grants",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "forge_documents",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "forge_instrument_versions",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "forge_measurements",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "forge_projects",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "forge_revisions",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "forge_templates",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "hub_article_draft_imports",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "hub_article_library",
+      "kind": "v",
+      "rls": false
+    },
+    {
+      "schema": "public",
+      "name": "hub_article_media",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "hub_article_revisions",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "hub_articles",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "hub_media_assets",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "inventory",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "kit_definition_internal",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "kit_definitions",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "kit_permitted_components",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "manifest_document_revisions",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "manifest_documents",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "news_posts",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "order_aftercare",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "order_email_deliveries",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "order_financial_records",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "order_financial_requests",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "order_financial_revisions",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "orders",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "partial_refund_reviews",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "site_operations",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "site_operations_audit",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "stripe_refund_events",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "stripe_refunds",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "stripe_webhook_events",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "transactional_email_activation",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "quartermaster79",
+      "name": "historical_packaging",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "quartermaster79",
+      "name": "historical_requests",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "quartermaster79",
+      "name": "material",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "quartermaster79",
+      "name": "movement",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "quartermaster79",
+      "name": "packing",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "quartermaster79",
+      "name": "pick_events",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "quartermaster79",
+      "name": "pick_progress",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "quartermaster79",
+      "name": "postage_evidence",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "quartermaster79",
+      "name": "purchase",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "quartermaster79",
+      "name": "rollout",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "quartermaster84w",
+      "name": "command_log",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "quartermaster84w",
+      "name": "finance_receipts",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "quartermaster84w",
+      "name": "gate",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "quartermaster84w",
+      "name": "receipt_actor",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "quartermaster84w",
+      "name": "revision",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "quartermaster84w",
+      "name": "staff",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "quartermaster86",
+      "name": "descriptions",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "quartermaster86",
+      "name": "eligible_orders",
+      "kind": "v",
+      "rls": false
+    },
+    {
+      "schema": "quartermaster86",
+      "name": "inventory_audit",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "quartermaster86",
+      "name": "material_state",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "quartermaster86",
+      "name": "purchase_names",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "quartermaster86",
+      "name": "sku_names",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "quartermaster86",
+      "name": "stock",
+      "kind": "v",
+      "rls": false
+    },
+    {
+      "schema": "specimen115b",
+      "name": "asset",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "specimen115b",
+      "name": "association",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "specimen115b",
+      "name": "audit",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "specimen115b",
+      "name": "specimen",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "specimen115b",
+      "name": "ticket",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "watchtower_b",
+      "name": "test_order_audit",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "watchtower_b",
+      "name": "test_orders",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "workshop114a",
+      "name": "change",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "workshop114a",
+      "name": "service",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "workshop114b",
+      "name": "audit",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "workshop114b",
+      "name": "record",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "workshop114c",
+      "name": "receipt",
+      "kind": "r",
+      "rls": true
+    },
+    {
+      "schema": "workshop114c",
+      "name": "removal",
+      "kind": "r",
+      "rls": true
+    }
+  ],
+  "functions": [
+    {
+      "schema": "artificer120",
+      "name": "quantity",
+      "arguments": "value text, symbol text, kind text",
+      "security_definer": false,
+      "anon_execute": true,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "coronation122b",
+      "name": "admin_actor",
+      "arguments": "",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "coronation122b",
+      "name": "apply_offer",
+      "arguments": "p_units jsonb, r coronation122b.rules",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "coronation122b",
+      "name": "catalogue_lines",
+      "arguments": "p_request jsonb",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "coronation122b",
+      "name": "claim_code",
+      "arguments": "p_order uuid, p_rule uuid, p_revision integer",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "coronation122b",
+      "name": "fingerprint",
+      "arguments": "p_quote jsonb",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "coronation122b",
+      "name": "price",
+      "arguments": "p_items jsonb, p_code text",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "coronation122b",
+      "name": "quote",
+      "arguments": "p_items jsonb, p_code text",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "coronation122b",
+      "name": "release_redemption",
+      "arguments": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "coronation122b",
+      "name": "require_int",
+      "arguments": "p jsonb, low integer, high integer",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "coronation122b",
+      "name": "resolve_pack",
+      "arguments": "p_rule uuid, p_quantity integer, p_base text",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "dominion79",
+      "name": "consume",
+      "arguments": "p_order uuid, p_account text, p_event text, p_ref text, p_session text, p_intent text, p_amount bigint, p_currency text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "dominion79",
+      "name": "guard_inventory",
+      "arguments": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "dominion79",
+      "name": "guard_measurement",
+      "arguments": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "dominion79",
+      "name": "locks",
+      "arguments": "wanted jsonb",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "dominion79",
+      "name": "release_verified",
+      "arguments": "p_order uuid, p_session text, p_provider_state text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "dominion79",
+      "name": "requirements",
+      "arguments": "items jsonb",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "dominion79",
+      "name": "reserve",
+      "arguments": "p_order uuid, p_owner text, p_until timestamp with time zone",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "dominion79",
+      "name": "unavailable",
+      "arguments": "c text, own uuid",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "eclipse_finance",
+      "name": "check_recorded_costs",
+      "arguments": "p_order uuid, p_document jsonb",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "eclipse_finance",
+      "name": "item_id",
+      "arguments": "val text",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "eclipse_finance",
+      "name": "valid_snapshot",
+      "arguments": "p_document jsonb",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "eclipse_finance",
+      "name": "whole",
+      "arguments": "val jsonb, lowest integer, highest integer",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "forge_private",
+      "name": "command",
+      "arguments": "p_action text, p_data jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "forge_private",
+      "name": "effective_capabilities",
+      "arguments": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "forge_private",
+      "name": "has_capability",
+      "arguments": "p_capability text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "forge_private",
+      "name": "instrument_command",
+      "arguments": "p_action text, p_data jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "forge_private",
+      "name": "instrument_fields",
+      "arguments": "input jsonb, spec jsonb",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "forge_private",
+      "name": "instrument_immutable",
+      "arguments": "",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "forge_private",
+      "name": "validate_instrument",
+      "arguments": "w jsonb, s jsonb",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "forge_private",
+      "name": "validate_snapshot",
+      "arguments": "s jsonb",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "ironclad69",
+      "name": "actor",
+      "arguments": "",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "ironclad69",
+      "name": "average_order_lines",
+      "arguments": "p_items jsonb, p_transaction xid8, p_estimate boolean",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "ironclad69",
+      "name": "business_date",
+      "arguments": "value text",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "ironclad69",
+      "name": "capture_constituent",
+      "arguments": "a uuid, d jsonb",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "ironclad69",
+      "name": "capture_cost",
+      "arguments": "a uuid, d jsonb",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "ironclad69",
+      "name": "capture_pool_before_change",
+      "arguments": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "ironclad69",
+      "name": "change_qty",
+      "arguments": "c text, expected bigint, n bigint, kind text, why text, a uuid, src uuid, line uuid, cost bigint, lot text, evidence text",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "ironclad69",
+      "name": "clean",
+      "arguments": "p text, lo integer, hi integer",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "ironclad69",
+      "name": "commerce_enabled",
+      "arguments": "",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "ironclad69",
+      "name": "constituent_immutable",
+      "arguments": "",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "ironclad69",
+      "name": "constituent_projection",
+      "arguments": "items jsonb, traces jsonb",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "ironclad69",
+      "name": "enrol",
+      "arguments": "c text",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "ironclad69",
+      "name": "freeze_order_average",
+      "arguments": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "ironclad69",
+      "name": "integer",
+      "arguments": "p jsonb, lo bigint, hi bigint",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "ironclad69",
+      "name": "no_unreviewed_relist",
+      "arguments": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "ironclad69",
+      "name": "purchase_plan116a",
+      "arguments": "p_purchase uuid, p_edit jsonb, p_before jsonb",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "ironclad69",
+      "name": "purchase_revision116a",
+      "arguments": "p_purchase uuid",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "ironclad69",
+      "name": "require_bench",
+      "arguments": "c text",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "ironclad69",
+      "name": "reservations",
+      "arguments": "c text",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "ironclad69",
+      "name": "track_inventory",
+      "arguments": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "ironclad69",
+      "name": "weighted_pool",
+      "arguments": "p_component text",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "marketplace116a",
+      "name": "alpha_allowed",
+      "arguments": "p_component text, p_channel text, p_ref text, p_actor uuid, p_request uuid",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "marketplace116a",
+      "name": "claim_due",
+      "arguments": "clock_at timestamp with time zone",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "marketplace116a",
+      "name": "close_privacy_case",
+      "arguments": "p_event text, p_result text, p_reference text",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "marketplace116a",
+      "name": "create_commercial_order",
+      "arguments": "p_request jsonb, p_proof jsonb, p_stock text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "marketplace116a",
+      "name": "import_attempt_result",
+      "arguments": "a marketplace116a.import_attempts",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "marketplace116a",
+      "name": "import_reviewed",
+      "arguments": "p_actor uuid, p_env text, p_data jsonb",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "marketplace116a",
+      "name": "manual_sync_scope",
+      "arguments": "p_subject text, p_data jsonb",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "marketplace116a",
+      "name": "privacy_case",
+      "arguments": "p_event text",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "marketplace116a",
+      "name": "redact_completed_ebay_order",
+      "arguments": "p_event text, p_order uuid, p_external_reference text, p_reference text",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "marketplace116a",
+      "name": "test_deletion_checks",
+      "arguments": "o orders",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "marketplace116a",
+      "name": "tick",
+      "arguments": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "omniscience74",
+      "name": "clean",
+      "arguments": "p text, p_min integer, p_max integer",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "overseer_aftercare",
+      "name": "context",
+      "arguments": "p_order uuid, p_actor uuid, p_mode text",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "overseer_delivery",
+      "name": "admin",
+      "arguments": "",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "overseer_delivery",
+      "name": "legacy",
+      "arguments": "",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "overseer_delivery",
+      "name": "number",
+      "arguments": "v jsonb, high integer",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "overseer_delivery",
+      "name": "quote",
+      "arguments": "c jsonb, subtotal bigint, items jsonb, at_time timestamp with time zone",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "overseer_delivery",
+      "name": "resolve",
+      "arguments": "subtotal bigint, items jsonb, requested text",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "overseer_delivery",
+      "name": "validate",
+      "arguments": "c jsonb",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "overseer_order_dates",
+      "name": "require_admin",
+      "arguments": "",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "acknowledge_partial_refund",
+      "arguments": "p_order_id uuid, p_expected_pence bigint, p_expected_refund_at timestamp with time zone",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "advance_order_fulfilment",
+      "arguments": "p_order_id uuid, p_next_status text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "aftercare_dispatch_at",
+      "arguments": "p_history jsonb",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "aftercare_state",
+      "arguments": "p_order_id uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "aftercare_summary",
+      "arguments": "p_context jsonb",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "apply_order_inventory",
+      "arguments": "p_items jsonb",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "artificer120_admin",
+      "arguments": "p_action text, p_data jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "assert_store_accepting_orders",
+      "arguments": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "attach_verified_contact_order",
+      "arguments": "p_submission_id uuid, p_owner uuid, p_reference text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "catalogue_option_protect_identity",
+      "arguments": "",
+      "security_definer": false,
+      "anon_execute": true,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "claim_email_template_preview",
+      "arguments": "p_key text, p_version uuid, p_kind text, p_order_id uuid, p_actor uuid, p_context jsonb, p_operation_id uuid, p_resend boolean, p_reason text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "claim_external_dispatch",
+      "arguments": "p_delivery_id uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "claim_legacy_test_order_confirmation",
+      "arguments": "p_order_id uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "claim_order_email_delivery",
+      "arguments": "p_order_id uuid, p_kind text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "claim_paid_order_confirmation",
+      "arguments": "p_order_id uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "claim_verified_email_guest_orders",
+      "arguments": "p_owner uuid, p_email text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "command63_finance_actor",
+      "arguments": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "command63_finance_basis",
+      "arguments": "p_order orders",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "command63_finance_evidence",
+      "arguments": "p_state jsonb, p_source jsonb, p_excluded boolean",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "command63_finance_keys",
+      "arguments": "p_object jsonb, p_allowed text[]",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "command63_finance_number",
+      "arguments": "p_value jsonb, p_nullable boolean, p_signed boolean, p_micro boolean",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "command63_finance_text",
+      "arguments": "p_value jsonb, p_max integer, p_required boolean",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "command63_finance_validate",
+      "arguments": "p_document jsonb, p_items jsonb, p_currency text",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "command63_financial_batch",
+      "arguments": "p_order_ids uuid[]",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "command63_financial_evidence",
+      "arguments": "p_order_id uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "command63_financial_read",
+      "arguments": "p_order_id uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "command63_financial_save",
+      "arguments": "p_order_id uuid, p_expected_revision bigint, p_order_basis_hash text, p_request_id uuid, p_document jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "command63_financial_status",
+      "arguments": "p_request_id uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "confirm_aftercare_preview",
+      "arguments": "p_order_id uuid, p_actor uuid, p_context jsonb, p_operation_id uuid, p_template text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "confirm_dispatch_preview",
+      "arguments": "p_order_id uuid, p_actor uuid, p_resend boolean, p_context jsonb, p_operation_id uuid, p_reason text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "convergence92_attach",
+      "arguments": "p_order uuid, p_binding text, p_session text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "convergence92_prepare",
+      "arguments": "p_order uuid, p_owner text, p_expiration bigint",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "convergence92_receive",
+      "arguments": "p_raw text, p_signature text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "coronation122b_admin_preview",
+      "arguments": "p_id uuid, p_product text, p_quantity integer",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "coronation122b_checkout",
+      "arguments": "p_request jsonb, p_owner text, p_expiration bigint",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "coronation122b_has_active",
+      "arguments": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "coronation122b_packs",
+      "arguments": "",
+      "security_definer": true,
+      "anon_execute": true,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "coronation122b_quote",
+      "arguments": "p_items jsonb, p_code text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "coronation122b_save_rule",
+      "arguments": "p_id uuid, p_expected integer, p_rule jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "coronation122b_workspace",
+      "arguments": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "correct_order_fulfilment",
+      "arguments": "p_order_id uuid, p_expected_updated_at timestamp with time zone, p_previous text, p_target text, p_reason text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "create_external_order",
+      "arguments": "p_request jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "create_guest_kit_order",
+      "arguments": "p_request jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "delete_unused_catalogue_option",
+      "arguments": "p_set text, p_key text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "delete_unused_component",
+      "arguments": "p_component_id text",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "dispatch_preview_state",
+      "arguments": "p_order_id uuid, p_resend boolean",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "dominion81_status",
+      "arguments": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "eclipse_fulfilment_library",
+      "arguments": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "eclipse_save_fulfilment_library",
+      "arguments": "p_revision integer, p_items jsonb, p_presets jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "edit_external_order",
+      "arguments": "p_order_id uuid, p_expected_updated_at timestamp with time zone, p_change jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "email_template_immutable",
+      "arguments": "",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "external_dispatch_recipient_allowed",
+      "arguments": "p_email text, p_channel text",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "finish_aftercare_delivery",
+      "arguments": "p_order_id uuid, p_claim uuid, p_state text, p_reason text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "finish_contact_enquiry",
+      "arguments": "p_submission_id uuid, p_outcome text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "finish_order_email_delivery",
+      "arguments": "p_order_id uuid, p_kind text, p_claim uuid, p_state text, p_reason text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "finish_paid_order_confirmation",
+      "arguments": "p_order_id uuid, p_claim uuid, p_state text, p_reason text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "forge_capabilities",
+      "arguments": "",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "forge_command",
+      "arguments": "p_action text, p_data jsonb",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "forge_instrument_command",
+      "arguments": "p_action text, p_data jsonb",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "fulfil_paid_stripe_checkout",
+      "arguments": "p_event_id text, p_event_type text, p_order_id uuid, p_reference text, p_session_id text, p_payment_intent_id text, p_amount bigint, p_currency text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "get_admin_email_templates",
+      "arguments": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "get_aftercare_preview_context",
+      "arguments": "p_order_id uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "get_customer_aftercare",
+      "arguments": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "get_dispatch_preview_context",
+      "arguments": "p_order_id uuid, p_resend boolean",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "get_published_email_template",
+      "arguments": "p_key text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "get_site_operations",
+      "arguments": "",
+      "security_definer": true,
+      "anon_execute": true,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "get_transactional_dispatch_token",
+      "arguments": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "hub_manifest_integer",
+      "arguments": "v jsonb, lo integer, hi integer",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "hub_revision_immutable",
+      "arguments": "",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "hub_save_manifest_core",
+      "arguments": "p_id uuid, p_expected_version bigint, p_content jsonb, p_action text, p_restore_revision bigint, p_manifest jsonb, p_provided boolean",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "hub_validate_content",
+      "arguments": "p jsonb, ctx jsonb, publishing boolean",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "hub_validate_manifest",
+      "arguments": "m jsonb, c jsonb, article_id uuid",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "hub_validate_node",
+      "arguments": "n jsonb, refs jsonb, depth integer",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "ironclad116_purchase",
+      "arguments": "p_id uuid, p_action text, p_body jsonb, p_payment jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "ironclad116a_purchase_edit",
+      "arguments": "p_purchase uuid, p_request uuid, p_edit jsonb, p_preview text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "ironclad116a_purchase_read",
+      "arguments": "p_purchase uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "ironclad116a_purchase_summary",
+      "arguments": "p_ids uuid[]",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "ironclad116a_reconcile",
+      "arguments": "p_correction uuid, p_disposition text, p_evidence text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "ironclad69_cost_read",
+      "arguments": "p_order uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "ironclad69_read",
+      "arguments": "p_view text, p_filter jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "ironclad69_weighted",
+      "arguments": "p_components text[]",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "ironclad69_write",
+      "arguments": "p_id uuid, p_action text, p_body jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "manifest_validate_document",
+      "arguments": "m jsonb, c jsonb, document_id text",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "mark_contact_enquiry_attempt",
+      "arguments": "p_submission_id uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "mark_order_email_attempt",
+      "arguments": "p_order_id uuid, p_kind text, p_claim uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "marketplace116_server",
+      "arguments": "p_actor uuid, p_env text, p_action text, p_data jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "marketplace116a_admin",
+      "arguments": "p_actor uuid, p_env text, p_action text, p_data jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "marketplace116a_job",
+      "arguments": "p_job uuid, p_action text, p_code text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "marketplace116a_privacy_event",
+      "arguments": "p_event text, p_identifiers text[]",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "marketplace116b_apply_fulfilment",
+      "arguments": "p_run uuid, p_order uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "marketplace116b_commit_commercial",
+      "arguments": "p_id uuid, p_stock text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "marketplace116b_discard_commercial",
+      "arguments": "p_actor uuid, p_id uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "marketplace116b_finance_refs",
+      "arguments": "p_actor uuid, p_run uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "marketplace116b_manual_sync",
+      "arguments": "p_actor uuid, p_action text, p_run uuid, p_lease uuid, p_data jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "marketplace116b_operational",
+      "arguments": "p_action text, p_run uuid, p_payload jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "marketplace116b_privacy_intake",
+      "arguments": "p_event text, p_identifiers text[], p_identity jsonb, p_schema text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "marketplace116b_privacy_operator",
+      "arguments": "p_actor uuid, p_action text, p_event text, p_reference text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "marketplace116b_progress",
+      "arguments": "p_actor uuid, p_run uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "marketplace116b_stage_commercial",
+      "arguments": "p_actor uuid, p_id uuid, p_subject text, p_proof jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "marketplace116c_commit_import",
+      "arguments": "p_attempt uuid, p_ticket uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "marketplace116c_import_attempts",
+      "arguments": "p_actor uuid, p_subject text, p_action text, p_rows jsonb, p_id uuid, p_code text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "marketplace116c_order_retention",
+      "arguments": "p_action text, p_order uuid, p_confirmation text, p_expected text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "mutate_email_template",
+      "arguments": "p_key text, p_expected_revision bigint, p_action text, p_content jsonb, p_version uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "nocturne91_advance_order",
+      "arguments": "p_order_id uuid, p_expected_updated_at timestamp with time zone, p_previous text, p_target text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "nocturne91_complete_external_orders",
+      "arguments": "p_orders jsonb, p_reason text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "omniscience74_orders",
+      "arguments": "p_from date, p_to date, p_cursor_day date, p_cursor_id uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "omniscience74_outlays",
+      "arguments": "p_from date, p_to date, p_cursor_day date, p_cursor_id uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "omniscience74_record_outlay",
+      "arguments": "p_id uuid, p_data jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "omniscience74_reimburse",
+      "arguments": "p_id uuid, p_outlay uuid, p_date date, p_gbp bigint, p_evidence text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "omniscience92_orders",
+      "arguments": "p_from date, p_to date, p_cursor_day date, p_cursor_id uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "omniscience92_outlays",
+      "arguments": "p_from date, p_to date, p_cursor_day date, p_cursor_id uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "omniscience92_scope",
+      "arguments": "p_from date, p_to date",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "overseer_aftercare_claim",
+      "arguments": "p_order uuid, p_actor uuid, p_mode text, p_id uuid, p_context jsonb, p_subject text, p_hash text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "overseer_aftercare_context",
+      "arguments": "p_order uuid, p_actor uuid, p_mode text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "overseer_aftercare_finish",
+      "arguments": "p_order uuid, p_id uuid, p_mode text, p_state text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "overseer_aftercare_history",
+      "arguments": "p_order uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "overseer_correct_order_date",
+      "arguments": "p_order_id uuid, p_expected_updated_at timestamp with time zone, p_new_date date, p_reason text, p_request_id uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "overseer_delivery_admin_preview",
+      "arguments": "p_config jsonb, p_subtotal bigint, p_items jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "overseer_delivery_admin_read",
+      "arguments": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "overseer_delivery_admin_write",
+      "arguments": "p_revision integer, p_action text, p_config jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "overseer_delivery_options",
+      "arguments": "p_subtotal bigint, p_items jsonb",
+      "security_definer": true,
+      "anon_execute": true,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "overseer_order_date_history",
+      "arguments": "p_order_id uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "protect_automatic_email_eligibility",
+      "arguments": "",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "public_commercial_destinations",
+      "arguments": "",
+      "security_definer": true,
+      "anon_execute": true,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "public_hub_articles",
+      "arguments": "",
+      "security_definer": true,
+      "anon_execute": true,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "public_news",
+      "arguments": "",
+      "security_definer": true,
+      "anon_execute": true,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "quartermaster116b_history",
+      "arguments": "p_action text, p_data jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "quartermaster84_review",
+      "arguments": "p_order uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "quartermaster84d_access",
+      "arguments": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "quartermaster84d_finance_proposal",
+      "arguments": "p_order uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "quartermaster84d_finance_save",
+      "arguments": "p_order uuid, p_revision bigint, p_basis text, p_evidence text, p_request uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "quartermaster84d_finance_status",
+      "arguments": "p_order uuid, p_request uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "quartermaster84d_suppliers",
+      "arguments": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "quartermaster84w_command_result",
+      "arguments": "p_request uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "quartermaster84w_create_material",
+      "arguments": "p_sku text, p_title text, p_inner integer[], p_outer integer[], p_tare integer, p_reorder integer",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "quartermaster84w_pack",
+      "arguments": "p_order uuid, p_request uuid, p_generation bigint, p_revision bigint, p_action jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "quartermaster84w_receive",
+      "arguments": "p_id uuid, p_sku text, p_supplier uuid, p_ref text, p_qty integer, p_total bigint",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "quartermaster84w_workspace",
+      "arguments": "p_order uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "quartermaster86_page",
+      "arguments": "p_section text, p_query text, p_filter text, p_sort text, p_page integer, p_sku text, p_supplier uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "quartermaster86_register",
+      "arguments": "p_sku text, p_title text, p_inner integer[], p_outer integer[], p_tare integer, p_reorder integer, p_description text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "quartermaster86a_change",
+      "arguments": "p_request uuid, p_sku text, p_batch uuid, p_expected text, p_action text, p_reason text, p_values jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "quartermaster86a_detail",
+      "arguments": "p_sku text, p_batch uuid, p_page integer",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "record_order_dispatch_details",
+      "arguments": "p_order_id uuid, p_carrier text, p_tracking_reference text, p_tracking_url text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "record_verified_stripe_refund",
+      "arguments": "p_event_id text, p_event_type text, p_refund_id text, p_payment_intent_id text, p_amount bigint, p_currency text, p_status text, p_created_at timestamp with time zone, p_observed_at timestamp with time zone",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "request_dispatch_resend",
+      "arguments": "p_order_id uuid, p_operation_id uuid, p_previous_delivery uuid, p_expected_updated_at timestamp with time zone, p_expected_email text, p_reason text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "request_external_dispatch",
+      "arguments": "p_order_id uuid, p_dispatch boolean, p_send boolean, p_expected_email text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "reserve_contact_enquiry",
+      "arguments": "p_submission_id uuid, p_email text, p_ip text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "save_hub_article",
+      "arguments": "p_id uuid, p_expected_version bigint, p_content jsonb, p_action text, p_restore_revision bigint",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "save_hub_article_manifest",
+      "arguments": "p_id uuid, p_expected_version bigint, p_content jsonb, p_manifest jsonb, p_action text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "save_hub_docx_import",
+      "arguments": "p_id uuid, p_expected_version bigint, p_content jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "save_hub_media_reference",
+      "arguments": "p_article_id uuid, p_asset_id uuid, p_block_ref text, p_alt_text text, p_caption text, p_decorative boolean, p_expected_version bigint",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "save_manifest_document",
+      "arguments": "p_key text, p_route text, p_type text, p_source_hash text, p_expected_version bigint, p_content jsonb, p_manifest jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "save_news_post",
+      "arguments": "p_post jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "save_stripe_order_contact",
+      "arguments": "p_order_id uuid, p_reference text, p_session_id text, p_payment_intent_id text, p_customer jsonb, p_delivery jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "set_automatic_email_eligibility",
+      "arguments": "",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "set_store_operations",
+      "arguments": "p_change jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "specimen115b_ingest",
+      "arguments": "p_specimen text, p_kind text, p_path text, p_sha text, p_bytes bigint, p_format text, p_metadata jsonb, p_actor uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "specimen115b_public",
+      "arguments": "p_product_ids text[]",
+      "security_definer": true,
+      "anon_execute": true,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "specimen115b_read",
+      "arguments": "p_id text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "specimen115b_ticket",
+      "arguments": "p_hash text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "specimen115b_write",
+      "arguments": "p_action text, p_data jsonb, p_request uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "unity93_unavailable",
+      "arguments": "p_component text",
+      "security_definer": true,
+      "anon_execute": true,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "update_customer_aftercare",
+      "arguments": "p_order_id uuid, p_expected jsonb, p_action text, p_due_date date, p_reason text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "validate_email_template",
+      "arguments": "p_key text, p_content jsonb",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "watchtower_b_archive_tests",
+      "arguments": "p_orders jsonb",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "watchtower_b_test_orders",
+      "arguments": "p_action text, p_order uuid, p_confirmation text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "workshop114a_admin_catalogue",
+      "arguments": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "workshop114a_catalogue",
+      "arguments": "",
+      "security_definer": true,
+      "anon_execute": true,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "workshop114a_service_save",
+      "arguments": "p_id text, p_expected_revision integer, p_service jsonb, p_request_id uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "workshop114b_capture",
+      "arguments": "p_submission_id uuid, p_name text, p_email text, p_message text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "workshop114b_read",
+      "arguments": "p_kind text, p_id uuid, p_offset integer, p_search text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "workshop114b_write",
+      "arguments": "p_id uuid, p_revision integer, p_action text, p_record jsonb, p_request_id uuid, p_reason text",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "workshop114c_delete",
+      "arguments": "p_id text, p_revision integer, p_request_id uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "workshop114c_order",
+      "arguments": "p_orders jsonb, p_request_id uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "quartermaster79",
+      "name": "complete",
+      "arguments": "p_order uuid, p_request uuid, p_purchase uuid, p_mm integer[], p_grams integer, p_service text, p_tracking text, p_estimate bigint",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "quartermaster79",
+      "name": "history_route",
+      "arguments": "o orders",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "quartermaster79",
+      "name": "receive",
+      "arguments": "p_id uuid, p_sku text, p_supplier uuid, p_ref text, p_qty integer, p_total bigint",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "quartermaster79",
+      "name": "saved_bom",
+      "arguments": "items jsonb",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "quartermaster84w",
+      "name": "actor",
+      "arguments": "required_capability text",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "quartermaster84w",
+      "name": "check_mode",
+      "arguments": "release_only boolean",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "quartermaster84w",
+      "name": "finance_actor",
+      "arguments": "",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "quartermaster84w",
+      "name": "finance_proposal",
+      "arguments": "p_order uuid",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "quartermaster86",
+      "name": "check_active_reservation",
+      "arguments": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "quartermaster86",
+      "name": "reserve_names",
+      "arguments": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "quartermaster86",
+      "name": "snapshot",
+      "arguments": "p_sku text, p_batch uuid",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "specimen115b",
+      "name": "actor",
+      "arguments": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "workshop114b",
+      "name": "actor",
+      "arguments": "",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "workshop114b",
+      "name": "validate",
+      "arguments": "k text, s text, d jsonb, c uuid, i uuid",
+      "security_definer": false,
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "workshop114c",
+      "name": "workshop114a_service_save",
+      "arguments": "p_id text, p_expected_revision integer, p_service jsonb, p_request_id uuid",
+      "security_definer": true,
+      "anon_execute": false,
+      "authenticated_execute": false
+    }
+  ],
+  "foreign_keys": [
+    {
+      "source": "artificer120.current_reading",
+      "target": "artificer120.readings",
+      "name": "current_reading_reading_fkey",
+      "definition": "FOREIGN KEY (reading) REFERENCES artificer120.readings(id)"
+    },
+    {
+      "source": "artificer120.current_reading",
+      "target": "ironclad69.measurements",
+      "name": "current_reading_unit_fkey",
+      "definition": "FOREIGN KEY (unit) REFERENCES ironclad69.measurements(id)"
+    },
+    {
+      "source": "artificer120.readings",
+      "target": "artificer120.sessions",
+      "name": "readings_session_fkey",
+      "definition": "FOREIGN KEY (session) REFERENCES artificer120.sessions(id)"
+    },
+    {
+      "source": "artificer120.readings",
+      "target": "ironclad69.measurements",
+      "name": "readings_unit_fkey",
+      "definition": "FOREIGN KEY (unit) REFERENCES ironclad69.measurements(id)"
+    },
+    {
+      "source": "artificer120.sessions",
+      "target": "ironclad69.batches",
+      "name": "sessions_batch_fkey",
+      "definition": "FOREIGN KEY (batch) REFERENCES ironclad69.batches(id)"
+    },
+    {
+      "source": "artificer120.set_evidence",
+      "target": "ironclad69.sets",
+      "name": "set_evidence_id_fkey",
+      "definition": "FOREIGN KEY (id) REFERENCES ironclad69.sets(id)"
+    },
+    {
+      "source": "convergence92.receipts",
+      "target": "public.orders",
+      "name": "receipts_order_id_fkey",
+      "definition": "FOREIGN KEY (order_id) REFERENCES orders(id)"
+    },
+    {
+      "source": "coronation122b.checkout_quotes",
+      "target": "public.orders",
+      "name": "checkout_quotes_order_id_fkey",
+      "definition": "FOREIGN KEY (order_id) REFERENCES orders(id)"
+    },
+    {
+      "source": "coronation122b.claims",
+      "target": "coronation122b.rule_versions",
+      "name": "claims_rule_id_rule_revision_fkey",
+      "definition": "FOREIGN KEY (rule_id, rule_revision) REFERENCES coronation122b.rule_versions(id, revision)"
+    },
+    {
+      "source": "coronation122b.claims",
+      "target": "coronation122b.rules",
+      "name": "claims_rule_id_fkey",
+      "definition": "FOREIGN KEY (rule_id) REFERENCES coronation122b.rules(id)"
+    },
+    {
+      "source": "coronation122b.claims",
+      "target": "public.orders",
+      "name": "claims_order_id_fkey",
+      "definition": "FOREIGN KEY (order_id) REFERENCES orders(id)"
+    },
+    {
+      "source": "coronation122b.rule_versions",
+      "target": "coronation122b.rules",
+      "name": "rule_versions_id_fkey",
+      "definition": "FOREIGN KEY (id) REFERENCES coronation122b.rules(id)"
+    },
+    {
+      "source": "dominion79.active_units",
+      "target": "dominion79.holds",
+      "name": "active_units_order_id_fkey",
+      "definition": "FOREIGN KEY (order_id) REFERENCES dominion79.holds(order_id)"
+    },
+    {
+      "source": "dominion79.active_units",
+      "target": "ironclad69.measurements",
+      "name": "active_units_unit_id_fkey",
+      "definition": "FOREIGN KEY (unit_id) REFERENCES ironclad69.measurements(id)"
+    },
+    {
+      "source": "dominion79.consuming",
+      "target": "dominion79.holds",
+      "name": "consuming_order_id_fkey",
+      "definition": "FOREIGN KEY (order_id) REFERENCES dominion79.holds(order_id)"
+    },
+    {
+      "source": "dominion79.hold_lines",
+      "target": "dominion79.holds",
+      "name": "hold_lines_order_id_fkey",
+      "definition": "FOREIGN KEY (order_id) REFERENCES dominion79.holds(order_id)"
+    },
+    {
+      "source": "dominion79.hold_lines",
+      "target": "public.inventory",
+      "name": "hold_lines_component_id_fkey",
+      "definition": "FOREIGN KEY (component_id) REFERENCES inventory(component_id)"
+    },
+    {
+      "source": "dominion79.holds",
+      "target": "public.orders",
+      "name": "holds_order_id_fkey",
+      "definition": "FOREIGN KEY (order_id) REFERENCES orders(id)"
+    },
+    {
+      "source": "dominion79.provenance",
+      "target": "public.inventory",
+      "name": "provenance_component_id_fkey",
+      "definition": "FOREIGN KEY (component_id) REFERENCES inventory(component_id)"
+    },
+    {
+      "source": "dominion79.provenance",
+      "target": "public.orders",
+      "name": "provenance_order_id_fkey",
+      "definition": "FOREIGN KEY (order_id) REFERENCES orders(id)"
+    },
+    {
+      "source": "dominion79.provider_events",
+      "target": "public.orders",
+      "name": "provider_events_order_id_fkey",
+      "definition": "FOREIGN KEY (order_id) REFERENCES orders(id)"
+    },
+    {
+      "source": "eclipse_finance.fulfilment_settings",
+      "target": "auth.users",
+      "name": "fulfilment_settings_updated_by_fkey",
+      "definition": "FOREIGN KEY (updated_by) REFERENCES auth.users(id)"
+    },
+    {
+      "source": "forge_private.instrument_requests",
+      "target": "auth.users",
+      "name": "instrument_requests_owner_id_fkey",
+      "definition": "FOREIGN KEY (owner_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+    },
+    {
+      "source": "ironclad69.batches",
+      "target": "ironclad69.purchase_lines",
+      "name": "batches_line_id_fkey",
+      "definition": "FOREIGN KEY (line_id) REFERENCES ironclad69.purchase_lines(id)"
+    },
+    {
+      "source": "ironclad69.batches",
+      "target": "ironclad69.receipts",
+      "name": "batches_receipt_id_fkey",
+      "definition": "FOREIGN KEY (receipt_id) REFERENCES ironclad69.receipts(id)"
+    },
+    {
+      "source": "ironclad69.batches",
+      "target": "ironclad69.tracking",
+      "name": "batches_component_id_fkey",
+      "definition": "FOREIGN KEY (component_id) REFERENCES ironclad69.tracking(component_id)"
+    },
+    {
+      "source": "ironclad69.constituent_snapshots",
+      "target": "ironclad69.batches",
+      "name": "constituent_snapshots_batch_id_fkey",
+      "definition": "FOREIGN KEY (batch_id) REFERENCES ironclad69.batches(id)"
+    },
+    {
+      "source": "ironclad69.constituent_snapshots",
+      "target": "public.components",
+      "name": "constituent_snapshots_component_id_fkey",
+      "definition": "FOREIGN KEY (component_id) REFERENCES components(id)"
+    },
+    {
+      "source": "ironclad69.constituent_snapshots",
+      "target": "public.orders",
+      "name": "constituent_snapshots_order_id_fkey",
+      "definition": "FOREIGN KEY (order_id) REFERENCES orders(id)"
+    },
+    {
+      "source": "ironclad69.cost_snapshots",
+      "target": "ironclad69.batches",
+      "name": "cost_snapshots_batch_id_fkey",
+      "definition": "FOREIGN KEY (batch_id) REFERENCES ironclad69.batches(id)"
+    },
+    {
+      "source": "ironclad69.cost_snapshots",
+      "target": "public.components",
+      "name": "cost_snapshots_component_id_fkey",
+      "definition": "FOREIGN KEY (component_id) REFERENCES components(id)"
+    },
+    {
+      "source": "ironclad69.cost_snapshots",
+      "target": "public.orders",
+      "name": "cost_snapshots_order_id_fkey",
+      "definition": "FOREIGN KEY (order_id) REFERENCES orders(id)"
+    },
+    {
+      "source": "ironclad69.measurements",
+      "target": "ironclad69.batches",
+      "name": "measurements_batch_id_fkey",
+      "definition": "FOREIGN KEY (batch_id) REFERENCES ironclad69.batches(id)"
+    },
+    {
+      "source": "ironclad69.movements",
+      "target": "ironclad69.tracking",
+      "name": "movements_component_id_fkey",
+      "definition": "FOREIGN KEY (component_id) REFERENCES ironclad69.tracking(component_id)"
+    },
+    {
+      "source": "ironclad69.opening_evidence",
+      "target": "ironclad69.batches",
+      "name": "opening_evidence_batch_id_fkey",
+      "definition": "FOREIGN KEY (batch_id) REFERENCES ironclad69.batches(id)"
+    },
+    {
+      "source": "ironclad69.order_average_cost",
+      "target": "public.orders",
+      "name": "order_average_cost_order_id_fkey",
+      "definition": "FOREIGN KEY (order_id) REFERENCES orders(id)"
+    },
+    {
+      "source": "ironclad69.payment116",
+      "target": "ironclad69.purchase_orders",
+      "name": "payment116_purchase_id_fkey",
+      "definition": "FOREIGN KEY (purchase_id) REFERENCES ironclad69.purchase_orders(id)"
+    },
+    {
+      "source": "ironclad69.purchase_correction116a",
+      "target": "ironclad69.purchase_orders",
+      "name": "purchase_correction116a_purchase_id_fkey",
+      "definition": "FOREIGN KEY (purchase_id) REFERENCES ironclad69.purchase_orders(id)"
+    },
+    {
+      "source": "ironclad69.purchase_lines",
+      "target": "ironclad69.purchase_orders",
+      "name": "purchase_lines_po_id_fkey",
+      "definition": "FOREIGN KEY (po_id) REFERENCES ironclad69.purchase_orders(id)"
+    },
+    {
+      "source": "ironclad69.purchase_lines",
+      "target": "public.components",
+      "name": "purchase_lines_component_id_fkey",
+      "definition": "FOREIGN KEY (component_id) REFERENCES components(id)"
+    },
+    {
+      "source": "ironclad69.purchase_orders",
+      "target": "ironclad69.suppliers",
+      "name": "purchase_orders_supplier_id_fkey",
+      "definition": "FOREIGN KEY (supplier_id) REFERENCES ironclad69.suppliers(id)"
+    },
+    {
+      "source": "ironclad69.purchase_reconciliation116a",
+      "target": "ironclad69.purchase_correction116a",
+      "name": "purchase_reconciliation116a_correction_id_fkey",
+      "definition": "FOREIGN KEY (correction_id) REFERENCES ironclad69.purchase_correction116a(id)"
+    },
+    {
+      "source": "ironclad69.receipts",
+      "target": "ironclad69.purchase_orders",
+      "name": "receipts_po_id_fkey",
+      "definition": "FOREIGN KEY (po_id) REFERENCES ironclad69.purchase_orders(id)"
+    },
+    {
+      "source": "ironclad69.set_members",
+      "target": "ironclad69.measurements",
+      "name": "set_members_unit_id_fkey",
+      "definition": "FOREIGN KEY (unit_id) REFERENCES ironclad69.measurements(id)"
+    },
+    {
+      "source": "ironclad69.set_members",
+      "target": "ironclad69.sets",
+      "name": "set_members_set_id_fkey",
+      "definition": "FOREIGN KEY (set_id) REFERENCES ironclad69.sets(id)"
+    },
+    {
+      "source": "ironclad69.sets",
+      "target": "ironclad69.tracking",
+      "name": "sets_component_id_fkey",
+      "definition": "FOREIGN KEY (component_id) REFERENCES ironclad69.tracking(component_id)"
+    },
+    {
+      "source": "ironclad69.stocktake_lines",
+      "target": "ironclad69.stocktakes",
+      "name": "stocktake_lines_stocktake_id_fkey",
+      "definition": "FOREIGN KEY (stocktake_id) REFERENCES ironclad69.stocktakes(id)"
+    },
+    {
+      "source": "ironclad69.stocktake_lines",
+      "target": "ironclad69.tracking",
+      "name": "stocktake_lines_component_id_fkey",
+      "definition": "FOREIGN KEY (component_id) REFERENCES ironclad69.tracking(component_id)"
+    },
+    {
+      "source": "ironclad69.supplier_parts",
+      "target": "ironclad69.suppliers",
+      "name": "supplier_parts_supplier_id_fkey",
+      "definition": "FOREIGN KEY (supplier_id) REFERENCES ironclad69.suppliers(id)"
+    },
+    {
+      "source": "ironclad69.supplier_parts",
+      "target": "public.components",
+      "name": "supplier_parts_component_id_fkey",
+      "definition": "FOREIGN KEY (component_id) REFERENCES components(id)"
+    },
+    {
+      "source": "ironclad69.tracking",
+      "target": "public.inventory",
+      "name": "tracking_component_id_fkey",
+      "definition": "FOREIGN KEY (component_id) REFERENCES inventory(component_id)"
+    },
+    {
+      "source": "marketplace116.catalogue",
+      "target": "public.components",
+      "name": "catalogue_target_fkey",
+      "definition": "FOREIGN KEY (target) REFERENCES components(id)"
+    },
+    {
+      "source": "marketplace116.link",
+      "target": "public.orders",
+      "name": "link_order_id_fkey",
+      "definition": "FOREIGN KEY (order_id) REFERENCES orders(id)"
+    },
+    {
+      "source": "marketplace116.notification",
+      "target": "public.orders",
+      "name": "notification_order_id_fkey",
+      "definition": "FOREIGN KEY (order_id) REFERENCES orders(id)"
+    },
+    {
+      "source": "marketplace116.outbound",
+      "target": "public.orders",
+      "name": "outbound_order_id_fkey",
+      "definition": "FOREIGN KEY (order_id) REFERENCES orders(id)"
+    },
+    {
+      "source": "marketplace116a.approved_test_deletions",
+      "target": "public.orders",
+      "name": "approved_test_deletions_order_id_fkey",
+      "definition": "FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE RESTRICT"
+    },
+    {
+      "source": "marketplace116a.buyer_links",
+      "target": "public.orders",
+      "name": "buyer_links_order_id_fkey",
+      "definition": "FOREIGN KEY (order_id) REFERENCES orders(id)"
+    },
+    {
+      "source": "marketplace116a.capabilities",
+      "target": "marketplace116.automation",
+      "name": "capabilities_operation_fkey",
+      "definition": "FOREIGN KEY (operation) REFERENCES marketplace116.automation(operation)"
+    },
+    {
+      "source": "marketplace116a.jobs",
+      "target": "marketplace116.automation",
+      "name": "jobs_operation_fkey",
+      "definition": "FOREIGN KEY (operation) REFERENCES marketplace116.automation(operation)"
+    },
+    {
+      "source": "marketplace116a.manual_sync_evidence",
+      "target": "marketplace116a.manual_sync_runs",
+      "name": "manual_sync_evidence_run_id_fkey",
+      "definition": "FOREIGN KEY (run_id) REFERENCES marketplace116a.manual_sync_runs(id)"
+    },
+    {
+      "source": "marketplace116a.manual_sync_orders",
+      "target": "marketplace116a.manual_sync_runs",
+      "name": "manual_sync_orders_run_id_fkey",
+      "definition": "FOREIGN KEY (run_id) REFERENCES marketplace116a.manual_sync_runs(id)"
+    },
+    {
+      "source": "marketplace116a.order_archive",
+      "target": "public.orders",
+      "name": "order_archive_order_id_fkey",
+      "definition": "FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE RESTRICT"
+    },
+    {
+      "source": "omniscience74.outlays",
+      "target": "auth.users",
+      "name": "outlays_actor_fkey",
+      "definition": "FOREIGN KEY (actor) REFERENCES auth.users(id)"
+    },
+    {
+      "source": "omniscience74.reimbursements",
+      "target": "auth.users",
+      "name": "reimbursements_actor_fkey",
+      "definition": "FOREIGN KEY (actor) REFERENCES auth.users(id)"
+    },
+    {
+      "source": "omniscience74.reimbursements",
+      "target": "omniscience74.outlays",
+      "name": "reimbursements_outlay_fkey",
+      "definition": "FOREIGN KEY (outlay) REFERENCES omniscience74.outlays(id)"
+    },
+    {
+      "source": "overseer_aftercare.messages",
+      "target": "public.orders",
+      "name": "messages_order_id_fkey",
+      "definition": "FOREIGN KEY (order_id) REFERENCES orders(id)"
+    },
+    {
+      "source": "overseer_order_dates.corrections",
+      "target": "auth.users",
+      "name": "corrections_actor_fkey",
+      "definition": "FOREIGN KEY (actor) REFERENCES auth.users(id) ON DELETE RESTRICT"
+    },
+    {
+      "source": "overseer_order_dates.corrections",
+      "target": "public.orders",
+      "name": "corrections_order_id_fkey",
+      "definition": "FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE RESTRICT"
+    },
+    {
+      "source": "public.admin_members",
+      "target": "auth.users",
+      "name": "admin_members_user_id_fkey",
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+    },
+    {
+      "source": "public.aftercare_email_suppressions",
+      "target": "auth.users",
+      "name": "aftercare_email_suppressions_actor_fkey",
+      "definition": "FOREIGN KEY (actor) REFERENCES auth.users(id)"
+    },
+    {
+      "source": "public.assembly_bom",
+      "target": "public.assemblies",
+      "name": "assembly_bom_assembly_id_fkey",
+      "definition": "FOREIGN KEY (assembly_id) REFERENCES assemblies(id) ON DELETE CASCADE"
+    },
+    {
+      "source": "public.assembly_bom",
+      "target": "public.components",
+      "name": "assembly_bom_component_id_fkey",
+      "definition": "FOREIGN KEY (component_id) REFERENCES components(id)"
+    },
+    {
+      "source": "public.component_internal",
+      "target": "public.components",
+      "name": "component_internal_component_id_fkey",
+      "definition": "FOREIGN KEY (component_id) REFERENCES components(id) ON DELETE CASCADE"
+    },
+    {
+      "source": "public.email_template_audit",
+      "target": "auth.users",
+      "name": "email_template_audit_actor_fkey",
+      "definition": "FOREIGN KEY (actor) REFERENCES auth.users(id)"
+    },
+    {
+      "source": "public.email_template_audit",
+      "target": "public.email_templates",
+      "name": "email_template_audit_template_key_fkey",
+      "definition": "FOREIGN KEY (template_key) REFERENCES email_templates(template_key)"
+    },
+    {
+      "source": "public.email_template_uses",
+      "target": "public.email_template_versions",
+      "name": "email_template_uses_version_id_fkey",
+      "definition": "FOREIGN KEY (version_id) REFERENCES email_template_versions(id)"
+    },
+    {
+      "source": "public.email_template_uses",
+      "target": "public.order_email_deliveries",
+      "name": "email_template_uses_delivery_id_fkey",
+      "definition": "FOREIGN KEY (delivery_id) REFERENCES order_email_deliveries(id)"
+    },
+    {
+      "source": "public.email_template_versions",
+      "target": "auth.users",
+      "name": "email_template_versions_published_by_fkey",
+      "definition": "FOREIGN KEY (published_by) REFERENCES auth.users(id)"
+    },
+    {
+      "source": "public.email_template_versions",
+      "target": "public.email_template_versions",
+      "name": "email_template_versions_previous_version_fkey",
+      "definition": "FOREIGN KEY (previous_version) REFERENCES email_template_versions(id)"
+    },
+    {
+      "source": "public.email_templates",
+      "target": "auth.users",
+      "name": "email_templates_updated_by_fkey",
+      "definition": "FOREIGN KEY (updated_by) REFERENCES auth.users(id)"
+    },
+    {
+      "source": "public.email_templates",
+      "target": "public.email_template_versions",
+      "name": "email_templates_current_version_fkey",
+      "definition": "FOREIGN KEY (current_version) REFERENCES email_template_versions(id)"
+    },
+    {
+      "source": "public.forge_capability_grants",
+      "target": "auth.users",
+      "name": "forge_capability_grants_owner_id_fkey",
+      "definition": "FOREIGN KEY (owner_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+    },
+    {
+      "source": "public.forge_documents",
+      "target": "public.forge_projects",
+      "name": "forge_documents_project_id_fkey",
+      "definition": "FOREIGN KEY (project_id) REFERENCES forge_projects(id) ON DELETE CASCADE"
+    },
+    {
+      "source": "public.forge_documents",
+      "target": "public.forge_revisions",
+      "name": "forge_documents_revision_id_project_id_fkey",
+      "definition": "FOREIGN KEY (revision_id, project_id) REFERENCES forge_revisions(id, project_id)"
+    },
+    {
+      "source": "public.forge_instrument_versions",
+      "target": "public.forge_revisions",
+      "name": "forge_instrument_versions_revision_id_project_id_fkey",
+      "definition": "FOREIGN KEY (revision_id, project_id) REFERENCES forge_revisions(id, project_id) ON DELETE CASCADE"
+    },
+    {
+      "source": "public.forge_measurements",
+      "target": "public.forge_projects",
+      "name": "forge_measurements_project_id_fkey",
+      "definition": "FOREIGN KEY (project_id) REFERENCES forge_projects(id) ON DELETE CASCADE"
+    },
+    {
+      "source": "public.forge_measurements",
+      "target": "public.forge_revisions",
+      "name": "forge_measurements_revision_id_project_id_fkey",
+      "definition": "FOREIGN KEY (revision_id, project_id) REFERENCES forge_revisions(id, project_id)"
+    },
+    {
+      "source": "public.forge_projects",
+      "target": "auth.users",
+      "name": "forge_projects_owner_id_fkey",
+      "definition": "FOREIGN KEY (owner_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+    },
+    {
+      "source": "public.forge_projects",
+      "target": "public.forge_revisions",
+      "name": "forge_current_revision",
+      "definition": "FOREIGN KEY (current_revision_id, id) REFERENCES forge_revisions(id, project_id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "source": "public.forge_revisions",
+      "target": "public.forge_projects",
+      "name": "forge_revisions_project_id_fkey",
+      "definition": "FOREIGN KEY (project_id) REFERENCES forge_projects(id) ON DELETE CASCADE"
+    },
+    {
+      "source": "public.forge_revisions",
+      "target": "public.forge_revisions",
+      "name": "forge_revisions_restored_from_fkey",
+      "definition": "FOREIGN KEY (restored_from) REFERENCES forge_revisions(id)"
+    },
+    {
+      "source": "public.forge_templates",
+      "target": "auth.users",
+      "name": "forge_templates_owner_id_fkey",
+      "definition": "FOREIGN KEY (owner_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+    },
+    {
+      "source": "public.forge_templates",
+      "target": "public.forge_revisions",
+      "name": "forge_templates_source_revision_id_fkey",
+      "definition": "FOREIGN KEY (source_revision_id) REFERENCES forge_revisions(id) ON DELETE SET NULL"
+    },
+    {
+      "source": "public.hub_article_draft_imports",
+      "target": "auth.users",
+      "name": "hub_article_draft_imports_actor_fkey",
+      "definition": "FOREIGN KEY (actor) REFERENCES auth.users(id)"
+    },
+    {
+      "source": "public.hub_article_draft_imports",
+      "target": "public.hub_articles",
+      "name": "hub_article_draft_imports_article_id_fkey",
+      "definition": "FOREIGN KEY (article_id) REFERENCES hub_articles(id)"
+    },
+    {
+      "source": "public.hub_article_media",
+      "target": "auth.users",
+      "name": "hub_article_media_actor_fkey",
+      "definition": "FOREIGN KEY (actor) REFERENCES auth.users(id)"
+    },
+    {
+      "source": "public.hub_article_media",
+      "target": "public.hub_articles",
+      "name": "hub_article_media_article_id_fkey",
+      "definition": "FOREIGN KEY (article_id) REFERENCES hub_articles(id) ON DELETE RESTRICT"
+    },
+    {
+      "source": "public.hub_article_media",
+      "target": "public.hub_media_assets",
+      "name": "hub_article_media_asset_id_fkey",
+      "definition": "FOREIGN KEY (asset_id) REFERENCES hub_media_assets(id) ON DELETE RESTRICT"
+    },
+    {
+      "source": "public.hub_article_revisions",
+      "target": "auth.users",
+      "name": "hub_article_revisions_actor_fkey",
+      "definition": "FOREIGN KEY (actor) REFERENCES auth.users(id)"
+    },
+    {
+      "source": "public.hub_article_revisions",
+      "target": "public.hub_articles",
+      "name": "hub_article_revisions_article_id_fkey",
+      "definition": "FOREIGN KEY (article_id) REFERENCES hub_articles(id)"
+    },
+    {
+      "source": "public.hub_articles",
+      "target": "public.hub_article_revisions",
+      "name": "hub_published_revision_fk",
+      "definition": "FOREIGN KEY (published_revision_id) REFERENCES hub_article_revisions(id)"
+    },
+    {
+      "source": "public.inventory",
+      "target": "public.components",
+      "name": "inventory_component_id_fkey",
+      "definition": "FOREIGN KEY (component_id) REFERENCES components(id) ON DELETE CASCADE"
+    },
+    {
+      "source": "public.kit_definition_internal",
+      "target": "public.kit_definitions",
+      "name": "kit_definition_internal_assembly_id_fkey",
+      "definition": "FOREIGN KEY (assembly_id) REFERENCES kit_definitions(assembly_id) ON DELETE CASCADE"
+    },
+    {
+      "source": "public.kit_definitions",
+      "target": "public.assemblies",
+      "name": "kit_definitions_assembly_id_assembly_kind_fkey",
+      "definition": "FOREIGN KEY (assembly_id, assembly_kind) REFERENCES assemblies(id, kind) ON DELETE CASCADE"
+    },
+    {
+      "source": "public.kit_permitted_components",
+      "target": "public.components",
+      "name": "kit_permitted_components_component_id_fkey",
+      "definition": "FOREIGN KEY (component_id) REFERENCES components(id)"
+    },
+    {
+      "source": "public.kit_permitted_components",
+      "target": "public.kit_definitions",
+      "name": "kit_permitted_components_assembly_id_fkey",
+      "definition": "FOREIGN KEY (assembly_id) REFERENCES kit_definitions(assembly_id) ON DELETE CASCADE"
+    },
+    {
+      "source": "public.manifest_document_revisions",
+      "target": "auth.users",
+      "name": "manifest_document_revisions_actor_fkey",
+      "definition": "FOREIGN KEY (actor) REFERENCES auth.users(id)"
+    },
+    {
+      "source": "public.manifest_document_revisions",
+      "target": "public.manifest_documents",
+      "name": "manifest_document_revisions_document_id_fkey",
+      "definition": "FOREIGN KEY (document_id) REFERENCES manifest_documents(id)"
+    },
+    {
+      "source": "public.news_posts",
+      "target": "auth.users",
+      "name": "news_posts_created_by_fkey",
+      "definition": "FOREIGN KEY (created_by) REFERENCES auth.users(id)"
+    },
+    {
+      "source": "public.news_posts",
+      "target": "auth.users",
+      "name": "news_posts_updated_by_fkey",
+      "definition": "FOREIGN KEY (updated_by) REFERENCES auth.users(id)"
+    },
+    {
+      "source": "public.order_aftercare",
+      "target": "public.orders",
+      "name": "order_aftercare_order_id_fkey",
+      "definition": "FOREIGN KEY (order_id) REFERENCES orders(id)"
+    },
+    {
+      "source": "public.order_email_deliveries",
+      "target": "auth.users",
+      "name": "order_email_deliveries_external_requested_by_fkey",
+      "definition": "FOREIGN KEY (external_requested_by) REFERENCES auth.users(id)"
+    },
+    {
+      "source": "public.order_email_deliveries",
+      "target": "public.order_email_deliveries",
+      "name": "order_email_deliveries_resend_of_fkey",
+      "definition": "FOREIGN KEY (resend_of) REFERENCES order_email_deliveries(id)"
+    },
+    {
+      "source": "public.order_email_deliveries",
+      "target": "public.orders",
+      "name": "order_email_deliveries_order_id_fkey",
+      "definition": "FOREIGN KEY (order_id) REFERENCES orders(id)"
+    },
+    {
+      "source": "public.order_financial_records",
+      "target": "public.orders",
+      "name": "order_financial_records_order_id_fkey",
+      "definition": "FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE RESTRICT"
+    },
+    {
+      "source": "public.order_financial_revisions",
+      "target": "public.order_financial_records",
+      "name": "order_financial_revisions_order_id_fkey",
+      "definition": "FOREIGN KEY (order_id) REFERENCES order_financial_records(order_id) ON DELETE RESTRICT"
+    },
+    {
+      "source": "public.orders",
+      "target": "auth.users",
+      "name": "orders_owner_user_id_fkey",
+      "definition": "FOREIGN KEY (owner_user_id) REFERENCES auth.users(id) ON DELETE RESTRICT"
+    },
+    {
+      "source": "public.partial_refund_reviews",
+      "target": "auth.users",
+      "name": "partial_refund_reviews_admin_user_id_fkey",
+      "definition": "FOREIGN KEY (admin_user_id) REFERENCES auth.users(id)"
+    },
+    {
+      "source": "public.partial_refund_reviews",
+      "target": "public.orders",
+      "name": "partial_refund_reviews_order_id_fkey",
+      "definition": "FOREIGN KEY (order_id) REFERENCES orders(id)"
+    },
+    {
+      "source": "public.site_operations",
+      "target": "auth.users",
+      "name": "site_operations_updated_by_fkey",
+      "definition": "FOREIGN KEY (updated_by) REFERENCES auth.users(id)"
+    },
+    {
+      "source": "public.site_operations_audit",
+      "target": "auth.users",
+      "name": "site_operations_audit_actor_fkey",
+      "definition": "FOREIGN KEY (actor) REFERENCES auth.users(id)"
+    },
+    {
+      "source": "public.stripe_refund_events",
+      "target": "public.orders",
+      "name": "stripe_refund_events_order_id_fkey",
+      "definition": "FOREIGN KEY (order_id) REFERENCES orders(id)"
+    },
+    {
+      "source": "public.stripe_refund_events",
+      "target": "public.stripe_refunds",
+      "name": "stripe_refund_events_refund_id_fkey",
+      "definition": "FOREIGN KEY (refund_id) REFERENCES stripe_refunds(refund_id)"
+    },
+    {
+      "source": "public.stripe_refunds",
+      "target": "public.orders",
+      "name": "stripe_refunds_order_id_fkey",
+      "definition": "FOREIGN KEY (order_id) REFERENCES orders(id)"
+    },
+    {
+      "source": "public.stripe_webhook_events",
+      "target": "public.orders",
+      "name": "stripe_webhook_events_order_id_fkey",
+      "definition": "FOREIGN KEY (order_id) REFERENCES orders(id)"
+    },
+    {
+      "source": "quartermaster79.historical_packaging",
+      "target": "public.orders",
+      "name": "historical_packaging_order_id_fkey",
+      "definition": "FOREIGN KEY (order_id) REFERENCES orders(id)"
+    },
+    {
+      "source": "quartermaster79.movement",
+      "target": "public.orders",
+      "name": "movement_order_id_fkey",
+      "definition": "FOREIGN KEY (order_id) REFERENCES orders(id)"
+    },
+    {
+      "source": "quartermaster79.movement",
+      "target": "quartermaster79.material",
+      "name": "movement_sku_fkey",
+      "definition": "FOREIGN KEY (sku) REFERENCES quartermaster79.material(sku)"
+    },
+    {
+      "source": "quartermaster79.movement",
+      "target": "quartermaster79.purchase",
+      "name": "movement_purchase_id_fkey",
+      "definition": "FOREIGN KEY (purchase_id) REFERENCES quartermaster79.purchase(id)"
+    },
+    {
+      "source": "quartermaster79.packing",
+      "target": "public.orders",
+      "name": "packing_order_id_fkey",
+      "definition": "FOREIGN KEY (order_id) REFERENCES orders(id)"
+    },
+    {
+      "source": "quartermaster79.packing",
+      "target": "quartermaster79.material",
+      "name": "packing_sku_fkey",
+      "definition": "FOREIGN KEY (sku) REFERENCES quartermaster79.material(sku)"
+    },
+    {
+      "source": "quartermaster79.packing",
+      "target": "quartermaster79.purchase",
+      "name": "packing_purchase_id_fkey",
+      "definition": "FOREIGN KEY (purchase_id) REFERENCES quartermaster79.purchase(id)"
+    },
+    {
+      "source": "quartermaster79.pick_events",
+      "target": "auth.users",
+      "name": "pick_events_actor_fkey",
+      "definition": "FOREIGN KEY (actor) REFERENCES auth.users(id)"
+    },
+    {
+      "source": "quartermaster79.pick_events",
+      "target": "public.inventory",
+      "name": "pick_events_component_id_fkey",
+      "definition": "FOREIGN KEY (component_id) REFERENCES inventory(component_id)"
+    },
+    {
+      "source": "quartermaster79.pick_events",
+      "target": "quartermaster79.packing",
+      "name": "pick_events_order_id_fkey",
+      "definition": "FOREIGN KEY (order_id) REFERENCES quartermaster79.packing(order_id)"
+    },
+    {
+      "source": "quartermaster79.pick_progress",
+      "target": "public.inventory",
+      "name": "pick_progress_component_id_fkey",
+      "definition": "FOREIGN KEY (component_id) REFERENCES inventory(component_id)"
+    },
+    {
+      "source": "quartermaster79.pick_progress",
+      "target": "quartermaster79.packing",
+      "name": "pick_progress_order_id_fkey",
+      "definition": "FOREIGN KEY (order_id) REFERENCES quartermaster79.packing(order_id)"
+    },
+    {
+      "source": "quartermaster79.postage_evidence",
+      "target": "auth.users",
+      "name": "postage_evidence_actor_fkey",
+      "definition": "FOREIGN KEY (actor) REFERENCES auth.users(id)"
+    },
+    {
+      "source": "quartermaster79.postage_evidence",
+      "target": "quartermaster79.packing",
+      "name": "postage_evidence_order_id_fkey",
+      "definition": "FOREIGN KEY (order_id) REFERENCES quartermaster79.packing(order_id)"
+    },
+    {
+      "source": "quartermaster79.purchase",
+      "target": "ironclad69.suppliers",
+      "name": "purchase_supplier_fkey",
+      "definition": "FOREIGN KEY (supplier) REFERENCES ironclad69.suppliers(id)"
+    },
+    {
+      "source": "quartermaster79.purchase",
+      "target": "quartermaster79.material",
+      "name": "purchase_sku_fkey",
+      "definition": "FOREIGN KEY (sku) REFERENCES quartermaster79.material(sku)"
+    },
+    {
+      "source": "quartermaster84w.command_log",
+      "target": "auth.users",
+      "name": "command_log_actor_fkey",
+      "definition": "FOREIGN KEY (actor) REFERENCES auth.users(id)"
+    },
+    {
+      "source": "quartermaster84w.command_log",
+      "target": "public.orders",
+      "name": "command_log_order_id_fkey",
+      "definition": "FOREIGN KEY (order_id) REFERENCES orders(id)"
+    },
+    {
+      "source": "quartermaster84w.finance_receipts",
+      "target": "auth.users",
+      "name": "finance_receipts_actor_fkey",
+      "definition": "FOREIGN KEY (actor) REFERENCES auth.users(id)"
+    },
+    {
+      "source": "quartermaster84w.finance_receipts",
+      "target": "public.orders",
+      "name": "finance_receipts_order_id_fkey",
+      "definition": "FOREIGN KEY (order_id) REFERENCES orders(id)"
+    },
+    {
+      "source": "quartermaster84w.receipt_actor",
+      "target": "auth.users",
+      "name": "receipt_actor_actor_fkey",
+      "definition": "FOREIGN KEY (actor) REFERENCES auth.users(id)"
+    },
+    {
+      "source": "quartermaster84w.receipt_actor",
+      "target": "quartermaster79.purchase",
+      "name": "receipt_actor_purchase_id_fkey",
+      "definition": "FOREIGN KEY (purchase_id) REFERENCES quartermaster79.purchase(id)"
+    },
+    {
+      "source": "quartermaster84w.revision",
+      "target": "quartermaster79.packing",
+      "name": "revision_order_id_fkey",
+      "definition": "FOREIGN KEY (order_id) REFERENCES quartermaster79.packing(order_id)"
+    },
+    {
+      "source": "quartermaster84w.staff",
+      "target": "auth.users",
+      "name": "staff_user_id_fkey",
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id)"
+    },
+    {
+      "source": "quartermaster86.descriptions",
+      "target": "quartermaster79.material",
+      "name": "descriptions_sku_fkey",
+      "definition": "FOREIGN KEY (sku) REFERENCES quartermaster79.material(sku)"
+    },
+    {
+      "source": "quartermaster86.inventory_audit",
+      "target": "auth.users",
+      "name": "inventory_audit_actor_fkey",
+      "definition": "FOREIGN KEY (actor) REFERENCES auth.users(id)"
+    },
+    {
+      "source": "quartermaster86.inventory_audit",
+      "target": "quartermaster79.material",
+      "name": "inventory_audit_sku_fkey",
+      "definition": "FOREIGN KEY (sku) REFERENCES quartermaster79.material(sku)"
+    },
+    {
+      "source": "quartermaster86.inventory_audit",
+      "target": "quartermaster79.purchase",
+      "name": "inventory_audit_purchase_id_fkey",
+      "definition": "FOREIGN KEY (purchase_id) REFERENCES quartermaster79.purchase(id)"
+    },
+    {
+      "source": "quartermaster86.material_state",
+      "target": "quartermaster79.material",
+      "name": "material_state_sku_fkey",
+      "definition": "FOREIGN KEY (sku) REFERENCES quartermaster79.material(sku)"
+    },
+    {
+      "source": "quartermaster86.purchase_names",
+      "target": "quartermaster79.purchase",
+      "name": "purchase_names_purchase_id_fkey",
+      "definition": "FOREIGN KEY (purchase_id) REFERENCES quartermaster79.purchase(id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "source": "quartermaster86.sku_names",
+      "target": "quartermaster79.material",
+      "name": "sku_names_sku_fkey",
+      "definition": "FOREIGN KEY (sku) REFERENCES quartermaster79.material(sku)"
+    },
+    {
+      "source": "specimen115b.asset",
+      "target": "specimen115b.specimen",
+      "name": "asset_specimen_id_fkey",
+      "definition": "FOREIGN KEY (specimen_id) REFERENCES specimen115b.specimen(id)"
+    },
+    {
+      "source": "specimen115b.association",
+      "target": "public.components",
+      "name": "association_component_id_fkey",
+      "definition": "FOREIGN KEY (component_id) REFERENCES components(id)"
+    },
+    {
+      "source": "specimen115b.association",
+      "target": "specimen115b.specimen",
+      "name": "association_specimen_id_fkey",
+      "definition": "FOREIGN KEY (specimen_id) REFERENCES specimen115b.specimen(id)"
+    },
+    {
+      "source": "specimen115b.specimen",
+      "target": "specimen115b.asset",
+      "name": "specimen_active_asset_fkey",
+      "definition": "FOREIGN KEY (active_asset) REFERENCES specimen115b.asset(id)"
+    },
+    {
+      "source": "specimen115b.ticket",
+      "target": "specimen115b.specimen",
+      "name": "ticket_specimen_id_fkey",
+      "definition": "FOREIGN KEY (specimen_id) REFERENCES specimen115b.specimen(id)"
+    },
+    {
+      "source": "watchtower_b.test_orders",
+      "target": "public.orders",
+      "name": "test_orders_order_id_fkey",
+      "definition": "FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE"
+    },
+    {
+      "source": "workshop114b.audit",
+      "target": "workshop114b.record",
+      "name": "audit_record_id_fkey",
+      "definition": "FOREIGN KEY (record_id) REFERENCES workshop114b.record(id)"
+    },
+    {
+      "source": "workshop114b.record",
+      "target": "workshop114b.record",
+      "name": "record_customer_id_fkey",
+      "definition": "FOREIGN KEY (customer_id) REFERENCES workshop114b.record(id)"
+    },
+    {
+      "source": "workshop114b.record",
+      "target": "workshop114b.record",
+      "name": "record_instrument_id_fkey",
+      "definition": "FOREIGN KEY (instrument_id) REFERENCES workshop114b.record(id)"
+    },
+    {
+      "source": "workshop114b.record",
+      "target": "workshop114b.record",
+      "name": "record_source_id_fkey",
+      "definition": "FOREIGN KEY (source_id) REFERENCES workshop114b.record(id)"
+    }
+  ],
+  "triggers": [
+    {
+      "schema": "dominion79",
+      "relation": "holds",
+      "name": "coronation122b_release_redemption",
+      "function": "release_redemption",
+      "enabled": "O"
+    },
+    {
+      "schema": "forge_private",
+      "relation": "instrument_requests",
+      "name": "forge_instrument_requests_immutable",
+      "function": "instrument_immutable",
+      "enabled": "O"
+    },
+    {
+      "schema": "ironclad69",
+      "relation": "batches",
+      "name": "eclipse115ea_pool_before_change",
+      "function": "capture_pool_before_change",
+      "enabled": "O"
+    },
+    {
+      "schema": "ironclad69",
+      "relation": "constituent_snapshots",
+      "name": "immutable",
+      "function": "constituent_immutable",
+      "enabled": "O"
+    },
+    {
+      "schema": "ironclad69",
+      "relation": "measurements",
+      "name": "dominion79_protect_measured_unit",
+      "function": "guard_measurement",
+      "enabled": "O"
+    },
+    {
+      "schema": "ironclad69",
+      "relation": "set_members",
+      "name": "dominion79_protect_set_members",
+      "function": "guard_measurement",
+      "enabled": "O"
+    },
+    {
+      "schema": "public",
+      "relation": "assembly_bom",
+      "name": "ironclad69_stock_bom",
+      "function": "no_unreviewed_relist",
+      "enabled": "O"
+    },
+    {
+      "schema": "public",
+      "relation": "catalogue_options",
+      "name": "catalogue_option_protect",
+      "function": "catalogue_option_protect_identity",
+      "enabled": "O"
+    },
+    {
+      "schema": "public",
+      "relation": "components",
+      "name": "ironclad69_relist",
+      "function": "no_unreviewed_relist",
+      "enabled": "O"
+    },
+    {
+      "schema": "public",
+      "relation": "email_template_audit",
+      "name": "immutable_audit",
+      "function": "email_template_immutable",
+      "enabled": "O"
+    },
+    {
+      "schema": "public",
+      "relation": "email_template_versions",
+      "name": "immutable_version",
+      "function": "email_template_immutable",
+      "enabled": "O"
+    },
+    {
+      "schema": "public",
+      "relation": "forge_instrument_versions",
+      "name": "forge_instrument_versions_immutable",
+      "function": "instrument_immutable",
+      "enabled": "O"
+    },
+    {
+      "schema": "public",
+      "relation": "hub_article_draft_imports",
+      "name": "hub_draft_import_immutable",
+      "function": "hub_revision_immutable",
+      "enabled": "O"
+    },
+    {
+      "schema": "public",
+      "relation": "hub_article_revisions",
+      "name": "hub_revision_no_change",
+      "function": "hub_revision_immutable",
+      "enabled": "O"
+    },
+    {
+      "schema": "public",
+      "relation": "inventory",
+      "name": "dominion79_protect_reservations",
+      "function": "guard_inventory",
+      "enabled": "O"
+    },
+    {
+      "schema": "public",
+      "relation": "inventory",
+      "name": "ironclad69_track",
+      "function": "track_inventory",
+      "enabled": "O"
+    },
+    {
+      "schema": "public",
+      "relation": "kit_permitted_components",
+      "name": "ironclad69_stock_kit",
+      "function": "no_unreviewed_relist",
+      "enabled": "O"
+    },
+    {
+      "schema": "public",
+      "relation": "manifest_document_revisions",
+      "name": "manifest_revision_immutable",
+      "function": "hub_revision_immutable",
+      "enabled": "O"
+    },
+    {
+      "schema": "public",
+      "relation": "order_email_deliveries",
+      "name": "protect_automatic_email_eligibility_before_update",
+      "function": "protect_automatic_email_eligibility",
+      "enabled": "O"
+    },
+    {
+      "schema": "public",
+      "relation": "order_email_deliveries",
+      "name": "set_automatic_email_eligibility_before_insert",
+      "function": "set_automatic_email_eligibility",
+      "enabled": "O"
+    },
+    {
+      "schema": "public",
+      "relation": "orders",
+      "name": "eclipse115ea_freeze_order_average",
+      "function": "freeze_order_average",
+      "enabled": "O"
+    },
+    {
+      "schema": "quartermaster79",
+      "relation": "material",
+      "name": "quartermaster86_sku_name",
+      "function": "reserve_names",
+      "enabled": "O"
+    },
+    {
+      "schema": "quartermaster79",
+      "relation": "packing",
+      "name": "quartermaster86_active_reservation",
+      "function": "check_active_reservation",
+      "enabled": "O"
+    },
+    {
+      "schema": "quartermaster79",
+      "relation": "purchase",
+      "name": "quartermaster86_purchase_name",
+      "function": "reserve_names",
+      "enabled": "O"
+    }
+  ],
+  "edge_functions": [
+    {
+      "slug": "stripe-webhook",
+      "version": 27,
+      "status": "ACTIVE",
+      "verify_jwt": false,
+      "ezbr_sha256": "c652df38745ab79ea7ab3842043d9ad76dae32fce833ab8752abda884c9b7b2f"
+    },
+    {
+      "slug": "checkout-status",
+      "version": 21,
+      "status": "ACTIVE",
+      "verify_jwt": false,
+      "ezbr_sha256": "8c32acae98c711731e37ae07b50f823d259eafb98fd4c2c6c1420402d7d6926e"
+    },
+    {
+      "slug": "marketplace116a-jobs",
+      "version": 15,
+      "status": "ACTIVE",
+      "verify_jwt": false,
+      "ezbr_sha256": "c850d022f0c975f7f0d351a69bb027ea3f9be8c7a7247d1aa0b0a14603cd2cc6"
+    },
+    {
+      "slug": "my-orders",
+      "version": 16,
+      "status": "ACTIVE",
+      "verify_jwt": true,
+      "ezbr_sha256": "519b8381592402621003fdfc055adae4c383d25240a7a37d7b9fe172f3211ed5"
+    },
+    {
+      "slug": "smtp-diagnostic",
+      "version": 15,
+      "status": "ACTIVE",
+      "verify_jwt": true,
+      "ezbr_sha256": "33ff0b7c392213e1dfc644b9f242d1a3ef8ff6b05a02f276e812be13e194a853"
+    },
+    {
+      "slug": "send-legacy-confirmation",
+      "version": 13,
+      "status": "ACTIVE",
+      "verify_jwt": false,
+      "ezbr_sha256": "02591d67eae44a80d0289f80f807de6831041089ac203d60adf9e93de717666d"
+    },
+    {
+      "slug": "convergence93-webhook",
+      "version": 12,
+      "status": "ACTIVE",
+      "verify_jwt": false,
+      "ezbr_sha256": "93fc5a52fb1a7a35a6eff8f0d095468755c8732a3e89bb8a15c59e66578c38a6"
+    },
+    {
+      "slug": "create-checkout",
+      "version": 30,
+      "status": "ACTIVE",
+      "verify_jwt": false,
+      "ezbr_sha256": "939b89021b6ffd6385eaa23f73c0bd1e82434f561954ba095493143e455df906"
+    },
+    {
+      "slug": "marketplace116",
+      "version": 21,
+      "status": "ACTIVE",
+      "verify_jwt": true,
+      "ezbr_sha256": "5726581b3f2fed30e938971aa4d174de0b2c594b81b1818a301df3c1892835c3"
+    },
+    {
+      "slug": "specimen-vault-upload",
+      "version": 13,
+      "status": "ACTIVE",
+      "verify_jwt": false,
+      "ezbr_sha256": "2d4b42b9c446be6c550b2138e68d74bbddae0c067a26027492f95e994107ca5c"
+    },
+    {
+      "slug": "contact-enquiry",
+      "version": 15,
+      "status": "ACTIVE",
+      "verify_jwt": false,
+      "ezbr_sha256": "f31af126d6aee828d0ee8d8c9876cb46d834171ac7b14896a962718b4bcfd5b3"
+    },
+    {
+      "slug": "omniscience92-report",
+      "version": 12,
+      "status": "ACTIVE",
+      "verify_jwt": true,
+      "ezbr_sha256": "2be1f8678ec7b85b56b217c1d93672566385315807a330359e867172820854ac"
+    },
+    {
+      "slug": "marketplace116a-deletion",
+      "version": 15,
+      "status": "ACTIVE",
+      "verify_jwt": false,
+      "ezbr_sha256": "4f88f912a4fa3e4f437958ea84b9df219c1802c7995a43bf7b325c9977eca8c2"
+    },
+    {
+      "slug": "transactional-email",
+      "version": 26,
+      "status": "ACTIVE",
+      "verify_jwt": false,
+      "ezbr_sha256": "0d5cc1fa7f41eb994124beb2767cd91ee1a7b14c18191fb1cab71edaa22e7d5e"
+    },
+    {
+      "slug": "sync-order-contact",
+      "version": 19,
+      "status": "ACTIVE",
+      "verify_jwt": false,
+      "ezbr_sha256": "66d0a36a810e81cfea08c61a138315d3e409de9c9ef3ef25d21c3f1de087dbd6"
+    }
+  ],
+  "scope": {
+    "date": "2026-12-14",
+    "application_schemas": [
+      "public",
+      "artificer120",
+      "convergence87",
+      "convergence92",
+      "coronation122b",
+      "dominion79",
+      "eclipse_finance",
+      "forge_private",
+      "ironclad69",
+      "marketplace116",
+      "marketplace116a",
+      "omniscience74",
+      "overseer_aftercare",
+      "overseer_delivery",
+      "overseer_order_dates",
+      "quartermaster79",
+      "quartermaster84w",
+      "quartermaster86",
+      "specimen115b",
+      "watchtower_b",
+      "workshop114a",
+      "workshop114b",
+      "workshop114c"
+    ],
+    "excludes_managed_schemas": true,
+    "read_only": true,
+    "baseline": "a50f0facf2585ce95ea11bb1a4e8239e208d97d1",
+    "pending_candidate": "bdd661be631e0d830743cf9e8d8cbe1f22f0ac85"
+  }
+}
