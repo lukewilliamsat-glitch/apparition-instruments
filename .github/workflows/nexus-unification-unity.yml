@@ -1,0 +1,62 @@
+name: NEXUS UNITY multi-batch concurrent settlement
+on:
+  push:
+    branches: [engineering/nexus-ascension]
+    paths: ['runtime/nexus-ascension/unification-unity/**','.github/workflows/nexus-unification-unity.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: commerce_fixture
+          POSTGRES_PASSWORD: fixture_only
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: 127.0.0.1
+      PGDATABASE: commerce_fixture
+      PGUSER: postgres
+      PGPASSWORD: fixture_only
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Reuse exact sealed commerce candidates and exercise measured lifecycle
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$PGHOST" = 127.0.0.1
+          test "$PGDATABASE" = commerce_fixture
+          d=runtime/nexus-ascension
+          for spec in '16806336370 settlement caa5225b4e2da1dac78276b286355ae3e8922b0134e5c424a56104c645288efa' '16804933534 pricing e725c7f7ee1aee2482d547a3e92d4634c2833b49beb53aee5d103dd8ccd99d83' '16807580030 signed 6e2691eb3eab2da98734e81631633c01adda24ca540ee1dd4dd0f58bbaf440b1'; do
+            read -r aid name digest <<< "$spec"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid/zip" > "$name.zip"
+            echo "$digest  $name.zip" | sha256sum -c
+            unzip -q "$name.zip" -d "$name"
+            (cd "$name" && sha256sum -c SHA256SUMS)
+          done
+          cmp settlement/candidate.sql "$d/commerce-bridge/candidate.sql"
+          cmp pricing/candidate.sql "$d/commerce-pricing/candidate.sql"
+          cmp signed/actual.sql "$d/bridge-signed/actual.sql"
+          psql -X -v ON_ERROR_STOP=1 -c 'set check_function_bodies=false' -f "$d/commerce-bridge/fixture.sql" -f settlement/original.sql -f "$d/commerce-bridge/acl.sql" -f settlement/candidate.sql -f "$d/bridge-signed/fixture.sql" -f signed/actual.sql -f "$d/unification/fixture.sql" -f pricing/original.sql -f pricing/candidate.sql -f "$d/unification/actual.sql"
+          mkdir seal
+          psql -X -v ON_ERROR_STOP=1 -f "$d/unification/test.sql" | tee seal/acceptance.txt
+          psql -X -v ON_ERROR_STOP=1 -f "$d/unification-exact/candidate.sql" -f "$d/unification-exact/test.sql" | tee seal/exact-acceptance.txt
+          psql -X -v ON_ERROR_STOP=1 -f "$d/unification-unity/fixture.sql"
+          npm install --prefix "$RUNNER_TEMP/nexus" --no-save --no-package-lock --no-audit --no-fund --ignore-scripts pg@8.13.3
+          ln -s "$RUNNER_TEMP/nexus/node_modules" runtime/node_modules
+          node "$d/unification-unity/test.mjs" | tee seal/unity-acceptance.txt
+          cp "$d/unification-unity/"{fixture.sql,test.mjs} seal/
+          echo "$GITHUB_SHA" > seal/SOURCE
+          (cd seal && sha256sum * > ../manifest && mv ../manifest SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-unification-unity-review
+          path: seal/
