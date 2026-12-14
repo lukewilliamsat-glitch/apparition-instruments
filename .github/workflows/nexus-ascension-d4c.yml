@@ -1,0 +1,80 @@
+name: ASCENSION D4C isolated provenance reader
+on:
+  push:
+    branches: [engineering/nexus-ascension]
+    paths: ['runtime/nexus-ascension/d4c/**','.github/workflows/nexus-ascension-d4c.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reader:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: evidence_fixture
+          POSTGRES_PASSWORD: fixture_only
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: 127.0.0.1
+      PGDATABASE: evidence_fixture
+      PGUSER: postgres
+      PGPASSWORD: fixture_only
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify exact B1 and exercise private provenance reader
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$PGHOST" = 127.0.0.1
+          test "$PGDATABASE" = evidence_fixture
+          d=runtime/nexus-ascension/d4c
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16765600763/zip" > b1.zip
+          echo '98313e83bfa23b4c6591faf1df3ff347187f8c7c157dbdc813624e3efa645837  b1.zip' | sha256sum -c
+          unzip -q b1.zip -d b1
+          (cd b1 && sha256sum -c SHA256SUMS)
+          cmp b1/candidate.sql runtime/nexus-b1/candidate.sql
+          psql -X -v ON_ERROR_STOP=1 -f runtime/nexus-ascension/d4/fixture.sql -f runtime/nexus-ascension/d4b/storage.sql
+          psql -X -v ON_ERROR_STOP=1 -c 'create table public.order_financial_records(order_id uuid primary key,document jsonb)'
+          psql -X -v ON_ERROR_STOP=1 -f "$d/preview.sql" -f "$d/test.sql" | tee d4c-acceptance.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-ascension-d4c-reader
+          path: d4c-acceptance.txt
+  integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: nexus_fixture
+          POSTGRES_PASSWORD: fixture_only
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: 127.0.0.1
+      PGDATABASE: nexus_fixture
+      PGUSER: postgres
+      PGPASSWORD: fixture_only
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install accepted E2 fixture and exercise D4C B1 projection
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/nexus" --no-save --no-package-lock --no-audit --no-fund --ignore-scripts pg@8.13.3
+          ln -s "$RUNNER_TEMP/nexus/node_modules" runtime/node_modules
+          node runtime/nexus-ascension/e2/setup.mjs
+          node runtime/nexus-ascension/d4c/integration.mjs | tee d4c-integration.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-ascension-d4c-integration
+          path: d4c-integration.txt
