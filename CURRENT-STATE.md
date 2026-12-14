@@ -10,9 +10,13 @@ Updated 14 December 2026. Start here for current production and outstanding work
 | Acceptance | [49253485235](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49253485235) application and [49256823993](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49256823993) signed Stripe Sandbox settlement and replay. |
 | Immediate Pages recovery | `c8f347cb-fc6d-4042-9857-cc5404aa0bcf` (WATCHTOWER A); exact checkout Edge v29 retained under `runtime/coronation122b/recovery/`. |
 | Marketplace Edge | v21, JWT enabled. Protected publication [48330363751](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48330363751). |
-| Latest database migration | `20261214101204 coronation122b_unity_offers`; checkout Edge v30 verified against sealed source. |
+| Latest database migration | `20261214112258 watchtower_b1_test_order_management`; checkout Edge v30 retained. WATCHTOWER B1 backend verified, Pages publication [49274945016](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49274945016) initiated; final canonical readback pending. |
 | Automations | Both readers at 60 minutes. All four commercial writers disabled. |
 | Recovery source | Exact Edge v20 files retained in `engineering/operational119a`, commit `9eab8bf2c79c10c6f6b2c190fad425f5e5af7d6e`, directory `docs/operations/marketplace116c/recovery/edge-v20`. |
+
+## WATCHTOWER B1 — THE PURGE (14 December)
+
+Order classification, dedicated Test Orders register, bulk archival and extended deletion dependency safeguards accepted in [49272830653](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49272830653), sealed source `6286337cf5b15ecc8409156f5c1854251adabd07`, artifact `16742263880`. Required owner approval recorded in [49274604932](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49274604932). Migration `20261214112258 watchtower_b1_test_order_management` installed; RLS enabled, anonymous execute denied, authenticated RPC grants present, CORONATION claim deletion safeguard confirmed. Before/after content fingerprints for all 66 orders and 57 financial records match, zero archived or classified orders, zero classification audit rows. No test orders removed. Protected Pages publication [49274945016](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49274945016) initiated; final publication and live readback pending. Pre-release Pages recovery `4d38376e-fccb-445c-ad33-963121dbd8fd`; retain additive classification audit if used, checkout v30 and Marketplace v21 unchanged. B2 advertising-fee attribution and financial reporting separation, B3 ANCHOR verification and owner acceptance remain outstanding.
 
 ## WATCHTOWER A — THE FOUNDATION (11 December)
 
