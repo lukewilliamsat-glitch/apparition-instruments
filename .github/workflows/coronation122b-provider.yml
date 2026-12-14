@@ -1,0 +1,32 @@
+name: CORONATION 122B Sandbox provider continuation
+on:
+  push:
+    branches: [engineering/coronation122b]
+    paths: [.github/workflows/coronation122b-provider.yml,tests/coronation122b-provider/**]
+permissions:
+  contents: read
+jobs:
+  staging_provider:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify sealed candidate using existing staging checkout fixture
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor 5ca971d4cb047b76dd1de7f6fa9fd1f6d7978d06 "$GITHUB_SHA"
+          path=tests/coronation122b-provider
+          npm install --prefix "$path" --no-save --no-package-lock --no-audit --no-fund playwright@1.56.1
+          node "$path/node_modules/playwright/cli.js" install --with-deps chromium --only-shell
+          node "$path/provider.mjs"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coronation122b-provider-receipt
+          path: provider-receipt.json
