@@ -1,0 +1,2 @@
+# NEXUS B1
+14 Dec 2026 · isolated only. Imported B2 by ancestry, verified downloaded archive SHA-256 74753b36294b47d044fa41c4eb37268765c52a873cf253903ca0e4b7e2e2d533. Using A2 inventory and B1 hotfix baseline. Existing evidence RPC masks acquisition failures. Use strict underlying reads and existing basis validator, keep verified report and command paths. No production migration or deployment.
