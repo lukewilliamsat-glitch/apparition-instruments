@@ -1,0 +1,38 @@
+[
+  {
+    "name": "ironclad69.commerce_enabled",
+    "hash": "4a316353a78b28ff9cc26b95e16655dc"
+  },
+  {
+    "name": "ironclad69.track_inventory",
+    "hash": "39c2b97c7dccb8fb92eda07588786d1b"
+  },
+  {
+    "name": "ironclad69.reservations",
+    "hash": "14fac1a5f818ce8e55a0df07250fbb61"
+  },
+  {
+    "name": "dominion79.requirements",
+    "hash": "f4eda4acb220f233cf4a5d7ff1404a67"
+  },
+  {
+    "name": "dominion79.unavailable",
+    "hash": "e12f0c37708904e372c2b61e9f7c528a"
+  },
+  {
+    "name": "dominion79.guard_inventory",
+    "hash": "787e3bcce27eae7f827b08f5be7a103e"
+  },
+  {
+    "name": "dominion79.reserve",
+    "hash": "1421346811fee6c017a5f9c04d0312ef"
+  },
+  {
+    "name": "public.convergence92_prepare",
+    "hash": "d613c0d0556d888f539e4e300fc4fcd8"
+  },
+  {
+    "name": "public.convergence92_attach",
+    "hash": "aec681668e724c358f96ccba40e0379f"
+  }
+]
