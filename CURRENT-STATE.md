@@ -3,14 +3,14 @@ Updated 14 December 2026. Start here for current production and outstanding work
 
 | Area | Verified state |
 | --- | --- |
-| Production Pages | `c8f347cb-fc6d-4042-9857-cc5404aa0bcf` |
-| Application source | `44475291c9b8c493b6f5a9a8ad362f5cf8ac0ceb` on `engineering/watchtower-a` |
+| Production Pages | `4d38376e-fccb-445c-ad33-963121dbd8fd` |
+| Application source | `5ca971d4cb047b76dd1de7f6fa9fd1f6d7978d06` on `engineering/coronation122b` |
 | Canonical publication branch | `engineering/phoenix66-preview` |
-| Protected publication and live verification | [48820245267](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48820245267), WATCHTOWER A canonical readback and anonymous admin access rejection passed; Cloudflare canonical deployment independently checked. |
-| Acceptance | [48819770447](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48819770447), shared evidence projection, acquisition coverage, protected costing and desktop/mobile fixture browser acceptance. |
-| Immediate Pages recovery | `1c17990f-b80d-40de-b5fa-2f128b5ea1b4` (legacy ECLIPSE correction); owner-accepted 122A `abf3fdc0-45b0-4a34-9e70-61f4b855deb3`. |
+| Protected publication and live verification | [49262521752](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49262521752), recorded [owner approval 49262187894](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49262187894), canonical byte readback and protected admin probes passed. |
+| Acceptance | [49253485235](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49253485235) application and [49256823993](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49256823993) signed Stripe Sandbox settlement and replay. |
+| Immediate Pages recovery | `c8f347cb-fc6d-4042-9857-cc5404aa0bcf` (WATCHTOWER A); exact checkout Edge v29 retained under `runtime/coronation122b/recovery/`. |
 | Marketplace Edge | v21, JWT enabled. Protected publication [48330363751](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48330363751). |
-| Latest database migration | `20261209141031 operational119a_historical_packaging_movement_identity`, protected publication [48330363235](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48330363235). |
+| Latest database migration | `20261214101204 coronation122b_unity_offers`; checkout Edge v30 verified against sealed source. |
 | Automations | Both readers at 60 minutes. All four commercial writers disabled. |
 | Recovery source | Exact Edge v20 files retained in `engineering/operational119a`, commit `9eab8bf2c79c10c6f6b2c190fad425f5e5af7d6e`, directory `docs/operations/marketplace116c/recovery/edge-v20`. |
 
@@ -36,7 +36,7 @@ The converged candidate and sealed artifact remain `5ca971d4cb047b76dd1de7f6fa9f
 
 The provider-only run [49256823993](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49256823993) passed after a test-harness address fix. Stripe confirmed 1,369p GBP with 242p discount and the stored fixture order settled as paid. A Stripe-signed redelivery returned HTTP 200. One provider receipt, one paid order, one discount claim and four consumed units remained after replay. Staging returned to checkout paused with zero active holds, and the temporary replay action was removed with file-for-file restoration of the existing Sandbox function.
 
-The [protected production run 49257349454](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49257349454) is awaiting approval in `phoenix66-production`. No production migration or publication has run. Recovery remains current Pages `c8f347cb-fc6d-4042-9857-cc5404aa0bcf` and the verified exact checkout Edge v29 bundle. After approval, apply the sealed migration and matching checkout Edge, verify the public read-only probes, then complete and read back canonical Pages publication. Live offers remain inactive. Owner interactive acceptance remains open.
+The first publication attempt stopped before Pages changed because the backend was unready and the environment lacked a required reviewer. The reviewer was restored. GitHub recorded [owner approval 49262187894](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49262187894) before migration `20261214101204` and checkout Edge v30 were installed. The verified backend then triggered [protected Pages publication 49262521752](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49262521752). Canonical production deployment `4d38376e-fccb-445c-ad33-963121dbd8fd` passed byte readback of checkout, offers, WATCHTOWER A and ECLIPSE assets and rejection of anonymous administrative requests. No commercial offers are configured or active. Both Marketplace readers remain enabled at 60 minutes and all four writers are disabled. Owner interactive acceptance remains open.
 
 [122B publication record](./docs/operations/coronation122b/PUBLICATION.md) and [task register](./docs/operations/coronation122b/TASK-REGISTER.md).
 
