@@ -2,7 +2,7 @@ name: NEXUS ASCENSION isolated PostgREST gate
 on:
   push:
     branches: [engineering/nexus-ascension]
-    paths: ['runtime/nexus-ascension/**','.github/workflows/nexus-ascension.yml']
+    paths: ['runtime/nexus-ascension/setup.mjs','runtime/nexus-ascension/gateway.mjs','runtime/nexus-ascension/conflicts*.sql','.github/workflows/nexus-ascension.yml']
 permissions:
   contents: read
   actions: read
