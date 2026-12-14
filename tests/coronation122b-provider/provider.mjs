@@ -49,7 +49,9 @@ try{
  for(const name of await form.getByRole('textbox',{name:/^(Full name|Name|Shipping name|Billing name)$/i}).filter({visible:true}).all())await name.fill('Sandbox Fixture');
  const manual=form.getByText('Enter address manually',{exact:false}).first();
  if(await manual.isVisible())await manual.click();
- await fill(/^Address line 1$/i,'10 Fixture Road',false);
+ const address=form.locator('input[name="addressLine1"],input[autocomplete*="address-line1"]').or(form.getByRole('combobox',{name:/address/i})).or(form.getByLabel(/^(Address|Address line 1|Street address)$/i)).filter({visible:true}).first();
+ await address.fill('10 Fixture Road',{timeout:9000});
+ await address.press('Tab');
  await fill(/^(Town or city|City|Town\/city)$/i,'Nottingham',false);
  for(const zip of await form.getByRole('textbox',{name:/^(Postal code|Postcode|ZIP code)$/i}).filter({visible:true}).all())await zip.fill('NG1 1AA');
  const card=form.getByRole('button',{name:'Card',exact:true}).or(form.getByRole('radio',{name:'Card',exact:true})).first();
