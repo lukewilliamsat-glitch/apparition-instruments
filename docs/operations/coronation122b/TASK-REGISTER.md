@@ -6,8 +6,8 @@
 | Scheduled and tiered pricing, codes, managed packs and add-ons | Implemented and isolated acceptance passed. |
 | UNITY and ECLIPSE transaction integration | Integrated. Quote, stock hold, claim, expiry and already-net discount evidence validated in fixtures. |
 | WATCHTOWER A and corrective ECLIPSE convergence | Application acceptance passed. Existing Wizard publication preserved; owner interactive review pending. |
-| Signed Stripe Sandbox settlement and provider replay | Open. Staging PostgREST TLS error precedes payment creation. Prior genuine expiry evidence retained. |
-| Protected publication and owner offer review | Pending provider acceptance, existing owner approval, live backend verification and Pages publication. |
+| Signed Stripe Sandbox settlement and provider replay | Passed. [Provider run 49256823993](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49256823993). Stripe-signed replay returned HTTP 200 with one paid order/claim and four consumed units. Stage paused with zero holds. |
+| Protected publication and owner offer review | [49257349454](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49257349454) awaiting owner deployment approval. Production migration, canonical publication and owner interactive acceptance pending. |
 | Wizard stocktake and acquisition evidence reconciliation | Open. Preserve material-only estimates, verified histories and authenticated actor requirements. |
 
 [Convergence and publication record](./PUBLICATION.md).
