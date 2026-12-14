@@ -1,0 +1,1982 @@
+{
+  "scope": "Static source references only, not a proven call graph. Qualified names and literal RPC names; dynamic SQL and runtime paths require separate review.",
+  "database_functions": [
+    {
+      "function": "coronation122b.admin_actor",
+      "arguments": "",
+      "relations": [
+        "public.admin_members"
+      ],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "coronation122b.apply_offer",
+      "arguments": "p_units jsonb, r coronation122b.rules",
+      "relations": [],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "coronation122b.catalogue_lines",
+      "arguments": "p_request jsonb",
+      "relations": [
+        "public.assemblies",
+        "public.components",
+        "public.inventory",
+        "public.kit_definitions",
+        "public.kit_permitted_components"
+      ],
+      "calls": [
+        "public.assert_store_accepting_orders"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "coronation122b.claim_code",
+      "arguments": "p_order uuid, p_rule uuid, p_revision integer",
+      "relations": [
+        "coronation122b.claims",
+        "coronation122b.rules"
+      ],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "coronation122b.fingerprint",
+      "arguments": "p_quote jsonb",
+      "relations": [],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "coronation122b.price",
+      "arguments": "p_items jsonb, p_code text",
+      "relations": [
+        "coronation122b.rules",
+        "public.components"
+      ],
+      "calls": [
+        "coronation122b.apply_offer",
+        "coronation122b.require_int"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "coronation122b.quote",
+      "arguments": "p_items jsonb, p_code text",
+      "relations": [
+        "coronation122b.claims",
+        "coronation122b.rules",
+        "public.inventory"
+      ],
+      "calls": [
+        "coronation122b.catalogue_lines",
+        "coronation122b.price",
+        "coronation122b.require_int",
+        "coronation122b.resolve_pack",
+        "dominion79.requirements",
+        "dominion79.unavailable",
+        "public.assert_store_accepting_orders",
+        "public.overseer_delivery_options"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "coronation122b.release_redemption",
+      "arguments": "",
+      "relations": [
+        "coronation122b.claims"
+      ],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "coronation122b.require_int",
+      "arguments": "p jsonb, low integer, high integer",
+      "relations": [],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "coronation122b.resolve_pack",
+      "arguments": "p_rule uuid, p_quantity integer, p_base text",
+      "relations": [
+        "coronation122b.rules",
+        "public.components"
+      ],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "dominion79.consume",
+      "arguments": "p_order uuid, p_account text, p_event text, p_ref text, p_session text, p_intent text, p_amount bigint, p_currency text",
+      "relations": [
+        "dominion79.active_units",
+        "dominion79.consuming",
+        "dominion79.hold_lines",
+        "dominion79.holds",
+        "dominion79.provenance",
+        "dominion79.provider_events",
+        "ironclad69.batches",
+        "ironclad69.measurements",
+        "ironclad69.set_members",
+        "ironclad69.sets",
+        "ironclad69.tracking",
+        "public.inventory",
+        "public.orders"
+      ],
+      "calls": [
+        "dominion79.locks",
+        "public.fulfil_paid_stripe_checkout"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "dominion79.guard_inventory",
+      "arguments": "",
+      "relations": [
+        "dominion79.consuming",
+        "dominion79.hold_lines"
+      ],
+      "calls": [
+        "dominion79.unavailable"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "dominion79.guard_measurement",
+      "arguments": "",
+      "relations": [
+        "dominion79.active_units",
+        "dominion79.consuming"
+      ],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "dominion79.locks",
+      "arguments": "wanted jsonb",
+      "relations": [
+        "public.inventory"
+      ],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "dominion79.release_verified",
+      "arguments": "p_order uuid, p_session text, p_provider_state text",
+      "relations": [
+        "dominion79.active_units",
+        "dominion79.holds",
+        "public.orders"
+      ],
+      "calls": [
+        "dominion79.locks"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "dominion79.requirements",
+      "arguments": "items jsonb",
+      "relations": [],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "dominion79.reserve",
+      "arguments": "p_order uuid, p_owner text, p_until timestamp with time zone",
+      "relations": [
+        "dominion79.active_units",
+        "dominion79.hold_lines",
+        "dominion79.holds",
+        "dominion79.lifecycle_control",
+        "ironclad69.batches",
+        "ironclad69.measurements",
+        "ironclad69.set_members",
+        "ironclad69.sets",
+        "public.inventory",
+        "public.orders"
+      ],
+      "calls": [
+        "dominion79.locks",
+        "dominion79.requirements",
+        "dominion79.unavailable",
+        "ironclad69.commerce_enabled"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "dominion79.unavailable",
+      "arguments": "c text, own uuid",
+      "relations": [
+        "dominion79.hold_lines",
+        "dominion79.holds",
+        "ironclad69.batches",
+        "ironclad69.measurements",
+        "ironclad69.set_members",
+        "ironclad69.sets"
+      ],
+      "calls": [
+        "ironclad69.reservations"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "eclipse_finance.check_recorded_costs",
+      "arguments": "p_order uuid, p_document jsonb",
+      "relations": [
+        "public.order_financial_records",
+        "quartermaster79.historical_packaging",
+        "quartermaster79.packing",
+        "quartermaster79.postage_evidence"
+      ],
+      "calls": [
+        "public.command63_financial_evidence"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "eclipse_finance.item_id",
+      "arguments": "val text",
+      "relations": [],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "eclipse_finance.valid_snapshot",
+      "arguments": "p_document jsonb",
+      "relations": [],
+      "calls": [
+        "eclipse_finance.item_id",
+        "eclipse_finance.whole",
+        "public.command63_finance_keys",
+        "public.command63_finance_number",
+        "public.command63_finance_text"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "eclipse_finance.whole",
+      "arguments": "val jsonb, lowest integer, highest integer",
+      "relations": [],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "ironclad69.actor",
+      "arguments": "",
+      "relations": [
+        "public.admin_members"
+      ],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "ironclad69.average_order_lines",
+      "arguments": "p_items jsonb, p_transaction xid8, p_estimate boolean",
+      "relations": [
+        "ironclad69.pool_before_change"
+      ],
+      "calls": [
+        "ironclad69.weighted_pool"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "ironclad69.business_date",
+      "arguments": "value text",
+      "relations": [],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "ironclad69.capture_constituent",
+      "arguments": "a uuid, d jsonb",
+      "relations": [
+        "ironclad69.batches",
+        "ironclad69.constituent_snapshots",
+        "public.orders"
+      ],
+      "calls": [
+        "ironclad69.clean",
+        "ironclad69.integer"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "ironclad69.capture_cost",
+      "arguments": "a uuid, d jsonb",
+      "relations": [
+        "ironclad69.batches",
+        "ironclad69.cost_snapshots",
+        "public.orders"
+      ],
+      "calls": [
+        "ironclad69.capture_constituent",
+        "ironclad69.clean",
+        "ironclad69.integer"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "ironclad69.capture_pool_before_change",
+      "arguments": "",
+      "relations": [
+        "ironclad69.pool_before_change"
+      ],
+      "calls": [
+        "ironclad69.weighted_pool"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "ironclad69.change_qty",
+      "arguments": "c text, expected bigint, n bigint, kind text, why text, a uuid, src uuid, line uuid, cost bigint, lot text, evidence text",
+      "relations": [
+        "ironclad69.stock_context",
+        "public.inventory"
+      ],
+      "calls": [
+        "ironclad69.enrol"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "ironclad69.clean",
+      "arguments": "p text, lo integer, hi integer",
+      "relations": [],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "ironclad69.commerce_enabled",
+      "arguments": "",
+      "relations": [],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "ironclad69.constituent_immutable",
+      "arguments": "",
+      "relations": [],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "ironclad69.constituent_projection",
+      "arguments": "items jsonb, traces jsonb",
+      "relations": [],
+      "calls": [
+        "ironclad69.integer"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "ironclad69.enrol",
+      "arguments": "c text",
+      "relations": [
+        "ironclad69.batches",
+        "ironclad69.movements",
+        "ironclad69.tracking",
+        "public.inventory"
+      ],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "ironclad69.freeze_order_average",
+      "arguments": "",
+      "relations": [
+        "ironclad69.order_average_cost"
+      ],
+      "calls": [
+        "ironclad69.average_order_lines"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "ironclad69.integer",
+      "arguments": "p jsonb, lo bigint, hi bigint",
+      "relations": [],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "ironclad69.no_unreviewed_relist",
+      "arguments": "",
+      "relations": [
+        "ironclad69.batches",
+        "ironclad69.measurements",
+        "ironclad69.sets",
+        "public.components"
+      ],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "ironclad69.purchase_plan116a",
+      "arguments": "p_purchase uuid, p_edit jsonb, p_before jsonb",
+      "relations": [
+        "ironclad69.batches",
+        "ironclad69.purchase_orders",
+        "ironclad69.suppliers",
+        "public.inventory"
+      ],
+      "calls": [
+        "ironclad69.business_date",
+        "ironclad69.clean",
+        "ironclad69.integer"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "ironclad69.purchase_revision116a",
+      "arguments": "p_purchase uuid",
+      "relations": [
+        "ironclad69.payment116",
+        "ironclad69.purchase_correction116a",
+        "ironclad69.purchase_lines",
+        "ironclad69.purchase_orders",
+        "ironclad69.purchase_reconciliation116a",
+        "public.components"
+      ],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "ironclad69.require_bench",
+      "arguments": "c text",
+      "relations": [
+        "public.assembly_bom",
+        "public.components",
+        "public.kit_permitted_components",
+        "public.orders"
+      ],
+      "calls": [
+        "ironclad69.commerce_enabled",
+        "ironclad69.reservations"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "ironclad69.reservations",
+      "arguments": "c text",
+      "relations": [
+        "dominion79.hold_lines",
+        "dominion79.holds"
+      ],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "ironclad69.track_inventory",
+      "arguments": "",
+      "relations": [
+        "ironclad69.batches",
+        "ironclad69.measurements",
+        "ironclad69.movements",
+        "ironclad69.set_members",
+        "ironclad69.stock_context",
+        "ironclad69.tracking"
+      ],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "ironclad69.weighted_pool",
+      "arguments": "p_component text",
+      "relations": [
+        "ironclad69.batches",
+        "ironclad69.purchase_orders",
+        "ironclad69.receipts"
+      ],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "marketplace116a.alpha_allowed",
+      "arguments": "p_component text, p_channel text, p_ref text, p_actor uuid, p_request uuid",
+      "relations": [
+        "marketplace116a.alpha_context"
+      ],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "marketplace116a.claim_due",
+      "arguments": "clock_at timestamp with time zone",
+      "relations": [
+        "marketplace116.automation",
+        "marketplace116.connection",
+        "marketplace116a.capabilities",
+        "marketplace116a.jobs",
+        "public.admin_members"
+      ],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "marketplace116a.close_privacy_case",
+      "arguments": "p_event text, p_result text, p_reference text",
+      "relations": [
+        "marketplace116a.privacy_events"
+      ],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "marketplace116a.create_commercial_order",
+      "arguments": "p_request jsonb, p_proof jsonb, p_stock text",
+      "relations": [
+        "public.admin_members",
+        "public.assemblies",
+        "public.assembly_bom",
+        "public.components",
+        "public.orders"
+      ],
+      "calls": [
+        "marketplace116a.alpha_allowed",
+        "public.apply_order_inventory"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "marketplace116a.import_attempt_result",
+      "arguments": "a marketplace116a.import_attempts",
+      "relations": [],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "marketplace116a.import_reviewed",
+      "arguments": "p_actor uuid, p_env text, p_data jsonb",
+      "relations": [
+        "marketplace116a.alpha_context",
+        "marketplace116a.buyer_links"
+      ],
+      "calls": [
+        "public.marketplace116_server"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "marketplace116a.manual_sync_scope",
+      "arguments": "p_subject text, p_data jsonb",
+      "relations": [
+        "marketplace116a.manual_sync_orders",
+        "marketplace116a.manual_sync_runs",
+        "public.orders"
+      ],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "marketplace116a.privacy_case",
+      "arguments": "p_event text",
+      "relations": [
+        "marketplace116a.privacy_events"
+      ],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "marketplace116a.redact_completed_ebay_order",
+      "arguments": "p_event text, p_order uuid, p_external_reference text, p_reference text",
+      "relations": [
+        "marketplace116a.buyer_links",
+        "marketplace116a.privacy_events",
+        "overseer_aftercare.messages",
+        "public.order_aftercare",
+        "public.order_email_deliveries",
+        "public.orders",
+        "quartermaster79.packing"
+      ],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "marketplace116a.test_deletion_checks",
+      "arguments": "o orders",
+      "relations": [
+        "convergence92.receipts",
+        "coronation122b.checkout_quotes",
+        "coronation122b.claims",
+        "dominion79.active_units",
+        "dominion79.hold_lines",
+        "dominion79.holds",
+        "dominion79.provenance",
+        "dominion79.provider_events",
+        "ironclad69.constituent_snapshots",
+        "ironclad69.cost_snapshots",
+        "ironclad69.order_average_cost",
+        "marketplace116.link",
+        "marketplace116.notification",
+        "marketplace116.outbound",
+        "marketplace116a.buyer_links",
+        "marketplace116a.manual_sync_orders",
+        "overseer_aftercare.messages",
+        "overseer_order_dates.corrections",
+        "public.order_aftercare",
+        "public.order_email_deliveries",
+        "public.order_financial_records",
+        "public.order_financial_requests",
+        "public.order_financial_revisions",
+        "public.partial_refund_reviews",
+        "public.stripe_refund_events",
+        "public.stripe_refunds",
+        "public.stripe_webhook_events",
+        "quartermaster79.historical_packaging",
+        "quartermaster79.movement",
+        "quartermaster79.packing",
+        "quartermaster79.pick_events",
+        "quartermaster79.pick_progress",
+        "quartermaster79.postage_evidence",
+        "quartermaster84w.command_log",
+        "quartermaster84w.finance_receipts"
+      ],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "marketplace116a.tick",
+      "arguments": "",
+      "relations": [],
+      "calls": [
+        "marketplace116a.claim_due"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.command63_finance_actor",
+      "arguments": "",
+      "relations": [
+        "public.admin_members"
+      ],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.command63_finance_basis",
+      "arguments": "p_order orders",
+      "relations": [],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.command63_finance_evidence",
+      "arguments": "p_state jsonb, p_source jsonb, p_excluded boolean",
+      "relations": [],
+      "calls": [
+        "public.command63_finance_text"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.command63_finance_keys",
+      "arguments": "p_object jsonb, p_allowed text[]",
+      "relations": [],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.command63_finance_number",
+      "arguments": "p_value jsonb, p_nullable boolean, p_signed boolean, p_micro boolean",
+      "relations": [],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.command63_finance_text",
+      "arguments": "p_value jsonb, p_max integer, p_required boolean",
+      "relations": [],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.command63_finance_validate",
+      "arguments": "p_document jsonb, p_items jsonb, p_currency text",
+      "relations": [],
+      "calls": [
+        "eclipse_finance.valid_snapshot",
+        "public.command63_finance_evidence",
+        "public.command63_finance_keys",
+        "public.command63_finance_number",
+        "public.command63_finance_text"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.command63_financial_batch",
+      "arguments": "p_order_ids uuid[]",
+      "relations": [
+        "public.order_financial_records",
+        "public.orders"
+      ],
+      "calls": [
+        "public.command63_finance_actor",
+        "public.command63_finance_basis"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.command63_financial_evidence",
+      "arguments": "p_order_id uuid",
+      "relations": [
+        "ironclad69.order_average_cost",
+        "public.orders",
+        "quartermaster79.historical_packaging",
+        "quartermaster79.packing",
+        "quartermaster79.postage_evidence"
+      ],
+      "calls": [
+        "ironclad69.average_order_lines",
+        "public.command63_finance_actor",
+        "public.command63_finance_basis",
+        "public.ironclad69_cost_read"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.command63_financial_read",
+      "arguments": "p_order_id uuid",
+      "relations": [
+        "public.order_financial_records",
+        "public.order_financial_revisions",
+        "public.orders"
+      ],
+      "calls": [
+        "public.command63_finance_actor",
+        "public.command63_finance_basis"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.command63_financial_save",
+      "arguments": "p_order_id uuid, p_expected_revision bigint, p_order_basis_hash text, p_request_id uuid, p_document jsonb",
+      "relations": [
+        "public.order_financial_records",
+        "public.order_financial_requests",
+        "public.order_financial_revisions",
+        "public.orders"
+      ],
+      "calls": [
+        "eclipse_finance.check_recorded_costs",
+        "public.command63_finance_actor",
+        "public.command63_finance_basis",
+        "public.command63_finance_validate"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.command63_financial_status",
+      "arguments": "p_request_id uuid",
+      "relations": [
+        "public.order_financial_requests"
+      ],
+      "calls": [
+        "public.command63_finance_actor"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.coronation122b_admin_preview",
+      "arguments": "p_id uuid, p_product text, p_quantity integer",
+      "relations": [
+        "coronation122b.rules",
+        "public.components"
+      ],
+      "calls": [
+        "coronation122b.admin_actor",
+        "coronation122b.apply_offer"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.coronation122b_checkout",
+      "arguments": "p_request jsonb, p_owner text, p_expiration bigint",
+      "relations": [
+        "coronation122b.checkout_quotes",
+        "dominion79.holds",
+        "public.orders"
+      ],
+      "calls": [
+        "coronation122b.claim_code",
+        "coronation122b.fingerprint",
+        "coronation122b.quote",
+        "public.assert_store_accepting_orders",
+        "public.convergence92_prepare"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.coronation122b_has_active",
+      "arguments": "",
+      "relations": [
+        "coronation122b.rules"
+      ],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.coronation122b_packs",
+      "arguments": "",
+      "relations": [
+        "coronation122b.rules"
+      ],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.coronation122b_quote",
+      "arguments": "p_items jsonb, p_code text",
+      "relations": [],
+      "calls": [
+        "coronation122b.fingerprint",
+        "coronation122b.quote"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.coronation122b_save_rule",
+      "arguments": "p_id uuid, p_expected integer, p_rule jsonb",
+      "relations": [
+        "coronation122b.rule_versions",
+        "coronation122b.rules",
+        "public.components"
+      ],
+      "calls": [
+        "coronation122b.admin_actor",
+        "coronation122b.require_int"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.coronation122b_workspace",
+      "arguments": "",
+      "relations": [
+        "coronation122b.rules"
+      ],
+      "calls": [
+        "coronation122b.admin_actor"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.ironclad69_cost_read",
+      "arguments": "p_order uuid",
+      "relations": [
+        "dominion79.holds",
+        "dominion79.provenance",
+        "ironclad69.constituent_snapshots",
+        "ironclad69.cost_snapshots",
+        "public.orders"
+      ],
+      "calls": [
+        "ironclad69.actor",
+        "ironclad69.constituent_projection"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.ironclad69_read",
+      "arguments": "p_view text, p_filter jsonb",
+      "relations": [
+        "ironclad69.batches",
+        "ironclad69.measurements",
+        "ironclad69.movements",
+        "ironclad69.purchase_lines",
+        "ironclad69.purchase_orders",
+        "ironclad69.receipts",
+        "ironclad69.set_members",
+        "ironclad69.sets",
+        "ironclad69.stocktake_lines",
+        "ironclad69.stocktakes",
+        "ironclad69.supplier_parts",
+        "ironclad69.suppliers",
+        "ironclad69.tracking",
+        "public.components",
+        "public.inventory"
+      ],
+      "calls": [
+        "ironclad69.actor",
+        "ironclad69.clean",
+        "ironclad69.integer",
+        "ironclad69.reservations"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.ironclad69_weighted",
+      "arguments": "p_components text[]",
+      "relations": [],
+      "calls": [
+        "ironclad69.actor",
+        "ironclad69.weighted_pool"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.ironclad69_write",
+      "arguments": "p_id uuid, p_action text, p_body jsonb",
+      "relations": [
+        "ironclad69.batches",
+        "ironclad69.measurements",
+        "ironclad69.movements",
+        "ironclad69.opening_evidence",
+        "ironclad69.purchase_lines",
+        "ironclad69.purchase_orders",
+        "ironclad69.receipts",
+        "ironclad69.requests",
+        "ironclad69.set_members",
+        "ironclad69.sets",
+        "ironclad69.stocktake_lines",
+        "ironclad69.stocktakes",
+        "ironclad69.supplier_parts",
+        "ironclad69.suppliers",
+        "ironclad69.tracking",
+        "public.components",
+        "public.inventory"
+      ],
+      "calls": [
+        "ironclad69.actor",
+        "ironclad69.business_date",
+        "ironclad69.capture_cost",
+        "ironclad69.change_qty",
+        "ironclad69.clean",
+        "ironclad69.enrol",
+        "ironclad69.integer",
+        "ironclad69.require_bench",
+        "ironclad69.reservations"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.marketplace116_server",
+      "arguments": "p_actor uuid, p_env text, p_action text, p_data jsonb",
+      "relations": [
+        "marketplace116.activity",
+        "marketplace116.automation",
+        "marketplace116.catalogue",
+        "marketplace116.connection",
+        "marketplace116.consent",
+        "marketplace116.financial_evidence",
+        "marketplace116.link",
+        "marketplace116.mapping",
+        "marketplace116.notification",
+        "marketplace116.observed_dispatch",
+        "marketplace116.sync_state",
+        "public.admin_members",
+        "public.assemblies",
+        "public.components",
+        "public.orders"
+      ],
+      "calls": [
+        "public.command63_financial_read",
+        "public.command63_financial_save",
+        "public.create_external_order"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.marketplace116a_admin",
+      "arguments": "p_actor uuid, p_env text, p_action text, p_data jsonb",
+      "relations": [
+        "marketplace116.activity",
+        "marketplace116.automation",
+        "marketplace116.catalogue",
+        "marketplace116.connection",
+        "marketplace116.financial_evidence",
+        "marketplace116.mapping",
+        "marketplace116a.capabilities",
+        "marketplace116a.issues",
+        "marketplace116a.mapping_history",
+        "marketplace116a.privacy_events",
+        "marketplace116a.variations",
+        "public.admin_members",
+        "public.assemblies",
+        "public.components",
+        "public.orders"
+      ],
+      "calls": [
+        "ironclad69.clean",
+        "marketplace116a.import_reviewed"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.marketplace116a_job",
+      "arguments": "p_job uuid, p_action text, p_code text",
+      "relations": [
+        "marketplace116.automation",
+        "marketplace116.connection",
+        "marketplace116a.capabilities",
+        "marketplace116a.jobs",
+        "public.admin_members"
+      ],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.marketplace116a_privacy_event",
+      "arguments": "p_event text, p_identifiers text[]",
+      "relations": [
+        "marketplace116a.buyer_links",
+        "marketplace116a.privacy_events"
+      ],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.marketplace116b_apply_fulfilment",
+      "arguments": "p_run uuid, p_order uuid",
+      "relations": [
+        "marketplace116.connection",
+        "marketplace116a.manual_sync_orders",
+        "marketplace116a.manual_sync_runs",
+        "public.admin_members",
+        "public.orders",
+        "quartermaster79.packing"
+      ],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.marketplace116b_commit_commercial",
+      "arguments": "p_id uuid, p_stock text",
+      "relations": [
+        "marketplace116.activity",
+        "marketplace116.connection",
+        "marketplace116.link",
+        "marketplace116a.alpha_context",
+        "marketplace116a.buyer_links",
+        "marketplace116a.commercial_tickets",
+        "marketplace116a.privacy_events",
+        "public.admin_members",
+        "public.orders"
+      ],
+      "calls": [
+        "ironclad69.average_order_lines",
+        "marketplace116a.create_commercial_order",
+        "public.command63_finance_basis",
+        "public.command63_financial_save"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.marketplace116b_discard_commercial",
+      "arguments": "p_actor uuid, p_id uuid",
+      "relations": [
+        "marketplace116a.commercial_tickets"
+      ],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.marketplace116b_finance_refs",
+      "arguments": "p_actor uuid, p_run uuid",
+      "relations": [
+        "marketplace116a.manual_sync_orders",
+        "marketplace116a.manual_sync_runs"
+      ],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.marketplace116b_manual_sync",
+      "arguments": "p_actor uuid, p_action text, p_run uuid, p_lease uuid, p_data jsonb",
+      "relations": [
+        "marketplace116.connection",
+        "marketplace116a.buyer_links",
+        "marketplace116a.manual_sync_evidence",
+        "marketplace116a.manual_sync_orders",
+        "marketplace116a.manual_sync_runs",
+        "marketplace116a.privacy_events",
+        "public.admin_members",
+        "public.orders"
+      ],
+      "calls": [
+        "marketplace116a.manual_sync_scope",
+        "public.marketplace116a_admin"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.marketplace116b_operational",
+      "arguments": "p_action text, p_run uuid, p_payload jsonb",
+      "relations": [
+        "marketplace116.connection",
+        "marketplace116a.buyer_links",
+        "marketplace116a.finance_signing",
+        "marketplace116a.operational_runs",
+        "marketplace116a.privacy_events",
+        "public.admin_members",
+        "public.orders"
+      ],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.marketplace116b_privacy_intake",
+      "arguments": "p_event text, p_identifiers text[], p_identity jsonb, p_schema text",
+      "relations": [
+        "marketplace116a.buyer_links",
+        "marketplace116a.privacy_events",
+        "public.orders"
+      ],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.marketplace116b_privacy_operator",
+      "arguments": "p_actor uuid, p_action text, p_event text, p_reference text",
+      "relations": [
+        "marketplace116.activity",
+        "marketplace116a.privacy_events",
+        "public.admin_members"
+      ],
+      "calls": [
+        "marketplace116a.close_privacy_case"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.marketplace116b_progress",
+      "arguments": "p_actor uuid, p_run uuid",
+      "relations": [
+        "marketplace116.connection",
+        "marketplace116a.manual_sync_orders",
+        "marketplace116a.manual_sync_runs",
+        "public.admin_members"
+      ],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.marketplace116b_stage_commercial",
+      "arguments": "p_actor uuid, p_id uuid, p_subject text, p_proof jsonb",
+      "relations": [
+        "marketplace116.connection",
+        "marketplace116a.commercial_tickets",
+        "public.admin_members"
+      ],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.marketplace116c_commit_import",
+      "arguments": "p_attempt uuid, p_ticket uuid",
+      "relations": [
+        "marketplace116.connection",
+        "marketplace116a.commercial_tickets",
+        "marketplace116a.import_attempts",
+        "public.admin_members"
+      ],
+      "calls": [
+        "marketplace116a.import_attempt_result",
+        "public.marketplace116b_commit_commercial"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.marketplace116c_import_attempts",
+      "arguments": "p_actor uuid, p_subject text, p_action text, p_rows jsonb, p_id uuid, p_code text",
+      "relations": [
+        "marketplace116.connection",
+        "marketplace116a.import_attempts",
+        "public.admin_members"
+      ],
+      "calls": [
+        "marketplace116a.import_attempt_result"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.marketplace116c_order_retention",
+      "arguments": "p_action text, p_order uuid, p_confirmation text, p_expected text",
+      "relations": [
+        "marketplace116a.approved_test_deletions",
+        "marketplace116a.order_archive",
+        "marketplace116a.order_retention_audit",
+        "public.admin_members",
+        "public.orders"
+      ],
+      "calls": [
+        "marketplace116a.test_deletion_checks"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.omniscience92_orders",
+      "arguments": "p_from date, p_to date, p_cursor_day date, p_cursor_id uuid",
+      "relations": [
+        "public.order_financial_records",
+        "public.orders"
+      ],
+      "calls": [
+        "public.command63_finance_actor",
+        "public.command63_finance_basis"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.omniscience92_outlays",
+      "arguments": "p_from date, p_to date, p_cursor_day date, p_cursor_id uuid",
+      "relations": [
+        "omniscience74.outlays",
+        "omniscience74.reimbursements"
+      ],
+      "calls": [
+        "public.command63_finance_actor"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.omniscience92_scope",
+      "arguments": "p_from date, p_to date",
+      "relations": [
+        "omniscience74.outlays",
+        "omniscience74.reimbursements",
+        "public.order_financial_records",
+        "public.orders"
+      ],
+      "calls": [
+        "public.command63_finance_actor",
+        "public.command63_finance_basis"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.overseer_aftercare_claim",
+      "arguments": "p_order uuid, p_actor uuid, p_mode text, p_id uuid, p_context jsonb, p_subject text, p_hash text",
+      "relations": [
+        "overseer_aftercare.messages",
+        "public.order_aftercare",
+        "public.orders"
+      ],
+      "calls": [
+        "overseer_aftercare.context",
+        "public.aftercare_state"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.overseer_aftercare_context",
+      "arguments": "p_order uuid, p_actor uuid, p_mode text",
+      "relations": [],
+      "calls": [
+        "overseer_aftercare.context"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.overseer_aftercare_finish",
+      "arguments": "p_order uuid, p_id uuid, p_mode text, p_state text",
+      "relations": [
+        "overseer_aftercare.messages",
+        "public.order_aftercare"
+      ],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.overseer_aftercare_history",
+      "arguments": "p_order uuid",
+      "relations": [
+        "overseer_aftercare.messages",
+        "public.admin_members"
+      ],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.overseer_correct_order_date",
+      "arguments": "p_order_id uuid, p_expected_updated_at timestamp with time zone, p_new_date date, p_reason text, p_request_id uuid",
+      "relations": [
+        "overseer_order_dates.corrections",
+        "public.orders"
+      ],
+      "calls": [
+        "overseer_order_dates.require_admin"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.overseer_delivery_admin_preview",
+      "arguments": "p_config jsonb, p_subtotal bigint, p_items jsonb",
+      "relations": [],
+      "calls": [
+        "overseer_delivery.admin",
+        "overseer_delivery.quote",
+        "overseer_delivery.validate"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.overseer_delivery_admin_read",
+      "arguments": "",
+      "relations": [
+        "overseer_delivery.history",
+        "overseer_delivery.settings"
+      ],
+      "calls": [
+        "overseer_delivery.admin",
+        "overseer_delivery.legacy"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.overseer_delivery_admin_write",
+      "arguments": "p_revision integer, p_action text, p_config jsonb",
+      "relations": [
+        "overseer_delivery.history",
+        "overseer_delivery.settings"
+      ],
+      "calls": [
+        "overseer_delivery.admin",
+        "overseer_delivery.validate",
+        "public.overseer_delivery_admin_read"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.overseer_delivery_options",
+      "arguments": "p_subtotal bigint, p_items jsonb",
+      "relations": [
+        "overseer_delivery.settings"
+      ],
+      "calls": [
+        "overseer_delivery.legacy",
+        "overseer_delivery.quote"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.overseer_order_date_history",
+      "arguments": "p_order_id uuid",
+      "relations": [
+        "overseer_order_dates.corrections"
+      ],
+      "calls": [
+        "overseer_order_dates.require_admin"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.quartermaster116b_history",
+      "arguments": "p_action text, p_data jsonb",
+      "relations": [
+        "public.order_financial_records",
+        "public.orders",
+        "quartermaster79.historical_packaging",
+        "quartermaster79.historical_requests",
+        "quartermaster79.material",
+        "quartermaster79.movement",
+        "quartermaster79.packing",
+        "quartermaster79.postage_evidence",
+        "quartermaster79.purchase"
+      ],
+      "calls": [
+        "public.quartermaster84d_access",
+        "quartermaster79.history_route",
+        "quartermaster84w.actor",
+        "quartermaster84w.check_mode"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.quartermaster84_review",
+      "arguments": "p_order uuid",
+      "relations": [
+        "public.components",
+        "public.orders",
+        "public.partial_refund_reviews",
+        "quartermaster79.material",
+        "quartermaster79.packing",
+        "quartermaster79.pick_progress",
+        "quartermaster79.postage_evidence",
+        "quartermaster79.rollout"
+      ],
+      "calls": [
+        "ironclad69.actor",
+        "quartermaster79.saved_bom"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.quartermaster84d_access",
+      "arguments": "",
+      "relations": [
+        "quartermaster84w.gate",
+        "quartermaster84w.staff"
+      ],
+      "calls": [
+        "ironclad69.actor"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.quartermaster84d_finance_proposal",
+      "arguments": "p_order uuid",
+      "relations": [],
+      "calls": [
+        "quartermaster84w.finance_proposal"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.quartermaster84d_finance_save",
+      "arguments": "p_order uuid, p_revision bigint, p_basis text, p_evidence text, p_request uuid",
+      "relations": [
+        "public.orders",
+        "quartermaster84w.finance_receipts"
+      ],
+      "calls": [
+        "public.command63_financial_save",
+        "quartermaster84w.check_mode",
+        "quartermaster84w.finance_actor",
+        "quartermaster84w.finance_proposal"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.quartermaster84d_finance_status",
+      "arguments": "p_order uuid, p_request uuid",
+      "relations": [
+        "quartermaster84w.finance_receipts"
+      ],
+      "calls": [
+        "quartermaster84w.finance_actor"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.quartermaster84d_suppliers",
+      "arguments": "",
+      "relations": [
+        "ironclad69.suppliers",
+        "quartermaster84w.gate"
+      ],
+      "calls": [
+        "quartermaster84w.actor"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.quartermaster84w_command_result",
+      "arguments": "p_request uuid",
+      "relations": [
+        "quartermaster84w.command_log"
+      ],
+      "calls": [
+        "ironclad69.actor",
+        "quartermaster84w.actor"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.quartermaster84w_create_material",
+      "arguments": "p_sku text, p_title text, p_inner integer[], p_outer integer[], p_tare integer, p_reorder integer",
+      "relations": [
+        "quartermaster79.material"
+      ],
+      "calls": [
+        "quartermaster84w.actor",
+        "quartermaster84w.check_mode"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.quartermaster84w_pack",
+      "arguments": "p_order uuid, p_request uuid, p_generation bigint, p_revision bigint, p_action jsonb",
+      "relations": [
+        "public.orders",
+        "public.partial_refund_reviews",
+        "quartermaster79.material",
+        "quartermaster79.packing",
+        "quartermaster79.pick_events",
+        "quartermaster79.pick_progress",
+        "quartermaster79.postage_evidence",
+        "quartermaster84w.command_log",
+        "quartermaster84w.revision"
+      ],
+      "calls": [
+        "quartermaster79.complete",
+        "quartermaster79.saved_bom",
+        "quartermaster84w.actor",
+        "quartermaster84w.check_mode"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.quartermaster84w_receive",
+      "arguments": "p_id uuid, p_sku text, p_supplier uuid, p_ref text, p_qty integer, p_total bigint",
+      "relations": [
+        "ironclad69.suppliers",
+        "quartermaster84w.receipt_actor"
+      ],
+      "calls": [
+        "quartermaster79.receive",
+        "quartermaster84w.actor",
+        "quartermaster84w.check_mode"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.quartermaster84w_workspace",
+      "arguments": "p_order uuid",
+      "relations": [
+        "public.components",
+        "public.orders",
+        "public.partial_refund_reviews",
+        "quartermaster79.material",
+        "quartermaster79.packing",
+        "quartermaster79.pick_progress",
+        "quartermaster79.postage_evidence",
+        "quartermaster79.purchase",
+        "quartermaster84w.gate",
+        "quartermaster84w.revision",
+        "quartermaster84w.staff",
+        "quartermaster86.material_state"
+      ],
+      "calls": [
+        "ironclad69.actor",
+        "quartermaster79.saved_bom"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.quartermaster86_page",
+      "arguments": "p_section text, p_query text, p_filter text, p_sort text, p_page integer, p_sku text, p_supplier uuid",
+      "relations": [
+        "ironclad69.suppliers",
+        "public.order_financial_records",
+        "public.order_financial_revisions",
+        "public.orders",
+        "quartermaster79.material",
+        "quartermaster79.movement",
+        "quartermaster79.packing",
+        "quartermaster79.pick_progress",
+        "quartermaster79.postage_evidence",
+        "quartermaster79.purchase",
+        "quartermaster84w.command_log",
+        "quartermaster84w.finance_receipts",
+        "quartermaster84w.gate",
+        "quartermaster84w.staff",
+        "quartermaster86.descriptions",
+        "quartermaster86.eligible_orders",
+        "quartermaster86.inventory_audit",
+        "quartermaster86.material_state",
+        "quartermaster86.purchase_names",
+        "quartermaster86.sku_names",
+        "quartermaster86.stock"
+      ],
+      "calls": [
+        "ironclad69.actor"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.quartermaster86_register",
+      "arguments": "p_sku text, p_title text, p_inner integer[], p_outer integer[], p_tare integer, p_reorder integer, p_description text",
+      "relations": [
+        "quartermaster86.descriptions"
+      ],
+      "calls": [
+        "public.quartermaster84w_create_material"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.quartermaster86a_change",
+      "arguments": "p_request uuid, p_sku text, p_batch uuid, p_expected text, p_action text, p_reason text, p_values jsonb",
+      "relations": [
+        "quartermaster79.material",
+        "quartermaster79.movement",
+        "quartermaster79.purchase",
+        "quartermaster86.descriptions",
+        "quartermaster86.inventory_audit",
+        "quartermaster86.material_state",
+        "quartermaster86.sku_names"
+      ],
+      "calls": [
+        "public.quartermaster84w_receive",
+        "quartermaster84w.actor",
+        "quartermaster84w.check_mode",
+        "quartermaster84w.finance_actor",
+        "quartermaster86.snapshot"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.quartermaster86a_detail",
+      "arguments": "p_sku text, p_batch uuid, p_page integer",
+      "relations": [
+        "quartermaster84w.gate",
+        "quartermaster86.inventory_audit"
+      ],
+      "calls": [
+        "quartermaster84w.actor",
+        "quartermaster86.snapshot"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.unity93_unavailable",
+      "arguments": "p_component text",
+      "relations": [
+        "public.components"
+      ],
+      "calls": [
+        "dominion79.unavailable"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.watchtower_b_archive_tests",
+      "arguments": "p_orders jsonb",
+      "relations": [
+        "marketplace116a.order_archive",
+        "public.admin_members",
+        "public.orders",
+        "watchtower_b.test_orders"
+      ],
+      "calls": [
+        "public.marketplace116c_order_retention"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "public.watchtower_b_test_orders",
+      "arguments": "p_action text, p_order uuid, p_confirmation text",
+      "relations": [
+        "public.admin_members",
+        "public.orders",
+        "watchtower_b.test_order_audit",
+        "watchtower_b.test_orders"
+      ],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "quartermaster79.complete",
+      "arguments": "p_order uuid, p_request uuid, p_purchase uuid, p_mm integer[], p_grams integer, p_service text, p_tracking text, p_estimate bigint",
+      "relations": [
+        "public.orders",
+        "quartermaster79.material",
+        "quartermaster79.movement",
+        "quartermaster79.packing",
+        "quartermaster79.purchase"
+      ],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "quartermaster79.history_route",
+      "arguments": "o orders",
+      "relations": [
+        "quartermaster79.packing"
+      ],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "quartermaster79.receive",
+      "arguments": "p_id uuid, p_sku text, p_supplier uuid, p_ref text, p_qty integer, p_total bigint",
+      "relations": [
+        "quartermaster79.material",
+        "quartermaster79.movement",
+        "quartermaster79.purchase"
+      ],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "quartermaster79.saved_bom",
+      "arguments": "items jsonb",
+      "relations": [],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "quartermaster84w.actor",
+      "arguments": "required_capability text",
+      "relations": [
+        "quartermaster84w.staff"
+      ],
+      "calls": [
+        "ironclad69.actor"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "quartermaster84w.check_mode",
+      "arguments": "release_only boolean",
+      "relations": [
+        "quartermaster84w.gate"
+      ],
+      "calls": [],
+      "dynamic_sql": false
+    },
+    {
+      "function": "quartermaster84w.finance_actor",
+      "arguments": "",
+      "relations": [
+        "quartermaster84w.staff"
+      ],
+      "calls": [
+        "ironclad69.actor"
+      ],
+      "dynamic_sql": false
+    },
+    {
+      "function": "quartermaster84w.finance_proposal",
+      "arguments": "p_order uuid",
+      "relations": [
+        "quartermaster79.movement",
+        "quartermaster79.packing",
+        "quartermaster79.postage_evidence",
+        "quartermaster84w.gate"
+      ],
+      "calls": [
+        "public.command63_financial_read",
+        "quartermaster84w.finance_actor"
+      ],
+      "dynamic_sql": false
+    }
+  ],
+  "edge_sources": [
+    {
+      "slug": "create-checkout",
+      "version": 30,
+      "verify_jwt": false,
+      "files": [
+        {
+          "name": "index.ts",
+          "referenced_database_functions": []
+        },
+        {
+          "name": "create-checkout/index.ts",
+          "referenced_database_functions": [
+            "coronation122b_checkout",
+            "coronation122b_has_active",
+            "coronation122b_quote",
+            "create_guest_kit_order"
+          ]
+        },
+        {
+          "name": "create-checkout/session.mjs",
+          "referenced_database_functions": [
+            "convergence92_attach",
+            "convergence92_prepare"
+          ]
+        },
+        {
+          "name": "_shared/customer-auth.ts",
+          "referenced_database_functions": []
+        }
+      ]
+    },
+    {
+      "slug": "stripe-webhook",
+      "version": 27,
+      "verify_jwt": false,
+      "files": [
+        {
+          "name": "index.ts",
+          "referenced_database_functions": []
+        },
+        {
+          "name": "contact.ts",
+          "referenced_database_functions": []
+        },
+        {
+          "name": "delivery.ts",
+          "referenced_database_functions": [
+            "claim_paid_order_confirmation"
+          ]
+        },
+        {
+          "name": "confirmation.ts",
+          "referenced_database_functions": []
+        },
+        {
+          "name": "v2.ts",
+          "referenced_database_functions": []
+        },
+        {
+          "name": "smtp.ts",
+          "referenced_database_functions": []
+        },
+        {
+          "name": "refund.ts",
+          "referenced_database_functions": []
+        }
+      ]
+    },
+    {
+      "slug": "marketplace116",
+      "version": 21,
+      "verify_jwt": true,
+      "files": [
+        {
+          "name": "marketplace116/index.ts",
+          "referenced_database_functions": []
+        },
+        {
+          "name": "marketplace116/handler.mjs",
+          "referenced_database_functions": [
+            "command63_financial_evidence",
+            "command63_financial_read",
+            "command63_financial_save",
+            "marketplace116_server",
+            "marketplace116a_admin",
+            "marketplace116a_job",
+            "marketplace116b_apply_fulfilment",
+            "marketplace116b_commit_commercial",
+            "marketplace116b_finance_refs",
+            "marketplace116b_manual_sync",
+            "marketplace116b_operational",
+            "marketplace116b_privacy_operator",
+            "marketplace116b_progress",
+            "marketplace116b_stage_commercial",
+            "marketplace116c_commit_import",
+            "marketplace116c_import_attempts"
+          ]
+        },
+        {
+          "name": "marketplace116/commercial.mjs",
+          "referenced_database_functions": []
+        },
+        {
+          "name": "marketplace116/orders.mjs",
+          "referenced_database_functions": []
+        },
+        {
+          "name": "marketplace116/manual-sync.mjs",
+          "referenced_database_functions": []
+        },
+        {
+          "name": "marketplace116/deletion.mjs",
+          "referenced_database_functions": []
+        },
+        {
+          "name": "marketplace116/provider-json.mjs",
+          "referenced_database_functions": []
+        },
+        {
+          "name": "marketplace116/history.mjs",
+          "referenced_database_functions": []
+        },
+        {
+          "name": "marketplace116/reconciliation.mjs",
+          "referenced_database_functions": []
+        },
+        {
+          "name": "marketplace116/sign.mjs",
+          "referenced_database_functions": []
+        },
+        {
+          "name": "marketplace116/operations.mjs",
+          "referenced_database_functions": []
+        }
+      ]
+    },
+    {
+      "slug": "marketplace116a-jobs",
+      "version": 15,
+      "verify_jwt": false,
+      "files": [
+        {
+          "name": "jobs.ts",
+          "referenced_database_functions": []
+        },
+        {
+          "name": "handler.mjs",
+          "referenced_database_functions": [
+            "marketplace116_server",
+            "marketplace116a_admin",
+            "marketplace116a_job",
+            "marketplace116b_operational",
+            "marketplace116b_privacy_operator"
+          ]
+        },
+        {
+          "name": "deletion.mjs",
+          "referenced_database_functions": []
+        },
+        {
+          "name": "provider-json.mjs",
+          "referenced_database_functions": []
+        },
+        {
+          "name": "history.mjs",
+          "referenced_database_functions": []
+        },
+        {
+          "name": "reconciliation.mjs",
+          "referenced_database_functions": []
+        },
+        {
+          "name": "sign.mjs",
+          "referenced_database_functions": []
+        },
+        {
+          "name": "operations.mjs",
+          "referenced_database_functions": []
+        },
+        {
+          "name": "orders.mjs",
+          "referenced_database_functions": []
+        }
+      ]
+    },
+    {
+      "slug": "omniscience92-report",
+      "version": 12,
+      "verify_jwt": true,
+      "files": [
+        {
+          "name": "index.ts",
+          "referenced_database_functions": [
+            "omniscience92_orders",
+            "omniscience92_outlays",
+            "omniscience92_scope"
+          ]
+        },
+        {
+          "name": "aggregate.mjs",
+          "referenced_database_functions": []
+        },
+        {
+          "name": "admin/omniscience/model.mjs",
+          "referenced_database_functions": []
+        },
+        {
+          "name": "admin/orders/economics-v2.mjs?build=sentinel77a-c1",
+          "referenced_database_functions": []
+        },
+        {
+          "name": "admin/orders/commercial-date.mjs?build=sentinel77a-c1",
+          "referenced_database_functions": []
+        },
+        {
+          "name": "admin/orders/economics.mjs?build=sentinel77a-c1",
+          "referenced_database_functions": []
+        },
+        {
+          "name": "admin/omniscience/dashboard.mjs",
+          "referenced_database_functions": []
+        },
+        {
+          "name": "admin/nocturne-ui.mjs?build=nocturne90",
+          "referenced_database_functions": []
+        },
+        {
+          "name": "admin/orders/economics.mjs",
+          "referenced_database_functions": []
+        }
+      ]
+    }
+  ]
+}
