@@ -1,0 +1,11 @@
+{
+  "source": "5ca971d4cb047b76dd1de7f6fa9fd1f6d7978d06",
+  "artifact": 16735306175,
+  "rollback": "c8f347cb-fc6d-4042-9857-cc5404aa0bcf",
+  "commercial_activation": false,
+  "backend_ready": true,
+  "approval_run": 49262187894,
+  "approval_head": "c72add3eb85151634698b68341ce879c2bbf6ee7",
+  "migration_version": "20261214101204",
+  "checkout_edge_version": 30
+}
