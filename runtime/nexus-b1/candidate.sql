@@ -150,12 +150,14 @@ begin
  result:=jsonb_build_object('orderId',o.id,'reference',o.reference,'currency',o.currency,'channel',o.sales_channel,
  'policyVersion','nexus-b1.1','orderBasisHash',basis,'savedFinanceRevision',coalesce(f.revision,0),
  'savedBasis',f.order_basis_hash,'savedDocument',f.document,'classifiedTest',classified,'archived',archived,
- 'payment',o.payment_status,'total',o.total_pence,'refund',o.refunded_pence,'items',o.items);
+ 'payment',o.payment_status,'total',o.total_pence,'refund',o.refunded_pence,'items',(select jsonb_agg(jsonb_build_object('sku',v->'sku','quantity',v->'quantity','lineTotal',v->'lineTotal',
+ 'productId',coalesce(v->>'productId',v#>>'{snapshot,componentId}',v#>>'{snapshot,assemblyId}')) order by n)
+ from jsonb_array_elements(o.items) with ordinality as t(v,n)));
  if o.payment_status is null or o.payment_status not in ('paid','partially_refunded','refunded') or
  (o.sales_channel='WEBSITE' and (o.paid_at is null or o.stripe_payment_intent_id is null)) then
   return (result-'savedDocument'-'items')||'{"kind":"notApplicable","reason":"No verified payment"}'::jsonb;
  end if;
- if o.currency<>'GBP' or f.order_basis_hash<>basis or (classified and (o.sales_channel not in ('DIRECT','WEBSITE')
+ if o.currency is distinct from 'GBP' or (f.order_id is not null and f.order_basis_hash is distinct from basis) or (classified and (o.sales_channel not in ('DIRECT','WEBSITE')
    or exists(select from marketplace116.link where order_id=o.id) or exists(select from marketplace116a.buyer_links where order_id=o.id))) then
   return result||'{"kind":"review","reason":"Currency, classification or saved basis requires reconciliation"}'::jsonb;
  end if;
@@ -224,10 +226,11 @@ begin
   elsif confirmed and micro is distinct from (ln->>'unitCostMicro')::numeric then
    problems:=array_append(problems,'Saved cost differs from exact allocation '||idx);
   end if;
-  if coalesce(ln->>'costSource','') ~* 'material.only|raw material' then
+  if ln->>'costState'<>'unknown' and (coalesce(ln->>'costSource','') ~* 'material.only|raw material' or
+    (material and ln->>'costSource' like 'IRONCLAD weighted average%')) then
    ln:=ln||'{"costState":"estimated"}'::jsonb;provenance:='material only';
   end if;
-  traces:=traces||jsonb_build_array(jsonb_build_object('line',idx,'source',ln->>'costSource','basis',provenance,'batch',pick->'batch_id','evidence',pick));
+  traces:=traces||jsonb_build_array(jsonb_build_object('line',idx,'source',ln->>'costSource','basis',coalesce(provenance,ln#>>'{costProvenance,basis}','saved or unknown'),'batch',pick->'batch_id','allocationDigest',encode(sha256(convert_to(pick::text,'UTF8')),'hex')));
   doc:=jsonb_set(doc,array['lines',idx::text],ln);idx:=idx+1;
  end loop;
  select * into pack from quartermaster79.packing where order_id=o.id and state='packed';
@@ -246,16 +249,28 @@ begin
   end if;
  end loop;
  calc:=eclipse_finance.nexus_b1_calc(doc,o.items,o.currency);
- if (calc->>'refundMinor')::numeric<>coalesce(o.refunded_pence,0) or (doc->>'actualPaidMinor')::numeric<>o.total_pence then
+ if (calc->>'refundMinor')::numeric<>coalesce(o.refunded_pence,0) or
+    (o.payment_status='refunded' and o.refunded_pence is distinct from o.total_pence) or
+    (o.payment_status='partially_refunded' and (coalesce(o.refunded_pence,0)<=0 or o.refunded_pence>=o.total_pence)) or (doc->>'actualPaidMinor')::numeric<>o.total_pence then
   problems:=array_append(problems,'Payment or refund differs from order');end if;
+ if o.sales_channel='EBAY' and exists(select from jsonb_array_elements(doc->'fees') fee
+    where fee->>'category'='advertising' and fee->>'direction'='charge' and coalesce(fee->>'actualMinor',fee->>'amountMinor')='0'
+    and (fee->>'state'<>'confirmed' or doc->>'feesComplete'<>'true')) then
+  problems:=array_append(problems,'Advertising zero requires complete confirmed evidence');
+ end if;
  if o.sales_channel='EBAY' and not exists(select from jsonb_array_elements(doc->'fees') fee where
   fee->>'category'='advertising' and fee->>'direction'='charge' or (fee->'includes')?'advertising') then
    calc:=calc||jsonb_build_object('unknown',(calc->'unknown')||'["Missing advertising evidence"]'::jsonb,
-   'partialMinor',coalesce(calc->'partialMinor',calc->'contributionMinor'),'directCostsMinor',null,'feesMinor',null,'contributionMinor',null,'marginBps',null);
+   'partialMinor',coalesce(nullif(calc->'partialMinor','null'::jsonb),calc->'contributionMinor'),'directCostsMinor',null,'feesMinor',null,'contributionMinor',null,'marginBps',null);
  end if;
+ calc:=calc||jsonb_build_object('transactionMinor',(select case when bool_and(c->>'minor' is not null) then sum((c->>'minor')::bigint) end
+   from jsonb_array_elements(calc->'fees') c join jsonb_array_elements(doc->'fees') x on x->>'id'=c->>'id'
+   where x->>'category' in ('marketplace','payment')),
+  'discountDisplayMinor',case when doc#>>'{discount,kind}'='included' then (doc#>>'{discount,minor}')::bigint
+  else (calc->>'orderDiscountMinor')::bigint end + (select sum(coalesce((x->>'discountMinor')::bigint,0)) from jsonb_array_elements(doc->'lines') x));
  if cardinality(problems)>0 then calc:=calc||jsonb_build_object('conflicts',(calc->'conflicts')||to_jsonb(problems),'contributionMinor',null,'partialMinor',null,'marginBps',null);end if;
  return result||jsonb_build_object('document',doc,'calculation',calc,'acquisition',traces,'fulfilment',costs,
- 'kind',case when calc->'conflicts'<>'[]' then 'review' when calc->'unknown'<>'[]' then 'partial'
+ 'kind',case when calc->'conflicts'<>'[]' then 'review' when calc->'unknown'<>'[]' then case when calc->>'partialMinor' is null then 'unknown' else 'partial' end
  when calc->'provisional'<>'[]' then 'estimated' else 'complete' end);
 exception when insufficient_privilege then raise;
  when others then return result||jsonb_build_object('kind','unavailable','reason','Evidence read or validation failed ('||SQLSTATE||'). Refresh and review source.');
@@ -303,7 +318,7 @@ begin
     sum((r->>'acquisition')::bigint) "acquisitionMinor",
     count(*) filter(where r->>'kind'='complete') complete,count(*) filter(where r->>'kind'='estimated') estimated,
     count(*) filter(where r->>'kind'='partial') partial,count(*) filter(where r->>'kind'='review') review,
-    count(*) filter(where r->>'kind'='unavailable') unavailable,count(*) filter(where r->>'kind'='notApplicable') "unknown",
+    count(*) filter(where r->>'kind'='unavailable') unavailable,count(*) filter(where r->>'kind' in ('notApplicable','unknown')) "unknown",
     sum((r->>'contribution')::bigint) filter(where r->>'kind'='complete') "completeMinor",
     sum((r->>'contribution')::bigint) filter(where r->>'kind'='estimated') "estimatedMinor"
    from jsonb_array_elements(rows) r where r->>'classifiedTest'='false' group by 1) g;

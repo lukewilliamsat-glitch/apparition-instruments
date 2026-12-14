@@ -69,8 +69,58 @@ try{
   if(count===260){assert.equal(data.groups[0].estimatedMinor,145*260);assert.equal(data.groups[0].completeMinor,null);}
  }
  assert.equal(await fingerprint(),before);
+ if(!local){
+  const peer=new (await import('pg')).default.Client();
+  await peer.connect();
+  try{
+   const base=await one('command63_financial_nexus(array[$1::uuid])',[id]);
+   await peer.query('begin');
+   await peer.query('update quartermaster79.historical_packaging set packaging_minor=13 where order_id=$1',[id]);
+   assert.equal((await row()).calculation.contributionMinor,145);
+   await peer.query('commit');
+   await assert.rejects(one('command63_financial_nexus(array[$1::uuid],null,null,$2)',[id,base.scopeRevision]),{code:'40001'});
+   await peer.query('update quartermaster79.historical_packaging set packaging_minor=10 where order_id=$1',[id]);
+   console.log('Concurrent packing update hidden until commit, prior fingerprint rejected after commit');
+  }finally{await peer.end();}
+ }
  const original=await report();
  const change=async(s)=>exec(s.replaceAll('@',"'"+id+"'"));
+ // Reuse actual read/save, optimistic revision, idempotent receipts and evidence lock.
+ const changed=structuredClone(r.savedDocument);changed.fees[1].actualMinor=26;
+ const save=async (request,doc,rev=1)=>one("command63_financial_save($1,$2,$3,$4,$5)",[id,rev,r.orderBasisHash,request,JSON.stringify(doc)]);
+ const key=crypto.randomUUID();
+ await exec('set role authenticated');
+ assert.equal((await save(key,changed)).revision,2);
+ assert.equal((await save(key,changed)).idempotent,true);
+ assert.equal((await save(crypto.randomUUID(),changed)).outcome,'conflict');
+ assert.equal((await one('command63_financial_read($1)',[id])).history.length,1);
+ assert.equal((await row()).calculation.contributionMinor,143);
+ await exec('reset role');
+ await change("update quartermaster79.historical_packaging set packaging_minor=14 where order_id=@");
+ await assert.rejects(save(crypto.randomUUID(),r.document,2),{code:'40001'});
+ assert.equal((await row()).savedFinanceRevision,2);
+ assert.equal(await one("(select count(*)::int from order_financial_revisions where order_id=$1)",[id]),1);
+ await change("update quartermaster79.historical_packaging set packaging_minor=10 where order_id=@");
+ assert.equal((await save(crypto.randomUUID(),example,2)).revision,3);
+ await change("update orders set total_pence=400 where id=@");
+ assert.equal((await row()).kind,'review');
+ await change("update orders set total_pence=399 where id=@");
+ const docChange=doc=>query('update order_financial_records set document=$1 where order_id=$2',[JSON.stringify(doc),id]);
+ const known=structuredClone(example);
+ Object.assign(known,{marketplaceTaxMinor:0,marketplaceTaxState:'confirmed',marketplaceTaxSource:'Invoice',tax:{state:'not_applicable',minor:null,source:''}});
+ known.lines[0].costState='confirmed';known.lines[0].costSource='Invoice';
+ known.costs.packaging={minor:10,state:'confirmed',source:'Manual invoice'};
+ known.fees[1].actualMinor=0;
+ await docChange(known);
+ assert.equal((await row()).kind,'complete');
+ assert.equal((await report()).groups[0].completeMinor,169);
+ known.feesComplete=false;await docChange(known);
+ assert.equal((await row()).kind,'review');
+ known.feesComplete=true;known.lines[0].costSource='Approved raw material only';await docChange(known);
+ assert.equal((await row()).kind,'estimated');
+ assert.equal((await row()).savedDocument.lines[0].costState,'confirmed');
+ await docChange(example);
+ console.log('Real save/read, replay, stale revision, changed basis, packing race, separate confirmed/estimated, material only and zero controls passed');
  await change("delete from quartermaster79.historical_packaging where order_id=@");
  let t=await row();assert.equal(t.calculation.partialMinor,155);assert.equal(t.calculation.contributionMinor,null);
  assert.equal((await report()).groups[0].estimatedMinor,259*145);
@@ -117,6 +167,11 @@ try{
   }
   await assert.rejects(row());await exec('reset role');
  }
+ await exec('grant select on public.order_financial_records to authenticated;set role authenticated');
+ assert.equal(await one('(select count(*)::int from order_financial_records)'),0);
+ await assert.rejects(one('command63_financial_read($1)',[id]),{code:'42501'});
+ await assert.rejects(one('command63_financial_save($1,0,null,null,null)',[id]),{code:'42501'});
+ await exec('reset role;revoke select on public.order_financial_records from authenticated');
  assert.equal(await one("(select prosecdef and provolatile='s' and 'search_path=\"\"'=any(proconfig) from pg_proc where proname='command63_financial_nexus')"),true);
  console.log('38 gaps, revision consistency, refunds, classification, archive, exact unit, conflicts, actor, bounds and grants passed');
 }finally{if(local)await db.close();else await db.end();}

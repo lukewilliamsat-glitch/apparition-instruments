@@ -37,3 +37,8 @@ return coalesce((select rows from ironclad69.samples where id=$1),'[]');end$$;
 alter table public.order_financial_records enable row level security;
 alter table public.orders enable row level security;
 alter table quartermaster79.historical_packaging enable row level security;
+create table public.order_financial_requests(actor_id uuid,request_id uuid,order_id uuid,payload_hash text,result jsonb,primary key(actor_id,request_id));
+alter table public.order_financial_revisions add column request_id uuid,add column before_document jsonb,add column after_document jsonb,add column order_basis_hash text;
+alter table public.order_financial_revisions alter column recorded_at set default now();
+alter table public.order_financial_revisions enable row level security;
+alter table public.order_financial_requests enable row level security;

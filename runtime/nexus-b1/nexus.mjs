@@ -1,4 +1,4 @@
-const labels={review:'Requires attention',partial:'Incomplete',estimated:'Estimated',complete:'Complete',unavailable:'Unavailable',notApplicable:'Not applicable'};
+const labels={unknown:'Incomplete',review:'Requires attention',partial:'Incomplete',estimated:'Estimated',complete:'Complete',unavailable:'Unavailable',notApplicable:'Not applicable'};
 export function summary(row){
  const c=row.calculation;
  return {status:labels[row.kind]||'Unavailable',basis:row.orderBasisHash,evidence:row.evidenceVersion,
@@ -13,7 +13,7 @@ export function register(repository,orders){
    const order=orders.find(o=>o.id===row.orderId);
    const changed=!order||order.pricing.total!==row.total||order.channel!==row.channel||
     order.paymentStatus!==row.payment||(order.refundedPence??0)!==(row.refund??0)||
-    row.items?.length!==order.items.length||row.items?.some((x,i)=>x.quantity!==order.items[i].quantity||x.sku!==order.items[i].sku||x.lineTotal!==order.items[i].lineTotal);
+    row.items?.length!==order.items.length||row.items?.some((x,i)=>x.productId!==(order.items[i].productId||order.items[i].snapshot?.componentId||order.items[i].snapshot?.assemblyId)||x.quantity!==order.items[i].quantity||x.sku!==order.items[i].sku||x.lineTotal!==order.items[i].lineTotal);
    return {orderId:row.orderId,attention:changed||['review','unavailable'].includes(row.kind),summary:summary(row)};
   })};
  }};

@@ -51,19 +51,31 @@ patch(orders+'financial-order.mjs',('financial-record.mjs?build=marketplace116',
 p=orders+'profitability.mjs'
 patch(p,(region(p,'import {resolveFinancialEvidence','\n'),"import {summary} from './nexus.mjs?build=nexus-b1';"),
  ("let missing=[]","let effective=null,revision=null,edited=false;let missing=[]"),
- ('function editDraft(value){draft=value;',"""function editDraft(value){edited=true;draft=value;message='Local preview only. Saving requires current server evidence.';"""),
+ ("function editDraft(value){draft=value;persistence.update(value,", "function editDraft(value){draft=value;persistence.update(manual(value),"),
+
+ ('function editDraft(value){draft=value;',"""function manual(value){
+  // Read-time acquisition, packing and untouched postage never become a saved override.
+  const saved=structuredClone(initialDocument);
+  for(const k of ['fees','feesComplete','adjustments','discount'])saved[k]=structuredClone(value[k]);
+  if(value.costs.shipping.source==='Admin recorded actual postage for the order.'||
+    value.costs.shipping.minor!==effective.shipping)saved.costs.shipping=structuredClone(value.costs.shipping);
+  return saved;
+ }
+ function editDraft(value){edited=true;draft=value;message='Local preview only. Saving requires current server evidence.';"""),
  (region(p,'  const result=summarise','  const state='),"""  const result=edited?financeSummary(draft):effective||{status:'Awaiting verified evidence',contribution:null},c=result.calculation;
 """),
  ("const state=conflicts.length?", "const state=edited?'Local preview':conflicts.length?"),
  ('transaction.reduce((n,f)=>n+(c?.fees.find(x=>x.id===f.id)?.minor??0),0)',"c?.fees?.length&&transaction.every(f=>Number.isSafeInteger(c.fees.find(x=>x.id===f.id)?.minor))?transaction.reduce((n,f)=>n+c.fees.find(x=>x.id===f.id).minor,0):null"),
+ ('const transactionTotal=transaction.length','const transactionTotal=!edited?(historicalCombined?null:c?.transactionMinor):transaction.length'),
+ ('amount(discounts==null?null:discounts+lineDiscounts)','amount(!edited?c?.discountDisplayMinor:discounts==null?null:discounts+lineDiscounts)'),
  ('const disabled=locked','const disabled=!effective||locked'),
- ('try{persistence.update(draft,','try{await recordedEvidence(revision);persistence.update(draft,'),
+ ('try{persistence.update(draft,','try{await recordedEvidence(revision);persistence.update(manual(draft),'),
  ('The record could not be saved. Your inputs are retained.','Check the save status. If evidence changed, reload before retrying.'),
  (region(p,'   const value=await recordedEvidence();','  finally{loading='),"""   const value=await recordedEvidence(),row=value.records[0];
    if(disposed)return;
    if(row.orderBasisHash!==snapshot.record.orderBasisHash||row.savedFinanceRevision!==snapshot.record.revision||
     !row.document||!row.calculation||!snapshot.record.orderBasisMatches)throw Error(row.reason||'Basis or revision changed.');
-   effective=summary(row);revision=value.scopeRevision;
+   effective={...summary(row),shipping:row.document.costs.shipping.minor};revision=value.scopeRevision;
    draft=structuredClone(row.document);conflicts=row.calculation.conflicts;
    panel.dataset.evidence=row.evidenceVersion;
    message='Current evidence loaded. Saved history is unchanged.';
@@ -94,3 +106,11 @@ body=region(p," summaryCell.append(el('span'"," row.insertBefore(summaryCell")
 patch(p,("import {register}", "import {register,paintCell}"),(body," paintCell({summaryCell,summary,el,money,summaryState,testView,attempts});\n"))
 with (root/orders/'nexus.mjs').open('a') as stream:
  stream.write("\nexport function paintCell({summaryCell,summary,el,money,summaryState,testView,attempts}){\n"+body.replace("summary?.partial?.estimated","summary?.partial")+"}\n")
+patch(orders+'profitability.mjs',('loading=false;if(!disposed){inputs.rebuild();paint();}', 'loading=false;if(!disposed){inputs.rebuild();persistence.onWork(false);paint();}'))
+patch(orders+'financial-order.mjs',('onWork:working=>{reload.disabled=working','onWork:working=>{reload.disabled=stale||working'))
+# Old ledger paths remain available, but cannot be mistaken for effective performance.
+patch(orders+'app.mjs',("finance-ui.mjs?build=sentinel77a-c1","finance-ui.mjs?build=nexus-b1"))
+patch(orders+'finance-ui.mjs',("Marketplace contribution & data coverage","Saved financial history · includes classified tests"),
+ ("Already loaded external Orders only. Financial saving is not active. Unknown costs and fees are excluded from contribution totals, not assumed zero.","Loaded external orders only. Historical coverage includes test transactions. See OMNISCIENCE for current commercial performance."))
+patch(omni+'entry.mjs',("v==null?'Not available':display(v,c)","v==null?(kind==='test excluded'?'Test excluded':kind==='review'?'Requires review':'Not available'):display(v,c)"),
+ ("}catch(error){if(!signal.aborted)errLine.textContent=error.message;}\n  finally{if(reading===read){reading=null;if(!stop.signal.aborted)paint();}}\n }\n rf.addEventListener","}catch(error){if(!signal.aborted){state.valid=false;errLine.textContent=error.message;}}\n  finally{if(reading===read){reading=null;if(!stop.signal.aborted)paint();}}\n }\n rf.addEventListener"))

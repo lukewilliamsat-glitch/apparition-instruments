@@ -29,6 +29,8 @@ const server=createServer(async(req,res)=>{
    const b=JSON.parse(raw);
    let v;
    if(fn==='command63_financial_read')v=await sql('select command63_financial_read($1) v',[b.p_order_id]);
+   else if(fn==='command63_financial_save')v=await sql('select command63_financial_save($1,$2,$3,$4,$5) v',
+     [b.p_order_id,b.p_expected_revision,b.p_order_basis_hash,b.p_request_id,JSON.stringify(b.p_document)]);
    else if(fn==='command63_financial_nexus')v=await sql('select command63_financial_nexus($1,$2,$3,$4,$5,$6) v',
     [b.p_order_ids??null,b.p_from??null,b.p_to??null,b.p_expected??null,b.p_cursor_day??null,b.p_cursor_id??null]);
    else throw Error('Unexpected RPC '+fn);
@@ -42,7 +44,7 @@ const server=createServer(async(req,res)=>{
 await new Promise(done=>server.listen(0,'127.0.0.1',done));
 let browser;
 try{
- if(!local){await exec("truncate orders,order_financial_records,quartermaster79.historical_packaging,quartermaster79.packing,marketplace116a.order_archive,watchtower_b.test_orders,ironclad69.samples");await exec(setup.at(-1));}
+ if(!local){await exec("truncate order_financial_revisions,order_financial_requests,orders,order_financial_records,quartermaster79.historical_packaging,quartermaster79.packing,marketplace116a.order_archive,watchtower_b.test_orders,ironclad69.samples");await exec(setup.at(-1));}
  const item=await sql("select items->0 v from orders where id=$1",[id]);
  // Isolate one sale within its own report period. No change to financial basis.
  await db.query("update orders set order_date='2026-11-01' where id=$1",[id]);
@@ -97,6 +99,16 @@ try{
  await page.getByLabel('Ad fee (£GBP)').fill('0.28');
  await page.waitForFunction(()=>detail.session.snapshot().dirty);
  assert.match(await page.locator('main').innerText(),/Local preview/);
+ await page.getByRole('button',{name:'Save financial record'}).click();
+ await page.waitForFunction(()=>detail.session.snapshot().record.revision===2&&!detail.session.snapshot().dirty);
+ await page.waitForFunction(()=>document.querySelector('[data-evidence]'));
+ await page.getByRole('button',{name:'Reload saved record'}).click();
+ await page.waitForFunction(()=>detail.session.snapshot().status==='ready'&&document.querySelector('[data-evidence]'));
+ assert.equal(await page.getByLabel('Ad fee (£GBP)').inputValue(),'0.28');
+ assert.equal(calls.filter(x=>x==='command63_financial_save').length,1);
+ await exec('reset role');
+ assert.equal(await sql('select count(*)::int v from order_financial_revisions where order_id=$1',[id]),1);
+ console.log('Authenticated save, single audit revision, persisted reload OK');
  assert.deepEqual(errors,[]);console.log('Explicit edit dirty, no browser exceptions or failed requests.');
 } catch(e){console.error(errors,calls);throw e;}
 finally{await browser?.close();server.close();if(local)await db.close();else await db.end();}
