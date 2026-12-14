@@ -1,0 +1,64 @@
+name: WATCHTOWER B1 isolated order acceptance
+on:
+  push:
+    branches: [engineering/watchtower-b]
+    paths: [runtime/watchtower-b/**,.github/workflows/watchtower-b-verify.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: fixture_only
+          POSTGRES_DB: watchtower_fixture
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Native disposable PostgreSQL acceptance
+        env:
+          PGHOST: localhost
+          PGPORT: '5432'
+          PGUSER: postgres
+          PGPASSWORD: fixture_only
+          PGDATABASE: watchtower_fixture
+        run: |
+          set -euo pipefail
+          path=runtime/watchtower-b
+          psql -v ON_ERROR_STOP=1 -f "$path/fixture.sql" -f "$path/original-retention-fixture.sql" -f "$path/test-orders.sql" -f "$path/native-test.sql"
+      - name: Apply overlay to sealed CORONATION release and verify preserved assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16735306175/zip" > accepted.zip
+          echo 'd32fbbf1802a52b11751004dbb77f14e3e0a4f352022a90cf7385519228cbd2d  accepted.zip' | sha256sum -c
+          unzip -q accepted.zip
+          sha256sum -c SHA256SUMS
+          unzip -q coronation122b-static.zip -d candidate
+          path=runtime/watchtower-b
+          (cd candidate && find . -type f ! -path './admin/orders/app.mjs' ! -path './admin/orders/index.html' ! -path './admin/orders/order-retention.mjs' -print0 | sort -z | xargs -0 sha256sum) > preserved.sha
+          node "$path/overlay.mjs" candidate
+          (cd candidate && sha256sum -c ../preserved.sha --quiet)
+          node "$path/test.mjs"
+          for file in candidate/admin/orders/{app,order-retention,watchtower-b-test-orders,watchtower-b-order-view}.mjs; do node --check "$file"; done
+          (cd candidate && zip -qr ../watchtower-b1-static.zip .)
+          cp "$path/test-orders.sql" watchtower-b1.sql
+          sha256sum watchtower-b1-static.zip watchtower-b1.sql > WATCHTOWER-SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: watchtower-b1-candidate
+          path: |
+            watchtower-b1-static.zip
+            watchtower-b1.sql
+            WATCHTOWER-SHA256SUMS

@@ -7,7 +7,7 @@ const root=process.argv[2];assert(root,'Provide extracted sealed CORONATION Page
 const file=join(root,'admin/orders/app.mjs');
 let s=readFileSync(file,'utf8');
 const replace=(old,next)=>{assert.equal(s.split(old).length,2,'Sealed order source changed: '+old.slice(0,80));s=s.replace(old,next);};
-replace("import {orderRetention,mountOrderRetention}","import {testOrders,mountTestOrder} from './watchtower-b-test-orders.mjs?build=watchtower-b';\nimport {inOrderView} from './watchtower-b-order-view.mjs?build=watchtower-b';\nimport {orderRetention,mountOrderRetention}");
+replace("import {orderRetention,mountOrderRetention}","import {testOrders,mountTestOrder,mountBulkArchive} from './watchtower-b-test-orders.mjs?build=watchtower-b';\nimport {inOrderView} from './watchtower-b-order-view.mjs?build=watchtower-b';\nimport {orderRetention,mountOrderRetention}");
 replace('let archivedOrders=null;', "let archivedOrders=null,testOrderIds=null;\nconst testView=new URLSearchParams(location.search).get('view')==='tests';");
 replace(" $('#order-create-actions').append(archiveLink);"," $('#order-create-actions').append(archiveLink);\n const testLink=el('a',testView?'Back to Orders':'Test orders','button');testLink.href=deploymentPath(testView?'/admin/orders/':'/admin/orders/?view=tests');$('#order-create-actions').append(testLink);");
 replace("   archived:archivedOrders.has(order.id),refresh,message:$('#order-message')});","   archived:archivedOrders.has(order.id),refresh,message:$('#order-message')});\n  if(testOrderIds)mountTestOrder({root:$('#detail-content'),order,marked:testOrderIds.has(order.id),refresh,message:$('#order-message')});");
@@ -18,8 +18,19 @@ replace("const [orders,care,archived]=await Promise.all","const [orders,care,arc
 replace("orderRetention('list').catch(()=>null)]);","orderRetention('list').catch(()=>null),testOrders('list').catch(()=>null)]);");
 replace("  $('#order-message').textContent=archiveView&&!archivedOrders?'Archived orders could not be loaded. Refresh to try again.':'';","  testOrderIds=Array.isArray(tests)?new Set(tests):null;\n  $('#order-message').textContent=!testOrderIds?'Test classification unavailable. Ordinary orders remain visible; refresh before classifying.':archiveView&&!archivedOrders?'Archived orders could not be loaded. Refresh to try again.':'';");
 replace("if(!creating&&!aftercareView&&!attempts){financeReport","if(!creating&&!aftercareView&&!attempts&&!testView){financeReport");
+replace(" $('#order-rows').replaceChildren();"," if(testView)mountBulkArchive({root:$('#order-create-actions'),orders:rows,archived:archivedOrders,refresh,message:$('#order-message')});\n $('#order-rows').replaceChildren();");
+replace("cell.append(link);if(order.externalReference)","cell.append(link);if(testView&&archivedOrders?.has(order.id))cell.append(el('small',' · Archived'));if(order.externalReference)");
 const index=join(root,'admin/orders/index.html');let html=readFileSync(index,'utf8');
 assert.equal(html.split('./app.mjs?build=coronation122b').length,2);
 html=html.replace('./app.mjs?build=coronation122b','./app.mjs?build=watchtower-b');
 for(const name of ['watchtower-b-test-orders.mjs','watchtower-b-order-view.mjs'])copyFileSync(join(here,name),join(root,'admin/orders',name));
+const retention=join(root,'admin/orders/order-retention.mjs');
+let retentionText=readFileSync(retention,'utf8');
+const previous="Commercial evidence protects this order from deletion.";
+assert.equal(retentionText.split(previous).length,2);
+retentionText=retentionText.replace(previous,"Commercial evidence protects this order from permanent deletion. Mark it as a test or archive it instead.");
+const approval="Deletion requires specific owner approval for this fictitious order.";
+assert.equal(retentionText.split(approval).length,2);
+retentionText=retentionText.replace(approval,"Permanent deletion is only for specifically approved fictitious orders without commercial evidence. Use test classification or archive for historical payment attempts.");
+writeFileSync(retention,retentionText);
 writeFileSync(file,s);writeFileSync(index,html);

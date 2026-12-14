@@ -28,3 +28,28 @@ export function mountTestOrder({root,order,marked,refresh,message,request=testOr
  });
  section.append(heading,note,label,button,status);root.append(section);
 }
+
+export async function archiveTests(orders){
+ const signal=AbortSignal.timeout(9000),auth=createAdminAuth();
+ const transport=createAuthenticatedRepositoryTransport({accessToken:()=>auth.accessToken({signal,bounded:true})},
+ {request:(url,options)=>fetch(url,{...options,signal,cache:'no-store',credentials:'omit',redirect:'error'})});
+ const response=await transport.send('rpc/watchtower_b_archive_tests',{method:'POST',body:{p_orders:orders}});
+ if(!response.ok){await response.body?.cancel().catch(()=>{});throw Error('Batch archive not confirmed. Refresh Orders before retrying.');}
+ return boundedJSON(response,262144,{signal});
+}
+export function mountBulkArchive({root,orders,archived,refresh,message,request=archiveTests}){
+ root.querySelector('[data-test-bulk-archive]')?.remove();
+ if(!archived)return;
+ const selected=orders.filter(o=>!archived.has(o.id)).slice(0,100).map(o=>({id:o.id,reference:o.reference}));
+ if(!selected.length)return;
+ const doc=root.ownerDocument,button=doc.createElement('button');button.type='button';button.className='button';
+ button.dataset.testBulkArchive='true';button.textContent='Archive '+selected.length+' visible test orders';
+ button.addEventListener('click',async()=>{
+  if(!doc.defaultView.confirm('Archive these marked test orders? Payment, stock and financial history will remain unchanged.\n'+selected.map(o=>o.reference).join(', ')))return;
+  button.disabled=true;
+  try{const receipt=await request(selected);if(receipt?.selected!==selected.length||!Number.isInteger(receipt.newlyArchived))throw Error('Batch archive receipt unavailable.');
+   await refresh();message.textContent=receipt.newlyArchived+' test orders archived. Financial history unchanged.';
+  }catch(error){message.textContent=error.message;button.disabled=false;}
+ });
+ root.append(button);
+}
