@@ -1,0 +1,394 @@
+{
+  "scope": "Static source references and authentication markers, not runtime or security certification. No source bodies or credentials retained.",
+  "edge_sources": [
+    {
+      "slug": "checkout-status",
+      "version": 21,
+      "verify_jwt": false,
+      "files": [
+        {
+          "name": "index.ts",
+          "rpc_literals": [],
+          "relation_literals": [
+            "orders"
+          ],
+          "dynamic_request": false,
+          "auth_indicators": [
+            "Authorization"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "my-orders",
+      "version": 16,
+      "verify_jwt": true,
+      "files": [
+        {
+          "name": "my-orders/index.ts",
+          "rpc_literals": [
+            "claim_verified_email_guest_orders"
+          ],
+          "relation_literals": [
+            "orders"
+          ],
+          "dynamic_request": false,
+          "auth_indicators": [
+            "Authorization"
+          ]
+        },
+        {
+          "name": "_shared/customer-auth.ts",
+          "rpc_literals": [],
+          "relation_literals": [],
+          "dynamic_request": false,
+          "auth_indicators": [
+            "Authorization"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "smtp-diagnostic",
+      "version": 15,
+      "verify_jwt": true,
+      "files": [
+        {
+          "name": "index.ts",
+          "rpc_literals": [],
+          "relation_literals": [],
+          "dynamic_request": false,
+          "auth_indicators": []
+        }
+      ]
+    },
+    {
+      "slug": "send-legacy-confirmation",
+      "version": 13,
+      "verify_jwt": false,
+      "files": [
+        {
+          "name": "send-legacy-confirmation/index.ts",
+          "rpc_literals": [
+            "claim_legacy_test_order_confirmation"
+          ],
+          "relation_literals": [
+            "admin_members",
+            "orders"
+          ],
+          "dynamic_request": false,
+          "auth_indicators": [
+            "Authorization",
+            "admin_members"
+          ]
+        },
+        {
+          "name": "stripe-webhook/delivery.ts",
+          "rpc_literals": [
+            "claim_paid_order_confirmation",
+            "finish_paid_order_confirmation"
+          ],
+          "relation_literals": [],
+          "dynamic_request": true,
+          "auth_indicators": [
+            "Authorization"
+          ]
+        },
+        {
+          "name": "stripe-webhook/confirmation.ts",
+          "rpc_literals": [],
+          "relation_literals": [],
+          "dynamic_request": false,
+          "auth_indicators": []
+        },
+        {
+          "name": "stripe-webhook/smtp.ts",
+          "rpc_literals": [],
+          "relation_literals": [],
+          "dynamic_request": false,
+          "auth_indicators": []
+        }
+      ]
+    },
+    {
+      "slug": "convergence93-webhook",
+      "version": 12,
+      "verify_jwt": false,
+      "files": [
+        {
+          "name": "index.ts",
+          "rpc_literals": [
+            "convergence92_receive"
+          ],
+          "relation_literals": [],
+          "dynamic_request": true,
+          "auth_indicators": [
+            "Authorization"
+          ]
+        },
+        {
+          "name": "legacy/delivery.ts",
+          "rpc_literals": [
+            "claim_paid_order_confirmation",
+            "finish_paid_order_confirmation"
+          ],
+          "relation_literals": [],
+          "dynamic_request": true,
+          "auth_indicators": [
+            "Authorization"
+          ]
+        },
+        {
+          "name": "legacy/confirmation.ts",
+          "rpc_literals": [],
+          "relation_literals": [],
+          "dynamic_request": false,
+          "auth_indicators": []
+        },
+        {
+          "name": "legacy/v2.ts",
+          "rpc_literals": [],
+          "relation_literals": [],
+          "dynamic_request": false,
+          "auth_indicators": []
+        },
+        {
+          "name": "legacy/smtp.ts",
+          "rpc_literals": [],
+          "relation_literals": [],
+          "dynamic_request": false,
+          "auth_indicators": []
+        }
+      ]
+    },
+    {
+      "slug": "specimen-vault-upload",
+      "version": 13,
+      "verify_jwt": false,
+      "files": [
+        {
+          "name": "index.ts",
+          "rpc_literals": [
+            "specimen115b_ingest",
+            "specimen115b_read",
+            "specimen115b_ticket"
+          ],
+          "relation_literals": [],
+          "dynamic_request": false,
+          "auth_indicators": [
+            "auth.getUser",
+            "Authorization"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "contact-enquiry",
+      "version": 15,
+      "verify_jwt": false,
+      "files": [
+        {
+          "name": "contact-enquiry/index.ts",
+          "rpc_literals": [
+            "attach_verified_contact_order",
+            "finish_contact_enquiry",
+            "mark_contact_enquiry_attempt",
+            "reserve_contact_enquiry",
+            "workshop114b_capture"
+          ],
+          "relation_literals": [
+            "orders"
+          ],
+          "dynamic_request": true,
+          "auth_indicators": [
+            "Authorization"
+          ]
+        },
+        {
+          "name": "contact-enquiry/mail.ts",
+          "rpc_literals": [],
+          "relation_literals": [],
+          "dynamic_request": false,
+          "auth_indicators": []
+        },
+        {
+          "name": "contact-enquiry/smtp.ts",
+          "rpc_literals": [],
+          "relation_literals": [],
+          "dynamic_request": false,
+          "auth_indicators": []
+        },
+        {
+          "name": "_shared/customer-auth.ts",
+          "rpc_literals": [],
+          "relation_literals": [],
+          "dynamic_request": false,
+          "auth_indicators": [
+            "Authorization"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "marketplace116a-deletion",
+      "version": 15,
+      "verify_jwt": false,
+      "files": [
+        {
+          "name": "deletion.ts",
+          "rpc_literals": [],
+          "relation_literals": [],
+          "dynamic_request": false,
+          "auth_indicators": []
+        },
+        {
+          "name": "deletion.mjs",
+          "rpc_literals": [
+            "marketplace116b_privacy_intake"
+          ],
+          "relation_literals": [],
+          "dynamic_request": false,
+          "auth_indicators": [
+            "Authorization"
+          ]
+        },
+        {
+          "name": "provider-json.mjs",
+          "rpc_literals": [],
+          "relation_literals": [],
+          "dynamic_request": false,
+          "auth_indicators": []
+        }
+      ]
+    },
+    {
+      "slug": "transactional-email",
+      "version": 26,
+      "verify_jwt": false,
+      "files": [
+        {
+          "name": "index.ts",
+          "rpc_literals": [
+            "claim_order_email_delivery",
+            "finish_order_email_delivery",
+            "get_transactional_dispatch_token",
+            "mark_order_email_attempt"
+          ],
+          "relation_literals": [
+            "admin_members",
+            "order_email_deliveries"
+          ],
+          "dynamic_request": true,
+          "auth_indicators": [
+            "Authorization",
+            "admin_members"
+          ]
+        },
+        {
+          "name": "templates.ts",
+          "rpc_literals": [
+            "get_published_email_template"
+          ],
+          "relation_literals": [],
+          "dynamic_request": false,
+          "auth_indicators": [
+            "Authorization"
+          ]
+        },
+        {
+          "name": "studio.ts",
+          "rpc_literals": [],
+          "relation_literals": [
+            "admin_members",
+            "email_template_versions"
+          ],
+          "dynamic_request": false,
+          "auth_indicators": [
+            "Authorization",
+            "admin_members"
+          ]
+        },
+        {
+          "name": "v2.ts",
+          "rpc_literals": [],
+          "relation_literals": [],
+          "dynamic_request": false,
+          "auth_indicators": []
+        },
+        {
+          "name": "external.ts",
+          "rpc_literals": [
+            "request_dispatch_resend",
+            "request_external_dispatch"
+          ],
+          "relation_literals": [
+            "admin_members"
+          ],
+          "dynamic_request": false,
+          "auth_indicators": [
+            "Authorization",
+            "admin_members"
+          ]
+        },
+        {
+          "name": "smtp.ts",
+          "rpc_literals": [],
+          "relation_literals": [],
+          "dynamic_request": false,
+          "auth_indicators": []
+        },
+        {
+          "name": "prepared.ts",
+          "rpc_literals": [
+            "claim_email_template_preview",
+            "finish_aftercare_delivery",
+            "finish_order_email_delivery",
+            "get_aftercare_preview_context",
+            "get_dispatch_preview_context",
+            "mark_order_email_attempt"
+          ],
+          "relation_literals": [
+            "admin_members"
+          ],
+          "dynamic_request": true,
+          "auth_indicators": [
+            "subtle.verify",
+            "Authorization",
+            "admin_members"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "sync-order-contact",
+      "version": 19,
+      "verify_jwt": false,
+      "files": [
+        {
+          "name": "sync-order-contact/index.ts",
+          "rpc_literals": [],
+          "relation_literals": [
+            "admin_members",
+            "orders"
+          ],
+          "dynamic_request": false,
+          "auth_indicators": [
+            "Authorization",
+            "admin_members"
+          ]
+        },
+        {
+          "name": "stripe-webhook/contact.ts",
+          "rpc_literals": [
+            "save_stripe_order_contact"
+          ],
+          "relation_literals": [],
+          "dynamic_request": false,
+          "auth_indicators": [
+            "Authorization"
+          ]
+        }
+      ]
+    }
+  ]
+}
