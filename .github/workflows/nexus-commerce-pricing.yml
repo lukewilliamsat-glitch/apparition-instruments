@@ -1,0 +1,44 @@
+name: NEXUS Commerce isolated frozen quote integrity
+on:
+  push:
+    branches: [engineering/nexus-ascension]
+    paths: ['runtime/nexus-ascension/commerce-pricing/**','.github/workflows/nexus-commerce-pricing.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: commerce_fixture
+          POSTGRES_PASSWORD: fixture_only
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: 127.0.0.1
+      PGDATABASE: commerce_fixture
+      PGUSER: postgres
+      PGPASSWORD: fixture_only
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test actual pricing and checkout with explicit fixture adapters
+        run: |
+          set -euo pipefail
+          test "$PGHOST" = 127.0.0.1
+          test "$PGDATABASE" = commerce_fixture
+          d=runtime/nexus-ascension/commerce-pricing
+          psql -X -v ON_ERROR_STOP=1 -c 'set check_function_bodies=false' -f "$d/fixture.sql" -f "$d/original.sql" -f "$d/candidate.sql"
+          mkdir seal
+          psql -X -v ON_ERROR_STOP=1 -f "$d/test.sql" | tee seal/acceptance.txt
+          cp "$d"/{original.sql,candidate.sql,baseline.json} seal/
+          echo "$GITHUB_SHA" > seal/SOURCE
+          (cd seal && sha256sum * > ../manifest && mv ../manifest SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-commerce-pricing-review
+          path: seal/

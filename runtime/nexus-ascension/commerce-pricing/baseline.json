@@ -1,0 +1,26 @@
+[
+  {
+    "name": "coronation122b.apply_offer",
+    "hash": "6f0a346cf31dcd8768c29e30e4d5f172"
+  },
+  {
+    "name": "coronation122b.claim_code",
+    "hash": "9e387d26a32857d88a9d375f647a8c3c"
+  },
+  {
+    "name": "coronation122b.fingerprint",
+    "hash": "3246f9a9062652668dd3d6a1626e9536"
+  },
+  {
+    "name": "coronation122b.price",
+    "hash": "4c70e707f6dc412ac3c3aa60018246ae"
+  },
+  {
+    "name": "coronation122b.require_int",
+    "hash": "a0c1d1b528f5ac0375952da33500ae63"
+  },
+  {
+    "name": "public.coronation122b_checkout",
+    "hash": "0127df5cb3e2655a25153e95ecf34bc7"
+  }
+]
