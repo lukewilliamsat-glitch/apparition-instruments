@@ -1,0 +1,12 @@
+{
+  "authorisation": "WATCHTOWER B1 authenticated transport hotfix",
+  "publish": true,
+  "source": "a50f0facf2585ce95ea11bb1a4e8239e208d97d1",
+  "artifact": 16745166879,
+  "acceptance": 49276671648,
+  "rollback": "4b086a15-0524-4fdd-a3fa-18ea550559ba",
+  "checkout_edge": 30,
+  "marketplace_version": 21,
+  "commercial_activation": false,
+  "database_changes": false
+}

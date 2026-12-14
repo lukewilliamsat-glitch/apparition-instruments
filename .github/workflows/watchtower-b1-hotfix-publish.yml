@@ -1,0 +1,163 @@
+name: WATCHTOWER B1 hotfix protected publication
+on:
+  push:
+    branches: [engineering/phoenix66-preview]
+    paths: [.github/release-intents/watchtower-b1-hotfix.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: phoenix66-pages-publisher
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: Validate release intent and exact acceptance receipt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          intent='.github/release-intents/watchtower-b1-hotfix.json'
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/$intent?ref=$GITHUB_SHA" |
+            jq -e '.authorisation == "WATCHTOWER B1 authenticated transport hotfix" and .publish == true and .source == "a50f0facf2585ce95ea11bb1a4e8239e208d97d1" and .artifact == 16745166879 and .acceptance == 49276671648 and .rollback == "4b086a15-0524-4fdd-a3fa-18ea550559ba" and .checkout_edge == 30 and .marketplace_version == 21 and .commercial_activation == false and .database_changes == false' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49276671648" |
+            jq -e '.head_sha == "a50f0facf2585ce95ea11bb1a4e8239e208d97d1" and .head_branch == "engineering/watchtower-b1-hotfix" and .conclusion == "success"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16745166879" |
+            jq -e '.expired == false and .workflow_run.id == 49276671648 and .workflow_run.head_sha == "a50f0facf2585ce95ea11bb1a4e8239e208d97d1" and .digest == "sha256:b990c532b82a4a4a7a8aaf981726040b794ebb75c6be81f57d004ee1a28ec4cc"' >/dev/null
+      - name: Require a configured production owner reviewer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production" |
+            jq -e '.name == "phoenix66-production" and .can_admins_bypass == false
+              and .deployment_branch_policy.custom_branch_policies == true
+              and any(.protection_rules[]; .type == "required_reviewers"
+                and any(.reviewers[]; .type == "User" and .reviewer.login == "lukewilliamsat-glitch"))' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production/deployment-branch-policies" |
+            jq -e 'any(.branch_policies[]; .type == "branch" and .name == "engineering/phoenix66-preview")' >/dev/null
+  production_gate:
+    needs: verify
+    environment: phoenix66-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Verify the protected production target
+        env:
+          APPROVED_TARGET: ${{ vars.PHOENIX66_APPROVED_TARGET }}
+        run: test "$APPROVED_TARGET" = 'apparition-instruments:production:43845328622'
+      - name: Require a recorded GitHub owner approval
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for attempt in {1..6}; do
+            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" |
+              jq -e 'any(.[]; .state == "approved" and .user.login == "lukewilliamsat-glitch"
+                and any(.environments[]; .name == "phoenix66-production"))' >/dev/null; then
+              echo "GitHub recorded the owner approval for this sealed release." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo 'No recorded owner approval for phoenix66-production.' >&2
+          exit 1
+  publish:
+    needs: production_gate
+    environment: phoenix66-preview
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Download and verify the sealed acceptance artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/watchtower-b1-hotfix"
+          mkdir -p "$work"
+          cd "$work"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16745166879/zip" > sealed.zip
+          echo 'b990c532b82a4a4a7a8aaf981726040b794ebb75c6be81f57d004ee1a28ec4cc  sealed.zip' | sha256sum -c
+          unset GH_TOKEN
+          unzip -q sealed.zip
+          sha256sum -c SHA256SUMS
+          unzip -q watchtower-b1-hotfix-static.zip -d static
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.20.0'
+      - name: Prepare the approved Pages uploader
+        run: npm install --prefix "$RUNNER_TEMP/cloudflare-uploader" --ignore-scripts --no-audit --no-fund --package-lock=false --save=false wrangler@4.162.0
+      - name: Verify rollback, publish once and compare the served bytes
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.PHOENIX66_PAGES_EDIT_TOKEN }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/watchtower-b1-hotfix"
+          endpoint="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/apparition-instruments"
+          prior='4b086a15-0524-4fdd-a3fa-18ea550559ba'
+          prior_source='6286337cf5b15ecc8409156f5c1854251adabd07'
+          candidate='a50f0facf2585ce95ea11bb1a4e8239e208d97d1'
+          project() { curl -fsS --max-time 12 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint"; }
+          project | jq -e --arg id "$prior" --arg source "$prior_source" \
+            '.success and (.result.domains|index("apparitioninstruments.co.uk")!=null) and .result.production_branch=="production" and .result.canonical_deployment.id==$id and .result.canonical_deployment.environment=="production" and .result.canonical_deployment.latest_stage.status=="success" and .result.canonical_deployment.deployment_trigger.metadata.commit_hash==$source' >/dev/null
+          curl -fsS --max-time 12 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint/deployments/$prior" |
+            jq -e --arg id "$prior" '.success and .result.id==$id and .result.environment=="production" and .result.latest_stage.status=="success"' >/dev/null
+          cd "$work"
+          node --input-type=module <<'PROBE'
+          import assert from 'node:assert/strict';
+          import {pathToFileURL} from 'node:url';
+          const file=path=>pathToFileURL(process.cwd()+'/static/'+path).href;
+          const {publicBackendConfig:config}=await import(file('backend/public-config.mjs'));
+          const headers={apikey:config.publishableKey,'Content-Type':'application/json'};
+          const db=await fetch(config.url+'/rest/v1/rpc/artificer120_admin',{method:'POST',headers,body:'{"p_action":"catalogue","p_data":{}}',signal:AbortSignal.timeout(12000)});
+          assert([401,403].includes(db.status));assert.equal((await db.json()).code,'42501');
+          const market=await fetch(config.url+'/functions/v1/marketplace116',{method:'POST',headers,body:'{"action":"settingsStatus"}',signal:AbortSignal.timeout(12000)});
+          assert.equal(market.status,401);
+          for(const [name,body] of [['omniscience92_scope',{p_from:'2026-12-01',p_to:'2026-12-11'}],['ironclad69_read',{p_view:'inventory',p_filter:{limit:1}}]]){
+            const response=await fetch(config.url+'/rest/v1/rpc/'+name,{method:'POST',headers,body:JSON.stringify(body),signal:AbortSignal.timeout(12000)});
+            assert([401,403].includes(response.status),'Anonymous administrative read must be denied: '+name);
+          }
+          const endpoint=config.url+'/functions/v1/create-checkout';
+          const rpc=config.url+'/rest/v1/rpc/';
+          const post=(url,body)=>fetch(url,{method:'POST',headers,body:JSON.stringify(body),signal:AbortSignal.timeout(7000)});
+          const probe=await post(endpoint,{action:'quote',items:[]});
+          const offers=await post(rpc+'coronation122b_packs',{});
+          const denied=await post(rpc+'coronation122b_workspace',{});
+          const ready=probe.status===400&&(await probe.json()).message==='Invalid basket quote.'&&
+            offers.ok&&(await offers.text()).trim()==='[]'&&[401,403].includes(denied.status);
+          assert(ready,'Checkout Edge and protected offer RPCs were not ready. Pages was not changed.');
+          for(const [name,body] of [['watchtower_b_test_orders',{p_action:'list'}],['watchtower_b_archive_tests',{p_orders:[]}],['marketplace116c_order_retention',{p_action:'list'}]]){
+            const response=await post(rpc+name,body);
+            assert([401,403].includes(response.status),'Anonymous order management access must be denied and RPC available: '+name);
+          }
+          console.log('Production anonymous ARTIFICER, MARKETPLACE, OMNISCIENCE and IRONCLAD access denied.');
+          PROBE
+          "$RUNNER_TEMP/cloudflare-uploader/node_modules/.bin/wrangler" pages deploy "$work/static" \
+            --project-name=apparition-instruments --branch=production --commit-hash="$candidate" \
+            --commit-dirty=true --commit-message="WATCHTOWER B1 authenticated transport hotfix"
+          project | jq -e --arg old "$prior" --arg source "$candidate" \
+            'select(.success) | .result.canonical_deployment | select(.id!=$old and .environment=="production" and .latest_stage.status=="success" and .deployment_trigger.metadata.commit_hash==$source) | {id,environment,source:.deployment_trigger.metadata.commit_hash}' >> "$GITHUB_STEP_SUMMARY"
+          readback() {
+            local route="$1" expected="$2" attempt status
+            for attempt in {1..6}; do
+              status=$(curl --silent --show-error --max-time 14 --max-filesize 3000000 --output served --write-out '%{http_code}' "https://apparitioninstruments.co.uk$route") || true
+              if [[ "$status" = "200" ]] && cmp -s "$work/static/$expected" served; then
+                printf 'MATCH %s\n' "$route"
+                return
+              fi
+              if [[ "$attempt" != 6 ]]; then sleep 6; fi
+            done
+            printf 'Readback differs for %s (HTTP %s)\n' "$route" "$status" >&2
+            return 1
+          }
+          for route in / /checkout/ /basket/ /admin/site-operations/ /admin/marketplace/ /admin/orders/ /admin/omniscience/ /admin/ironclad/ /les-paul-kits/ /products/ai-pot-ss-alphamini-a500k/; do
+            readback "$route" "${route#/}index.html"
+          done
+          for path in backend/providers.mjs admin/orders/app.mjs admin/orders/order-retention.mjs admin/orders/watchtower-b-test-orders.mjs admin/orders/watchtower-b-order-view.mjs commercial/offers-admin.mjs commercial/checkout-quote.mjs admin/orders/checkout-discount.mjs admin/orders/evidence.mjs admin/omniscience/entry.mjs admin/omniscience/watchtower-repository.mjs admin/omniscience/current-evidence.mjs admin/ironclad/entry.mjs admin/ironclad/app.mjs admin/ironclad/acquisition-coverage.mjs; do
+            readback "/$path?build=watchtower-b1-hotfix" "$path"
+          done
+          echo 'Canonical routes, WATCHTOWER B1 order controls and preserved CORONATION/WATCHTOWER A assets match the accepted bundle.' >> "$GITHUB_STEP_SUMMARY"
