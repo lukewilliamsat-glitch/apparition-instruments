@@ -1,0 +1,24 @@
+{
+  "authorisation": "CORONATION 122B converged commercial release",
+  "publish": true,
+  "source": "5ca971d4cb047b76dd1de7f6fa9fd1f6d7978d06",
+  "artifact": 16735306175,
+  "acceptance": 49253485235,
+  "provider_acceptance": 49256823993,
+  "provider_acceptance_job": 151540493262,
+  "provider_replay_verified": true,
+  "staging_fixture": {
+    "reference": "AI-010020",
+    "currency": "GBP",
+    "amount_minor": 1369,
+    "stripe_webhook_replay_http_status": 200,
+    "inventory_consumed": 4,
+    "applied_redemptions": 1,
+    "open_holds": 0
+  },
+  "rollback": "c8f347cb-fc6d-4042-9857-cc5404aa0bcf",
+  "recovery_checkout_edge_version": 29,
+  "marketplace_version": 21,
+  "commercial_activation": false,
+  "migration_version": "20261209141031"
+}
