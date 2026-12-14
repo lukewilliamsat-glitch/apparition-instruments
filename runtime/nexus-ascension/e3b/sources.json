@@ -1,0 +1,28 @@
+{
+  "purpose": "review only; not authorized or executed on hosted staging",
+  "project": "prwmowexhonguvtiywsy",
+  "source": "b1287eb0f455d26273250a6215613a52233f3c21",
+  "inputs": [
+    {
+      "path": "runtime/nexus-ascension/e1/compatibility-review.sql",
+      "sha": "f728dbb3fc9b3043f117bf5d92a552cb61d02be9"
+    },
+    {
+      "path": "runtime/nexus-ascension/e3/additional-dependencies.sql",
+      "sha": "a893f7a38d106f614773eb98f3f9980c41569fdb"
+    },
+    {
+      "path": "runtime/nexus-b1/eligibility.sql",
+      "sha": "bbd2d074717f69a7c62aab549a2855ba05985b46"
+    },
+    {
+      "path": "runtime/nexus-b1/candidate.sql",
+      "sha": "196664bd489779d7fa4b5876b36aaf0c00c39505"
+    },
+    {
+      "path": "runtime/nexus-ascension/conflicts.sql",
+      "sha": "707e63476cb0bb350771656748b26fca08ad884e"
+    }
+  ],
+  "changes": "outer transaction and staging-specific guard replacing fixture-only guard in new candidate; no changes to accepted dependency definitions; no commit"
+}
