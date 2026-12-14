@@ -8,11 +8,12 @@ try{
  // Retain the staged base tables and exact acquisition functions; add only the unrelated B1 fixture dependencies.
  const omit=/^(create role |create schema (auth|ironclad69|quartermaster79|marketplace116|marketplace116a|watchtower_b);|create function auth.uid|create table (public.orders|watchtower_b.test_orders|marketplace116.link|marketplace116a.buyer_links|marketplace116a.order_archive|quartermaster79.historical_packaging|ironclad69.batches|ironclad69.order_average_cost|ironclad69.pool_before_change|ironclad69.samples)\(|create function ironclad69.weighted_pool)/;
  const base=read(b+'fixture.sql').split('-- Scalar fixture shim')[0];
+ const audit=base.split('\n').find(l=>l.startsWith('create table watchtower_b.test_order_audit'));
  let skip=false;const kept=[];
  for(const l of base.split('\n')){
   if(skip){if(l.includes('end$$;'))skip=false;continue;}
   if(l.startsWith('create function public.ironclad69_cost_read')){skip=true;continue;}
-  if(omit.test(l)||l.startsWith('alter table quartermaster79.historical_packaging'))continue;
+  if(omit.test(l)||l===audit||l.startsWith('alter table quartermaster79.historical_packaging'))continue;
   kept.push(l);
  }
  await q(kept.join('\n'));
@@ -23,7 +24,7 @@ try{
  await q(read('./rollback-review.sql'));
  const pre=await q("select md5(pg_get_functiondef('public.ironclad69_cost_read(uuid)'::regprocedure)) hash,to_regclass('ironclad69.order_average_cost') absent");
  assert.equal(pre.rows[0].hash,'b2a227f3633e202843d3363b9d3fb3e8');assert.equal(pre.rows[0].absent,null);
- await q(read(e+'compatibility-review.sql'));
+ await q(read(e+'compatibility-review.sql'));await q(audit);
  for(const file of readdirSync(new URL(b+'fixture/',import.meta.url)).sort()){
   if(['average_order_lines.sql','constituent_projection.sql'].includes(file))continue;
   await q(read(b+'fixture/'+file).trim()+';');
