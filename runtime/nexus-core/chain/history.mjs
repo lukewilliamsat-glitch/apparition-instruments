@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import {exec,read,value,order,id} from '../db.mjs';
+import {randomUUID} from 'node:crypto';
+await exec(read('chain/history-fixture.sql'));
+const ids=await value("(select jsonb_agg(id) from orders where reference in ('AI-010052','AI-010053','AI-010054'))");
+await exec("delete from quartermaster79.historical_packaging where order_id in (select id from orders where reference in ('AI-010052','AI-010053','AI-010054')); update orders set status='completed' where reference in ('AI-010052','AI-010053','AI-010054')");
+const history=(action,p)=>value('quartermaster116b_history($1,$2)',action,p);
+const body={materials:[{sku:'pad',quantity:1,batch:id}],stock:'accounted',orders:ids.slice(0,2),evidence:'Fixture only'};
+const preview=await history('preview',body);
+assert.equal(preview.costState,'estimated');
+assert.equal(preview.packagingMinor,10);
+const apply={...body,preview,request:randomUUID()};
+assert.equal((await history('apply',apply)).applied,2);
+assert.deepEqual(await history('apply',apply),await history('apply',apply));
+await assert.rejects(history('apply',{...apply,evidence:'changed'}),/different assignment/);
+assert.equal((await history('preview',body)).skipped.length,2);
+assert.equal(await value('(select quantity::int from quartermaster79.material)'),2);
+for (const k of body.orders){
+ const r=await order(k);
+ assert.equal(r.fulfilment.packaging.state,'estimated');
+ assert.equal(r.calculation.contributionMinor,145);
+ assert.equal(r.fulfilment.orderStatus,'completed');
+}
+const adjust={...body,stock:'adjust',orders:[ids[2]],verifiedMinor:11};
+const p=await history('preview',adjust);
+const command={...adjust,request:randomUUID(),preview:p};
+await assert.rejects(history('apply',{...command,preview:{}}),/preview has changed/);
+assert.equal((await history('apply',command)).applied,1);
+assert.equal((await history('apply',command)).applied,1);
+assert.equal(await value('(select quantity::int from quartermaster79.material)'),1);
+assert.equal(await value('(select remaining from quartermaster79.purchase)'),1);
+assert.equal((await order(ids[2])).calculation.contributionMinor,144);
+assert.equal(await value("(select count(*)::int from quartermaster79.movement where kind='historical_adjustment')"),1);
+assert.equal(await value("(select count(*)::int from quartermaster79.historical_requests)"),2);
+console.log('Historical RPC preview, protected skips, two accounted, stale preview, one adjustment, audited replay and B1 refresh passed');
