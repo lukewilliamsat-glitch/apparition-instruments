@@ -1,0 +1,130 @@
+name: NEXUS reconciliation evidence publication
+on:
+  push:
+    branches: [engineering/phoenix66-preview]
+    paths: [.github/release-intents/nexus-wave6-reconciliation.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: phoenix66-pages-publisher
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify exact parent and bounded backend-ready receipt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          jq -e '. == {"source":"23e0a03b3c8907fc7f6df6fcceb80084d52772aa","artifact":16864893010,"patch":"b8edfc654ff79e14d80b23bc88226e1781f5c069"}' .github/release-intents/nexus-wave6-reconciliation.json >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49513847677" | jq -e '.conclusion=="success" and .head_sha=="23e0a03b3c8907fc7f6df6fcceb80084d52772aa"' >/dev/null
+          test "$(git hash-object runtime/nexus-wave6-reconciliation.mjs)" = 'b8edfc654ff79e14d80b23bc88226e1781f5c069'
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16864893010/zip" > parent.zip
+          echo '2e0dd1848a74eb7c2631a8a81e92701716412b1c7663adce4ff80ddb45caf27e  parent.zip' | sha256sum -c
+          unzip -q parent.zip -d parent
+          (cd parent && sha256sum -c SHA256SUMS)
+          unzip -q parent/static.zip -d static
+          # Preserve every storefront file unchanged by this admin-only overlay.
+          (cd static && find components products collection -type f -print0 | sort -z | xargs -0 sha256sum) > storefront.sha
+          node runtime/nexus-wave6-reconciliation.mjs static
+          (cd static && sha256sum -c ../storefront.sha --quiet)
+          node --check static/admin/ironclad/app.mjs
+          node --check static/admin/ironclad/return-review.mjs
+          node --check static/admin/orders/nexus.mjs
+          node --check static/admin/orders/profitability.mjs
+          node --check static/admin/orders/cost-review.mjs
+          node --check static/admin/orders/reconciliation-review.mjs
+          mkdir seal
+          (cd static && find . -type f -print0 | sort -z | xargs -0 sha256sum) > seal/FILES.sha256
+          (cd static && zip -qr ../seal/static.zip .)
+          echo "$GITHUB_SHA" > seal/SOURCE
+          (cd seal && sha256sum static.zip FILES.sha256 SOURCE > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-wave6-reconciliation-static
+          path: seal/
+  publish:
+    needs: verify
+    environment: phoenix66-preview
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: nexus-wave6-reconciliation-static
+          path: ${{ runner.temp }}/nexus-wave6-reconciliation
+      - name: Verify built manifest
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/nexus-wave6-reconciliation"
+          sha256sum -c SHA256SUMS
+          test "$(cat SOURCE)" = "$GITHUB_SHA"
+          unzip -q static.zip -d static
+          (cd static && sha256sum -c ../FILES.sha256 --quiet)
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.20.0'
+      - name: Prepare the approved Pages uploader
+        run: npm install --prefix "$RUNNER_TEMP/cloudflare-uploader" --ignore-scripts --no-audit --no-fund --package-lock=false --save=false wrangler@4.162.0
+      - name: Verify rollback, publish once and compare the served bytes
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.PHOENIX66_PAGES_EDIT_TOKEN }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/nexus-wave6-reconciliation"
+          endpoint="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/apparition-instruments"
+          prior='8eaa219c-de9a-4b22-a4e6-076db8fd1365'
+          echo "Recovery deployment $prior"
+          prior_source='23e0a03b3c8907fc7f6df6fcceb80084d52772aa'
+          candidate="$GITHUB_SHA"
+          project() { curl -fsS --max-time 12 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint"; }
+          project | jq -e --arg id "$prior" --arg source "$prior_source" \
+            '.success and (.result.domains|index("apparitioninstruments.co.uk")!=null) and .result.production_branch=="production" and .result.canonical_deployment.id==$id and .result.canonical_deployment.environment=="production" and .result.canonical_deployment.latest_stage.status=="success" and .result.canonical_deployment.deployment_trigger.metadata.commit_hash==$source' >/dev/null
+          curl -fsS --max-time 12 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint/deployments/$prior" |
+            jq -e --arg id "$prior" '.success and .result.id==$id and .result.environment=="production" and .result.latest_stage.status=="success"' >/dev/null
+          cd "$work"
+          node --input-type=module <<'PROBE'
+          import assert from 'node:assert/strict';
+          import {pathToFileURL} from 'node:url';
+          const {publicBackendConfig:config}=await import(pathToFileURL(process.cwd()+'/static/backend/public-config.mjs').href);
+          assert.equal(new URL(config.url).hostname,'acdxpxvksvdwfajntzfx.supabase.co');
+          const headers={apikey:config.publishableKey,'Content-Type':'application/json'};
+          for(const [name,body] of [['command63_financial_nexus',{p_order_ids:[]}],['watchtower_b_test_orders',{p_action:'list'}],['omniscience92_scope',{p_from:'2026-12-01',p_to:'2026-12-15'}]]){
+            const res=await fetch(config.url+'/rest/v1/rpc/'+name,{method:'POST',headers,body:JSON.stringify(body),signal:AbortSignal.timeout(12000)});
+            assert([401,403].includes(res.status),'Protected RPC must exist and deny anonymous access: '+name+' '+res.status);
+          }
+          console.log('Financial Core and protected administrative RPCs deny anonymous access; no provider requests performed.');
+          PROBE
+          "$RUNNER_TEMP/cloudflare-uploader/node_modules/.bin/wrangler" pages deploy "$work/static" \
+            --project-name=apparition-instruments --branch=production --commit-hash="$candidate" \
+            --commit-dirty=true --commit-message="NEXUS reconciliation evidence review"
+          project | jq -e --arg old "$prior" --arg source "$candidate" \
+            'select(.success) | .result.canonical_deployment | select(.id!=$old and .environment=="production" and .latest_stage.status=="success" and .deployment_trigger.metadata.commit_hash==$source) | {id,environment,source:.deployment_trigger.metadata.commit_hash}' | tee -a "$GITHUB_STEP_SUMMARY"
+          readback() {
+            local route="$1" expected="$2" attempt status
+            for attempt in {1..6}; do
+              status=$(curl --silent --show-error --max-time 14 --max-filesize 3000000 --output served --write-out '%{http_code}' "https://apparitioninstruments.co.uk$route") || true
+              if [[ "$status" = "200" ]] && cmp -s "$work/static/$expected" served; then
+                printf 'MATCH %s\n' "$route"
+                return
+              fi
+              if [[ "$attempt" != 6 ]]; then sleep 6; fi
+            done
+            printf 'Readback differs for %s (HTTP %s)\n' "$route" "$status" >&2
+            return 1
+          }
+          for route in /components/ / /checkout/ /basket/ /admin/site-operations/ /admin/marketplace/ /admin/orders/ /admin/omniscience/ /admin/ironclad/ /les-paul-kits/ /products/ai-pot-ss-alphamini-a500k/; do
+            readback "$route" "${route#/}index.html"
+          done
+          for path in collection/design.mjs collection/design.css components/components.mjs products/app.mjs backend/providers.mjs admin/orders/app.mjs admin/orders/nexus.mjs admin/orders/financial-record.mjs admin/orders/financial-inputs.mjs admin/orders/financial-order.mjs admin/orders/profitability.mjs admin/orders/summary-loader.mjs admin/orders/order-retention.mjs admin/orders/watchtower-b-test-orders.mjs admin/omniscience/entry.mjs admin/omniscience/watchtower-repository.mjs admin/marketplace/workspace.mjs commercial/checkout-quote.mjs admin/ironclad/entry.mjs admin/ironclad/app.mjs admin/ironclad/return-review.mjs admin/orders/cost-review.mjs admin/orders/reconciliation-review.mjs; do
+            readback "/$path?build=nexus-wave6-reconciliation" "$path"
+          done
+          echo 'Canonical routes and Financial Core modules match the verified reconciliation evidence bundle.' >> "$GITHUB_STEP_SUMMARY"
