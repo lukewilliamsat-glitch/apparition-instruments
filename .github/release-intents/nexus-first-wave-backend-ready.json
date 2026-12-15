@@ -1,0 +1,10 @@
+{
+  "gate": 49508904592,
+  "gate_head": "213b05e9d2358eec28080ab76c3292a056b5a39c",
+  "backend_migration": "20261215093420",
+  "backend_ready": true,
+  "source": "1e517a36470b132517cf55fba82142e3790fd235",
+  "artifact": 16765600763,
+  "rollback": "ca8ad19e-ed1f-4fbe-9944-25e0f15f29c1",
+  "provider_changes": false
+}
