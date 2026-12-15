@@ -97,3 +97,12 @@ jobs:
           export PGDATABASE=nexus_privacy_fixture_legacy
           cd docs/architecture/nexus-privacy-integrity
           psql -X -v ON_ERROR_STOP=1 -f legacy-import-identity-ci.sql
+
+      - name: Read-only resolution evidence RPC
+        shell: bash
+        run: |
+          set -euo pipefail
+          createdb nexus_privacy_fixture_coverage
+          export PGDATABASE=nexus_privacy_fixture_coverage
+          cd docs/architecture/nexus-privacy-integrity
+          psql -X -v ON_ERROR_STOP=1 -f resolution-coverage-ci.sql
