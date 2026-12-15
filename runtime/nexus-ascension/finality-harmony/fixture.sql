@@ -5,7 +5,7 @@ alter table public.orders add external_reference_key text generated always as(lo
 create unique index harmony_external_order on public.orders(sales_channel,external_reference_key);
 create unique index harmony_request on public.orders(request_id);
 alter table public.order_financial_records alter column updated_at set default now();
-alter table public.order_financial_revisions add request_id uuid,add before_document jsonb,add after_document jsonb,add order_basis_hash text;
+alter table public.order_financial_revisions add column if not exists request_id uuid,add column if not exists before_document jsonb,add column if not exists after_document jsonb,add column if not exists order_basis_hash text;
 alter table public.order_financial_revisions alter column recorded_at set default now();
 create schema if not exists convergence87;
 create table public.assemblies(id text primary key,active boolean,kind text,name text,sku text);
