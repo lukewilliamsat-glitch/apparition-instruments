@@ -1,0 +1,168 @@
+name: Workshop Collection protected Pages publication
+on:
+  push:
+    branches: [engineering/phoenix66-preview]
+    paths: [.github/release-intents/workshop-collection.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: phoenix66-pages-publisher
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      digest: ${{ steps.merge.outputs.digest }}
+    steps:
+      - name: Verify both seals and compose storefront on NEXUS
+        id: merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/.github/release-intents/workshop-collection.json?ref=$GITHUB_SHA" | jq -e '. == {"source":"a11c2596e7ec5c672b3c08d0e98a6674e3ef0e2a","acceptance":49508853818,"artifact":16862874167,"baseline":"35268590-3498-4363-8b63-ffc9e62e804a","nexus":16765600763,"scope":"Pages storefront only"}' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49508853818" | jq -e '.conclusion=="success" and .head_sha=="a11c2596e7ec5c672b3c08d0e98a6674e3ef0e2a" and .head_branch=="engineering/workshop-collection"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49509217736" | jq -e '.conclusion=="success" and .head_sha=="4766165ba6bb9f1763c0ce23bed3e816818aff9d"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16862874167" | jq -e '.expired==false and .workflow_run.id==49508853818 and .digest=="sha256:83a6852d743ff414d91b96b97ea1dca1dd45824b511a9075df325d1833320ba6"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16862874167/zip" > accepted.zip
+          echo '83a6852d743ff414d91b96b97ea1dca1dd45824b511a9075df325d1833320ba6  accepted.zip' | sha256sum -c
+          unzip -q accepted.zip -d accepted
+          (cd accepted && sha256sum -c SHA256SUMS && test "$(cat SOURCE)" = 'a11c2596e7ec5c672b3c08d0e98a6674e3ef0e2a')
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16765600763/zip" > recovery.zip
+          echo '98313e83bfa23b4c6591faf1df3ff347187f8c7c157dbdc813624e3efa645837  recovery.zip' | sha256sum -c
+          unzip -q recovery.zip -d prior
+          (cd prior && sha256sum -c SHA256SUMS)
+          unzip -q prior/nexus-static.zip -d wc
+          (cd wc && sha256sum -c ../prior/FILES.sha256 --quiet)
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16745166879/zip" > old.zip
+          unzip -q old.zip -d old
+          echo '383787ca8f4a5b06a07fac029ddee476856d276961cf2642936ef1aba38acb3f  old/watchtower-b1-hotfix-static.zip' | sha256sum -c
+          python - <<'PY'
+          import zipfile,pathlib
+          a=zipfile.ZipFile('old/watchtower-b1-hotfix-static.zip')
+          b=zipfile.ZipFile('accepted/candidate.zip')
+          for p in b.namelist():
+              if p.endswith('/') or (p in a.namelist() and a.read(p)==b.read(p)):continue
+              assert p.startswith(('components/','products/','collection/')) and '..' not in p
+              file=pathlib.Path('wc')/p
+              if p in a.namelist():assert file.read_bytes()==a.read(p)
+              else:assert not file.exists()
+              file.parent.mkdir(exist_ok=True,parents=True)
+              file.write_bytes(b.read(p))
+              print('Applied',p)
+          PY
+          mkdir collection
+          for f in snapshot.mjs test.mjs; do
+            gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/runtime/workshop-publish/$f?ref=$GITHUB_SHA" > collection/$f
+          done
+          (cd wc && zip -qr ../converged.zip .)
+          sha256sum converged.zip > digest
+          echo "digest=$(cut -d' ' -f1 digest)" >> "$GITHUB_OUTPUT"
+      - name: Verify combined routes in isolated Chromium
+        run: |
+          npm install --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          npx playwright install chromium --only-shell
+          node collection/snapshot.mjs
+          mkdir review
+          python -m http.server 8242 -d wc >/tmp/http.log 2>&1 &
+          node collection/test.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-storefront-and-recovery
+          path: |
+            converged.zip
+            recovery.zip
+            digest
+            collection
+  publish:
+    needs: verify
+    environment: phoenix66-preview
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-storefront-and-recovery
+      - name: Verify gated ZIP
+        run: |
+          echo '${{ needs.verify.outputs.digest }}  converged.zip' | sha256sum -c
+          mkdir -p "$RUNNER_TEMP/nexus-first-wave"
+          unzip -q converged.zip -d "$RUNNER_TEMP/nexus-first-wave/static"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.20.0'
+      - name: Prepare the approved Pages uploader
+        run: npm install --prefix "$RUNNER_TEMP/cloudflare-uploader" --ignore-scripts --no-audit --no-fund --package-lock=false --save=false wrangler@4.162.0
+      - name: Verify rollback, publish once and compare the served bytes
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.PHOENIX66_PAGES_EDIT_TOKEN }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/nexus-first-wave"
+          endpoint="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/apparition-instruments"
+          prior='35268590-3498-4363-8b63-ffc9e62e804a'
+          prior_source='1e517a36470b132517cf55fba82142e3790fd235'
+          candidate='a11c2596e7ec5c672b3c08d0e98a6674e3ef0e2a'
+          project() { curl -fsS --max-time 12 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint"; }
+          project | jq -e --arg id "$prior" --arg source "$prior_source" \
+            '.success and (.result.domains|index("apparitioninstruments.co.uk")!=null) and .result.production_branch=="production" and .result.canonical_deployment.id==$id and .result.canonical_deployment.environment=="production" and .result.canonical_deployment.latest_stage.status=="success" and .result.canonical_deployment.deployment_trigger.metadata.commit_hash==$source' >/dev/null
+          curl -fsS --max-time 12 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint/deployments/$prior" |
+            jq -e --arg id "$prior" '.success and .result.id==$id and .result.environment=="production" and .result.latest_stage.status=="success"' >/dev/null
+          cd "$work"
+          node --input-type=module <<'PROBE'
+          import assert from 'node:assert/strict';
+          import {pathToFileURL} from 'node:url';
+          const {publicBackendConfig:config}=await import(pathToFileURL(process.cwd()+'/static/backend/public-config.mjs').href);
+          assert.equal(new URL(config.url).hostname,'acdxpxvksvdwfajntzfx.supabase.co');
+          const headers={apikey:config.publishableKey,'Content-Type':'application/json'};
+          for(const [name,body] of [['command63_financial_nexus',{p_order_ids:[]}],['watchtower_b_test_orders',{p_action:'list'}],['omniscience92_scope',{p_from:'2026-12-01',p_to:'2026-12-15'}]]){
+            const res=await fetch(config.url+'/rest/v1/rpc/'+name,{method:'POST',headers,body:JSON.stringify(body),signal:AbortSignal.timeout(12000)});
+            assert([401,403].includes(res.status),'Protected RPC must exist and deny anonymous access: '+name+' '+res.status);
+          }
+          console.log('Financial Core and protected administrative RPCs deny anonymous access; no provider requests performed.');
+          PROBE
+          "$RUNNER_TEMP/cloudflare-uploader/node_modules/.bin/wrangler" pages deploy "$work/static" \
+            --project-name=apparition-instruments --branch=production --commit-hash="$candidate" \
+            --commit-dirty=true --commit-message="Workshop Collection on NEXUS first wave"
+          project | jq -e --arg old "$prior" --arg source "$candidate" \
+            'select(.success) | .result.canonical_deployment | select(.id!=$old and .environment=="production" and .latest_stage.status=="success" and .deployment_trigger.metadata.commit_hash==$source) | {id,environment,source:.deployment_trigger.metadata.commit_hash}' >> "$GITHUB_STEP_SUMMARY"
+          readback() {
+            local route="$1" expected="$2" attempt status
+            for attempt in {1..6}; do
+              status=$(curl --silent --show-error --max-time 14 --max-filesize 3000000 --output served --write-out '%{http_code}' "https://apparitioninstruments.co.uk$route") || true
+              if [[ "$status" = "200" ]] && cmp -s "$work/static/$expected" served; then
+                printf 'MATCH %s\n' "$route"
+                return
+              fi
+              if [[ "$attempt" != 6 ]]; then sleep 6; fi
+            done
+            printf 'Readback differs for %s (HTTP %s)\n' "$route" "$status" >&2
+            return 1
+          }
+          for route in /components/ / /checkout/ /basket/ /admin/site-operations/ /admin/marketplace/ /admin/orders/ /admin/omniscience/ /admin/ironclad/ /les-paul-kits/ /products/ai-pot-ss-alphamini-a500k/; do
+            readback "$route" "${route#/}index.html"
+          done
+          for path in collection/design.mjs collection/design.css components/components.mjs products/app.mjs backend/providers.mjs admin/orders/app.mjs admin/orders/nexus.mjs admin/orders/financial-record.mjs admin/orders/financial-inputs.mjs admin/orders/financial-order.mjs admin/orders/profitability.mjs admin/orders/summary-loader.mjs admin/orders/order-retention.mjs admin/orders/watchtower-b-test-orders.mjs admin/omniscience/entry.mjs admin/omniscience/watchtower-repository.mjs admin/marketplace/workspace.mjs commercial/checkout-quote.mjs admin/ironclad/entry.mjs; do
+            readback "/$path?build=nexus-first-wave" "$path"
+          done
+          echo 'Canonical routes and Financial Core modules match the sealed first-wave bundle.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Live public browser acceptance
+        env:
+          LIVE: https://apparitioninstruments.co.uk
+        run: |
+          set -eo pipefail
+          unzip -q converged.zip -d wc
+          npm install --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          npx playwright install chromium --only-shell
+          mkdir review
+          node collection/snapshot.mjs
+          node collection/test.mjs | tee review/report.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-workshop-evidence
+          path: review/
