@@ -39,7 +39,7 @@ try{
  const original=read('../e3b/hosted-rollback-review.sql');
  const postOriginal=read('../e3b/postcheck.sql');
  const adapt=s=>s.replaceAll("current_database()<>'postgres'","current_database()<>'nexus_fixture'").replaceAll('9ce05cce45ad55d9765a5419ca13332c',ledger);
- assert.equal(original.match(/current_database\(\)<>'postgres'/g).length,2);
+ assert.equal(original.match(/current_database\(\)<>'postgres'/g).length,3);
  assert.equal(original.match(/9ce05cce45ad55d9765a5419ca13332c/g).length,1);
  assert.equal(postOriginal.match(/9ce05cce45ad55d9765a5419ca13332c/g).length,1);
  const script=adapt(original), post=adapt(postOriginal);
