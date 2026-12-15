@@ -55,3 +55,6 @@ jobs:
           PY
           psql -X -v ON_ERROR_STOP=1 -f /tmp/nexus-privacy-rehearsal.sql
           psql -X -v ON_ERROR_STOP=1 -c "DO \$\$ BEGIN IF position('pending_review' in (select prosrc from pg_proc where oid='public.marketplace116a_activate_local(uuid,text,text,integer,integer)'::regprocedure))<>0 OR exists(select from marketplace116a.privacy_events) THEN RAISE EXCEPTION 'Rollback failed'; END IF; END \$\$;"
+
+      - name: Exact test-order cleanup fixture
+        run: psql -X -v ON_ERROR_STOP=1 -f docs/architecture/nexus-privacy-integrity/test-order-cleanup-fixture.sql
