@@ -13,6 +13,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 3d62dd107e264eafb65f9613a2e5b18fda3c2fbb
+          path: exact-parent
+          persist-credentials: false
       - name: Verify exact deployed worker parent and test shared finance path
         env:
           GH_TOKEN: ${{ github.token }}
@@ -21,7 +26,8 @@ jobs:
           d=runtime/nexus-ascension/assurance
           mkdir candidate
           while read -r f hash; do
-            gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tests/marketplace116b-operational/$f?ref=3d62dd107e264eafb65f9613a2e5b18fda3c2fbb" > "candidate/$f"
+            cp "exact-parent/tests/marketplace116b-operational/$f" "candidate/$f"
+            echo "$f $(git hash-object "candidate/$f")"
             test "$(git hash-object "candidate/$f")" = "$hash"
           done <<'PARENT'
           jobs.ts 0d60b25b44e3b9bae9c5fa59310011d0c90412ae
@@ -40,7 +46,7 @@ jobs:
           node --check candidate/handler.mjs
           cp "$d/finality-scheduled-test.mjs" candidate/test.mjs
           node candidate/test.mjs
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tests/marketplace116b-operational/verify.mjs?ref=3d62dd107e264eafb65f9613a2e5b18fda3c2fbb" > candidate/verify.mjs
+          cp exact-parent/tests/marketplace116b-operational/verify.mjs candidate/verify.mjs
           node candidate/verify.mjs
           rm candidate/test.mjs candidate/verify.mjs
           test "$(find candidate -type f | wc -l)" = 11
