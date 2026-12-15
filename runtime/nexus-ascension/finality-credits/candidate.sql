@@ -73,15 +73,15 @@ begin
  -- Credit observations are evidence for review, never a net fee or implied reversal.
  -- Retained canonical rows are unique by transaction identity. Billing rows cannot establish signed credit identity.
  if linked.order_id is not null then
-  select count(*),count(*) filter(where attribution_state='verified' and source->>'kind'='NON_SALE_CHARGE'
-   and source->>'type'='Ad fee' and source->>'feeType' in ('AD_FEE','PROMOTED_LISTING_FEE','PROMOTED_LISTINGS_FEE')
-   and source->>'id'=transaction_id and coalesce(source->>'amount','')~'^[1-9][0-9]{0,11}$'),
-   sum(case when attribution_state='verified' and source->>'kind'='NON_SALE_CHARGE'
-   and source->>'type'='Ad fee' and source->>'feeType' in ('AD_FEE','PROMOTED_LISTING_FEE','PROMOTED_LISTINGS_FEE')
-   and source->>'id'=transaction_id and coalesce(source->>'amount','')~'^[1-9][0-9]{0,11}$' then (source->>'amount')::bigint end)
+  select count(*),count(*) filter(where evidence.attribution_state='verified' and evidence.source->>'kind'='NON_SALE_CHARGE'
+   and evidence.source->>'type'='Ad fee' and evidence.source->>'feeType' in ('AD_FEE','PROMOTED_LISTING_FEE','PROMOTED_LISTINGS_FEE')
+   and evidence.source->>'id'=evidence.transaction_id and coalesce(evidence.source->>'amount','')~'^[1-9][0-9]{0,11}$'),
+   sum(case when evidence.attribution_state='verified' and evidence.source->>'kind'='NON_SALE_CHARGE'
+   and evidence.source->>'type'='Ad fee' and evidence.source->>'feeType' in ('AD_FEE','PROMOTED_LISTING_FEE','PROMOTED_LISTINGS_FEE')
+   and evidence.source->>'id'=evidence.transaction_id and coalesce(evidence.source->>'amount','')~'^[1-9][0-9]{0,11}$' then (evidence.source->>'amount')::bigint end)
    into credit_count,credit_linked,credit_minor
-   from marketplace116.financial_evidence where env='production' and subject=linked.subject
-    and source->>'ref'=linked.ref and marketplace116.d4_is_ad(source) and source->>'direction'='CREDIT';
+   from marketplace116.financial_evidence evidence where env='production' and subject=linked.subject
+    and evidence.source->>'ref'=linked.ref and marketplace116.d4_is_ad(evidence.source) and evidence.source->>'direction'='CREDIT';
   credit_unresolved:=credit_count-credit_linked;
  end if;
  for fee in select value from jsonb_array_elements(coalesce(p_document->'fees','[]'::jsonb))
