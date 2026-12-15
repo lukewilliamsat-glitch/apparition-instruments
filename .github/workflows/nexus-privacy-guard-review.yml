@@ -1,0 +1,57 @@
+name: NEXUS privacy guard isolated review
+on:
+  push:
+    branches:
+      - engineering/nexus-privacy-integrity-review
+    paths:
+      - '.github/workflows/nexus-privacy-guard-review.yml'
+      - 'docs/architecture/nexus-privacy-integrity/*'
+permissions:
+  contents: read
+jobs:
+  isolated:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_USER: fixture
+          POSTGRES_PASSWORD: fixture-local-only
+          POSTGRES_DB: nexus_privacy_fixture_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U fixture -d nexus_privacy_fixture_ci"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 12
+    env:
+      PGHOST: 127.0.0.1
+      PGPORT: 5432
+      PGUSER: fixture
+      PGPASSWORD: fixture-local-only
+      PGDATABASE: nexus_privacy_fixture_ci
+      PGOPTIONS: '-c nexus.disposable_fixture=yes'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Independent Node classifier regression
+        run: node docs/architecture/nexus-privacy-integrity/resolution-classifier.test.mjs
+      - name: Actual source guard rehearsal with rollback
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd docs/architecture/nexus-privacy-integrity
+          psql -X -v ON_ERROR_STOP=1 -f guard-ci-fixture.sql
+          psql -X -v ON_ERROR_STOP=1 -f original-definitions.sql
+          python3 - <<'PY'
+          from pathlib import Path
+          candidate = Path("guard-fixture-candidate.sql").read_text()
+          assert candidate.rstrip().endswith("ROLLBACK;")
+          assert candidate.count("ROLLBACK;") == 1
+          Path("/tmp/nexus-privacy-rehearsal.sql").write_text(candidate.rstrip().removesuffix("ROLLBACK;") + Path("guard-ci-assertions.sql").read_text() + "\nROLLBACK;\n")
+          PY
+          psql -X -v ON_ERROR_STOP=1 -f /tmp/nexus-privacy-rehearsal.sql
+          psql -X -v ON_ERROR_STOP=1 -c "DO \$\$ BEGIN IF position('pending_review' in (select prosrc from pg_proc where oid='public.marketplace116a_activate_local(uuid,text,text,integer,integer)'::regprocedure))<>0 OR exists(select from marketplace116a.privacy_events) THEN RAISE EXCEPTION 'Rollback failed'; END IF; END \$\$;"
