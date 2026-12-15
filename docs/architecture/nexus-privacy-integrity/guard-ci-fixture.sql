@@ -33,3 +33,6 @@ INSERT INTO public.orders VALUES ('00000000-0000-4000-8000-000000000004','EBAY',
 INSERT INTO public.order_financial_records VALUES ('00000000-0000-4000-8000-000000000004',1,'fixture-basis','{"currency":"GBP","fees":[{"id":"fixture-fee","category":"marketplace","state":"unknown","direction":"charge","method":"fixed","includes":[]}]}');
 INSERT INTO marketplace116.link VALUES ('00000000-0000-4000-8000-000000000004','production','fixture-order','fixture-seller');
 INSERT INTO marketplace116.financial_evidence VALUES ('production','fixture-seller','{"ref":"fixture-order","amount":24,"type":"Transaction fees","kind":"SALE","direction":"CREDIT","id":"fixture-fee"}','fixture-fee','verified',now());
+
+-- Full settings and initial activation fixture uses the actual admin settings routine.
+ALTER TABLE marketplace116.automation ADD COLUMN next_due timestamptz;
