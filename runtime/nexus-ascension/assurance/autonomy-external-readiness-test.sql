@@ -1,0 +1,24 @@
+do $verify$ declare x record; begin
+ if (select count(*) from marketplace116a.autonomy_stock_readiness(now()))<>7 then raise exception 'Offer count';end if;
+ select * into x from marketplace116a.autonomy_stock_readiness(now()) where sku='ONE';
+ if x.available_units<>10 or not('shared-website-pool'=any(x.blockers)) or x.provider_identity<>'historical-variation-only' then raise exception 'Ordinary stock evidence';end if;
+ select * into x from marketplace116a.autonomy_stock_readiness(now()) where sku='PAIR';
+ if x.shared_offers<>2 or not(x.blockers@>array['controlled-measured-offer','shared-marketplace-pool','shared-website-pool']) then raise exception 'Shared measured pool';end if;
+ select * into x from marketplace116a.autonomy_stock_readiness(now()) where sku='UNBALANCED';
+ if x.available_units is not null or not('physical-pool-unreconciled'=any(x.blockers)) then raise exception 'Unreconciled stock exposed';end if;
+ select * into x from marketplace116a.autonomy_stock_readiness(now()) where sku='RESERVED';
+ if x.available_units is not null or not('reservation-integrity'=any(x.blockers)) then raise exception 'Reservation fault';end if;
+ select * into x from marketplace116a.autonomy_stock_readiness(now()) where sku='PRIVATE';
+ if x.available_units is distinct from 0 or x.website_shared or cardinality(x.blockers)<>2 then raise exception 'Known zero or private pool';end if;
+ if exists(select from marketplace116a.autonomy_stock_readiness(now()) where cardinality(blockers)=0) then raise exception 'Stock write readiness inferred';end if;
+ if (select count(*) from marketplace116a.autonomy_dispatch_readiness(now()))<>6 then raise exception 'Recent dispatch scope';end if;
+ if (select cardinality(blockers) from marketplace116a.autonomy_dispatch_readiness(now()) where reference='FIX-1')<>2 then raise exception 'Complete local parcel evidence not recognized';end if;
+ if not exists(select from marketplace116a.autonomy_dispatch_readiness(now()) where reference='FIX-2' and 'seller-order-link'=any(blockers)) then raise exception 'Missing exact link';end if;
+ if not exists(select from marketplace116a.autonomy_dispatch_readiness(now()) where reference='FIX-3' and 'single-packed-parcel-evidence'=any(blockers)) then raise exception 'Missing parcel';end if;
+ if not exists(select from marketplace116a.autonomy_dispatch_readiness(now()) where reference='FIX-4' and 'already-observed-fulfilled'=any(blockers)) then raise exception 'Existing fulfilment';end if;
+ if not exists(select from marketplace116a.autonomy_dispatch_readiness(now()) where reference='FIX-5' and 'payment-review'=any(blockers)) then raise exception 'Refund';end if;
+ if not exists(select from marketplace116a.autonomy_dispatch_readiness(now()) where reference='FIX-9' and 'verified-carrier-tracking-required'=any(blockers)) then raise exception 'Missing tracking';end if;
+ if exists(select from marketplace116a.autonomy_dispatch_readiness(now()) where cardinality(blockers)=0) then raise exception 'Dispatch write readiness inferred';end if;
+ if has_function_privilege('anon','marketplace116a.autonomy_stock_readiness(timestamptz)','execute') or has_function_privilege('authenticated','marketplace116a.autonomy_dispatch_readiness(timestamptz)','execute') or has_function_privilege('service_role','marketplace116a.autonomy_stock_readiness(timestamptz)','execute') then raise exception 'Private reader ACL';end if;
+end $verify$;
+select 'AUTONOMY external readiness: shared pools, measured pairs, unbalanced stock, reservations, known zero, recent dispatch, exact link, prior shipment, missing parcel and private ACL passed' result;
