@@ -1,0 +1,14 @@
+# ASSURANCE III — THE SAFETY NET
+15 December 2026. No hosted database mutation, backup data export, provider calls, paid infrastructure or publication.
+
+## Accepted isolated staging rehearsal
+Run 49505543251, job 152406636859, source d6276ceefa687098d2d9654aef27e7d94551f189 passed. Artifact 16861084295, GitHub-reported SHA256 6df4d6bc335c8302b82d35f97511c124ae561a6347061f111fa2411883ae5b2e. Exact existing E3B rehearsal and postcheck SQL bodies pinned, adapted only for synthetic fixture target/ledger, no change to hosted SQL. Missing authorization and ledger drift rejected; 22 synthetic orders and 3 saved financial records preserved; original functions restored. Initial failure 49505376899 caused by test expectation of two target guards instead of three; corrected harness only. No hosted acceptance or actual staging recovery implied.
+
+## Staging backup and isolation
+Owner-local free-plan recovery procedure committed in ASSURANCE-III-RECOVERY.md. Actual private backup and restore verification outstanding. Supabase connected tools cannot export a complete backup directly. Observed staging: 5 Auth users, 1 Storage bucket, 0 Storage objects, 4 Vault records, 9 Edge functions, 16 enabled application triggers, 6 enabled event triggers, 12 enabled auth/storage triggers, 4 auth/storage policies, 1 publication, no subscriptions or other replication slots, no pg_cron/pg_net, zero direct network indicators in inspected function definitions. Lexical inspection not runtime isolation proof. Do not expose vault values, credentials, encryption root key or actual records in GitHub/CI/chat. Verify external integrations remain isolated before hosted rehearsal; preserve staging data.
+
+## Static release review
+Cloudflare independently confirms canonical production ca8ad19e-ed1f-4fbe-9944-25e0f15f29c1 successful, latest same. Three sealed archives verified by CI run 49505762660, job 152407375863, artifact 16861828316, SHA256 83ca7ae417237459deae3c4349fb6c3698775d9ac6b41571509ae215820ef96f (GitHub-reported). 611 live baseline files, 613 B2, 614 B1. 593 unchanged across all, 8 direct B1 delta, 7 overlaps, 6 other baseline differences. B2 workflow explicitly derives from exact current canonical artifact 16745166879, and B1 from B2 artifact 16751805994. Sequential byte-reproduction workflow 49505998376 submitted from 45e9cdd330d6a3c1b11754e617d724b335463bcb; final result not yet verified at register creation. Do not assume overlaps are independent changes, and do not deploy until exact lineage and hosted acceptance are confirmed.
+
+## Remaining release gates
+Private staging backup and recovery verification, actual staging runtime isolation, separately authorised E3B hosted rollback-only rehearsal, protected staging activation and real Auth/all-order/provider/screen acceptance, production recovery and approval, static publication and live readback. B1 is first-wave candidate; no full six-domain release acceptance. Feature freeze remains.
