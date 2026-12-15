@@ -148,6 +148,13 @@ begin
      or not exists(select 1 from marketplace116a.capabilities c where c.operation=op)) then
      raise exception 'Verified provider capability and separate activation are required' using errcode='42501';
   end if;
+  -- Existing capabilities must not bypass the same privacy hold as new activation.
+  if (p_data->>'enabled')::boolean and op in ('Order import','Financial reconciliation') then
+   lock table marketplace116a.privacy_events in share mode;
+   if exists(select from marketplace116a.privacy_events where outcome is null or outcome='pending_review') then
+    raise exception 'Privacy review pending' using errcode='42501';
+   end if;
+  end if;
   update marketplace116.automation a set enabled=(p_data->>'enabled')::boolean,minutes=(p_data->>'minutes')::int,
     revision=a.revision+1,next_due=case when (p_data->>'enabled')::boolean then now()+make_interval(mins=>(p_data->>'minutes')::int) end
   where a.operation=op and a.revision=(p_data->>'revision')::int returning * into pref;
