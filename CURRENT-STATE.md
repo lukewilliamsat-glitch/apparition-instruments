@@ -3,12 +3,12 @@ Updated 15 December 2026. Start here for current production and outstanding work
 
 | Area | Verified state |
 | --- | --- |
-| Production Pages | `ca8ad19e-ed1f-4fbe-9944-25e0f15f29c1` (Cloudflare canonical deployment confirmed successful; final live readback passed) |
-| Application source | `a50f0facf2585ce95ea11bb1a4e8239e208d97d1` on `engineering/watchtower-b1-hotfix` |
+| Production Pages | `ccfb11c4-16bf-40c5-8348-fe68303d3e05` · Marketplace Overview, Workspace Overview and Workshop B live |
+| Application source | `a98910890d4ccc7c7d91e49b38d268b35a255359` on `engineering/phoenix66-preview` |
 | Canonical publication branch | `engineering/phoenix66-preview` |
-| Protected publication and live verification | [49278912033](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49278912033), recorded owner approval and canonical deployment confirmed; live readback passed. |
-| Acceptance | [49276671648](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49276671648) real transport and isolated browser acceptance; B1 native database and prior CORONATION acceptance retained. |
-| Immediate Pages recovery | `4b086a15-0524-4fdd-a3fa-18ea550559ba` (WATCHTOWER B1 before transport fix); CORONATION recovery `4d38376e-fccb-445c-ad33-963121dbd8fd` retained. |
+| Protected publication and live verification | [49538999206](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49538999206) · canonical success and live readback passed |
+| Acceptance | [Visual releases and recovery chain](docs/operations/workshop-collection/VISUAL-RELEASES.md) · signed-in dashboard and live storefront checks passed. Owner visual acceptance pending. |
+| Immediate Pages recovery | `61f2f920-398e-407c-8205-00376bf029d2` · Workspace Overview including Workshop B, artifact 16880350291 |
 | Marketplace Edge | v31, JWT enabled, D3 diagnostic disabled at publication. Protected publication [49337025788](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49337025788); exact D1 recovery retained. |
 | Latest database migration | `20261214155006 nexus_ascension_d_billing_diagnostic_lookup`; prior `20261214112258 watchtower_b1_test_order_management`; checkout Edge v30 retained. WATCHTOWER B1 backend verified, Pages publication [49274945016](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49274945016) canonical deployment confirmed successful; final live readback passed. |
 | Automations | Both readers at 60 minutes. All four commercial writers disabled. |
