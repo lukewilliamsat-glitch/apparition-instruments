@@ -3,15 +3,18 @@ Updated 15 December 2026. Start here for current production and outstanding work
 
 | Area | Verified state |
 | --- | --- |
-| Production Pages | `a73fb4d2-1cc3-49a4-8219-5e5f1bf39bd4` — canonical success; 36 live readback checks passed |
-| Application source | `249c60554ff40014f4830f0208a06203bb9237ad` on `engineering/phoenix66-preview` |
-| Publication | [49516868990](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49516868990), automatic, compact Orders workspace |
-| Immediate Pages recovery | `fcbbecd4-806e-44ed-831a-e69c06c307b1` — verified seventh-wave parent |
-| Marketplace Edge | v35 ACTIVE, JWT true, exact 15-file ingestion candidate verified; v34 D4D recovery retained |
+| Production Pages | `12510d25-b7d8-4f4c-a6e4-5046ead1b00c` — canonical success; 36 live readback checks passed |
+| Application source | `3d62dd107e264eafb65f9613a2e5b18fda3c2fbb` on `engineering/phoenix66-preview` |
+| Publication | [49519757585](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49519757585), automatic, FINALITY obsolete subtotal removal |
+| Immediate Pages recovery | `a73fb4d2-1cc3-49a4-8219-5e5f1bf39bd4` — verified compact Orders parent |
+| Marketplace Edge | Interactive v35 ACTIVE, JWT true; scheduled worker v25 ACTIVE, existing scheduler challenge and JWT false unchanged, exact 11-file candidate verified; v24 recovery retained |
 | Latest database migration | `20261215102921 nexus_component_pool_convergence`; prior `20261215095655 nexus_wave4_restoration`; prior `20261215095119 nexus_wave3_operational_convergence`; prior `20261215094726 nexus_wave2_canonical_provider_evidence`; previous `20261215094014 nexus_wave2_shared_readers` and `20261215093420 nexus_first_wave_financial_core` |
-| Existing data | 69 orders, 60 financial records; fingerprints unchanged, 95 provider evidence rows, 36 components, 14 batches |
+| Existing data | 69 orders, 60 financial records; fingerprints unchanged, 95 provider evidence rows, 28 canonical observations, 36 components, 14 batches |
 | Automations | Existing two retrieval readers at 60 minutes; four commercial operations disabled |
 | Release policy | Standing owner authorization, automated checks, full backup waived |
+
+## NEXUS FINALITY — closure baseline
+[FINALITY closure register](./docs/architecture/nexus-ascension/FINALITY-CLOSURE-REGISTER.md). Canonical pool isolated regression passed 49519928992; obsolete material-only client display removed, live publication 49519757585 and 36 readbacks passed. Genuine 10:33 retrieval used old scheduled worker v24; discovered independent normaliser and deployed v25 after 49520595576 passed, all 11 files match. Shared interactive/scheduled evidence modules identical. Security grants checked, 69 orders/60 saved records unchanged. 8/9 missing saved acquisition lines have partial-pool estimate candidates, one lacks rate; no saved updates. 49 advertising reviews, 13 unenrolled components/378 units, two non-test missing finance records, actual v25 retrieval and live authenticated acceptance remain. No redesign, new migration, additional commercial activation or manual provider calls. Do not claim operational closure yet.
 
 ## NEXUS CENTRAL INTELLIGENCE — LIVE POOL CONVERGENCE
 [Central Intelligence register](./docs/architecture/nexus-ascension/CENTRAL-INTELLIGENCE-REGISTER.md). Five financial functions consolidated into one canonical component pool, 14 business tables and all current pool valuations preserved; six supported pools (three full, three partial), zero reader disagreements. Material-only backend subtotal disabled, obsolete client row still to remove. No Pages change or financial data writes. Genuine provider retrieval, physical acquisition evidence and full operational acceptance outstanding. Design frozen.
