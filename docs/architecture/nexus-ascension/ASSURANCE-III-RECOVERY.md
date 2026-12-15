@@ -1,0 +1,22 @@
+# ASSURANCE III — owner-local recovery runbook
+15 December 2026. No paid project, no database password reset, no CI backup or data export to chat. Scope is staging prwmowexhonguvtiywsy only, never production acdxpxvksvdwfajntzfx.
+
+## Why this gate remains open
+Free projects have no automatic daily backups. Connected Supabase tooling has no backup/export action. SQL row extraction is not a complete database backup, and would expose Auth and commercial data to the chat/CI. Use the official local logical backup route: https://supabase.com/docs/guides/platform/migrating-within-supabase/backup-restore and https://supabase.com/docs/guides/platform/backups. Keep database passwords, access tokens, dumps and keys outside repository, chat, synced folders and CI. Use a private encrypted local drive, restricted access, separate offline copy and no provider integration calls. Do not reset the database password as a convenience.
+
+## Capture (owner-operated, no hosted writes)
+Install official Supabase CLI and Docker Desktop if absent. Open a clean local PowerShell terminal, authenticate using supabase login, check supabase --version and supabase db dump --help. Current CLI documentation supports --remote=<project-ref>; do not use a previously linked implicit target. If unsupported, use the official connection-string route locally from the staging dashboard Connect panel, session pooler port 5432, with credentials handled locally and never pasted in chat. Verify target explicitly for each command. No new hosted project.
+Choose an encrypted, non-synced directory outside every Git checkout. During a quiet maintenance window, capture schema, roles, data and migration history:
+```powershell
+$Project = 'prwmowexhonguvtiywsy'
+supabase db dump --remote=$Project -f roles.sql --role-only
+supabase db dump --remote=$Project -f schema.sql
+supabase db dump --remote=$Project -f data.sql --use-copy --data-only -x storage.buckets_vectors -x storage.vector_indexes
+supabase db dump --remote=$Project -f history_schema.sql --schema supabase_migrations
+supabase db dump --remote=$Project -f history_data.sql --use-copy --data-only --schema supabase_migrations
+Get-FileHash -Algorithm SHA256 -Path roles.sql,schema.sql,data.sql,history_schema.sql,history_data.sql
+```
+Check exit status after EVERY dump; stop on error, never continue with incomplete/empty files. Record date, versions, target, file sizes and hashes; hashes alone are not restore verification. Separate dump commands are not a single shared snapshot: ensure no application writes throughout capture and verify before/after fingerprints or use a consistent snapshot method. Auth/storage schema customizations need separately captured schema differences (official guide); inspect roles, ACLs, triggers, RLS and all relevant private schemas. Staging has 5 Auth users, 1 Storage bucket, 0 Storage objects, 4 Vault records, 9 Edge Functions. Capture the bucket configuration and nine Edge bundles locally, with JWT/config metadata and import maps separately if needed. No storage object payloads at the observed snapshot; recheck immediately before backup. Database dump does not contain Edge secrets/settings or the Vault root encryption key. Preserve the recovery route for Vault in owner-controlled secure custody; cross-project restores require the original root key or controlled credential reprovisioning, never overwrite another project's key as a shortcut. See https://supabase.com/docs/guides/database/vault. Do not fetch/decrypt Vault values in chat.
+
+## Verify (not yet executed)
+Restore only into a disposable, isolated local Supabase environment compatible with PostgreSQL 17 and managed schemas/extensions; no external provider secrets, no network egress/integrations, no scheduled tasks. Use official restore instructions with fail-fast errors, controlled trigger handling, private ACL comparison and before/after aggregate counts/fingerprints. Never restore over staging or production merely to test the backup. Test application-level recovery and confirm any Vault limitations explicitly; never print secret contents. Preserve the original hosted staging project. Report only target, timestamp, successful exit status, file sizes/digests and non-sensitive restore check outcomes to Wizard. If no compatible local environment or dump/restore access is available, recovery gate stays held; do not substitute a fabricated receipt.
