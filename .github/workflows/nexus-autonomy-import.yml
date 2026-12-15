@@ -77,3 +77,5 @@ jobs:
           rm candidate/autonomy-test.mjs candidate/finality-test.mjs candidate/verify.mjs
           test "$(find candidate -type f | wc -l)" = 15
           (cd candidate && sha256sum * | sort)
+
+# Retry isolated SQL fixture with literal tagged dollar quoting.
