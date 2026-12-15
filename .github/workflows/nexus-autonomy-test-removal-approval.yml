@@ -1,0 +1,53 @@
+name: NEXUS AUTONOMY AI-010037 maintenance approval
+on:
+  push:
+    branches: [engineering/phoenix66-preview]
+    paths: [.github/workflows/nexus-autonomy-test-removal-approval.yml]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: phoenix66-pages-publisher
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Verify accepted test removal rehearsal and pinned maintenance scope
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49568079508" | jq -e '.conclusion=="success" and .head_sha=="b1216a003bb8f5b7bc396d3092071b0175a23a2c" and .head_branch=="engineering/nexus-privacy-integrity-review"' >/dev/null
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/docs/architecture/nexus-privacy-integrity/AUTONOMY-CLEANUP-INTENT.md?ref=3610d5edd1fc23ec80613bcc1f6e3af2e51339a3" > intent.md
+          grep -F 'AI-010037' intent.md >/dev/null
+          grep -F '47f91b75cbc8e15283fefb7bfb48d487' intent.md >/dev/null
+          grep -F 'No automatic replenishment' intent.md >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production" | jq -e '.name=="phoenix66-production" and .can_admins_bypass==false and .deployment_branch_policy.custom_branch_policies==true and any(.protection_rules[]; .type=="required_reviewers" and any(.reviewers[]; .type=="User" and .reviewer.login=="lukewilliamsat-glitch"))' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production/deployment-branch-policies" | jq -e 'any(.branch_policies[]; .type=="branch" and .name=="engineering/phoenix66-preview")' >/dev/null
+          cat intent.md >> "$GITHUB_STEP_SUMMARY"
+  production_gate:
+    needs: verify
+    environment: phoenix66-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Verify existing protected target
+        env:
+          APPROVED_TARGET: ${{ vars.PHOENIX66_APPROVED_TARGET }}
+        run: test "$APPROVED_TARGET" = 'apparition-instruments:production:43845328622'
+      - name: Record exact maintenance-scope owner approval only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for attempt in {1..6}; do
+            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" | jq -e 'any(.[]; .state=="approved" and .user.login=="lukewilliamsat-glitch" and any(.environments[]; .name=="phoenix66-production"))' >/dev/null; then
+              echo 'Owner approved AI-010037 exact maintenance scope only. No SQL, deploy, privacy closure, stock adjustment, or provider call performed.' >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
