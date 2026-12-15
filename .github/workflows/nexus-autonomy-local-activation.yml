@@ -1,0 +1,69 @@
+name: NEXUS AUTONOMY local activation acceptance
+on:
+  push:
+    branches: [engineering/nexus-ascension]
+    paths: [.github/workflows/nexus-autonomy-local-activation.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  sql:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: autonomy_fixture
+          POSTGRES_PASSWORD: fixture_only
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: 127.0.0.1
+      PGDATABASE: autonomy_fixture
+      PGUSER: postgres
+      PGPASSWORD: fixture_only
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify real settings definition and exact activation candidate
+        run: |
+          set -euo pipefail
+          d=runtime/nexus-ascension/assurance
+          test "$PGHOST" = 127.0.0.1
+          test "$PGDATABASE" = autonomy_fixture
+          test "$(git hash-object "$d/autonomy-local-activation.sql")" = '6544231dc790d69a3e20b02df9987ec43e9e9e8e'
+          psql -X -v ON_ERROR_STOP=1 -f "$d/autonomy-local-activation-fixture.sql" -f "$d/autonomy-import-scheduler.sql" -f "$d/autonomy-local-activation.sql" -f "$d/autonomy-local-activation-test.sql"
+  edge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Reconstruct v35, exercise one-time authenticated local activation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          d=runtime/nexus-ascension/assurance
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16801893358/zip" > parent.zip
+          echo 'f0181a0d7b2fac070432ca0b5a9db2f278b93a034ee535019be6676880c40842  parent.zip' | sha256sum -c
+          unzip -q parent.zip -d parent
+          (cd parent && sha256sum -c SHA256SUMS --quiet)
+          cp -a parent/edge candidate
+          test "$(git hash-object "$d/backend-ingestion.mjs")" = 'b06d5d8fc10f10f365d0d5892ef840089dfd4378'
+          node "$d/backend-ingestion.mjs" candidate
+          (cd candidate && sha256sum * | sort) > parent.sha
+          node "$d/autonomy-local-activation-edge.mjs" candidate
+          node --check candidate/handler.mjs
+          cp "$d/autonomy-local-activation-edge-test.mjs" candidate/activation-test.mjs
+          node candidate/activation-test.mjs
+          rm candidate/activation-test.mjs
+          node runtime/nexus-ascension/d4d/test.mjs candidate
+          test "$(find candidate -type f | wc -l)" = 15
+          echo PARENT_MANIFEST
+          cat parent.sha
+          echo CANDIDATE_MANIFEST
+          (cd candidate && sha256sum * | sort)
