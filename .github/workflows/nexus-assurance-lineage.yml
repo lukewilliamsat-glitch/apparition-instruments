@@ -1,0 +1,51 @@
+name: NEXUS ASSURANCE III exact static lineage reproduction
+on:
+  push:
+    branches: [engineering/nexus-ascension]
+    paths: [.github/workflows/nexus-assurance-lineage.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Reconstruct exact sequential overlays from canonical production baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          mkdir review
+          cd review
+          for spec in '16745166879 live b990c532b82a4a4a7a8aaf981726040b794ebb75c6be81f57d004ee1a28ec4cc' '16751805994 base 74753b36294b47d044fa41c4eb37268765c52a873cf253903ca0e4b7e2e2d533' '16765600763 b1 98313e83bfa23b4c6591faf1df3ff347187f8c7c157dbdc813624e3efa645837'; do
+            read -r aid name digest <<< "$spec"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid/zip" > "$name.zip"
+            echo "$digest  $name.zip" | sha256sum -c
+            unzip -q "$name.zip" -d "$name"
+            (cd "$name" && sha256sum -c SHA256SUMS --quiet)
+          done
+          unzip -q live/watchtower-b1-hotfix-static.zip -d reconstructed
+          unzip -q base/watchtower-b2-static.zip -d b2_expected
+          unzip -q b1/nexus-static.zip -d b1_expected
+          test "$(git hash-object "$root/runtime/watchtower-b2/overlay.mjs")" = a3c05aa80a3d4a07899b84d7911a126f1b000157
+          node "$root/runtime/watchtower-b2/overlay.mjs" "$PWD/reconstructed"
+          diff -qr reconstructed b2_expected
+          echo 'B2 exact canonical-parent overlay reproduced: all files byte-identical' | tee lineage.txt
+          (cd "$root/runtime/nexus-b1" && python overlay.py "$root/review/reconstructed")
+          diff -qr reconstructed b1_expected
+          echo 'B1 exact B2-parent overlay reproduced: all files byte-identical' | tee -a lineage.txt
+          for p in backend/providers.mjs admin/orders/app.mjs admin/orders/financial-order.mjs admin/orders/profitability.mjs admin/omniscience/entry.mjs admin/omniscience/watchtower-repository.mjs; do node --check "reconstructed/$p"; done
+          echo 'Changed entry modules syntax passed; no release or live request performed' | tee -a lineage.txt
+          mkdir seal
+          cp lineage.txt seal/
+          echo "$GITHUB_SHA" > seal/SOURCE
+          (cd seal && sha256sum * > ../manifest && mv ../manifest SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-assurance-static-lineage-review
+          path: review/seal/
