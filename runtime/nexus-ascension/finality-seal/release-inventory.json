@@ -148,7 +148,7 @@
       "requires": [
         "operations"
       ],
-      "gate": "Pending independent acceptance of exact financial save composition; candidate supersedes finality-import outer command only if accepted",
+      "gate": "Isolated actual Financial Core save composition passed; supersedes FINALITY B outer import candidate, still requires hosted and provider acceptance.",
       "files": [
         {
           "path": "runtime/nexus-ascension/finality-harmony/candidate.sql",
@@ -240,13 +240,19 @@
       "id": 16853850925,
       "sha256": "40f1f8d24109346d0cd98d8d15d088c75bae01112ccdd6134f9f969d264e506d",
       "source": "59c9b35d5fee46bcfc1c1690ee52f7333bf1cdde"
+    },
+    {
+      "name": "FINALITY D",
+      "id": 16854065374,
+      "sha256": "1457b845d327b2783dc9ec994986d97e51eda35ed1743d943c7a4e4dfe2b55b3",
+      "source": "915c62a20e1006ab8d2227eeae4b8c713f2e6718"
     }
   ],
   "overlapRules": [
     "E1/E3 hosted-specific adaptation must be reviewed separately; do not execute fixture scripts on hosted targets.",
     "PT409 correction follows exact original save/reader definitions.",
     "D4C row overlay precedes supplemental Forge and Chain candidate overlays; credit replacement follows D4 storage and D4C preview.",
-    "FINALITY D outer import replacement supersedes B only after acceptance; do not publish both competing definitions.",
+    "FINALITY D outer import replacement supersedes B in the accepted isolated composition; do not publish both competing definitions.",
     "Exact measured inventory trigger and reviewed return adjustment share the existing IRONCLAD authority.",
     "Rollback is target-specific; restoring prior definitions alone cannot reverse committed real sales, stock changes or financial evidence."
   ],
