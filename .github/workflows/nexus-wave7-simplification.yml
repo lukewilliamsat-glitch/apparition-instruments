@@ -23,9 +23,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          jq -e '. == {"source":"5eba1c2a46247838449073cd222ca3098ec71f7a","artifact":16865898033,"patch":"bc3a7a2cc6b5a5e2eb2e5cb25de9ca46e6eabf2d"}' .github/release-intents/nexus-wave7-simplification.json >/dev/null
+          jq -e '. == {"source":"5eba1c2a46247838449073cd222ca3098ec71f7a","artifact":16865898033,"patch":"6df5def011eff8ad3e47cfcdd01b7f3a76251d3b"}' .github/release-intents/nexus-wave7-simplification.json >/dev/null
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/49515173332" | jq -e '.conclusion=="success" and .head_sha=="5eba1c2a46247838449073cd222ca3098ec71f7a"' >/dev/null
-          test "$(git hash-object runtime/nexus-wave7-simplification.mjs)" = 'bc3a7a2cc6b5a5e2eb2e5cb25de9ca46e6eabf2d'
+          test "$(git hash-object runtime/nexus-wave7-simplification.mjs)" = '6df5def011eff8ad3e47cfcdd01b7f3a76251d3b'
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16865898033/zip" > parent.zip
           echo '88222a28f95b67d79709fe28112ca6a724b4f43829c5014dfb86f2f6945a6b40  parent.zip' | sha256sum -c
           unzip -q parent.zip -d parent
