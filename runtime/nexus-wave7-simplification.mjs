@@ -76,7 +76,7 @@ s=once(s,"'All orders','Complete','Estimated','Incomplete','Requires attention',
 s=once(s,"$('#order-rows').closest('.admin-table-scroll').before(section);","$('#order-rows').closest('.admin-table-scroll').before(section);\n  reconciliationWorklist=mountWorklist({root:section,el,path:deploymentPath});");
 s=once(s,"financeLoad.addEventListener('click',()=>{summaryLoader.invalidate();void summaryLoader.load(financialRows.map(o=>o.id));});","financeLoad.addEventListener('click',()=>{summaryLoader.invalidate();orderFinancials.clear();render();});");
 s=once(s,"orderFinancials.clear();librarySettings?.dispose();","orderFinancials.clear();reconciliationWorklist?.conceal();librarySettings?.dispose();");
-s=once(s,"financialRows=rows;\n   queueMicrotask","financialRows=rows;\n   reconciliationWorklist?.update(queueRows(financialRows,orderFinancials,testOrderIds,archivedOrders));\n   queueMicrotask");
+s=once(s,"financialRows=rows;","financialRows=rows;\n   reconciliationWorklist?.update(queueRows(financialRows,orderFinancials,testOrderIds,archivedOrders));");
 s=once(s,"./nexus.mjs?build=nexus-wave6","./nexus.mjs?build=nexus-wave7");
 s=once(s,"./summary-loader.mjs?build=nexus-b1-integrity","./summary-loader.mjs?build=nexus-wave7");
 write('admin/orders/app.mjs',s);
