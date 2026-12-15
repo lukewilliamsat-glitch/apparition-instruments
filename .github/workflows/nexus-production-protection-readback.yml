@@ -1,0 +1,19 @@
+name: NEXUS production protection readback
+on:
+  push:
+    branches: [engineering/nexus-privacy-integrity-review]
+    paths: [.github/workflows/nexus-production-protection-readback.yml]
+permissions:
+  contents: read
+jobs:
+  readback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Read existing protection metadata only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production" | jq '{name, can_admins_bypass, bypass_field_present:has("can_admins_bypass"), deployment_branch_policy, rule_types:[.protection_rules[]?.type], owner_is_required_reviewer:any(.protection_rules[]?; .type=="required_reviewers" and any(.reviewers[]?; .type=="User" and .reviewer.login=="lukewilliamsat-glitch"))}'
+          gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production/deployment-branch-policies" | jq '{canonical_branch_explicitly_allowed:any(.branch_policies[]?; .type=="branch" and .name=="engineering/phoenix66-preview"), policy_count:(.branch_policies|length)}'
