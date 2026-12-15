@@ -1,4 +1,7 @@
 # CURRENT STATE — Apparition Instruments
+
+**15 December 2026 · Workshop Collection Addendum A** — [Isolated visual candidate and regression notes](docs/operations/workshop-collection/REFINEMENT.md). Owner review pending. No publication or operational changes. The production history below is inherited from the Workshop branch. Check the current deployment separately before any integration.
+
 Updated 15 December 2026. Start here for current production and outstanding work.
 
 | Area | Verified state |
