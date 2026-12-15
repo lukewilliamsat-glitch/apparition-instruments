@@ -1,5 +1,5 @@
 # CURRENT STATE — Apparition Instruments
-Updated 14 December 2026. Start here for current production and outstanding work.
+Updated 15 December 2026. Start here for current production and outstanding work.
 
 | Area | Verified state |
 | --- | --- |
@@ -13,6 +13,10 @@ Updated 14 December 2026. Start here for current production and outstanding work
 | Latest database migration | `20261214155006 nexus_ascension_d_billing_diagnostic_lookup`; prior `20261214112258 watchtower_b1_test_order_management`; checkout Edge v30 retained. WATCHTOWER B1 backend verified, Pages publication [49274945016](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49274945016) canonical deployment confirmed successful; final live readback passed. |
 | Automations | Both readers at 60 minutes. All four commercial writers disabled. |
 | Recovery source | Exact Edge v20 files retained in `engineering/operational119a`, commit `9eab8bf2c79c10c6f6b2c190fad425f5e5af7d6e`, directory `docs/operations/marketplace116c/recovery/edge-v20`. |
+
+## NEXUS FINALITY — A–E ISOLATED ACCEPTANCE AND REVIEW INVENTORY (15 December)
+
+[Register](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/nexus-ascension/docs/architecture/nexus-ascension/FINALITY-REGISTER.md), commit `fa79571c7cb36a63032dea1aa479a03713431894`. A [49485283933](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49485283933) actual IRONCLAD reviewed return, unknown acquisition cost, retired measurements, replay, stale stocktake rollback; new returnReview UI/operator contract required. Artifact 16852833342. B [49484929687](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49484929687) actual outer ticket import proof/line/completeness guards, actual stock and deferred acquisition, save exception rollback using fixture finance/pool adapters. Artifact 16852247562. C [49485513718](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49485513718) credit observation review, strict signed identity, duplicate/conflict/billing/expiry guard, no net or saved fee mutation. Artifact 16853850925. D [49485877887](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49485877887) actual import, tracked stock/weighted acquisition, actual financial validator/save/audit, structured save outcome PT409 rollback/retry, B1 ad/credit projection, 260 existing synthetic doc hashes unchanged. Artifact 16854065374; supersedes B outer candidate. E [49486160585](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49486160585) review-only [inventory](https://github.com/lukewilliamsat-glitch/apparition-instruments/blob/engineering/nexus-ascension/runtime/nexus-ascension/finality-seal/release-inventory.json) 25 pinned paths, 17 archives/114 manifest entries verified by CI. Artifact 16854100536. All five new archives independently verified 26 manifest members/SOURCE; fixture-only errors and one credit reader alias corrected. Not deployable installer or all-domain hosted acceptance. Next ASSURANCE full composed candidate, target-specific migration/recovery, returns interface, real provider credit/coverage, full writer/dispatch/physical evidence, then deferred backup/isolation and separate staging/production approvals. No hosted mutations, provider requests, paid infra or Astra execution.
 
 ## NEXUS UNIFICATION — HEAVY II: DISPATCH, IMPORT, CONCURRENT SETTLEMENT AND RECOVERY (14 December)
 
