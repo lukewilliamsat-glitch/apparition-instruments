@@ -1,0 +1,67 @@
+name: NEXUS AUTONOMY financial reconciliation acceptance
+on:
+  push:
+    branches: [engineering/nexus-ascension]
+    paths: [.github/workflows/nexus-autonomy-finance.yml]
+permissions:
+  contents: read
+jobs:
+  sql:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: autonomy_fixture
+          POSTGRES_PASSWORD: fixture_only
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: 127.0.0.1
+      PGDATABASE: autonomy_fixture
+      PGUSER: postgres
+      PGPASSWORD: fixture_only
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Execute isolated reconciliation command with synthetic records
+        run: |
+          set -euo pipefail
+          test "$PGHOST" = 127.0.0.1
+          test "$PGDATABASE" = autonomy_fixture
+          d=runtime/nexus-ascension/assurance
+          test "$(git hash-object "$d/autonomy-finance-command.sql")" = '87864557de4c75e124b463600ddefb7efedc960f'
+          psql -X -v ON_ERROR_STOP=1 -f "$d/autonomy-finance-fixture.sql" -f "$d/autonomy-finance-command.sql" -f "$d/autonomy-finance-test.sql"
+  worker:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 3d62dd107e264eafb65f9613a2e5b18fda3c2fbb
+          path: exact-parent
+          persist-credentials: false
+      - name: Verify exact worker lineage and isolated scheduler tests
+        run: |
+          set -euo pipefail
+          d=runtime/nexus-ascension/assurance
+          mkdir candidate
+          for f in jobs.ts deletion.mjs provider-json.mjs history.mjs reconciliation.mjs sign.mjs operations.mjs orders.mjs; do cp "exact-parent/tests/marketplace116b-operational/$f" "candidate/$f"; done
+          cp "$d/autonomy-scheduled-handler.mjs" candidate/handler.mjs
+          cp runtime/nexus-ascension/d4b/normalize.mjs candidate/d4-normalize.mjs
+          cp runtime/nexus-ascension/d4d/guards.mjs candidate/d4d-guards.mjs
+          cp "$d/autonomy-scheduled-test.mjs" candidate/autonomy-test.mjs
+          cp "$d/finality-scheduled-test.mjs" candidate/finality-test.mjs
+          cp exact-parent/tests/marketplace116b-operational/verify.mjs candidate/verify.mjs
+          node --check candidate/handler.mjs
+          node candidate/autonomy-test.mjs
+          node candidate/finality-test.mjs
+          node candidate/verify.mjs
+          rm candidate/autonomy-test.mjs candidate/finality-test.mjs candidate/verify.mjs
+          test "$(find candidate -type f | wc -l)" = 11
+          (cd candidate && sha256sum * | sort)
