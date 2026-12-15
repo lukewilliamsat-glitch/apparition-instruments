@@ -24,3 +24,6 @@ insert into marketplace116a.jobs values
 (public.fid(10),'Order retrieval',now()-interval '2 minutes',now()+interval '1 minute','succeeded',now()-interval '2 minutes',now()-interval '1 minute','OK'),
 (public.fid(11),'Financial retrieval',now()-interval '3 minutes',now(),'succeeded',now()-interval '3 minutes',now()-interval '2 minutes','OK');
 insert into marketplace116.activity(actor,env,action,data,at) values(public.fid(1),'production','seller-consent','{}',now()-interval '1 day');
+
+-- Match the production job finish transaction's exact timestamp equality.
+update marketplace116.automation a set last_success=j.finished_at from marketplace116a.jobs j where a.operation=j.operation;
