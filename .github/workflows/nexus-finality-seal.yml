@@ -1,0 +1,30 @@
+name: NEXUS FINALITY E review-only release inventory
+on:
+  push:
+    branches: [engineering/nexus-ascension]
+    paths: ['runtime/nexus-ascension/finality-seal/**','.github/workflows/nexus-finality-seal.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify candidate sources and sealed artifact integrity only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir seal
+          python runtime/nexus-ascension/finality-seal/verify.py | tee seal/acceptance.txt
+          cp runtime/nexus-ascension/finality-seal/release-inventory.json seal/
+          echo "$GITHUB_SHA" > seal/SOURCE
+          (cd seal && sha256sum * > ../manifest && mv ../manifest SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-finality-release-inventory-review
+          path: seal/

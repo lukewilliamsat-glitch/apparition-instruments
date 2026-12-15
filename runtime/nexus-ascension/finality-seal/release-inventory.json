@@ -1,0 +1,261 @@
+{
+  "status": "REVIEW_ONLY_NOT_INSTALLER",
+  "source": "915c62a20e1006ab8d2227eeae4b8c713f2e6718",
+  "groups": [
+    {
+      "id": "financial",
+      "requires": [],
+      "gate": "E3B backup/isolation and hosted compatibility rehearsal; exact production baseline; candidate guards remain fixture-only",
+      "files": [
+        {
+          "path": "runtime/nexus-b1/eligibility.sql",
+          "gitBlob": "bbd2d074717f69a7c62aab549a2855ba05985b46"
+        },
+        {
+          "path": "runtime/nexus-b1/candidate.sql",
+          "gitBlob": "196664bd489779d7fa4b5876b36aaf0c00c39505"
+        },
+        {
+          "path": "runtime/nexus-ascension/e1/compatibility-review.sql",
+          "gitBlob": "f728dbb3fc9b3043f117bf5d92a552cb61d02be9"
+        },
+        {
+          "path": "runtime/nexus-ascension/e3/additional-dependencies.sql",
+          "gitBlob": "a893f7a38d106f614773eb98f3f9980c41569fdb"
+        },
+        {
+          "path": "runtime/nexus-ascension/conflicts.sql",
+          "gitBlob": "707e63476cb0bb350771656748b26fca08ad884e"
+        },
+        {
+          "path": "runtime/nexus-ascension/e3b/hosted-rollback-review.sql",
+          "gitBlob": "422da379289e35e6d72a84ed0586d78973483c6d"
+        },
+        {
+          "path": "runtime/nexus-ascension/e3b/postcheck.sql",
+          "gitBlob": "86bd7e7b2270656f19646d0a82f33e48ad783507"
+        }
+      ]
+    },
+    {
+      "id": "permanence",
+      "requires": [
+        "financial"
+      ],
+      "gate": "Recompose SQL and Edge against fresh v33 or newer baseline; full general finance/sync/provider and credit coverage; no auto-amendment",
+      "files": [
+        {
+          "path": "runtime/nexus-ascension/d4b/storage.sql",
+          "gitBlob": "df40f9df380be27385821a2d34a62f8ea945bda9"
+        },
+        {
+          "path": "runtime/nexus-ascension/d4/server-candidate.sql",
+          "gitBlob": "d1ba61c955fa5f7a9f0a512163e2b572e8b50706"
+        },
+        {
+          "path": "runtime/nexus-ascension/d4b/manual-candidate.sql",
+          "gitBlob": "4e109561a81b14b1de688983d449f2841070a813"
+        },
+        {
+          "path": "runtime/nexus-ascension/d4c/preview.sql",
+          "gitBlob": "d68ea5746bdbd7bf33070fe288363b053bca05c7"
+        },
+        {
+          "path": "runtime/nexus-ascension/d4c/b1-overlay.sql",
+          "gitBlob": "4a3c0155f861263c2924e537ed595514b2581df1"
+        },
+        {
+          "path": "runtime/nexus-ascension/d4d/overview-candidate.sql",
+          "gitBlob": "35ce4ad97471289a8bb042f236977e07bb52e8bf"
+        },
+        {
+          "path": "runtime/nexus-ascension/d4d/overlay.mjs",
+          "gitBlob": "d2eba3f19cf94ef2f8db4cc1efac6e673046345c"
+        },
+        {
+          "path": "runtime/nexus-ascension/finality-credits/candidate.sql",
+          "gitBlob": "d2f194238525abca0002d32513b25d798141878f"
+        }
+      ]
+    },
+    {
+      "id": "forge-chain",
+      "requires": [
+        "financial",
+        "permanence"
+      ],
+      "gate": "Exact original Forge and Chain candidate files retained in sealed artifacts; reader overlays applied only in accepted order; physical stock reconciliation",
+      "files": [
+        {
+          "path": "runtime/nexus-ascension/heavy/forge-integrity.sql",
+          "gitBlob": "b513a705b7519c9818edee8fb58fe154e3d564ee"
+        },
+        {
+          "path": "runtime/nexus-ascension/heavy/chain-reader.sql",
+          "gitBlob": "50dd0268c6f8a0c3a72c8e503997791cb0bc5e70"
+        }
+      ]
+    },
+    {
+      "id": "commerce",
+      "requires": [
+        "forge-chain"
+      ],
+      "gate": "Actual catalogue/offer and provider checkout acceptance; payment and stock baseline verification",
+      "files": [
+        {
+          "path": "runtime/nexus-ascension/commerce-bridge/candidate.sql",
+          "gitBlob": "1871ee1a0231e0001c4476738dc563c0da4e8a4b"
+        },
+        {
+          "path": "runtime/nexus-ascension/commerce-pricing/candidate.sql",
+          "gitBlob": "b227a3aa6d361dfe2386378276963da937d2feda"
+        },
+        {
+          "path": "runtime/nexus-ascension/unification-exact/candidate.sql",
+          "gitBlob": "6dcd4de7b787b7764f9f9b0fbbfabd3280181202"
+        }
+      ]
+    },
+    {
+      "id": "operations",
+      "requires": [
+        "commerce",
+        "permanence"
+      ],
+      "gate": "Return review interface and operator policy; provider tickets; actual external delivery; combined recovery",
+      "files": [
+        {
+          "path": "runtime/nexus-ascension/unification-operations/dispatch/candidate.sql",
+          "gitBlob": "21632496b0d00d9dcecb734c87a7f8df01e0488a"
+        },
+        {
+          "path": "runtime/nexus-ascension/unification-operations/import/candidate.sql",
+          "gitBlob": "0efff45229c9c69bb6861ed4fa5a9c40f004252b"
+        },
+        {
+          "path": "runtime/nexus-ascension/finality-returns/candidate.sql",
+          "gitBlob": "0bfb6d30ab4babca98bcc6a6600502a3b2361a38"
+        },
+        {
+          "path": "runtime/nexus-ascension/finality-import/candidate.sql",
+          "gitBlob": "131a2f3fdf86fbe364a1c77b2ceef55d88e49b3a"
+        }
+      ]
+    },
+    {
+      "id": "harmony",
+      "requires": [
+        "operations"
+      ],
+      "gate": "Pending independent acceptance of exact financial save composition; candidate supersedes finality-import outer command only if accepted",
+      "files": [
+        {
+          "path": "runtime/nexus-ascension/finality-harmony/candidate.sql",
+          "gitBlob": "eebbb3ab6188a99d9eaad32bf48ce564e13f44df"
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "B1 financial",
+      "id": 16765600763,
+      "sha256": "98313e83bfa23b4c6591faf1df3ff347187f8c7c157dbdc813624e3efa645837"
+    },
+    {
+      "name": "Forge",
+      "id": 16766408217,
+      "sha256": "c2c05944095582efab29065159e8af34cc845a551148d112020929b763720a8a"
+    },
+    {
+      "name": "Chain",
+      "id": 16767971854,
+      "sha256": "de8792e6462d8e773b47573262e27bf2a9b89d56b6349d12772b432495b94205"
+    },
+    {
+      "name": "Combined Forge/Chain",
+      "id": 16801677944,
+      "sha256": "98fd95a561b6990a980100ac59964f8b52e7cf4dc1bc629b29754b08478c6d1d"
+    },
+    {
+      "name": "PERMANENCE D4D",
+      "id": 16801893358,
+      "sha256": "f0181a0d7b2fac070432ca0b5a9db2f278b93a034ee535019be6676880c40842"
+    },
+    {
+      "name": "Commerce settlement",
+      "id": 16806336370,
+      "sha256": "caa5225b4e2da1dac78276b286355ae3e8922b0134e5c424a56104c645288efa"
+    },
+    {
+      "name": "Pricing",
+      "id": 16804933534,
+      "sha256": "e725c7f7ee1aee2482d547a3e92d4634c2833b49beb53aee5d103dd8ccd99d83"
+    },
+    {
+      "name": "Signed integration",
+      "id": 16807580030,
+      "sha256": "6e2691eb3eab2da98734e81631633c01adda24ca540ee1dd4dd0f58bbaf440b1"
+    },
+    {
+      "name": "Exact measured allocation",
+      "id": 16817976304,
+      "sha256": "0b5016982ca87947f7c424674ef68ba353d5cb2b23656ef11ca7bec0532af468"
+    },
+    {
+      "name": "Dispatch",
+      "id": 16818157394,
+      "sha256": "68acda01e9175e0468af930547a667bd8751c3c92ee84f394628173b0c6dcd9a"
+    },
+    {
+      "name": "Import",
+      "id": 16816868544,
+      "sha256": "744300d79945c348e1491116bc6fcc42fa459afe58b0cce541f9c34877c17575"
+    },
+    {
+      "name": "Concurrent settlement",
+      "id": 16819245648,
+      "sha256": "f7c45986b036a7589fcebe95c639cccf092fb2d3512f74cd8d3d5d52111ec46a"
+    },
+    {
+      "name": "Recovery",
+      "id": 16816948761,
+      "sha256": "4acf16e6156bb11e36057db3aa486050276867d703db43cc793ee4146695caff"
+    },
+    {
+      "name": "FINALITY A",
+      "id": 16852833342,
+      "sha256": "9b36dfc4fc843c08bd36d24ac00007094287215841e0c03ea5c6532ab763a729",
+      "source": "c9fa28583c4892027d82d64d6daf57b461092cd4"
+    },
+    {
+      "name": "FINALITY B",
+      "id": 16852247562,
+      "sha256": "2328ac9a6dc310260764f5369a43c1e208cf2b8e621fecef26327ef1d9d5817c",
+      "source": "1c0580fa7be2699c6c2c75244a7064be271fca31"
+    },
+    {
+      "name": "FINALITY C",
+      "id": 16853850925,
+      "sha256": "40f1f8d24109346d0cd98d8d15d088c75bae01112ccdd6134f9f969d264e506d",
+      "source": "59c9b35d5fee46bcfc1c1690ee52f7333bf1cdde"
+    }
+  ],
+  "overlapRules": [
+    "E1/E3 hosted-specific adaptation must be reviewed separately; do not execute fixture scripts on hosted targets.",
+    "PT409 correction follows exact original save/reader definitions.",
+    "D4C row overlay precedes supplemental Forge and Chain candidate overlays; credit replacement follows D4 storage and D4C preview.",
+    "FINALITY D outer import replacement supersedes B only after acceptance; do not publish both competing definitions.",
+    "Exact measured inventory trigger and reviewed return adjustment share the existing IRONCLAD authority.",
+    "Rollback is target-specific; restoring prior definitions alone cannot reverse committed real sales, stock changes or financial evidence."
+  ],
+  "held": [
+    "verified staging recovery and isolation",
+    "fresh production catalog and Edge byte parity",
+    "provider credits and full fee coverage",
+    "return review interface and physical stocktake",
+    "combined hosted and external-provider acceptance",
+    "separate protected activation approvals"
+  ]
+}
