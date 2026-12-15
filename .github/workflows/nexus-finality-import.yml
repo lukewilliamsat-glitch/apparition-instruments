@@ -1,0 +1,52 @@
+name: NEXUS FINALITY B import transaction integrity
+on:
+  push:
+    branches: [engineering/nexus-ascension]
+    paths: ['runtime/nexus-ascension/finality-import/**','.github/workflows/nexus-finality-import.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: commerce_fixture
+          POSTGRES_PASSWORD: fixture_only
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: 127.0.0.1
+      PGDATABASE: commerce_fixture
+      PGUSER: postgres
+      PGPASSWORD: fixture_only
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Exercise exact prior import candidate and actual outer transaction
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$PGHOST" = 127.0.0.1
+          test "$PGDATABASE" = commerce_fixture
+          d=runtime/nexus-ascension
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16816868544/zip" > prior.zip
+          echo '744300d79945c348e1491116bc6fcc42fa459afe58b0cce541f9c34877c17575  prior.zip' | sha256sum -c
+          unzip -q prior.zip -d prior
+          (cd prior && sha256sum -c SHA256SUMS)
+          cmp prior/candidate.sql "$d/unification-operations/import/candidate.sql"
+          psql -X -v ON_ERROR_STOP=1 -c 'set check_function_bodies=false' -f "$d/commerce-bridge/fixture.sql" -f "$d/unification-operations/import/fixture.sql" -f prior/candidate.sql -f "$d/finality-import/fixture.sql" -f "$d/finality-import/dependencies.sql" -f "$d/finality-import/original.sql" -f "$d/finality-import/candidate.sql"
+          mkdir seal
+          psql -X -v ON_ERROR_STOP=1 -f "$d/finality-import/test.sql" | tee seal/acceptance.txt
+          cp "$d/finality-import/"{original.sql,candidate.sql,dependencies.sql,baseline.json} seal/
+          echo "$GITHUB_SHA" > seal/SOURCE
+          (cd seal && sha256sum * > ../manifest && mv ../manifest SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-finality-import-review
+          path: seal/
