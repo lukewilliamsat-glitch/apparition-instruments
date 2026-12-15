@@ -1,0 +1,27 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,readdirSync} from 'node:fs';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+const root=resolve(process.argv[2]),read=p=>readFileSync(resolve(root,p),'utf8'),write=(p,s)=>writeFileSync(resolve(root,p),s);
+const once=(s,a,b)=>{assert.equal(s.split(a).length,2,'Anchor mismatch '+a);return s.replace(a,()=>b)};
+let p='admin/orders/nexus.mjs',s=read(p);
+s=once(s,"adReview:row.advertisingEvidence?.status==='review',","adReview:row.advertisingEvidence?.calculationPolicy==='hold'||(row.advertisingEvidence?.status==='review'&&row.advertisingEvidence?.calculationPolicy!=='provisional'),adProvisional:row.advertisingEvidence?.calculationPolicy==='provisional',");
+s=once(s,"s.adReview?'Advertising under review · contribution withheld':'',","s.adReview?'Advertising discrepancy · contribution withheld':s.adProvisional?'Recorded advertising included · independent verification pending':'',");
+write(p,s);
+p='admin/orders/profitability.mjs';s=read(p);
+s=once(s,"const state=held?'Advertising under review':edited?'Local preview':conflicts.length?'Needs review':result.status;","const state=held?'Advertising discrepancy':edited?'Local preview':conflicts.length?'Needs review':effective?.adProvisional?'Estimated · recorded eBay fees':result.status;");
+s=once(s,"if(held)qualifiers.unshift('Marketplace advertising charges or credits need reconciliation. Costs are shown separately.');","if(held)qualifiers.unshift('Marketplace advertising charges or credits need reconciliation. Costs are shown separately.');else if(effective?.adProvisional)qualifiers.unshift('Recorded eBay advertising charges included automatically. Independent verification remains pending.');");
+write(p,s);
+p='admin/orders/reconciliation-worklist.mjs';s=read(p);
+s=once(s,"if(summary.advertisingReview||summary.adReview)tags.push('advertising');","if(summary.adReview)tags.push('advertising');");
+s=once(s,"summary.kind==='partial'||summary.kind==='estimated'||!c","summary.kind==='partial'||!c");
+write(p,s);
+function walk(d){for(const e of readdirSync(resolve(root,d),{withFileTypes:true})){const p=d+'/'+e.name;if(e.isDirectory())walk(p);else if(/\.(html|mjs)$/.test(p)){const a=read(p),v=a.replace(/((?:app|financial-order|profitability|nexus|workspace|reconciliation-worklist)\.mjs)\?build=(?:nexus-finality|nexus-wave[5-8])(?=[^-\w]|$)/g,'$1?build=nexus-auto-fees');if(v!==a)write(p,v)}}}
+walk('admin/orders');walk('admin/marketplace');
+const {summary}=await import(pathToFileURL(resolve(root,'admin/orders/nexus.mjs')).href);
+const {classify}=await import(pathToFileURL(resolve(root,'admin/orders/reconciliation-worklist.mjs')).href);
+const row={kind:'estimated',savedFinanceRevision:1,advertisingEvidence:{status:'review',calculationPolicy:'provisional',reasons:['attribution-unverified']},document:{lines:[]},calculation:{cogsMinor:40,fulfilmentCosts:{packaging:9,shipping:91},contributionMinor:146,marginBps:3659,unknown:[],provisional:['Recorded fees']}};
+let v=summary(row);assert.equal(v.adReview,false);assert.equal(v.adProvisional,true);assert.equal(v.contribution,146);assert.deepEqual(classify({},v),['ready']);
+v=summary({...row,kind:'review',advertisingEvidence:{...row.advertisingEvidence,calculationPolicy:'hold'}});assert.equal(v.adReview,true);assert.equal(v.contribution,null);assert.ok(classify({},v).includes('advertising'));
+v=summary({...row,kind:'partial',calculation:{...row.calculation,contributionMinor:null,cogsMinor:null}});assert.ok(classify({},v).includes('acquisition'));
+console.log('Recorded advertising contribution visible, true conflicts remain held, provisional fees not a mandatory review task.');
