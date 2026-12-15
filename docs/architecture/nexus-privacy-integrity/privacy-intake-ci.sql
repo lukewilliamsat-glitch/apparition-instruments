@@ -102,6 +102,7 @@ begin
  end if;
  raise exception 'Unknown privacy operator action' using errcode='22023';
 end $function$;
+\ir privacy-late-match-candidate.sql
 CREATE ROLE fixture_anon NOLOGIN;
 CREATE ROLE fixture_authenticated NOLOGIN;
 CREATE ROLE fixture_service NOLOGIN;
@@ -138,8 +139,12 @@ BEGIN
  -- current-link evidence query detects it; no closure is performed.
  INSERT INTO marketplace116a.buyer_links VALUES(ord,repeat('b',64));
  IF NOT EXISTS(SELECT 1 FROM marketplace116a.privacy_events e JOIN marketplace116a.buyer_links b ON b.identity_key=ANY(e.identity_keys) WHERE e.event_hash=repeat('a',64)) THEN RAISE EXCEPTION 'Late match missing'; END IF;
+ BEGIN
+  PERFORM public.marketplace116b_privacy_operator(actor,'close-test',repeat('a',64),'PRIV-FIXTURE');
+  RAISE EXCEPTION 'Late matched case incorrectly classified as test';
+ EXCEPTION WHEN insufficient_privilege THEN IF SQLERRM<>'Current buyer identity matches this privacy case' THEN RAISE; END IF; END;
  IF (SELECT count(*) FROM marketplace116a.privacy_events)<>2 OR (SELECT count(*) FROM vault.secrets)<>2 THEN RAISE EXCEPTION 'Unexpected intake writes'; END IF;
  IF EXISTS(SELECT FROM marketplace116a.privacy_events WHERE outcome<>'pending_review') THEN RAISE EXCEPTION 'Unexpected disposition'; END IF;
- RAISE NOTICE 'Actual intake/operator: duplicate, malformed, matched, late-match, admin and fixture ACL acceptance passed; no case closed';
+ RAISE NOTICE 'Actual intake/operator: duplicate, malformed, recorded and current match closure denial, admin and fixture ACL acceptance passed; no case closed';
 END $tests$;
 ROLLBACK;
