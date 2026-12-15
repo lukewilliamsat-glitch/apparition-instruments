@@ -206,9 +206,16 @@ begin
   -- A constituent digest cannot identify individual source batches. If any
   -- BOM constituent has untyped opening evidence, fail closed on landed cost.
   aggregate_trace:=coalesce(pick->>'batch_id' like 'constituents:%',false);
-  material:=coalesce(provenance not like 'current weighted estimate%',true) and exists(select from ironclad69.opening_evidence e join ironclad69.batches b on b.id=e.batch_id
-   where (b.component_id=pid or exists(select from jsonb_array_elements(item#>'{snapshot,stockRequirements}') part where part->>'componentId'=b.component_id))
-   and (not confirmed or aggregate_trace or b.id::text=pick->>'batch_id'));
+  -- Documented opening acquisition evidence is part of the same pool. Only
+  -- unsupported costed opening batches may invalidate a historical claim.
+  material:=coalesce(provenance not like 'current weighted estimate%',true) and exists(
+   select from ironclad69.batches b left join ironclad69.opening_evidence e on e.batch_id=b.id
+   where b.origin='opening' and b.cost_minor is not null
+   and (b.component_id=pid or exists(select from jsonb_array_elements(item#>'{snapshot,stockRequirements}') part where part->>'componentId'=b.component_id))
+   and (not confirmed or aggregate_trace or b.id::text=pick->>'batch_id')
+   and not coalesce(e.total_minor=b.cost_minor and e.effective_date=b.cost_evidence_date
+     and length(btrim(e.evidence))>=8 and e.evidence=b.evidence
+     and e.evidence !~* 'material[ -]only|raw[ -]materials?',false));
   if ln->>'costState'='unknown' and micro is not null then
    confirmed:=confirmed and not material;
    if material then provenance:='Opening basis unverified, possibly material only';end if;
