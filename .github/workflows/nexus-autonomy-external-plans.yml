@@ -1,0 +1,16 @@
+name: NEXUS AUTONOMY external payload planning acceptance
+on:
+  push:
+    branches: [engineering/nexus-ascension]
+    paths: [.github/workflows/nexus-autonomy-external-plans.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node runtime/nexus-ascension/assurance/autonomy-external-plans-test.mjs
