@@ -1,0 +1,55 @@
+import {chromium} from 'playwright'
+import fs from 'node:fs'
+import assert from 'node:assert/strict'
+const browser=await chromium.launch(process.env.CI?{}:{executablePath:process.env.WC_BROWSER,args:['--no-sandbox']})
+const p=await browser.newPage({viewport:{width:1440,height:1000}}),errors=[]
+p.setDefaultTimeout(6000)
+p.on('console',m=>console.log(m.text().slice(0,400)))
+p.on('pageerror',e=>errors.push(e.message))
+p.on('response',r=>{if(r.status()>=400)console.log(r.status(),new URL(r.url()).pathname)})
+const rows=JSON.parse(fs.readFileSync('rows.json'))
+await p.route(/^https:/,r=>{
+ const u=new URL(r.request().url()),id=u.searchParams.get('id')?.slice(3)
+ if(u.pathname.endsWith('/get_site_operations'))return r.fulfill({json:{store:{state:'OPEN',desired_state:'OPEN'},server_time:new Date().toISOString()}})
+ if(u.pathname.endsWith('/kit_permitted_components'))return r.fulfill({json:JSON.parse(fs.readFileSync('permitted.json'))})
+ if(u.pathname.endsWith('/catalogue_wiring_kits'))return r.fulfill({json:JSON.parse(fs.readFileSync('kits.json'))})
+ if(u.pathname.endsWith('/catalogue_components'))return r.fulfill({json:rows.filter(x=>!id||id===x.id).map(x=>({...x,image:u.searchParams.get('select').includes('image')?x.image:null}))})
+ return r.fulfill({json:[]})
+})
+const go=async path=>{await p.goto('http://localhost:8242'+path);await p.waitForSelector('main.wc');await p.evaluate(()=>document.fonts.ready)}
+const snap=async n=>{await p.screenshot({path:'review/'+n+'.jpg',quality:85,fullPage:true});assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),n)}
+try{
+await go('/components/')
+const cards=p.locator('.shelf article')
+console.log('cards',await cards.count())
+await snap('catalogue')
+assert.equal(await cards.count(),rows.filter(x=>x.individually).length)
+await p.locator('.tabs button').first().click();assert((await cards.count())<rows.filter(x=>x.individually).length)
+await p.locator('.facets button').click()
+await p.locator('.tools input').fill('nonsense999');assert.equal(await cards.count(),0)
+await p.locator('.shelf button').click()
+await p.locator('.tools select').selectOption({index:1})
+await p.getByLabel('List view').click()
+assert(await p.locator('.shelf.list').count())
+await p.evaluate(()=>scrollTo(0,330));await p.waitForTimeout(150)
+console.log('Drift',await p.locator('main').evaluate(e=>e.style.getPropertyValue('--drift')))
+for(const row of rows.filter(x=>x.individually)){
+ const slug=row.id.toLowerCase()
+ await go('/products/'+slug+'/')
+ console.log(slug,await p.locator('.product-price').innerText(),await p.locator('.product-visual img').count())
+ assert.equal(await p.locator('.product-price').innerText(),'£'+(row.sale_price/100).toFixed(2))
+ await snap(slug)
+ if(slug==="bleed-premium" && row.stock>0){await p.locator(".product-purchase .button").click();await p.getByText("Added to your basket.",{exact:false}).first().waitFor()}
+ if(await p.locator('.zoom').count()){await p.locator('.zoom').click();await p.keyboard.press('Escape')}
+ if(row.stock>1){await p.getByLabel('Increase quantity').click();assert.equal(await p.locator('.product-quantity input').inputValue(),'2')}
+}
+await p.emulateMedia({reducedMotion:'reduce'})
+for(const width of [820,390]){
+ await p.setViewportSize({width,height:850})
+ await go('/components/');await snap('catalogue-'+width)
+ if(width===390){await p.locator('.mobile-filter').click();await p.locator('dialog input').first().check();await p.locator('dialog>button').click()}
+ await go('/products/bleed-premium/');await snap('detail-'+width)
+ assert.equal(await p.locator('main').evaluate(e=>e.style.getPropertyValue('--drift')),'0px')
+}
+assert.deepEqual(errors,[])
+} catch(e){console.log(errors,(await p.locator('body').innerText()).slice(0,400));throw e}finally{await browser.close()}

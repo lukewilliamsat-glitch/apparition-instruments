@@ -1,0 +1,52 @@
+name: Workshop Collection isolated review
+on:
+  push:
+    branches: [engineering/workshop-collection]
+    paths: ['runtime/collection/**','.github/workflows/workshop-collection.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: runtime/collection
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16745166879/zip" > base.zip
+          unzip -q base.zip
+          echo '383787ca8f4a5b06a07fac029ddee476856d276961cf2642936ef1aba38acb3f  watchtower-b1-hotfix-static.zip' | sha256sum -c
+          unzip -q watchtower-b1-hotfix-static.zip -d wc
+      - name: Prepare review
+        run: |
+          cp -r runtime/collection collection
+          python collection/apply.py
+          npm install --ignore-scripts --no-audit --no-fund playwright@1.56.1 @fontsource/bebas-neue@5.2.5
+          cp node_modules/@fontsource/bebas-neue/files/bebas-neue-latin-400-normal.woff2 wc/collection/display.woff2
+          cp node_modules/@fontsource/bebas-neue/LICENSE wc/collection/LICENSE
+          node collection/snapshot.mjs
+          npx playwright install chromium --only-shell
+      - name: Exercise storefront
+        run: |
+          set -eo pipefail
+          mkdir review
+          python -m http.server 8242 -d wc > /tmp/server.log 2>&1 &
+          node collection/test.mjs | tee review/results.txt
+          (cd wc && zip -qr ../review/candidate.zip .)
+          echo "$GITHUB_SHA" > review/SOURCE
+          (cd review && sha256sum * > ../checks && mv ../checks SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: collection-review
+          path: review/
+

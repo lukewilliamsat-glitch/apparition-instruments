@@ -1,0 +1,54 @@
+[
+  {
+    "slug": "bleed-cap",
+    "name": "Capacitor-only treble bleed"
+  },
+  {
+    "slug": "pot-short-cts-a",
+    "name": "CTS A500k · Short shaft"
+  },
+  {
+    "slug": "pot-short-alpha-a",
+    "name": "Alpha A500k · Short shaft"
+  },
+  {
+    "slug": "pot-long-alpha-b",
+    "name": "Alpha B500k · Long shaft"
+  },
+  {
+    "slug": "ai-pot-ss-alphamini-a500k",
+    "name": "Alpha Mini A500k · Short shaft"
+  },
+  {
+    "slug": "cde-047",
+    "name": "CDE 225P · 0.047µF"
+  },
+  {
+    "slug": "ai-pots-bourns-a500k",
+    "name": "Bourns A500k - Long Shaft"
+  },
+  {
+    "slug": "bleed-premium",
+    "name": "Duncan Style Orange Drop Capacitor Treble Bleed 1nF + 150K"
+  },
+  {
+    "slug": "bleed-duncan",
+    "name": "Duncan-style treble bleed"
+  },
+  {
+    "slug": "bleed-prs",
+    "name": "PRS-style treble bleed"
+  },
+  {
+    "slug": "cde-022",
+    "name": "CDE 225P · 0.022µF"
+  },
+  {
+    "slug": "sbe-600",
+    "name": "Sprague (SBE) 715P · 0.022µF"
+  },
+  {
+    "slug": "cde-715p-600",
+    "name": "CDE 715P 600V 223J"
+  }
+]
