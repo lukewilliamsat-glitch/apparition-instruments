@@ -52,6 +52,6 @@ create function public.fixture_proof(job uuid,ref text) returns jsonb language s
  'order',jsonb_build_object('channel','EBAY','externalReference',ref,'orderDate',((now() at time zone 'Europe/London')::date)::text,'requestId',md5('autonomy-import:'||job::text||':'||ref)::uuid),
  'document',jsonb_build_object('feesComplete',false))
 $$;
-create function public.fixture_import(job uuid,ref text,subject text default 'fixture-seller',catalogue jsonb default '[{"listing":"123456","sku":"SKU","target":"COMP"}]') returns jsonb language plpgsql as $
+create function public.fixture_import(job uuid,ref text,subject text default 'fixture-seller',catalogue jsonb default '[{"listing":"123456","sku":"SKU","target":"COMP"}]') returns jsonb language plpgsql as $fixture$
 begin return public.marketplace116a_autonomy_import(job,subject,now(),now(),public.fixture_proof(job,ref),catalogue,'[]'::jsonb);end
-$;
+$fixture$;
