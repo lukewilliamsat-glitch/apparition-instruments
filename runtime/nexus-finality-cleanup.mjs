@@ -7,7 +7,7 @@ for(const p of ['admin/orders/profitability.mjs','admin/orders/nexus.mjs','admin
  const original=read(p);let s=original;
  if(p.endsWith('profitability.mjs')){
   const line="    ['Material-only subtotal',amount(c?.materialOnlyMinor),'Excluded from landed acquisition and partial contribution'],";
-  assert.equal(s.split(line).length,2);s=s.replace(line+'\n','');
+  const rows=s.split('\n');assert.equal(rows.filter(v=>v.trim()===line.trim()).length,1);s=rows.filter(v=>v.trim()!==line.trim()).join('\n');
   s=s.replace(/,row\.materialOnly!==null\?'Material only '\+amount\(row\.materialOnly\):''/g,'');
  }
  if(p.endsWith('nexus.mjs'))s=s.replace(/^\s*if\(Number\.isSafeInteger\(c\?\.materialOnlyMinor\)\)lines\.push\('Material-only subtotal: £'\+\(c\.materialOnlyMinor\/100\)\.toFixed\(2\)\);\r?\n/m,'');
