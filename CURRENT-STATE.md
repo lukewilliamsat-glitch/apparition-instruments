@@ -3,15 +3,18 @@ Updated 15 December 2026. Start here for current production and outstanding work
 
 | Area | Verified state |
 | --- | --- |
-| Production Pages | `fcbbecd4-806e-44ed-831a-e69c06c307b1` — canonical success; final readback not yet confirmed |
-| Application source | `66987416aadb3c667ed8498681f1b74f835bc9be` on `engineering/phoenix66-preview` |
-| Publication | [49516175783](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49516175783), automatic, financial worklist |
-| Immediate Pages recovery | `2e6f948a-3da3-452e-a93e-bc1ba7bc98e2` — verified sixth-wave parent |
+| Production Pages | `a73fb4d2-1cc3-49a4-8219-5e5f1bf39bd4` — canonical success; 36 live readback checks passed |
+| Application source | `249c60554ff40014f4830f0208a06203bb9237ad` on `engineering/phoenix66-preview` |
+| Publication | [49516868990](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49516868990), automatic, compact Orders workspace |
+| Immediate Pages recovery | `fcbbecd4-806e-44ed-831a-e69c06c307b1` — verified seventh-wave parent |
 | Marketplace Edge | v34 ACTIVE, JWT true, exact 15-file D4D source verified; v33 D3 seal recovery retained |
 | Latest database migration | `20261215095655 nexus_wave4_restoration`; prior `20261215095119 nexus_wave3_operational_convergence`; prior `20261215094726 nexus_wave2_canonical_provider_evidence`; previous `20261215094014 nexus_wave2_shared_readers` and `20261215093420 nexus_first_wave_financial_core` |
 | Existing data | 69 orders, 60 financial records; fingerprints unchanged, 95 provider evidence rows, 36 components, 14 batches |
 | Automations | Existing two retrieval readers at 60 minutes; four commercial operations disabled |
 | Release policy | Standing owner authorization, automated checks, full backup waived |
+
+## NEXUS EIGHTH WAVE — ORDERS WORKSPACE REFINEMENT
+[Eighth-wave register](./docs/architecture/nexus-ascension/EIGHTH-WAVE-REGISTER.md). Compact collapsed reconciliation panel, restrained dark/brass styling, eight-row pagination, filters and specific issue tags. Publication succeeded; independent Cloudflare canonical a73fb4d2-1cc3-49a4-8219-5e5f1bf39bd4 confirmed; 36 live readback comparisons passed. No financial authority, business data or provider changes. Authenticated visual acceptance outstanding.
 
 ## NEXUS SEVENTH WAVE — SIMPLIFICATION
 [Seventh-wave register](./docs/architecture/nexus-ascension/SEVENTH-WAVE-REGISTER.md). Shared Orders reconciliation worklist and summary loading corrections deployed. Cloudflare canonical fcbbecd4-806e-44ed-831a-e69c06c307b1 independently confirmed successful; final readback workflow in_progress, conclusion null. Review-state costs preserved; withheld contribution retained; identity mismatch and unchecked/unsaved/unavailable distinct; successful batches survive later failure. No new API, financial data changes or migration. Interactive acceptance, provider retrieval and physical/acquisition evidence remain outstanding.
