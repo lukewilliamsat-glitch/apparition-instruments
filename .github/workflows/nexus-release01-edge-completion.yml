@@ -1,0 +1,59 @@
+name: NEXUS RELEASE 01 - remaining Edge and compatibility approval
+on:
+  push:
+    branches: [engineering/phoenix66-preview]
+    paths: [.github/workflows/nexus-release01-edge-completion.yml]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: phoenix66-pages-publisher
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Verify exact accepted source and recovery scope
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo="$GITHUB_REPOSITORY"
+          source=4da4b36042a55bdcf08103dec5ccc03df86f502c
+          path=docs/architecture/nexus-privacy-integrity
+          gh api "repos/$repo/actions/runs/49590608588" | jq -e --arg source "$source" '.conclusion=="success" and .head_sha==$source and .head_branch=="engineering/nexus-privacy-integrity-review"' >/dev/null
+          check_blob() {
+            gh api "repos/$repo/contents/$path/$1?ref=$source" | jq -e --arg sha "$2" '.sha==$sha' >/dev/null
+          }
+          check_blob legacy-import-identity-candidate.sql 8dd53a32ade697b1f453264e5856e331cee5b61a
+          check_blob legacy-import-original.sql 64bf50763a7584f71697268ebb4055d40e3b800a
+          check_blob edge-full-release-candidate.json b114aa5bc782efd1de750922c28e61c0cb87e742
+          gh api "repos/$repo/environments/phoenix66-production" | jq -e '.name=="phoenix66-production" and .can_admins_bypass==false and .deployment_branch_policy.custom_branch_policies==true and any(.protection_rules[]; .type=="required_reviewers" and any(.reviewers[]; .type=="User" and .reviewer.login=="lukewilliamsat-glitch"))' >/dev/null
+          gh api "repos/$repo/environments/phoenix66-production/deployment-branch-policies" | jq -e 'any(.branch_policies[]; .type=="branch" and .name=="engineering/phoenix66-preview")' >/dev/null
+          cat >> "$GITHUB_STEP_SUMMARY" <<'SCOPE'
+          # RELEASE — remaining compatibility and Edge publication
+          Target: Apparition Instruments Webstore (acdxpxvksvdwfajntzfx).
+          Scope: one existing private legacy-import routine (original MD5 6f165b248a227f9cfdf15280aae2d41c; candidate 0614db99ea7116bff0892deaddf43d82); then exactly two complete source bundles marketplace116 v37 baseline (JWT true) and marketplace116a-jobs v28 baseline (JWT false, existing scheduler authentication preserved).
+          Exact accepted source 4da4b36042a55bdcf08103dec5ccc03df86f502c, acceptance 49590608588. Original definitions and full Edge sources retained. Full data backup not independently verified; hosted runtime acceptance still required. 
+          This gate records explicit approval for execution via authenticated Supabase connector after fresh baseline and ACL checks. No reuse or expansion of previously Marketplace-only deployment credentials.
+          Do not reinstall the six already-live safeguards. No test-order deletion, privacy closure/backfill, commercial writer activation, stock/financial record amendments or outbound provider actions. Verify after each publication; stop on mismatch. Recovery is limited to the exact prior source and routine.
+          SCOPE
+  production_gate:
+    needs: verify
+    environment: phoenix66-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Confirm existing protected project marker
+        env:
+          APPROVED_TARGET: ${{ vars.PHOENIX66_APPROVED_TARGET }}
+        run: test "$APPROVED_TARGET" = 'apparition-instruments:production:43845328622'
+      - name: Record exact remaining RELEASE scope
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" | jq -e 'any(.[]; .state=="approved" and .user.login=="lukewilliamsat-glitch" and any(.environments[]; .name=="phoenix66-production"))' >/dev/null
+          echo 'Owner approval recorded for exact remaining RELEASE scope. This gate does not itself migrate or deploy.' >> "$GITHUB_STEP_SUMMARY"
