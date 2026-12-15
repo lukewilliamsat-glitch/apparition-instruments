@@ -1,0 +1,36 @@
+name: NEXUS AUTONOMY scheduler eligibility regression
+on:
+  push:
+    branches: [engineering/nexus-ascension]
+    paths: [.github/workflows/nexus-autonomy-scheduler.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: autonomy_fixture
+          POSTGRES_PASSWORD: fixture_only
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: 127.0.0.1
+      PGDATABASE: autonomy_fixture
+      PGUSER: postgres
+      PGPASSWORD: fixture_only
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test exact scheduler and settings definitions
+        run: |
+          set -euo pipefail
+          d=runtime/nexus-ascension/assurance
+          test "$PGHOST" = 127.0.0.1
+          test "$PGDATABASE" = autonomy_fixture
+          test "$(git hash-object "$d/autonomy-scheduler-candidate.sql")" = '6a219db5d852bb02cf067cea20ed2b6cf13ce934'
+          psql -X -v ON_ERROR_STOP=1 -f "$d/autonomy-finance-fixture.sql" -f "$d/autonomy-scheduler-fixture.sql" -f "$d/autonomy-scheduler-candidate.sql" -f "$d/autonomy-scheduler-test.sql"
