@@ -37,6 +37,8 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - name: Buyer identity hash compatibility
+        run: node docs/architecture/nexus-privacy-integrity/buyer-identity.test.mjs
       - name: Independent Node classifier regression
         run: node docs/architecture/nexus-privacy-integrity/resolution-classifier.test.mjs
       - name: Actual source guard rehearsal with rollback
