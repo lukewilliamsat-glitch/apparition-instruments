@@ -23,7 +23,7 @@ begin
  begin perform public.ironclad69_write(gen_random_uuid(),'adjust',b);raise exception 'stale return accepted';exception when sqlstate 'PT409' then null;end;
  begin perform public.ironclad69_write(r,'adjust',b||'{"quantity":3}');raise exception 'changed replay accepted';exception when unique_violation then null;end;
  assert (select md5(string_agg(to_jsonb(o)::text,',' order by id))=order_hash from public.orders o);
- v:=public.ironclad69_write(gen_random_uuid(),'stocktakeOpen','{"components":["matched-cap","fifo-cap"],"reason":"Fixture stock count"}');st:=(v->>'id')::uuid;
+ v:=public.ironclad69_write(gen_random_uuid(),'stocktakeOpen','{"componentIds":["matched-cap","fifo-cap"],"reason":"Fixture stock count"}');st:=(v->>'id')::uuid;
  -- Force a revision change on the second component in sorted stocktake order.
  update ironclad69.tracking set revision=revision+1 where component_id='matched-cap';
  select quantity into snapshot_qty from public.inventory where component_id='fifo-cap';
