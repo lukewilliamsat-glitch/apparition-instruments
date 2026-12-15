@@ -1,0 +1,36 @@
+name: NEXUS AUTONOMY external readiness acceptance
+on:
+  push:
+    branches: [engineering/nexus-ascension]
+    paths: [.github/workflows/nexus-autonomy-external-readiness.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: autonomy_fixture
+          POSTGRES_PASSWORD: fixture_only
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: 127.0.0.1
+      PGDATABASE: autonomy_fixture
+      PGUSER: postgres
+      PGPASSWORD: fixture_only
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Exercise private readiness functions
+        run: |
+          set -euo pipefail
+          test "$PGHOST" = 127.0.0.1
+          test "$PGDATABASE" = autonomy_fixture
+          d=runtime/nexus-ascension/assurance
+          test "$(git hash-object "$d/autonomy-external-readiness.sql")" = 'e3896e1c287f9156299fca46f5400b65742ebb77'
+          psql -X -v ON_ERROR_STOP=1 -f "$d/autonomy-external-readiness-fixture.sql" -f "$d/autonomy-external-readiness.sql" -f "$d/autonomy-external-readiness-test.sql"
