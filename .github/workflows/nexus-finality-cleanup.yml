@@ -23,9 +23,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          jq -e '. == {"source":"249c60554ff40014f4830f0208a06203bb9237ad","artifact":16866148698,"patch":"d2f31bfef8c88010cd82c8d7da1bd35b9e69dabc"}' .github/release-intents/nexus-finality-cleanup.json >/dev/null
+          jq -e '. == {"source":"249c60554ff40014f4830f0208a06203bb9237ad","artifact":16866148698,"patch":"eca1c665422b5318942f486759dca3883359949a"}' .github/release-intents/nexus-finality-cleanup.json >/dev/null
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/49516868990" | jq -e '.conclusion=="success" and .head_sha=="249c60554ff40014f4830f0208a06203bb9237ad"' >/dev/null
-          test "$(git hash-object runtime/nexus-finality-cleanup.mjs)" = 'd2f31bfef8c88010cd82c8d7da1bd35b9e69dabc'
+          test "$(git hash-object runtime/nexus-finality-cleanup.mjs)" = 'eca1c665422b5318942f486759dca3883359949a'
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16866148698/zip" > parent.zip
           echo '5814a205d5a46273dd56dbd8317090f5c0b52606cabbd15ca7fbd29d60ba6ae2  parent.zip' | sha256sum -c
           unzip -q parent.zip -d parent
