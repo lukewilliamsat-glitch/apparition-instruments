@@ -1,0 +1,49 @@
+name: NEXUS FINALITY canonical pool regression
+on:
+  push:
+    branches: [engineering/nexus-ascension]
+    paths: [.github/workflows/nexus-finality-pool.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: nexus_fixture
+          POSTGRES_PASSWORD: fixture_only
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: 127.0.0.1
+      PGDATABASE: nexus_fixture
+      PGUSER: postgres
+      PGPASSWORD: fixture_only
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Exercise exact production pool and accepted capture definitions in isolated database
+        run: |
+          set -euo pipefail
+          test "$PGHOST" = 127.0.0.1
+          test "$PGDATABASE" = nexus_fixture
+          d=runtime/nexus-ascension/assurance
+          test "$(git hash-object "$d/production-pool-convergence.sql")" = '8590a476961f4d4e365cfc64d5ae89359911b5b0'
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          d=Path('runtime/nexus-ascension/assurance')
+          wanted=['ironclad69.weighted_pool','ironclad69.nexus_stock','ironclad69.average_order_lines']
+          source=(d/'production-pool-convergence.sql').read_text()
+          freeze=Path('runtime/nexus-ascension/finality-import/dependencies.sql').read_text()
+          def pick(s,name):
+              hits=re.findall(r'CREATE OR REPLACE FUNCTION '+re.escape(name)+r'\([^\n]*\).*?\$function\$;',s,re.S)
+              assert len(hits)==1,name
+              return hits[0]
+          Path('exact.sql').write_text('\n'.join([pick(source,n) for n in wanted]+[pick(freeze,n) for n in ['ironclad69.capture_pool_before_change','ironclad69.freeze_order_average']])+'\n')
+          PY
+          psql -X -v ON_ERROR_STOP=1 -f "$d/finality-pool-fixture.sql" -f exact.sql -f "$d/finality-pool-test.sql"
