@@ -34,8 +34,9 @@ export function collection(products,names){
  const main=document.querySelector('main.components-main');if(!main)return;
  const rows=products.map(p=>({p,card:document.getElementById(p.id)})).filter(x=>x.card?.matches('article'));
  if(!rows.length)return;
+ rows.sort((a,b)=>Number(!!b.p.image)-Number(!!a.p.image));
  const cats=[...new Set(rows.map(x=>x.p.category))].sort((a,b)=>Object.keys(shape).indexOf(a)-Object.keys(shape).indexOf(b));
- const first=rows.find(x=>x.p.specs?.Series==='715P')?.p||rows[0].p;
+ const first=rows.find(x=>x.p.specs?.Series==='715P'&&x.p.image)?.p||rows[0].p;
  
  const intro=el('div','intro');
  intro.innerHTML='<div><div class="rule">Guitar electronics</div><h1>Components</h1><em>Precision parts for articulate, musical instruments.</em><p>Compare values, check dimensions and choose the parts that fit your guitar and wiring.</p></div>';
@@ -73,8 +74,10 @@ export function collection(products,names){
  for(const {p,card} of rows){
  const body=card.querySelector('.component-card-body'),image=card.querySelector('.component-detail-image');
  if(!image){const target=card.querySelector('h3 a');if(target){const a=link('',target.href);a.className='component-detail-image';a.append(drawing(p)||drawing(p,true));card.prepend(a);card.querySelector(':scope > .component-mark')?.remove()}}
+ if(image?.querySelector('img'))image.querySelector('img').decoding='async';
  const s=p.specs;body.querySelector('h3').after(el('div','brief',[s.Value||s.Resistance||s.Capacitor,s.Voltage||s.Shaft||s.Resistor,s.Taper||s.Series].filter(Boolean).join(' · ')));
  }
+ if(cats.length===1)nav.replaceChildren(link('← All components','/components/'));
  main.classList.add('wc');main.replaceChildren(intro,nav,layout,dialog);
  const band=el('div','band');for(const [cat,t,url] of [['potentiometers','Check control fit','/components/potentiometers/'],['capacitors','Compare capacitor values','/components/capacitors/'],['treble-bleeds','Design a treble bleed','/treble-bleed-designer/']]){if(!cats.includes(cat))continue;const a=link(t,url);a.prepend(drawing({category:cat},true));band.append(a)}
  main.append(band);finish(main);
@@ -88,7 +91,7 @@ export function collection(products,names){
  d.hidden=entries.every(x=>x.l.hidden)
  }
  const group=selected.get('Category'),current=group?.size===1?[...group][0]:'All components';
- for(const b of nav.children)b.setAttribute('aria-pressed',names[b.dataset.cat]===current);
+ for(const b of nav.querySelectorAll('button'))b.setAttribute('aria-pressed',names[b.dataset.cat]===current);
  if(sort.selectedIndex)result.sort(({p:a},{p:b})=>sort.selectedIndex===3?a.name.localeCompare(b.name):(a.price-b.price)*(sort.selectedIndex===1?1:-1));
  grid.replaceChildren(...result.map(x=>x.card));
  if(!result.length)grid.append(button('No matches · Clear filters',clear));
@@ -110,6 +113,10 @@ export function detail(root,p,category){
  for(const sign of [-1,1]){
  const b=button(sign===1?'+':'−',()=>{if(sign===1)input.stepUp();else input.stepDown();input.dispatchEvent(new Event('change',{bubbles:true}))});
  b.disabled=input.disabled;b.setAttribute('aria-label',sign===1?'Increase quantity':'Decrease quantity');if(sign===1)qty.append(b);else qty.prepend(b)
+ }
+ if(p.specs.Topology||p.specs.Resistance||p.specs.Value){
+ const summary=el('p','technical-line',[p.specs.Value||p.specs.Resistance||p.specs.Capacitor,p.specs.Voltage||p.specs.Taper||p.specs.Resistor,p.specs.Shaft||p.specs.Topology].filter(Boolean).join('  ·  '));
+ get('identity').append(summary)
  }
  const stamp=el('div','facts');for(const [label,v] of [['Manufacturer',p.manufacturer],['Series',p.specs.Series],['Part reference',p.specs.Reference]])if(v){const cell=el('div');cell.append(el('small','',label),document.createTextNode(v));stamp.append(cell)}
  if(stamp.childElementCount)info.append(stamp);

@@ -120,3 +120,23 @@
 #main.wc .product-visual .drawing svg{max-height:260px}
 #main.wc .product-specifications dd{overflow-wrap:anywhere}
 #main.wc .product-purchase input::-webkit-inner-spin-button{appearance:none}
+#main.wc .technical-line{font:italic 18px Georgia,serif;margin-top:9px}
+#main.wc .product-visual:has(img){background:#1c1b19}
+#main.wc .product-visual img{object-fit:contain;max-width:100%;padding:14px 0}
+#main.wc .product-visual .figure{font-size:10px;max-width:42%}
+#main.wc .tools input::placeholder{color:#55534d}
+#main.wc .tabs button:hover .drawing{transform:translateY(-2px)}
+#main.wc .tabs .drawing{transition:transform .22s}
+#main.wc .intro h1{font-size:clamp(50px,8.6vw,142px)}
+@media(max-width:600px){
+ #main.wc .intro h1{font-size:15vw}
+ #main.wc .tabs{grid-template-columns:repeat(3,1fr)}
+ #main.wc .tabs button{flex-direction:column;align-items:center;text-align:center;padding:9px 2px;align-self:stretch}
+ #main.wc .tabs button strong{font-size:clamp(13px,3.8vw,19px);letter-spacing:.01em}
+ #main.wc .tabs small,#main.wc .tabs span{display:none}
+ #main.wc .product-visual .drawing svg{max-height:32vw}
+ #main.wc .product-visual .drawing{padding-top:28px}
+ #main.wc .figure{inset:5px auto auto 5px;padding:4px}
+ #main.wc .product-info h1{font-size:12vw}
+ #main.wc .product-visual .zoom{bottom:5px;right:5px}
+}
