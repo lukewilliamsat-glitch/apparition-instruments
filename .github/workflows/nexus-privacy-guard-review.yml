@@ -74,3 +74,11 @@ jobs:
           psql -X -v ON_ERROR_STOP=1 -f exact-retention-ci-setup.sql
           psql -X -v ON_ERROR_STOP=1 -f exact-retention-candidate.sql
           psql -X -v ON_ERROR_STOP=1 -f exact-retention-ci-tests.sql
+
+      - name: Composed six-routine release and explicit recovery rehearsal
+        shell: bash
+        run: |
+          set -euo pipefail
+          createdb nexus_privacy_fixture_release
+          export PGDATABASE=nexus_privacy_fixture_release
+          python3 docs/architecture/nexus-privacy-integrity/release-rehearsal.py
