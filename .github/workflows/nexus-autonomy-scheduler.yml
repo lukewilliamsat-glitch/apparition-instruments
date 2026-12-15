@@ -34,3 +34,5 @@ jobs:
           test "$PGDATABASE" = autonomy_fixture
           test "$(git hash-object "$d/autonomy-scheduler-candidate.sql")" = '6a219db5d852bb02cf067cea20ed2b6cf13ce934'
           psql -X -v ON_ERROR_STOP=1 -f "$d/autonomy-finance-fixture.sql" -f "$d/autonomy-scheduler-fixture.sql" -f "$d/autonomy-scheduler-candidate.sql" -f "$d/autonomy-scheduler-test.sql"
+
+# Retry after separating the volatile claim operation from its readback assertion.
