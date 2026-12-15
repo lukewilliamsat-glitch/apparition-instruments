@@ -8,10 +8,13 @@ Updated 15 December 2026. Start here for current production and outstanding work
 | Publication | [49516868990](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49516868990), automatic, compact Orders workspace |
 | Immediate Pages recovery | `fcbbecd4-806e-44ed-831a-e69c06c307b1` — verified seventh-wave parent |
 | Marketplace Edge | v35 ACTIVE, JWT true, exact 15-file ingestion candidate verified; v34 D4D recovery retained |
-| Latest database migration | `20261215095655 nexus_wave4_restoration`; prior `20261215095119 nexus_wave3_operational_convergence`; prior `20261215094726 nexus_wave2_canonical_provider_evidence`; previous `20261215094014 nexus_wave2_shared_readers` and `20261215093420 nexus_first_wave_financial_core` |
+| Latest database migration | `20261215102921 nexus_component_pool_convergence`; prior `20261215095655 nexus_wave4_restoration`; prior `20261215095119 nexus_wave3_operational_convergence`; prior `20261215094726 nexus_wave2_canonical_provider_evidence`; previous `20261215094014 nexus_wave2_shared_readers` and `20261215093420 nexus_first_wave_financial_core` |
 | Existing data | 69 orders, 60 financial records; fingerprints unchanged, 95 provider evidence rows, 36 components, 14 batches |
 | Automations | Existing two retrieval readers at 60 minutes; four commercial operations disabled |
 | Release policy | Standing owner authorization, automated checks, full backup waived |
+
+## NEXUS CENTRAL INTELLIGENCE — LIVE POOL CONVERGENCE
+[Central Intelligence register](./docs/architecture/nexus-ascension/CENTRAL-INTELLIGENCE-REGISTER.md). Five financial functions consolidated into one canonical component pool, 14 business tables and all current pool valuations preserved; six supported pools (three full, three partial), zero reader disagreements. Material-only backend subtotal disabled, obsolete client row still to remove. No Pages change or financial data writes. Genuine provider retrieval, physical acquisition evidence and full operational acceptance outstanding. Design frozen.
 
 ## NEXUS NINTH WAVE — BACKEND ASSURANCE
 [Ninth-wave register](./docs/architecture/nexus-ascension/NINTH-WAVE-REGISTER.md). Design frozen. Marketplace v35 canonical evidence ingestion corrected; CI 49517701006 and all deployed source hashes verified. Shared packaging overlay calculates packaging and postage for 60/60 saved records; 51/60 saved acquisition calculations. No financial writes, new migration or Pages deployment. Actual provider retrieval and authenticated acceptance outstanding.
