@@ -3,15 +3,18 @@ Updated 15 December 2026. Start here for current production and outstanding work
 
 | Area | Verified state |
 | --- | --- |
-| Production Pages | `0a769038-4838-45fd-b78f-9cb393eb000a` — canonical success and live readback passed |
-| Application source | `e4e65d86dbb7cc1114968258d517ef281a64fbe1` on `engineering/phoenix66-preview` |
-| Publication | [49512912438](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49512912438), automatic, cost visibility and Workshop Collection preserved |
-| Immediate Pages recovery | `c6e9c7cb-c19f-4e8d-9a99-cbb965f96dc8` — verified cost visibility parent |
+| Production Pages | `8eaa219c-de9a-4b22-a4e6-076db8fd1365` — canonical success and live readback passed |
+| Application source | `23e0a03b3c8907fc7f6df6fcceb80084d52772aa` on `engineering/phoenix66-preview` |
+| Publication | [49513847677](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49513847677), automatic, RESTORATION and storefront preserved |
+| Immediate Pages recovery | `0a769038-4838-45fd-b78f-9cb393eb000a` — verified RESTORATION parent |
 | Marketplace Edge | v34 ACTIVE, JWT true, exact 15-file D4D source verified; v33 D3 seal recovery retained |
 | Latest database migration | `20261215095655 nexus_wave4_restoration`; prior `20261215095119 nexus_wave3_operational_convergence`; prior `20261215094726 nexus_wave2_canonical_provider_evidence`; previous `20261215094014 nexus_wave2_shared_readers` and `20261215093420 nexus_first_wave_financial_core` |
 | Existing data | 69 orders, 60 financial records; fingerprints unchanged, 95 provider evidence rows, 36 components, 14 batches |
 | Automations | Existing two retrieval readers at 60 minutes; four commercial operations disabled |
 | Release policy | Standing owner authorization, automated checks, full backup waived |
+
+## NEXUS FIFTH WAVE — LIVE OPERATIONAL REFINEMENT
+[Fifth-wave register](./docs/architecture/nexus-ascension/FIFTH-WAVE-REGISTER.md). ECLIPSE acquisition coverage, line-level sources, known subtotal and reconciliation actions deployed, 33 live file/route comparisons passed. Owner open order read-only inspection confirmed real financial evidence UI renders. 9 saved lines lack acquisition costs (8 Duncan, 1 PRS), 3 eligible orders lack records (1 classified test), 0 stale saved order bases. 49 signed advertising records still review; 0 verified D4 attribution at inspection. 13 unenrolled components/378 units require physical evidence. No financial document changes or database migration, no external provider calls. Real v34 retrieval and remaining end-to-end acceptance outstanding.
 
 ## NEXUS FOURTH WAVE — LIVE RESTORATION
 [Fourth-wave register](./docs/architecture/nexus-ascension/FOURTH-WAVE-REGISTER.md). RESTORATION compatible IRONCLAD UI and exact accepted server candidate deployed. Explicit inspected/saleable/reference input and guard, stocktake shortcut for unenrolled components on current page, stale revision PT409. Website publication 49512912438, canonical 0a769038-4838-45fd-b78f-9cb393eb000a; 11 routes/21 modules match live, concurrent cost visibility update and storefront preserved. Production migration 20261215095655; 15 checked business tables preserved, 69 orders/60 financial records unchanged. No stock corrections or actual returns. 13 unenrolled components/378 units still require physical count/acquisition evidence. Zero new verified advertising observations; existing retrieval schedules next due 10:32/10:40 UTC. Authenticated owner screen acceptance and actual provider retrieval outstanding. No full backup per owner waiver.
