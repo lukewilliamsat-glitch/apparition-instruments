@@ -1,0 +1,60 @@
+name: NEXUS RESOLUTION - read-only seller coverage release
+on:
+  push:
+    branches: [engineering/phoenix66-preview]
+    paths: [.github/workflows/nexus-resolution-coverage-release.yml]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: phoenix66-pages-publisher
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Verify accepted read-only coverage package and protected target
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo="$GITHUB_REPOSITORY"
+          source=71761e23085a21cb156bd42d591c0d7bd4aa8cc5
+          path=docs/architecture/nexus-privacy-integrity
+          gh api "repos/$repo/actions/runs/49594962844" | jq -e --arg source "$source" '.conclusion=="success" and .head_sha==$source and .head_branch=="engineering/nexus-privacy-integrity-review"' >/dev/null
+          check_blob() {
+            gh api "repos/$repo/contents/$path/$1?ref=$source" | jq -e --arg sha "$2" '.sha==$sha' >/dev/null
+          }
+          check_blob resolution-coverage-rpc.sql cf16ad1453757aa3603b347541010d488970b8f4
+          check_blob resolution-coverage.mjs 15a4bf41f1b191fde8e87bb73ca502ff94bdd666
+          check_blob resolution-coverage-handler.mjs 124da6fdcd3bd5f1bafce5124872dc867ba1269b
+          check_blob edge-full-release-candidate.json b114aa5bc782efd1de750922c28e61c0cb87e742
+          gh api "repos/$repo/environments/phoenix66-production" | jq -e '.name=="phoenix66-production" and .can_admins_bypass==false and .deployment_branch_policy.custom_branch_policies==true and any(.protection_rules[]; .type=="required_reviewers" and any(.reviewers[]; .type=="User" and .reviewer.login=="lukewilliamsat-glitch"))' >/dev/null
+          gh api "repos/$repo/environments/phoenix66-production/deployment-branch-policies" | jq -e 'any(.branch_policies[]; .type=="branch" and .name=="engineering/phoenix66-preview")' >/dev/null
+          cat >> "$GITHUB_STEP_SUMMARY" <<'SCOPE'
+          # RESOLUTION — read-only seller identity coverage
+          Target: Apparition Instruments Webstore (acdxpxvksvdwfajntzfx).
+          Scope: create only service-role-only evidence RPC nexus_resolution_coverage and publish exact Marketplace v38 baseline plus accepted handler replacement and coverage module (16 files, JWT true, existing authenticated Admin and seller checks).
+          Accepted source 71761e23085a21cb156bd42d591c0d7bd4aa8cc5, CI 49594962844. Read-only bounded exact seller order observations; aggregate-only client report. No customer identity values returned to client.
+          No case closure, test-order removal, identity persistence/backfill, commercial activation, external provider writes, business record amendments, credential changes, scheduled job deployment, or UI publication. Full data backup not independently verified. Original Marketplace v38 source retained; new RPC removable after restoring prior source.
+          This gate records explicit owner approval for separate authenticated Supabase connector execution following fresh live baseline checks. It does not deploy or invoke the report. Actual owner-authenticated invocation and genuine provider evidence remain required.
+          SCOPE
+  production_gate:
+    needs: verify
+    environment: phoenix66-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Confirm existing protected target
+        env:
+          APPROVED_TARGET: ${{ vars.PHOENIX66_APPROVED_TARGET }}
+        run: test "$APPROVED_TARGET" = 'apparition-instruments:production:43845328622'
+      - name: Record exact coverage-only scope approval
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" | jq -e 'any(.[]; .state=="approved" and .user.login=="lukewilliamsat-glitch" and any(.environments[]; .name=="phoenix66-production"))' >/dev/null
+          echo 'Owner approval recorded for read-only coverage publication only. No deployment, provider read or privacy disposition executed.' >> "$GITHUB_STEP_SUMMARY"
