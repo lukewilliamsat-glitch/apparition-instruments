@@ -9,7 +9,11 @@ assert.equal(candidates.length,1);
 const path=resolve(dir,candidates[0]),once=(s,a,b)=>{assert.equal(s.split(a).length,2,'Exact anchor '+a);return s.replace(a,()=>b)};
 let s=readFileSync(path,'utf8');
 s=once(s,anchor,"const state=el('p',row.canEnable?row.enabled?'Scheduled':'Disabled':row.canAuthorize?'Ready for one-time local activation':'Awaiting provider capability');");
-s=once(s,"    if(row.last_error)card.append(el('p',row.last_error));","    if(row.canAuthorize){\n     const activate=el('button','Authorise and enable');activate.type='button';activate.disabled=disabled;\n     activate.addEventListener('click',()=>{if(!window.confirm('Enable '+row.operation+' automatically? This grants the tested local operation only; existing eBay listing and dispatch permissions are unchanged.'))return;void saveSetting(row,{enabled:true,authorize:true});});\n     card.append(activate);\n    }\n    if(row.last_error)card.append(el('p',row.last_error));");
+const at=s.indexOf("for(const row of settingsState.automation){"),stop=s.indexOf("content.append(cards);",at);
+assert.ok(at>=0&&stop>at,'Exact settings scope unavailable');
+let section=s.slice(at,stop);
+section=once(section,"cards.append(card);","if(row.canAuthorize){\n     const activate=el('button','Authorise and enable');activate.type='button';activate.disabled=disabled;\n     activate.addEventListener('click',()=>{if(!window.confirm('Enable '+row.operation+' automatically? This grants the tested local operation only; existing eBay listing and dispatch permissions are unchanged.'))return;void saveSetting(row,{enabled:true,authorize:true});});\n     card.append(activate);\n    }\n    cards.append(card);");
+s=s.slice(0,at)+section+s.slice(stop);
 writeFileSync(path,s);
 for(const name of readdirSync(dir).filter(x=>/\.(mjs|html)$/.test(x))){
  const p=resolve(dir,name),a=readFileSync(p,'utf8'),next=a.replace(/([\w-]+\.mjs)\?build=[\w-]+/g,'$1?build=nexus-activation');
