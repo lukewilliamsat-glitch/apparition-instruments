@@ -1,0 +1,47 @@
+name: NEXUS FINALITY scheduled finance convergence
+on:
+  push:
+    branches: [engineering/nexus-ascension]
+    paths: [.github/workflows/nexus-finality-scheduled.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify exact deployed worker parent and test shared finance path
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          d=runtime/nexus-ascension/assurance
+          mkdir candidate
+          while read -r f hash; do
+            gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tests/marketplace116b-operational/$f?ref=3d62dd107e264eafb65f9613a2e5b18fda3c2fbb" > "candidate/$f"
+            test "$(git hash-object "candidate/$f")" = "$hash"
+          done <<'PARENT'
+          jobs.ts 0d60b25b44e3b9bae9c5fa59310011d0c90412ae
+          handler.mjs dce8dc0d3a367747e8fc942c55efc3d3911b3973
+          deletion.mjs 6daa7e71e82cab501ade222ca79ae71854063349
+          provider-json.mjs 906372012d3401d18a79ba0da89e68ddbfeb5e08
+          history.mjs 06a3d91b5c6256dbb0afbfb30afc7b59ce5f28a2
+          reconciliation.mjs 675e77fad9a831a1798372c8b66e3fa07b739940
+          sign.mjs 3d88bac23c03985060c88e8acd083a92fb29f100
+          operations.mjs 13b279c01b9c81287fcdcdbd644005c3ab091f46
+          orders.mjs 667996422a61bdfe1207b13e4fa48356dac2fe64
+          PARENT
+          cp "$d/finality-scheduled-handler.mjs" candidate/handler.mjs
+          cp runtime/nexus-ascension/d4b/normalize.mjs candidate/d4-normalize.mjs
+          cp runtime/nexus-ascension/d4d/guards.mjs candidate/d4d-guards.mjs
+          node --check candidate/handler.mjs
+          cp "$d/finality-scheduled-test.mjs" candidate/test.mjs
+          node candidate/test.mjs
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/tests/marketplace116b-operational/verify.mjs?ref=3d62dd107e264eafb65f9613a2e5b18fda3c2fbb" > candidate/verify.mjs
+          node candidate/verify.mjs
+          rm candidate/test.mjs candidate/verify.mjs
+          test "$(find candidate -type f | wc -l)" = 11
+          (cd candidate && sha256sum * | sort)
