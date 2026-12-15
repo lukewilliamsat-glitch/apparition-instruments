@@ -3,15 +3,18 @@ Updated 15 December 2026. Start here for current production and outstanding work
 
 | Area | Verified state |
 | --- | --- |
-| Production Pages | `12510d25-b7d8-4f4c-a6e4-5046ead1b00c` — canonical success; 36 live readback checks passed |
-| Application source | `3d62dd107e264eafb65f9613a2e5b18fda3c2fbb` on `engineering/phoenix66-preview` |
-| Publication | [49519757585](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49519757585), automatic, FINALITY obsolete subtotal removal |
-| Immediate Pages recovery | `a73fb4d2-1cc3-49a4-8219-5e5f1bf39bd4` — verified compact Orders parent |
+| Production Pages | `745f1fdd-51ce-4927-b249-126ea08a1294` — canonical success; 36 live readback checks passed |
+| Application source | `aa364ca31557443c6ea931fd41cc1dcfbd56fac3` on `engineering/phoenix66-preview` |
+| Publication | [49531820164](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49531820164), automatic profitability |
+| Immediate Pages recovery | `12510d25-b7d8-4f4c-a6e4-5046ead1b00c` — verified FINALITY parent |
 | Marketplace Edge | Interactive v35 ACTIVE, JWT true; scheduled worker v25 ACTIVE, existing scheduler challenge and JWT false unchanged, exact 11-file candidate verified; v24 recovery retained |
-| Latest database migration | `20261215102921 nexus_component_pool_convergence`; prior `20261215095655 nexus_wave4_restoration`; prior `20261215095119 nexus_wave3_operational_convergence`; prior `20261215094726 nexus_wave2_canonical_provider_evidence`; previous `20261215094014 nexus_wave2_shared_readers` and `20261215093420 nexus_first_wave_financial_core` |
-| Existing data | 69 orders, 60 financial records; fingerprints unchanged, 95 provider evidence rows, 28 canonical observations, 36 components, 14 batches |
+| Latest database migration | `20261215110039 nexus_recorded_advertising_profitability`; prior `20261215102921 nexus_component_pool_convergence`; prior `20261215095655 nexus_wave4_restoration`; prior `20261215095119 nexus_wave3_operational_convergence`; prior `20261215094726 nexus_wave2_canonical_provider_evidence`; previous `20261215094014 nexus_wave2_shared_readers` and `20261215093420 nexus_first_wave_financial_core` |
+| Existing data | 69 orders, 60 financial records; fingerprints unchanged, 95 provider evidence rows, 42 canonical observations, 13 verified attributions, 36 components, 14 batches |
 | Automations | Existing two retrieval readers at 60 minutes; four commercial operations disabled |
 | Release policy | Standing owner authorization, automated checks, full backup waived |
+
+## NEXUS AUTONOMY — automatic profitability live
+[Autonomy profitability register](./docs/architecture/nexus-ascension/AUTONOMY-PROFITABILITY-REGISTER.md). All 49 advertising-review records qualify for provisional backend calculation; client aligned and publication 49531820164 succeeded, 36 live readbacks. Real v25 retrieval 11:34 UTC verified 13 attributions; 42 observations; order retrieval 11:42 succeeded, zero reported failures. 13 linked amounts, 13 unverified, 19 seller links missing, 4 source missing. OMNISCIENCE shared RPC and estimated/complete aggregates verified in source. Zero active eligible missing finance; 69 orders/60 saved records unchanged. Four commercial automations lack worker handlers and scheduler capabilities; remain disabled pending implementation and acceptance. Authenticated post-refresh rendering and real workflow acceptance outstanding. No redesign, financial writes, forced provider calls or activation.
 
 ## NEXUS FINALITY — closure baseline
 [FINALITY closure register](./docs/architecture/nexus-ascension/FINALITY-CLOSURE-REGISTER.md). Canonical pool isolated regression passed 49519928992; obsolete material-only client display removed, live publication 49519757585 and 36 readbacks passed. Genuine 10:33 retrieval used old scheduled worker v24; discovered independent normaliser and deployed v25 after 49520595576 passed, all 11 files match. Shared interactive/scheduled evidence modules identical. Security grants checked, 69 orders/60 saved records unchanged. 8/9 missing saved acquisition lines have partial-pool estimate candidates, one lacks rate; no saved updates. 49 advertising reviews, 13 unenrolled components/378 units, two non-test missing finance records, actual v25 retrieval and live authenticated acceptance remain. No redesign, new migration, additional commercial activation or manual provider calls. Do not claim operational closure yet.
