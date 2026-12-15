@@ -3,15 +3,18 @@ Updated 15 December 2026. Start here for current production and outstanding work
 
 | Area | Verified state |
 | --- | --- |
-| Production Pages | `2e6f948a-3da3-452e-a93e-bc1ba7bc98e2` — canonical success; 34 live readback checks passed |
-| Application source | `5eba1c2a46247838449073cd222ca3098ec71f7a` on `engineering/phoenix66-preview` |
-| Publication | [49515173332](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49515173332), automatic, reconciliation UI |
-| Immediate Pages recovery | `8eaa219c-de9a-4b22-a4e6-076db8fd1365` — verified fifth-wave parent |
+| Production Pages | `fcbbecd4-806e-44ed-831a-e69c06c307b1` — canonical success; final readback not yet confirmed |
+| Application source | `66987416aadb3c667ed8498681f1b74f835bc9be` on `engineering/phoenix66-preview` |
+| Publication | [49516175783](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49516175783), automatic, financial worklist |
+| Immediate Pages recovery | `2e6f948a-3da3-452e-a93e-bc1ba7bc98e2` — verified sixth-wave parent |
 | Marketplace Edge | v34 ACTIVE, JWT true, exact 15-file D4D source verified; v33 D3 seal recovery retained |
 | Latest database migration | `20261215095655 nexus_wave4_restoration`; prior `20261215095119 nexus_wave3_operational_convergence`; prior `20261215094726 nexus_wave2_canonical_provider_evidence`; previous `20261215094014 nexus_wave2_shared_readers` and `20261215093420 nexus_first_wave_financial_core` |
 | Existing data | 69 orders, 60 financial records; fingerprints unchanged, 95 provider evidence rows, 36 components, 14 batches |
 | Automations | Existing two retrieval readers at 60 minutes; four commercial operations disabled |
 | Release policy | Standing owner authorization, automated checks, full backup waived |
+
+## NEXUS SEVENTH WAVE — SIMPLIFICATION
+[Seventh-wave register](./docs/architecture/nexus-ascension/SEVENTH-WAVE-REGISTER.md). Shared Orders reconciliation worklist and summary loading corrections deployed. Cloudflare canonical fcbbecd4-806e-44ed-831a-e69c06c307b1 independently confirmed successful; final readback workflow in_progress, conclusion null. Review-state costs preserved; withheld contribution retained; identity mismatch and unchecked/unsaved/unavailable distinct; successful batches survive later failure. No new API, financial data changes or migration. Interactive acceptance, provider retrieval and physical/acquisition evidence remain outstanding.
 
 ## NEXUS SIXTH WAVE — RECONCILIATION
 [Sixth-wave register](./docs/architecture/nexus-ascension/SIXTH-WAVE-REGISTER.md). Orders, Marketplace and ECLIPSE now display specific reconciliation reasons, linked fee coverage, credit warnings and safe evidence refresh. Publication succeeded; Cloudflare canonical 2e6f948a-3da3-452e-a93e-bc1ba7bc98e2 independently confirmed; 34 live readback matches. 49 unresolved advertising records: 26 attribution-unverified, 19 seller-link-missing, 4 source-not-retained. 96 retained observations checked for missing links; 18 latest canonical line matches, one mismatch, zero strict automatic repairs. No business data or provider changes. Actual provider retrieval, inventory evidence and authenticated acceptance outstanding.
