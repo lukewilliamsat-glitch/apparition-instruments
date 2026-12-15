@@ -140,3 +140,10 @@
  #main.wc .product-info h1{font-size:12vw}
  #main.wc .product-visual .zoom{bottom:5px;right:5px}
 }
+#main.wc .product-visual button.zoom{background:#171715;color:#fff;border-color:#dfb878}
+#main.wc .product-visual button.zoom:hover{color:#dfb878}
+#main.wc .product-comparison select{background:#faf7f0;color:#171715;margin-left:6px}
+#main.wc .product-comparison table{color:#171715;background:#faf7f0}
+#main.wc .facets label{min-height:27px}
+#main.wc .product-quantity button{min-height:44px}
+#main.wc .plate .ref{transform:translateY(calc(var(--drift,0px)*-.4))}

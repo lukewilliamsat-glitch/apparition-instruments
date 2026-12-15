@@ -2,7 +2,7 @@ import {chromium} from 'playwright'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 const browser=await chromium.launch(process.env.CI?{}:{executablePath:process.env.WC_BROWSER,args:['--no-sandbox']})
-const p=await browser.newPage({viewport:{width:1440,height:1000}}),errors=[]
+const p=await browser.newPage({recordVideo:{dir:'motion',size:{width:960,height:670}},viewport:{width:1440,height:1000}}),errors=[]
 p.setDefaultTimeout(6000)
 p.on('console',m=>console.log(m.text().slice(0,400)))
 p.on('pageerror',e=>errors.push(e.message))
@@ -30,6 +30,10 @@ await p.locator('.facets input').first().check()
 assert.equal(await p.locator('.shelf article').evaluateAll(nodes=>new Set(nodes.map(x=>x.querySelector('h3 a').href)).size),await cards.count())
 await p.locator('.facets button').click()
 assert.equal(await cards.count(),rows.filter(x=>x.individually).length)
+await p.evaluate(()=>window.scrollTo({top:500,behavior:'smooth'}))
+await p.waitForTimeout(650)
+assert(parseFloat(await p.locator('main').evaluate(e=>e.style.getPropertyValue('--drift')))>0)
+await p.evaluate(()=>scrollTo({top:0,behavior:'instant'}))
 await p.locator('.tabs button').first().click();assert((await cards.count())<rows.filter(x=>x.individually).length)
 await p.locator('.facets button').click()
 await p.locator('.tools input').fill('nonsense999');assert.equal(await cards.count(),0)
@@ -46,6 +50,8 @@ for(const row of rows.filter(x=>x.individually)){
  assert.equal(await p.locator('.product-price').innerText(),'£'+(row.sale_price/100).toFixed(2))
  if(row.image){await p.locator('.product-visual img').evaluate(i=>i.decode());assert.equal(await p.locator('.zoom').count(),1)}
  await snap(slug)
+ if(!row.stock)assert(await p.locator('.product-purchase .button').isDisabled())
+ if(slug==='cde-022'){await p.locator('.product-comparison select').selectOption({index:1});await p.locator('.product-comparison table').waitFor()}
  if(slug==="bleed-premium" && row.stock>0){await p.locator(".product-purchase .button").click();await p.getByText("Added to your basket.",{exact:false}).first().waitFor()}
  if(await p.locator('.zoom').count()){await p.locator('.zoom').click();assert(await p.locator('dialog.enlarge img').isVisible());await p.keyboard.press('Escape')}
  if(row.stock>1){await p.getByLabel('Increase quantity').click();assert.equal(await p.locator('.product-quantity input').inputValue(),'2')}
@@ -62,5 +68,9 @@ for(const width of [820,390]){
  await go('/products/bleed-premium/');await snap('detail-'+width)
  assert.equal(await p.locator('main').evaluate(e=>e.style.getPropertyValue('--drift')),'0px')
 }
+await p.setViewportSize({width:1200,height:850})
+await p.evaluate(()=>scrollTo(0,400));await p.waitForTimeout(160)
+assert.equal(await p.locator('main').evaluate(e=>e.style.getPropertyValue('--drift')),'0px')
+console.log('Passed category routes, filtering, grid/list, prices, unavailable controls, gallery, comparison, quantity, basket, responsive and reduced motion')
 assert.deepEqual(errors,[])
-} catch(e){console.log(errors,(await p.locator('body').innerText()).slice(0,400));throw e}finally{await browser.close()}
+} catch(e){console.log(errors,(await p.locator('body').innerText()).slice(0,400));throw e}finally{const v=p.video();await p.close();await v.saveAs('review/interactions.webm');await browser.close()}
