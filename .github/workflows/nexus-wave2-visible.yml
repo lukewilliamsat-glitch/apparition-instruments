@@ -23,16 +23,18 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          jq -e '. == {"backend_migration":"20261215094014","backend_source":"61c4118ea96723bc3476015ac3de084946b10c31","parent_publication":49509217736,"parent_deployment":"35268590-3498-4363-8b63-ffc9e62e804a","parent_artifact":16765600763,"patch_blob":"57f302fdeb375d15523955b48f38d88ca8f46c3a","provider_changes":false}' .github/release-intents/nexus-wave2-visible.json >/dev/null
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49509217736" | jq -e '.conclusion=="success" and .head_sha=="4766165ba6bb9f1763c0ce23bed3e816818aff9d"' >/dev/null
+          jq -e '. == {"backend_migration":"20261215094014","backend_source":"61c4118ea96723bc3476015ac3de084946b10c31","parent_publication":49509977390,"parent_deployment":"1ad7ada5-eaa2-4423-ae55-222ae39e6a45","parent_artifact":16863232691,"patch_blob":"57f302fdeb375d15523955b48f38d88ca8f46c3a","provider_changes":false}' .github/release-intents/nexus-wave2-visible.json >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49509977390" | jq -e '.conclusion=="success" and .head_sha=="3e056077221826ae004ef9611eb76a09bc12ffed"' >/dev/null
           test "$(git hash-object runtime/nexus-wave2/visible-costs.mjs)" = '57f302fdeb375d15523955b48f38d88ca8f46c3a'
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16765600763/zip" > parent.zip
-          echo '98313e83bfa23b4c6591faf1df3ff347187f8c7c157dbdc813624e3efa645837  parent.zip' | sha256sum -c
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16863232691/zip" > parent.zip
+          echo '1791c6a932887096a629bf8f27cf3291d7825174005613c7b7e2682127f22102  parent.zip' | sha256sum -c
           unzip -q parent.zip -d parent
-          (cd parent && sha256sum -c SHA256SUMS --quiet)
-          unzip -q parent/nexus-static.zip -d static
-          (cd static && sha256sum -c ../parent/FILES.sha256 --quiet)
+          (cd parent && sha256sum -c digest)
+          unzip -q parent/converged.zip -d static
+          # Preserve every storefront file unchanged by this admin-only overlay.
+          (cd static && find components products collection -type f -print0 | sort -z | xargs -0 sha256sum) > storefront.sha
           node runtime/nexus-wave2/visible-costs.mjs static
+          (cd static && sha256sum -c ../storefront.sha --quiet)
           node --check static/admin/orders/nexus.mjs
           node --check static/admin/orders/profitability.mjs
           mkdir seal
@@ -75,8 +77,8 @@ jobs:
           set -euo pipefail
           work="$RUNNER_TEMP/nexus-wave2"
           endpoint="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/apparition-instruments"
-          prior='35268590-3498-4363-8b63-ffc9e62e804a'
-          prior_source='1e517a36470b132517cf55fba82142e3790fd235'
+          prior='1ad7ada5-eaa2-4423-ae55-222ae39e6a45'
+          prior_source='a11c2596e7ec5c672b3c08d0e98a6674e3ef0e2a'
           candidate="$GITHUB_SHA"
           project() { curl -fsS --max-time 12 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint"; }
           project | jq -e --arg id "$prior" --arg source "$prior_source" \
@@ -114,10 +116,10 @@ jobs:
             printf 'Readback differs for %s (HTTP %s)\n' "$route" "$status" >&2
             return 1
           }
-          for route in / /checkout/ /basket/ /admin/site-operations/ /admin/marketplace/ /admin/orders/ /admin/omniscience/ /admin/ironclad/ /les-paul-kits/ /products/ai-pot-ss-alphamini-a500k/; do
+          for route in /components/ / /checkout/ /basket/ /admin/site-operations/ /admin/marketplace/ /admin/orders/ /admin/omniscience/ /admin/ironclad/ /les-paul-kits/ /products/ai-pot-ss-alphamini-a500k/; do
             readback "$route" "${route#/}index.html"
           done
-          for path in backend/providers.mjs admin/orders/app.mjs admin/orders/nexus.mjs admin/orders/financial-record.mjs admin/orders/financial-inputs.mjs admin/orders/financial-order.mjs admin/orders/profitability.mjs admin/orders/summary-loader.mjs admin/orders/order-retention.mjs admin/orders/watchtower-b-test-orders.mjs admin/omniscience/entry.mjs admin/omniscience/watchtower-repository.mjs admin/marketplace/workspace.mjs commercial/checkout-quote.mjs admin/ironclad/entry.mjs; do
+          for path in collection/design.mjs collection/design.css components/components.mjs products/app.mjs backend/providers.mjs admin/orders/app.mjs admin/orders/nexus.mjs admin/orders/financial-record.mjs admin/orders/financial-inputs.mjs admin/orders/financial-order.mjs admin/orders/profitability.mjs admin/orders/summary-loader.mjs admin/orders/order-retention.mjs admin/orders/watchtower-b-test-orders.mjs admin/omniscience/entry.mjs admin/omniscience/watchtower-repository.mjs admin/marketplace/workspace.mjs commercial/checkout-quote.mjs admin/ironclad/entry.mjs; do
             readback "/$path?build=nexus-wave2" "$path"
           done
           echo 'Canonical routes and Financial Core modules match the verified wave-two bundle.' >> "$GITHUB_STEP_SUMMARY"
