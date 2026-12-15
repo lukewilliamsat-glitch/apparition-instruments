@@ -1,0 +1,53 @@
+name: NEXUS first-wave protected owner approval
+on:
+  push:
+    branches: [engineering/phoenix66-preview]
+    paths: [.github/release-intents/nexus-first-wave.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: nexus-first-wave-owner-approval
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Verify exact bounded release intent, acceptance and artifact receipts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/.github/release-intents/nexus-first-wave.json?ref=$GITHUB_SHA" | jq -e '. == {"authorisation":"NEXUS Financial Core first wave","publish":true,"manual_backup_waived":true,"target":"acdxpxvksvdwfajntzfx","backend_source":"76a01bf1fe303f10a870d92a2cf3a032e1078229","backend_acceptance":49507027180,"backend_artifact":16863595031,"backend_digest":"sha256:a907a808d4917e0d86ad7f9b2ccd8a83a0a6c6483ca8447d0b39e6204f77dae9","static_source":"1e517a36470b132517cf55fba82142e3790fd235","static_acceptance":49312544622,"static_artifact":16765600763,"static_digest":"sha256:98313e83bfa23b4c6591faf1df3ff347187f8c7c157dbdc813624e3efa645837","rollback":"ca8ad19e-ed1f-4fbe-9944-25e0f15f29c1","commercial_activation":false,"provider_changes":false,"scope":"B1 financial facade, eligibility, conflict handling and conservative signed advertising hold; canonical B2 then B1 static lineage"}' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49507027180" | jq -e '.conclusion=="success" and .head_sha=="76a01bf1fe303f10a870d92a2cf3a032e1078229" and .head_branch=="engineering/nexus-ascension"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16863595031" | jq -e '.expired==false and .workflow_run.id==49507027180 and .digest=="sha256:a907a808d4917e0d86ad7f9b2ccd8a83a0a6c6483ca8447d0b39e6204f77dae9"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49312544622" | jq -e '.conclusion=="success" and .head_sha=="1e517a36470b132517cf55fba82142e3790fd235"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16765600763" | jq -e '.expired==false and .workflow_run.id==49312544622 and .digest=="sha256:98313e83bfa23b4c6591faf1df3ff347187f8c7c157dbdc813624e3efa645837"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49505998376" | jq -e '.conclusion=="success" and .head_sha=="45e9cdd330d6a3c1b11754e617d724b335463bcb"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production" | jq -e '.name=="phoenix66-production" and .can_admins_bypass==false and .deployment_branch_policy.custom_branch_policies==true and any(.protection_rules[]; .type=="required_reviewers" and any(.reviewers[]; .type=="User" and .reviewer.login=="lukewilliamsat-glitch"))' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production/deployment-branch-policies" | jq -e 'any(.branch_policies[]; .type=="branch" and .name=="engineering/phoenix66-preview")' >/dev/null
+  production_gate:
+    needs: verify
+    environment: phoenix66-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Verify protected production target
+        env:
+          APPROVED_TARGET: ${{ vars.PHOENIX66_APPROVED_TARGET }}
+        run: test "$APPROVED_TARGET" = 'apparition-instruments:production:43845328622'
+      - name: Record owner approval, without deploying
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for attempt in {1..6}; do
+            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" | jq -e 'any(.[]; .state=="approved" and .user.login=="lukewilliamsat-glitch" and any(.environments[]; .name=="phoenix66-production"))' >/dev/null; then
+              echo 'Exact first-wave release approved. No production resources changed by this gate.' >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
