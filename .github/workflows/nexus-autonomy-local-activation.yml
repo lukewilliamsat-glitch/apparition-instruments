@@ -67,3 +67,5 @@ jobs:
           cat parent.sha
           echo CANDIDATE_MANIFEST
           (cd candidate && sha256sum * | sort)
+
+# Retry exact fixture receipt timestamp alignment.
