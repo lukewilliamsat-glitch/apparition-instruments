@@ -3,15 +3,18 @@ Updated 15 December 2026. Start here for current production and outstanding work
 
 | Area | Verified state |
 | --- | --- |
-| Production Pages | `e308f7a4-fd21-439b-bd98-0c2b2be9d008` — canonical success and live readback passed |
-| Application source | `bb922ae19d63cdc6f3f2ba486c6c9c39c9507168` on `engineering/phoenix66-preview` |
-| Publication | [49510696992](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49510696992), automatic, Workshop Collection preserved |
-| Immediate Pages recovery | `1ad7ada5-eaa2-4423-ae55-222ae39e6a45` — verified Workshop Collection on NEXUS first wave |
+| Production Pages | `0a769038-4838-45fd-b78f-9cb393eb000a` — canonical success and live readback passed |
+| Application source | `e4e65d86dbb7cc1114968258d517ef281a64fbe1` on `engineering/phoenix66-preview` |
+| Publication | [49512912438](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49512912438), automatic, cost visibility and Workshop Collection preserved |
+| Immediate Pages recovery | `c6e9c7cb-c19f-4e8d-9a99-cbb965f96dc8` — verified cost visibility parent |
 | Marketplace Edge | v34 ACTIVE, JWT true, exact 15-file D4D source verified; v33 D3 seal recovery retained |
-| Latest database migration | `20261215095119 nexus_wave3_operational_convergence`; prior `20261215094726 nexus_wave2_canonical_provider_evidence`; previous `20261215094014 nexus_wave2_shared_readers` and `20261215093420 nexus_first_wave_financial_core` |
+| Latest database migration | `20261215095655 nexus_wave4_restoration`; prior `20261215095119 nexus_wave3_operational_convergence`; prior `20261215094726 nexus_wave2_canonical_provider_evidence`; previous `20261215094014 nexus_wave2_shared_readers` and `20261215093420 nexus_first_wave_financial_core` |
 | Existing data | 69 orders, 60 financial records; fingerprints unchanged, 95 provider evidence rows, 36 components, 14 batches |
 | Automations | Existing two retrieval readers at 60 minutes; four commercial operations disabled |
 | Release policy | Standing owner authorization, automated checks, full backup waived |
+
+## NEXUS FOURTH WAVE — LIVE RESTORATION
+[Fourth-wave register](./docs/architecture/nexus-ascension/FOURTH-WAVE-REGISTER.md). RESTORATION compatible IRONCLAD UI and exact accepted server candidate deployed. Explicit inspected/saleable/reference input and guard, stocktake shortcut for unenrolled components on current page, stale revision PT409. Website publication 49512912438, canonical 0a769038-4838-45fd-b78f-9cb393eb000a; 11 routes/21 modules match live, concurrent cost visibility update and storefront preserved. Production migration 20261215095655; 15 checked business tables preserved, 69 orders/60 financial records unchanged. No stock corrections or actual returns. 13 unenrolled components/378 units still require physical count/acquisition evidence. Zero new verified advertising observations; existing retrieval schedules next due 10:32/10:40 UTC. Authenticated owner screen acceptance and actual provider retrieval outstanding. No full backup per owner waiver.
 
 ## NEXUS THIRD WAVE — LIVE UNIFICATION
 [Third-wave register](./docs/architecture/nexus-ascension/THIRD-WAVE-REGISTER.md). Production migration 20261215095119 installed 13 existing operational command replacements and a private quote validator after 41/41 exact baseline matches and actual rollback rehearsal; 27 business table hashes and existing access grants preserved. Commerce pricing/settlement/refund, exact measured consumption, dispatch safeguards, inner import and HARMONY atomic order/inventory/finance commands deployed. Existing 69 orders/60 finance records unchanged. No additional commercial automation, real provider activity, Edge or website release. RESTORATION held for explicit return inspection UI; 13 untracked components/378 units outside batch ledger, zero tracked balance discrepancies. No physical counts or costs fabricated. Genuine provider attribution and authenticated operational acceptance outstanding. Prior definitions retained for recovery; no full backup per owner waiver.
