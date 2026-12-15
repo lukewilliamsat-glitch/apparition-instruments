@@ -1,0 +1,34 @@
+name: NEXUS live inventory interface inspection
+on:
+  push:
+    branches: [engineering/nexus-ascension]
+    paths: [.github/workflows/nexus-restoration-inspect.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: Inspect sealed current admin module contracts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16864558076/zip" > parent.zip
+          echo '5cdef8d0cb99c325464709e3211ebc112ea71874323d2372a176a2578591a87f  parent.zip' | sha256sum -c
+          unzip -q parent.zip -d parent
+          (cd parent && sha256sum -c SHA256SUMS --quiet)
+          unzip -q parent/static.zip -d static
+          find static/admin/ironclad -type f -maxdepth 1 -printf '%f\n'
+          python - <<'PY'
+          from pathlib import Path
+          for p in Path('static/admin/ironclad').glob('*.mjs'):
+              lines=p.read_text().splitlines()
+              hits=[i for i,l in enumerate(lines) if any(x in l for x in ["'adjust'","\"adjust\"","stocktakeOpen","openingEvidence","expectedRevision","acquisitionCoverage","ironclad69_write"])]
+              wanted=set(j for i in hits for j in range(max(0,i-3),min(len(lines),i+4)))
+              if wanted:
+                  print('MODULE',p)
+                  for i in sorted(wanted):print(str(i+1)+': '+lines[i][:4500])
+          PY
