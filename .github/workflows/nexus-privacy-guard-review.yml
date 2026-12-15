@@ -58,3 +58,6 @@ jobs:
 
       - name: Exact test-order cleanup fixture
         run: psql -X -v ON_ERROR_STOP=1 -f docs/architecture/nexus-privacy-integrity/test-order-cleanup-fixture.sql
+
+      - name: Exact privacy intake and operator acceptance
+        run: psql -X -v ON_ERROR_STOP=1 -f docs/architecture/nexus-privacy-integrity/privacy-intake-ci.sql
