@@ -39,6 +39,8 @@ jobs:
           persist-credentials: false
       - name: Buyer identity hash compatibility
         run: node docs/architecture/nexus-privacy-integrity/buyer-identity.test.mjs
+      - name: Actual Edge order import integration
+        run: node docs/architecture/nexus-privacy-integrity/edge-autonomy-source.test.mjs
       - name: Independent Node classifier regression
         run: node docs/architecture/nexus-privacy-integrity/resolution-classifier.test.mjs
       - name: Actual source guard rehearsal with rollback
