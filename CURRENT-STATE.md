@@ -7,11 +7,14 @@ Updated 15 December 2026. Start here for current production and outstanding work
 | Application source | `249c60554ff40014f4830f0208a06203bb9237ad` on `engineering/phoenix66-preview` |
 | Publication | [49516868990](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49516868990), automatic, compact Orders workspace |
 | Immediate Pages recovery | `fcbbecd4-806e-44ed-831a-e69c06c307b1` — verified seventh-wave parent |
-| Marketplace Edge | v34 ACTIVE, JWT true, exact 15-file D4D source verified; v33 D3 seal recovery retained |
+| Marketplace Edge | v35 ACTIVE, JWT true, exact 15-file ingestion candidate verified; v34 D4D recovery retained |
 | Latest database migration | `20261215095655 nexus_wave4_restoration`; prior `20261215095119 nexus_wave3_operational_convergence`; prior `20261215094726 nexus_wave2_canonical_provider_evidence`; previous `20261215094014 nexus_wave2_shared_readers` and `20261215093420 nexus_first_wave_financial_core` |
 | Existing data | 69 orders, 60 financial records; fingerprints unchanged, 95 provider evidence rows, 36 components, 14 batches |
 | Automations | Existing two retrieval readers at 60 minutes; four commercial operations disabled |
 | Release policy | Standing owner authorization, automated checks, full backup waived |
+
+## NEXUS NINTH WAVE — BACKEND ASSURANCE
+[Ninth-wave register](./docs/architecture/nexus-ascension/NINTH-WAVE-REGISTER.md). Design frozen. Marketplace v35 canonical evidence ingestion corrected; CI 49517701006 and all deployed source hashes verified. Shared packaging overlay calculates packaging and postage for 60/60 saved records; 51/60 saved acquisition calculations. No financial writes, new migration or Pages deployment. Actual provider retrieval and authenticated acceptance outstanding.
 
 ## NEXUS EIGHTH WAVE — ORDERS WORKSPACE REFINEMENT
 [Eighth-wave register](./docs/architecture/nexus-ascension/EIGHTH-WAVE-REGISTER.md). Compact collapsed reconciliation panel, restrained dark/brass styling, eight-row pagination, filters and specific issue tags. Publication succeeded; independent Cloudflare canonical a73fb4d2-1cc3-49a4-8219-5e5f1bf39bd4 confirmed; 36 live readback comparisons passed. No financial authority, business data or provider changes. Authenticated visual acceptance outstanding.
