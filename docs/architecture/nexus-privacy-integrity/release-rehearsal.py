@@ -114,13 +114,20 @@ for sig, expected in signatures.items():
 
 # Seal exact definitions; do not generate a deployable migration or remove fixture guards.
 source_names = ["original-definitions.sql", "guard-fixture-candidate.sql",
-                "privacy-intake-ci.sql", "privacy-late-match-candidate.sql"]
+                "privacy-intake-ci.sql", "privacy-late-match-candidate.sql",
+                "db-safeguard-release-candidate.sql", "db-safeguard-recovery-candidate.sql"]
 manifest = {"kind": "isolated-six-routine-review", "head": os.environ.get("GITHUB_SHA"),
             "sources": {n: hashlib.sha256((root/n).read_bytes()).hexdigest() for n in source_names},
             "original": {n: hashlib.sha256(original[n].encode()).hexdigest() for n in names},
             "candidate": {n: hashlib.sha256(candidate[n].encode()).hexdigest() for n in names}}
 # Commit candidate in disposable database, then use an independent connection to verify.
-run("BEGIN;\n" + guard + "".join(candidate[n] for n in names) + "COMMIT;\n")
+run(read("db-safeguard-release-candidate.sql"))
+def rejected_replay(filename):
+    before = metadata()
+    p = subprocess.run(["psql","-X","-v","ON_ERROR_STOP=1"], input=read(filename), text=True, capture_output=True)
+    assert p.returncode != 0 and "Baseline mismatch:" in p.stderr, p.stderr
+    assert metadata() == before, "Rejected replay changed metadata"
+rejected_replay("db-safeguard-release-candidate.sql")
 installed = metadata()
 for sig in signatures:
     assert installed[sig]["source"] != baseline[sig]["source"]
@@ -141,11 +148,12 @@ for role in ("release_fixture_anon", "release_fixture_authenticated"):
     assert p.returncode != 0 and "permission denied for function" in p.stderr, (role, p.stderr)
 
 # Explicit recovery after a committed install, not merely rollback of an uncommitted patch.
-run("BEGIN;\n" + guard + "".join(original[n] for n in names) + "COMMIT;\n")
+run(read("db-safeguard-recovery-candidate.sql"))
+rejected_replay("db-safeguard-recovery-candidate.sql")
 assert metadata() == baseline, "Recovery definitions or permissions differ"
 assert run("SELECT count(*) FROM marketplace116a.privacy_events;", quiet=True) == "0"
 manifest["installed_fingerprints"] = {k:v["source"] for k,v in installed.items()}
 manifest["recovery_fingerprints"] = {k:v["source"] for k,v in baseline.items()}
 manifest["acceptance"] = "six definitions, metadata parity, actual local writer fixture paths, role denial, committed recovery"
 print("RELEASE_REHEARSAL_SEAL " + json.dumps(manifest, sort_keys=True))
-print("Six-routine composed install, permission parity and committed recovery passed")
+print("Exact packaged six-routine release, permission parity, committed recovery and stale replay rejection passed")
