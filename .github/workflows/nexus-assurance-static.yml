@@ -1,0 +1,37 @@
+name: NEXUS ASSURANCE III canonical static delta review
+on:
+  push:
+    branches: [engineering/nexus-ascension]
+    paths: ['runtime/nexus-ascension/assurance/static-delta.py','.github/workflows/nexus-assurance-static.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify exact canonical, B2 baseline and B1 candidate static archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir review
+          cd review
+          for spec in '16745166879 live b990c532b82a4a4a7a8aaf981726040b794ebb75c6be81f57d004ee1a28ec4cc' '16751805994 base 74753b36294b47d044fa41c4eb37268765c52a873cf253903ca0e4b7e2e2d533' '16765600763 b1 98313e83bfa23b4c6591faf1df3ff347187f8c7c157dbdc813624e3efa645837'; do
+            read -r aid name digest <<< "$spec"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid/zip" > "$name.zip"
+            echo "$digest  $name.zip" | sha256sum -c
+            unzip -q "$name.zip" -d "$name"
+            (cd "$name" && sha256sum -c SHA256SUMS --quiet)
+          done
+          python ../runtime/nexus-ascension/assurance/static-delta.py .
+          echo "$GITHUB_SHA" > seal/SOURCE
+          (cd seal && sha256sum * > ../manifest && mv ../manifest SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-assurance-static-delta-review
+          path: review/seal/
