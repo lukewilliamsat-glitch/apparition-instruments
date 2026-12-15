@@ -23,9 +23,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          jq -e '. == {"source":"a98910890d4ccc7c7d91e49b38d268b35a255359","artifact":16879236718,"patch":"a317bf2191b90b3bdc5f4e4a725e973f7ddbb33f"}' .github/release-intents/nexus-autonomy-activation-ui.json >/dev/null
+          jq -e '. == {"source":"a98910890d4ccc7c7d91e49b38d268b35a255359","artifact":16879236718,"patch":"bfea3aeb7bef7f78da996777129fb173a83c7498"}' .github/release-intents/nexus-autonomy-activation-ui.json >/dev/null
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/49538999206" | jq -e '.conclusion=="success" and .head_sha=="a98910890d4ccc7c7d91e49b38d268b35a255359"' >/dev/null
-          test "$(git hash-object runtime/nexus-autonomy-activation-ui.mjs)" = 'a317bf2191b90b3bdc5f4e4a725e973f7ddbb33f'
+          test "$(git hash-object runtime/nexus-autonomy-activation-ui.mjs)" = 'bfea3aeb7bef7f78da996777129fb173a83c7498'
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16879236718/zip" > parent.zip
           echo '3d2dde9a36f0bd6d21b1869978d145792e3b4dcc97f12e506040ec8f32c88d2c  parent.zip' | sha256sum -c
           unzip -q parent.zip -d parent
