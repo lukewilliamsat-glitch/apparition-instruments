@@ -1,0 +1,40 @@
+name: NEXUS backend ingestion acceptance
+on:
+  push:
+    branches: [engineering/nexus-ascension]
+    paths: [.github/workflows/nexus-backend-ingestion.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify exact D4D parent and test backend-only ingestion correction
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16801893358/zip" > parent.zip
+          echo 'f0181a0d7b2fac070432ca0b5a9db2f278b93a034ee535019be6676880c40842  parent.zip' | sha256sum -c
+          unzip -q parent.zip -d parent
+          (cd parent && sha256sum -c SHA256SUMS --quiet)
+          cp -a parent/edge candidate
+          node runtime/nexus-ascension/assurance/backend-ingestion.mjs candidate
+          node --check candidate/handler.mjs
+          node runtime/nexus-ascension/d4d/test.mjs candidate
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib,json
+          def manifest(root):
+              return {str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file()}
+          a,b=manifest(Path('parent/edge')),manifest(Path('candidate'))
+          assert len(a)==len(b)==15 and a.keys()==b.keys()
+          assert [k for k in a if a[k]!=b[k]]==['handler.mjs']
+          print('PARENT_MANIFEST '+json.dumps(a,sort_keys=True))
+          print('CANDIDATE_MANIFEST '+json.dumps(b,sort_keys=True))
+          PY
