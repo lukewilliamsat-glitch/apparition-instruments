@@ -1,18 +1,20 @@
 # CURRENT STATE — Apparition Instruments
-Updated 14 December 2026. Start here for current production and outstanding work.
+Updated 15 December 2026. Start here for current production and outstanding work.
 
 | Area | Verified state |
 | --- | --- |
-| Production Pages | `ca8ad19e-ed1f-4fbe-9944-25e0f15f29c1` (Cloudflare canonical deployment confirmed successful; final live readback passed) |
-| Application source | `a50f0facf2585ce95ea11bb1a4e8239e208d97d1` on `engineering/watchtower-b1-hotfix` |
-| Canonical publication branch | `engineering/phoenix66-preview` |
-| Protected publication and live verification | [49278912033](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49278912033), recorded owner approval and canonical deployment confirmed; live readback passed. |
-| Acceptance | [49276671648](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49276671648) real transport and isolated browser acceptance; B1 native database and prior CORONATION acceptance retained. |
-| Immediate Pages recovery | `4b086a15-0524-4fdd-a3fa-18ea550559ba` (WATCHTOWER B1 before transport fix); CORONATION recovery `4d38376e-fccb-445c-ad33-963121dbd8fd` retained. |
-| Marketplace Edge | v21, JWT enabled. Protected publication [48330363751](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/48330363751). |
-| Latest database migration | `20261214112258 watchtower_b1_test_order_management`; checkout Edge v30 retained. WATCHTOWER B1 backend verified, Pages publication [49274945016](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49274945016) canonical deployment confirmed successful; final live readback passed. |
-| Automations | Both readers at 60 minutes. All four commercial writers disabled. |
-| Recovery source | Exact Edge v20 files retained in `engineering/operational119a`, commit `9eab8bf2c79c10c6f6b2c190fad425f5e5af7d6e`, directory `docs/operations/marketplace116c/recovery/edge-v20`. |
+| Production Pages | `e308f7a4-fd21-439b-bd98-0c2b2be9d008` — canonical success and live readback passed |
+| Application source | `bb922ae19d63cdc6f3f2ba486c6c9c39c9507168` on `engineering/phoenix66-preview` |
+| Publication | [49510696992](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49510696992), automatic, Workshop Collection preserved |
+| Immediate Pages recovery | `1ad7ada5-eaa2-4423-ae55-222ae39e6a45` — verified Workshop Collection on NEXUS first wave |
+| Marketplace Edge | v34 ACTIVE, JWT true, exact 15-file D4D source verified; v33 D3 seal recovery retained |
+| Latest database migration | `20261215094726 nexus_wave2_canonical_provider_evidence`; previous `20261215094014 nexus_wave2_shared_readers` and `20261215093420 nexus_first_wave_financial_core` |
+| Existing data | 69 orders, 60 financial records; fingerprints unchanged, 95 provider evidence rows, 36 components, 14 batches |
+| Automations | Existing two retrieval readers at 60 minutes; four commercial operations disabled |
+| Release policy | Standing owner authorization, automated checks, full backup waived |
+
+## NEXUS SECOND WAVE — LIVE CONVERGENCE
+[Second-wave register](./docs/architecture/nexus-ascension/SECOND-WAVE-REGISTER.md). PERMANENCE canonical evidence storage, preview/credit reader and actual server/manual writer paths, D4D Marketplace v34 deployed; Forge shared acquisition/stock and Chain shared fulfilment/legacy readers installed. Orders/Marketplace cost context and ECLIPSE explanation live; concurrent Workshop Collection retained. 13 components require physical stock/batch reconciliation, 6 reconciled landed-cost estimates, 59 orders packaging evidence, 3 QUARTERMASTER postage, 49 signed advertising records require reconciliation; no newly verified attribution yet. Real provider retrieval and authenticated screen acceptance not yet verified. No historical business rows amended. Next focus actual provider evidence, stock reconciliation, then COMMERCE/OPERATIONS/HARMONY safe writer convergence; no further manual approval for routine releases. Earlier sections are historical where inconsistent.
 
 ## NEXUS FIRST WAVE — production backend live, 15 December 2026
 Automated gate [49508904592](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49508904592) passed without manual approval. Production rollback rehearsal and actual migration 20261215093420 nexus_first_wave_financial_core passed; 69 orders and 60 finance records unchanged by fingerprints, authenticated-only facade, signed advertising hold active. Website publication handoff commit 4766165ba6bb9f1763c0ce23bed3e816818aff9d submitted; static publication and live readback pending. Previous canonical Pages deployment ca8ad19e-ed1f-4fbe-9944-25e0f15f29c1 retained for recovery. No provider changes or full backup; later domains and owner-authenticated live acceptance outstanding. [Release direction and evidence](./docs/architecture/nexus-ascension/ASCENSION-RELEASE-DIRECTION.md).
