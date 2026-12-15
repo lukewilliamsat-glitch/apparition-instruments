@@ -86,3 +86,12 @@ jobs:
           createdb nexus_privacy_fixture_release
           export PGDATABASE=nexus_privacy_fixture_release
           python3 docs/architecture/nexus-privacy-integrity/release-rehearsal.py
+
+      - name: Legacy import three-identity compatibility
+        shell: bash
+        run: |
+          set -euo pipefail
+          createdb nexus_privacy_fixture_legacy
+          export PGDATABASE=nexus_privacy_fixture_legacy
+          cd docs/architecture/nexus-privacy-integrity
+          psql -X -v ON_ERROR_STOP=1 -f legacy-import-identity-ci.sql
