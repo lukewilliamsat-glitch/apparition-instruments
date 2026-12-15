@@ -61,3 +61,14 @@ jobs:
 
       - name: Exact privacy intake and operator acceptance
         run: psql -X -v ON_ERROR_STOP=1 -f docs/architecture/nexus-privacy-integrity/privacy-intake-ci.sql
+
+      - name: Exact retention routine on production-shaped fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          createdb nexus_privacy_fixture_retention
+          export PGDATABASE=nexus_privacy_fixture_retention
+          cd docs/architecture/nexus-privacy-integrity
+          psql -X -v ON_ERROR_STOP=1 -f exact-retention-ci-setup.sql
+          psql -X -v ON_ERROR_STOP=1 -f exact-retention-candidate.sql
+          psql -X -v ON_ERROR_STOP=1 -f exact-retention-ci-tests.sql
