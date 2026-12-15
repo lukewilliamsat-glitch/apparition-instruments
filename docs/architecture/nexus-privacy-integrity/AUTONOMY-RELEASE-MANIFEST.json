@@ -1,0 +1,149 @@
+{
+  "status": "REVIEW_CANDIDATE_NOT_AUTHORIZED_FOR_HOSTED_RELEASE",
+  "accepted_run": 49582569709,
+  "accepted_commit": "9aa92419ff5b791870c52c3d83cef4e22a7b8b31",
+  "edge_source": {
+    "marketplace116": {
+      "version": 37,
+      "verify_jwt": true,
+      "entrypoint": "index.ts",
+      "original": {
+        "index.ts": "a8aad70b3ba57dcff31a4c3c222adc894eec045e5adccf3d9f6f301a3212d5c9",
+        "handler.mjs": "2d35ef51ae0f4f85a92740c318f3e317c4eaf0da2b1fc4f245f3f3093acb3e04",
+        "billing-diagnostic.mjs": "f8491c0d4517dadb6835e3fc72de62b4311bd55032f56642fa319fd7ab337109",
+        "orders.mjs": "3cd0b05a69d7e0658350cddaf2f44f972b65879f011605fdf27f6907be3b426c",
+        "d4-normalize.mjs": "e12861d1f33af6cc2cc587b2a85d8450d2888740ea0aa7152bc4dd4c9ff09808",
+        "d4d-guards.mjs": "969fe30eac9e95515bc5c92b6896b881a2d0afff4ab367b3e423a8968b5d90e2",
+        "transaction-diagnostic.mjs": "38ef46e3d6697c8d1ceef9d130360f541ed73162a4f3d53319c657ae94d3579c",
+        "commercial.mjs": "3c8ec91a57cbb5ecca71eafe93d4661dda36a4b3938ba9788e77dfb589b21133",
+        "manual-sync.mjs": "88930404e3d74af313480dd85f619ba1e35f0b399062737454892dd52c234ab3",
+        "deletion.mjs": "70a2d3193f70c4f257db4ec39962145be67e78a9a2371a6d7474ce99648f96ec",
+        "provider-json.mjs": "ce7c1710b2bcf8e2808f4b16a12e562f826717fe8e3fa0c854c032e0419b985d",
+        "history.mjs": "3d17fa9f44a6eeeca3f3035500a549f722f9ddd186a7c68995eb8287fcce40b9",
+        "reconciliation.mjs": "f8087c28201f24e3c2237bd29a796b4ace73199aa0224b58d770f82477a80170",
+        "sign.mjs": "97dd50280579e285a2759b26adadfd2f6c0e36a78cb4fdd988f4630620f6423e",
+        "operations.mjs": "9f78e71e6c97add940dd0412e2c00bb4f6c162d0bffac1ca2cebfc394af3b4dd"
+      },
+      "candidate": {
+        "index.ts": "a8aad70b3ba57dcff31a4c3c222adc894eec045e5adccf3d9f6f301a3212d5c9",
+        "handler.mjs": "b46e531b92a19e284bff958732e2d46957c5951fd5dc5937658b0eaf26571813",
+        "billing-diagnostic.mjs": "f8491c0d4517dadb6835e3fc72de62b4311bd55032f56642fa319fd7ab337109",
+        "orders.mjs": "89d017d7645b376b9e125821c5f3258ebc9d386030375a3afc54858ac68cd855",
+        "d4-normalize.mjs": "e12861d1f33af6cc2cc587b2a85d8450d2888740ea0aa7152bc4dd4c9ff09808",
+        "d4d-guards.mjs": "969fe30eac9e95515bc5c92b6896b881a2d0afff4ab367b3e423a8968b5d90e2",
+        "transaction-diagnostic.mjs": "38ef46e3d6697c8d1ceef9d130360f541ed73162a4f3d53319c657ae94d3579c",
+        "commercial.mjs": "3c8ec91a57cbb5ecca71eafe93d4661dda36a4b3938ba9788e77dfb589b21133",
+        "manual-sync.mjs": "857cea23be5d39fc3ceaaf5349e93df51449a7c30d9c3b3f5447168ab74544aa",
+        "deletion.mjs": "b20b5fb6e47e3cd8b87bc28d6312ab182602770f821c9991c0300a3b210cd227",
+        "provider-json.mjs": "ce7c1710b2bcf8e2808f4b16a12e562f826717fe8e3fa0c854c032e0419b985d",
+        "history.mjs": "3d17fa9f44a6eeeca3f3035500a549f722f9ddd186a7c68995eb8287fcce40b9",
+        "reconciliation.mjs": "f8087c28201f24e3c2237bd29a796b4ace73199aa0224b58d770f82477a80170",
+        "sign.mjs": "97dd50280579e285a2759b26adadfd2f6c0e36a78cb4fdd988f4630620f6423e",
+        "operations.mjs": "9f78e71e6c97add940dd0412e2c00bb4f6c162d0bffac1ca2cebfc394af3b4dd"
+      }
+    },
+    "marketplace116a-jobs": {
+      "version": 28,
+      "verify_jwt": false,
+      "entrypoint": "jobs.ts",
+      "original": {
+        "jobs.ts": "7adf3209f4c3fdb8dc17df6b24ec3bda5b4f434fc616240a7ffab08a2b12a92b",
+        "handler.mjs": "5ff1b034bc246214e4ebe12493dcf344ccdda31fdea30ac79ffa70fa5338ba11",
+        "deletion.mjs": "70a2d3193f70c4f257db4ec39962145be67e78a9a2371a6d7474ce99648f96ec",
+        "provider-json.mjs": "ce7c1710b2bcf8e2808f4b16a12e562f826717fe8e3fa0c854c032e0419b985d",
+        "autonomy-import-plan.mjs": "681edeb2ca6252f521900bbac6c671c96829b1779b7d8560f5ca6d721d197986",
+        "autonomy-orders.mjs": "3cd0b05a69d7e0658350cddaf2f44f972b65879f011605fdf27f6907be3b426c",
+        "autonomy-commercial.mjs": "7604dd63441c53cf2d9ecd2ed969133699ef24e89bb83856ed78b18040fef8dd",
+        "autonomy-manual-sync.mjs": "156ed8b79fc81933b2b54c023a781538b5874916868293c85264beff09d1b5d4",
+        "d4-normalize.mjs": "e12861d1f33af6cc2cc587b2a85d8450d2888740ea0aa7152bc4dd4c9ff09808",
+        "d4d-guards.mjs": "969fe30eac9e95515bc5c92b6896b881a2d0afff4ab367b3e423a8968b5d90e2",
+        "history.mjs": "3d17fa9f44a6eeeca3f3035500a549f722f9ddd186a7c68995eb8287fcce40b9",
+        "reconciliation.mjs": "35330ea45f5f75dfd4813d2b0335b36845552bde1f15a38d50670e88635d382a",
+        "sign.mjs": "f2a1dc122b4f82ab660d1f05b60b454f643725a98e60b2fe660c1e2ecc99d8ee",
+        "operations.mjs": "18ef9206a98e52d7c46c98858650d2596e797a448b3d39a918e5e0f6ad517b0a",
+        "orders.mjs": "f609683ee3c35e8b9213da5f7068d5508bf4ce63312c0ca3921f2549575c3b5d"
+      },
+      "candidate": {
+        "jobs.ts": "7adf3209f4c3fdb8dc17df6b24ec3bda5b4f434fc616240a7ffab08a2b12a92b",
+        "handler.mjs": "7384b18fc0936a09c63b91c8e92ece7c6d6c68bc66c0c5916cec7473861f6957",
+        "deletion.mjs": "b20b5fb6e47e3cd8b87bc28d6312ab182602770f821c9991c0300a3b210cd227",
+        "provider-json.mjs": "ce7c1710b2bcf8e2808f4b16a12e562f826717fe8e3fa0c854c032e0419b985d",
+        "autonomy-import-plan.mjs": "faa954504a39c2ff10a8d02d159c5f07bfa2542213afcf034361561dbff71e00",
+        "autonomy-orders.mjs": "89d017d7645b376b9e125821c5f3258ebc9d386030375a3afc54858ac68cd855",
+        "autonomy-commercial.mjs": "7604dd63441c53cf2d9ecd2ed969133699ef24e89bb83856ed78b18040fef8dd",
+        "autonomy-manual-sync.mjs": "b4bb31efabfb3065f9595616b614103aa8e63c7120fbd1c295b63fe56686a793",
+        "d4-normalize.mjs": "e12861d1f33af6cc2cc587b2a85d8450d2888740ea0aa7152bc4dd4c9ff09808",
+        "d4d-guards.mjs": "969fe30eac9e95515bc5c92b6896b881a2d0afff4ab367b3e423a8968b5d90e2",
+        "history.mjs": "3d17fa9f44a6eeeca3f3035500a549f722f9ddd186a7c68995eb8287fcce40b9",
+        "reconciliation.mjs": "35330ea45f5f75dfd4813d2b0335b36845552bde1f15a38d50670e88635d382a",
+        "sign.mjs": "f2a1dc122b4f82ab660d1f05b60b454f643725a98e60b2fe660c1e2ecc99d8ee",
+        "operations.mjs": "18ef9206a98e52d7c46c98858650d2596e797a448b3d39a918e5e0f6ad517b0a",
+        "orders.mjs": "9f0d00acb5bb938ed8e2d37ed4a4b5010b1ba8897bce56bc42e9167d5a0ac55b"
+      }
+    }
+  },
+  "database_source": {
+    "acceptance": "six definitions, metadata parity, actual local writer fixture paths, role denial, committed recovery",
+    "candidate": {
+      "marketplace116a.autonomy_fee_plan": "23648276ccc367e994a296e0d4465fb83662030adaaf475f4ba926a2b72bc455",
+      "public.marketplace116a_activate_local": "86b86366621e406752a22ac4df094f779ca6fea939e07ce74b632e44b78bab0b",
+      "public.marketplace116a_admin": "9bba022d2cb4f005987391768a752775f686c6d43dad10086078940ecc9192d9",
+      "public.marketplace116a_autonomy_finance": "663035a776590a7d550a42b4d8604ecafb64ea76df04a79c20bdae2c62b13b79",
+      "public.marketplace116a_autonomy_import": "14488f8a6a51aa557f9e9b5f4b055859da004872b28425bddb3b764d126b85b4",
+      "public.marketplace116b_privacy_operator": "949f29cefa30bad1b5238244fc93f70a364080ca5d49680e785b027b23e6e594"
+    },
+    "head": "9aa92419ff5b791870c52c3d83cef4e22a7b8b31",
+    "installed_fingerprints": {
+      "marketplace116a.autonomy_fee_plan(timestamp with time zone)": "38a4a7aaf3e5f8c12b696dc903b242da",
+      "public.marketplace116a_activate_local(uuid, text, text, integer, integer)": "402ac0527f507c8efcafebe12a31e207",
+      "public.marketplace116a_admin(uuid, text, text, jsonb)": "722e355ba2f2b077f133a51803789a55",
+      "public.marketplace116a_autonomy_finance(uuid)": "ae5b967311ca5a52641bfb482a078f6d",
+      "public.marketplace116a_autonomy_import(uuid, text, timestamp with time zone, timestamp with time zone, jsonb, jsonb, jsonb)": "5afa32c6852e72169b629855be5134b8",
+      "public.marketplace116b_privacy_operator(uuid, text, text, text)": "6e834234eaab2da4d1886333d844ee7e"
+    },
+    "kind": "isolated-six-routine-review",
+    "original": {
+      "marketplace116a.autonomy_fee_plan": "3bb2b441b46a7d5e2bf55d1b9c9c5391a05fad1d30a5f196164956ec54585392",
+      "public.marketplace116a_activate_local": "dcaa135059971e0e65ca0d40eb0cb2951d05717e9efafc0bf06d466abd061c34",
+      "public.marketplace116a_admin": "bb3a250f00c29d4f5706521d3a05d94d64a41c6ed19329614abbb37d03ecd065",
+      "public.marketplace116a_autonomy_finance": "a1934ae83cfc04427d8580710aa16c50c923a6700b2649748ce53c32fd27d3dc",
+      "public.marketplace116a_autonomy_import": "5f6a7683514e9eb143248a1302b6b0dcdfd76bef312d8234d52d056276e63739",
+      "public.marketplace116b_privacy_operator": "0f9e8e7e0c16f2c79ae56a4e5bf9890247ac10963eaaafaa43ba99e73abb8b7a"
+    },
+    "recovery_fingerprints": {
+      "marketplace116a.autonomy_fee_plan(timestamp with time zone)": "206cfd3a20cac890ccd22fac84298ff6",
+      "public.marketplace116a_activate_local(uuid, text, text, integer, integer)": "7b63b7e74e871d3b3daa0239df742f74",
+      "public.marketplace116a_admin(uuid, text, text, jsonb)": "0e48db0f575ba1115e606bbcc0edb02e",
+      "public.marketplace116a_autonomy_finance(uuid)": "dcfa460a3bfd41904bf8aa37ef5ca5a8",
+      "public.marketplace116a_autonomy_import(uuid, text, timestamp with time zone, timestamp with time zone, jsonb, jsonb, jsonb)": "bad47d4fa14415fa634dc3fb6cca451a",
+      "public.marketplace116b_privacy_operator(uuid, text, text, text)": "e468bcb5e390c3837c4783eb54c004a4"
+    },
+    "sources": {
+      "guard-fixture-candidate.sql": "3fb958256402ab32a610929b56f21cf6835d445b21165020841ca43cc4c7f97a",
+      "original-definitions.sql": "59f46910b9d71a303f2c15cdcc6685c6b18f85c0b304d7ad54b0c0bbe2d9b151",
+      "privacy-intake-ci.sql": "4f0c822d9786090581dca6cc5f89a5c3d3df170ee1fc7680a388db6f057a65b3",
+      "privacy-late-match-candidate.sql": "2d98823a5cbe554f18b03d0dc5a09e07c6d9616c1f17f715795152525be3fe7a"
+    }
+  },
+  "scope": {
+    "include": [
+      "six database safeguard definitions",
+      "two complete Edge source packages"
+    ],
+    "exclude": [
+      "AI-010037 deletion",
+      "case closure",
+      "historical identity backfill",
+      "writer activation",
+      "provider writes",
+      "stock adjustments",
+      "financial record changes"
+    ]
+  },
+  "required": [
+    "fresh production baseline and exact ACL match",
+    "target-specific backup and recovery approval",
+    "separate protected release authorization",
+    "hosted runtime and actual provider acceptance"
+  ]
+}
