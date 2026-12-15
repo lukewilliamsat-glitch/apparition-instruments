@@ -1,0 +1,59 @@
+name: NEXUS wave-two live Marketplace lineage
+on:
+  push:
+    branches: [engineering/nexus-ascension]
+    paths: ['runtime/nexus-ascension/assurance/marketplace-v33-live-manifest.json','.github/workflows/nexus-wave2-marketplace-lineage.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compare live fingerprint manifest and reconstruct accepted D4D source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for spec in '16779738139 d3 93a5f17273f1f359c8ec4af1cf1b0319d65a270fef5dbdcd584e80978597ff29' '16801893358 d4d f0181a0d7b2fac070432ca0b5a9db2f278b93a034ee535019be6676880c40842'; do
+            read -r aid name digest <<< "$spec"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid/zip" > "$name.zip"
+            echo "$digest  $name.zip" | sha256sum -c
+            unzip -q "$name.zip" -d "$name"
+            (cd "$name" && sha256sum -c SHA256SUMS --quiet)
+          done
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib,json
+          expected=json.loads(Path('runtime/nexus-ascension/assurance/marketplace-v33-live-manifest.json').read_text())
+          root=Path('d3/edge')
+          actual={str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file()}
+          assert expected['source_version']==33 and expected['verify_jwt'] is True and actual==expected['files'], 'Live v33 source drift'
+          print('All 13 live Marketplace v33 source fingerprints match exact accepted D3 archive.')
+          PY
+          node runtime/nexus-ascension/d4/overlay.mjs d3/edge step-a
+          node runtime/nexus-ascension/d4b/overlay.mjs step-a step-b
+          node runtime/nexus-ascension/d4d/overlay.mjs step-b reconstructed
+          diff -qr reconstructed d4d/edge
+          echo 'D4D exact accepted source reconstructed from the live v33 parent.'
+          mkdir seal
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib,json
+          root=Path('reconstructed')
+          actual={str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file()}
+          Path('seal/candidate-manifest.json').write_text(json.dumps(actual,sort_keys=True,indent=2)+'\n')
+          print(json.dumps(actual,sort_keys=True))
+          PY
+          node --check reconstructed/handler.mjs
+          node runtime/nexus-ascension/d4d/test.mjs reconstructed
+          echo "$GITHUB_SHA" > seal/SOURCE
+          (cd seal && sha256sum * > ../manifest && mv ../manifest SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-wave2-marketplace-lineage
+          path: seal/
