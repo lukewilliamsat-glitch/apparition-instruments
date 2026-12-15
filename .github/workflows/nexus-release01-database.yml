@@ -1,0 +1,57 @@
+name: NEXUS RELEASE 01 - database safeguards
+on:
+  push:
+    branches: [engineering/phoenix66-preview]
+    paths: [.github/workflows/nexus-release01-database.yml]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: phoenix66-pages-publisher
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Verify pinned accepted database release and recovery
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo="$GITHUB_REPOSITORY"
+          source=b7e18cc2e9a0a54192c9263d9887e89d9a349cbe
+          path=docs/architecture/nexus-privacy-integrity
+          gh api "repos/$repo/actions/runs/49582976445" | jq -e --arg source "$source" '.conclusion=="success" and .head_sha==$source and .head_branch=="engineering/nexus-privacy-integrity-review"' >/dev/null
+          for name in db-safeguard-release-candidate.sql db-safeguard-recovery-candidate.sql; do
+            gh api -H 'Accept: application/vnd.github.raw+json' "repos/$repo/contents/$path/$name?ref=$source" > "$name"
+          done
+          printf '%s\n' '82fa7d9fe8278c047bb6718393432c03685983379f56ffab26a516fc5598300e  db-safeguard-release-candidate.sql' 'd90b56c22a61241799e774eed7f17df0bf36c2b77c897689720f5dfd41f0a0c3  db-safeguard-recovery-candidate.sql' | sha256sum -c -
+          gh api "repos/$repo/environments/phoenix66-production" | jq -e '.name=="phoenix66-production" and .can_admins_bypass==false and .deployment_branch_policy.custom_branch_policies==true and any(.protection_rules[]; .type=="required_reviewers" and any(.reviewers[]; .type=="User" and .reviewer.login=="lukewilliamsat-glitch"))' >/dev/null
+          gh api "repos/$repo/environments/phoenix66-production/deployment-branch-policies" | jq -e 'any(.branch_policies[]; .type=="branch" and .name=="engineering/phoenix66-preview")' >/dev/null
+          cat >> "$GITHUB_STEP_SUMMARY" <<'SCOPE'
+          # NEXUS RELEASE 01 — database safeguards only
+          Exact source b7e18cc2e9a0a54192c9263d9887e89d9a349cbe, accepted CI 49582976445.
+          Target: Apparition Instruments Webstore, acdxpxvksvdwfajntzfx.
+          Approval is restricted to replacing six existing routine definitions, with unchanged grants and exact reverse definitions. No full data backup independently verified for this release; staging lacks these routines. Definition recovery only.
+          Explicit exclusions: AI-010037 deletion, privacy disposition, Edge publication, order/stock/financial mutations, provider calls and activation.
+          The protected job records scope approval; actual migration uses the existing authenticated Supabase migration connector after fresh live baseline checks. No deployment credentials are used by this workflow.
+          SCOPE
+  production_gate:
+    needs: verify
+    environment: phoenix66-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Confirm existing protected project marker
+        env:
+          APPROVED_TARGET: ${{ vars.PHOENIX66_APPROVED_TARGET }}
+        run: test "$APPROVED_TARGET" = 'apparition-instruments:production:43845328622'
+      - name: Record exact six-routine database release approval
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" | jq -e 'any(.[]; .state=="approved" and .user.login=="lukewilliamsat-glitch" and any(.environments[]; .name=="phoenix66-production"))' >/dev/null
+          echo 'Owner approval recorded for six definition-only database changes. No migration executed by this workflow.' >> "$GITHUB_STEP_SUMMARY"
