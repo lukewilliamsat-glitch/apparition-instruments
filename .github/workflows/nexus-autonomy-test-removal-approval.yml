@@ -27,7 +27,7 @@ jobs:
           grep -F 'AI-010037' intent.md >/dev/null
           grep -F '47f91b75cbc8e15283fefb7bfb48d487' intent.md >/dev/null
           grep -F 'No automatic replenishment' intent.md >/dev/null
-          echo "Check 3: production environment protections (owner reports reviewers restored)"
+          echo "Check 3: production environment protections (fresh owner-requested approval retry)"
           gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production" | jq -e '.name=="phoenix66-production" and .can_admins_bypass==false and .deployment_branch_policy.custom_branch_policies==true and any(.protection_rules[]; .type=="required_reviewers" and any(.reviewers[]; .type=="User" and .reviewer.login=="lukewilliamsat-glitch"))' >/dev/null
           echo "Check 4: canonical branch protection"
           gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production/deployment-branch-policies" | jq -e 'any(.branch_policies[]; .type=="branch" and .name=="engineering/phoenix66-preview")' >/dev/null
