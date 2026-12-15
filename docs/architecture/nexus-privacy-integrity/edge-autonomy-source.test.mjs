@@ -52,6 +52,48 @@ try{
  assert.equal(chooseNew([raw],[{external_reference:raw.legacyOrderId}],overview,cutover,now).length,0);
  const matched={...overview,catalogue:[{...overview.catalogue[0],units:2}]};assert.equal(chooseNew([raw],[],matched,cutover,now).length,0);
  assert.equal(chooseNew([raw],[],overview,now,now).length,0);
+
+ // Actual financial source: frozen acquisition costs, signed evidence, replay and conflict.
+ const {orderSnapshot,buildSyncChange}=await load('marketplace116a-jobs/autonomy-manual-sync.mjs');
+ const {providerAdUnchanged}=await load('marketplace116a-jobs/d4d-guards.mjs');
+ const {mappingFor,dispatchPayload}=await load('marketplace116a-jobs/autonomy-orders.mjs');
+ const snapshot=orderSnapshot(raw,selected[0].row,[],false);
+ const local={total:849,subtotal:749,postage:100,currency:'GBP',items:proof.order.items,status:'pending',payment:'paid',refund:0};
+ const startDoc=structuredClone(proof.document);startDoc.fees=[];
+ const book={document:startDoc,revision:1,orderBasisHash:'fixture-basis',orderBasisMatches:true};
+ const recorded={weighted:[{line_index:0,component_id:'fixture-component',quantity:1,unit_micro:400000}]};
+ const sale={id:'fixture-sale',ref:raw.orderId,type:'Transaction fees',kind:'SALE',direction:'CREDIT',amount:24};
+ const label={id:'fixture-label',ref:raw.orderId,type:'Postage',kind:'SHIPPING_LABEL',direction:'DEBIT',amount:100};
+ const ad={id:'fixture-ad',ref:raw.orderId,type:'Ad fee',kind:'NON_SALE_CHARGE',feeType:'AD_FEE',direction:'DEBIT',amount:15,d4Proof:{state:'direct',refs:[raw.orderId]}};
+ const change=(evidence,complete=true,b=book)=>buildSyncChange({local,provider:snapshot,book:b,recorded,complete,evidence});
+ const accepted=change([sale,label,ad]);
+ assert(accepted.document,'financial fixture must produce change');
+ assert.equal(accepted.document.lines[0].unitCostMicro,400000);
+ assert.equal(accepted.document.lines[0].costState,'confirmed');
+ assert.equal(accepted.document.fees.find(x=>x.category==='marketplace')?.actualMinor,24);
+ assert.equal(accepted.document.costs.shipping.minor,100);
+ assert.equal(accepted.document.feesComplete,false);
+ assert(providerAdUnchanged(startDoc,accepted.document));
+ assert.deepEqual(change([sale,{...sale},label,{...label},ad,{...ad}]).document,accepted.document);
+ const repeat=change([sale,label,ad],true,{...book,document:accepted.document});
+ assert(!repeat.document||JSON.stringify(repeat.document)===JSON.stringify(accepted.document));
+ for(const e of [[sale,{...sale,amount:25},label],[sale,{...sale,ref:'OtherOrder'},label],[sale,label,{...label,amount:200}],[sale,{...label,id:''}],[sale,{...label,d4Conflict:true}]]){
+  const held=change(e);const doc=held.document??startDoc;
+  assert(held.outcome.issues.some(x=>x.includes('Conflicting or incomplete signed transaction identity')));
+  assert(!doc.fees.some(x=>x.category==='marketplace'));
+  assert.equal(doc.costs.shipping.minor,startDoc.costs.shipping.minor);
+ }
+ const incomplete=change([sale,label],false);assert.equal(incomplete.document.lines[0].costState,'confirmed');
+ assert.equal(incomplete.document.fees.length,0);assert.equal(incomplete.document.feesComplete,false);
+ const mapping={listing:'123456789012',sku:'fixture-cap',kind:'component',target:'fixture-component',active:true};
+ assert.equal(mappingFor(raw.lineItems[0],overview.catalogue,[mapping]).id,'fixture-component');
+ assert.equal(mappingFor(raw.lineItems[0],overview.catalogue,[mapping,{...mapping,target:'other'}]).issue,'Ambiguous seller SKU or variation mapping');
+ const line={lineItemId:'FixtureLine1',quantity:1};
+ const shipping=dispatchPayload([line],'ROYAL_MAIL','FIXTURETRACK',new Date(now).toISOString());
+ assert.deepEqual(shipping.lineItems,[line]);assert.equal(shipping.trackingNumber,'FIXTURETRACK');
+ assert.throws(()=>dispatchPayload([line,{...line}],null,null,new Date(now).toISOString()),/Duplicate dispatch lines/);
+ assert.throws(()=>dispatchPayload([line],'ROYAL_MAIL',null,new Date(now).toISOString()),/Carrier and tracking/);
+ console.log('Actual commercial helper acceptance: frozen acquisition, signed fees/postage, exact replay, five conflicting transaction holds, incomplete evidence, ambiguous mapping and duplicate dispatch rejection passed');
  const hash=s=>createHash('sha256').update(s).digest('hex');
  console.log('EDGE_SOURCE_SEAL '+JSON.stringify({versions:data.versions,originals:Object.fromEntries(Object.entries(data.originals).map(([k,v])=>[k,hash(v)])),replacements:Object.fromEntries(Object.entries(data.replacements).map(([k,v])=>[k,hash(v)]))}));
  console.log('Actual Edge import proof passed: typed identity parity, stable replay, eight changed-order/identity denials, case normalization, duplicate/existing/matched-stock/cutover holds; unknown cost and fee remain unknown');
