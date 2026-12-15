@@ -1,9 +1,9 @@
 {
   "backend_migration": "20261215094014",
   "backend_source": "61c4118ea96723bc3476015ac3de084946b10c31",
-  "parent_publication": 49509217736,
-  "parent_deployment": "35268590-3498-4363-8b63-ffc9e62e804a",
-  "parent_artifact": 16765600763,
+  "parent_publication": 49509977390,
+  "parent_deployment": "1ad7ada5-eaa2-4423-ae55-222ae39e6a45",
+  "parent_artifact": 16863232691,
   "patch_blob": "57f302fdeb375d15523955b48f38d88ca8f46c3a",
   "provider_changes": false
 }
