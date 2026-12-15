@@ -1,0 +1,18 @@
+{
+  "authorisation": "NEXUS Financial Core first wave",
+  "publish": true,
+  "manual_backup_waived": true,
+  "target": "acdxpxvksvdwfajntzfx",
+  "backend_source": "76a01bf1fe303f10a870d92a2cf3a032e1078229",
+  "backend_acceptance": 49507027180,
+  "backend_artifact": 16863595031,
+  "backend_digest": "sha256:a907a808d4917e0d86ad7f9b2ccd8a83a0a6c6483ca8447d0b39e6204f77dae9",
+  "static_source": "1e517a36470b132517cf55fba82142e3790fd235",
+  "static_acceptance": 49312544622,
+  "static_artifact": 16765600763,
+  "static_digest": "sha256:98313e83bfa23b4c6591faf1df3ff347187f8c7c157dbdc813624e3efa645837",
+  "rollback": "ca8ad19e-ed1f-4fbe-9944-25e0f15f29c1",
+  "commercial_activation": false,
+  "provider_changes": false,
+  "scope": "B1 financial facade, eligibility, conflict handling and conservative signed advertising hold; canonical B2 then B1 static lineage"
+}
