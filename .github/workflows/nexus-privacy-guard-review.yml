@@ -43,6 +43,8 @@ jobs:
         run: node docs/architecture/nexus-privacy-integrity/edge-autonomy-source.test.mjs
       - name: Full Edge source and HTTP boundary acceptance
         run: node docs/architecture/nexus-privacy-integrity/edge-full-release.test.mjs
+      - name: Seller identity coverage adapter
+        run: node docs/architecture/nexus-privacy-integrity/resolution-coverage.test.mjs
       - name: Independent Node classifier regression
         run: node docs/architecture/nexus-privacy-integrity/resolution-classifier.test.mjs
       - name: Actual source guard rehearsal with rollback
