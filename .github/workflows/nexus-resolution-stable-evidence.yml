@@ -33,8 +33,9 @@ jobs:
         run: |
           set -euo pipefail
           cd runtime/nexus-resolution-stable
-          deno run --no-prompt --allow-read --allow-write --allow-env --lock="$RUNNER_TEMP/stable-deno.lock" stable-http.test.mjs
-          node -e "const l=require(process.env.RUNNER_TEMP+'/stable-deno.lock');for(const n of ['saxes@6.0.0','xmlchars@2.2.0']){const p=l.npm[n];if(!p?.integrity)process.exit(1);console.log(n,p.integrity)}"
+          deno cache --no-config --node-modules-dir=none --lock="$RUNNER_TEMP/stable-deno.lock" --frozen=false npm:saxes@6.0.0 npm:xmlchars@2.2.0
+          deno run --no-config --node-modules-dir=none --no-prompt --allow-read --allow-write --allow-env --lock="$RUNNER_TEMP/stable-deno.lock" --frozen stable-http.test.mjs
+          node -e "const l=JSON.parse(require('fs').readFileSync(process.env.RUNNER_TEMP+'/stable-deno.lock','utf8'));for(const n of ['saxes@6.0.0','xmlchars@2.2.0']){const p=l.npm[n];if(!p?.integrity)process.exit(1);console.log(n,p.integrity)};console.log('DENO_LOCK '+JSON.stringify(l))"
       - uses: actions/upload-artifact@v4
         with:
           name: stable-evidence-parser-lock
