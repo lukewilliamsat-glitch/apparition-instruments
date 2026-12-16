@@ -22,7 +22,7 @@ jobs:
         run: |
           set -euo pipefail
           cd runtime/nexus-resolution-stable
-          npm install --ignore-scripts --no-audit --no-fund --save-exact saxes@6.0.0 xmlchars@2.2.0
+          npm install --ignore-scripts --no-audit --no-fund --package-lock=true
           node trading-stable-evidence.test.mjs
           node -e "const l=require('./package-lock.json');for(const n of ['saxes','xmlchars']){const p=l.packages['node_modules/'+n];if(!p.integrity||!p.resolved.startsWith('https://registry.npmjs.org/'))process.exit(1);console.log(n,p.version,p.integrity)}"
           cp package-lock.json "$RUNNER_TEMP/stable-evidence-package-lock.json"
