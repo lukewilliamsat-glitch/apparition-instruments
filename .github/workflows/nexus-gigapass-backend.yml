@@ -1,0 +1,59 @@
+name: NEXUS GIGAPASS — backend-only production review
+on:
+  push:
+    branches: [engineering/phoenix66-preview]
+    paths: [.github/workflows/nexus-gigapass-backend.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Verify exact protected target, accepted isolated source and recovery baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production" | jq -e '.name=="phoenix66-production" and .can_admins_bypass==false and .deployment_branch_policy.custom_branch_policies==true and any(.protection_rules[]; .type=="required_reviewers" and any(.reviewers[]; .type=="User" and .reviewer.login=="lukewilliamsat-glitch"))' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production/deployment-branch-policies" | jq -e 'any(.branch_policies[]; .type=="branch" and .name=="engineering/phoenix66-preview")' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49774036760" | jq -e '.conclusion=="success" and .head_sha=="7d723136acde2bf24bd5f87452a08a698a49a611"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49773793912" | jq -e '.conclusion=="success" and .head_sha=="01062cead2d6d7428750b86e75e9833157507866"' >/dev/null
+          source=7d723136acde2bf24bd5f87452a08a698a49a611
+          check_blob() {
+            gh api "repos/$GITHUB_REPOSITORY/contents/runtime/nexus-gigapass/$1?ref=$source" | jq -e --arg sha "$2" '.sha==$sha' >/dev/null
+          }
+          check_blob cost-document.sql 0cea7fa7516810db2037a69bdea86fb166f2fa69
+          check_blob finance-document-plan.sql 60d7d400082b659a6d2f360433388775ef1a93f2
+          check_blob finance-original.sql b8e7e662e564cb66b126303c233a77ca8a7f8388
+          check_blob finance-candidate.sql 56ea3c43213b550119277055f5c179af5fa24c6c
+          check_blob finance-fixture.sql 3205fb609914d7e1a5413d748c127e0567796858
+          check_blob new-sale-identity.mjs 1f692d3e1d7b541ed141abc79eaf8ee683521d34
+          check_blob jobs-handler-candidate.mjs c69b507e8f307d9b663d15ac8e92a0e50778f7b9
+          check_blob marketplace-handler-candidate.mjs 02908e80e5e1d1a92a55abc7b6caabcee6f7266e
+          check_blob saxes-local.mjs a2d73157756bc63894f6608efcb1265f9e2b95f8
+          check_blob saxes-LICENSE.txt 187f3ba399862022f4e670b2a3a1dbc6d7e6a800
+          check_blob scheduled-import.test.mjs 2d24d470ef9681fa85dbfbc97b01e50bca1de201
+          cat >> "$GITHUB_STEP_SUMMARY" <<'SCOPE'
+          # NEXUS GIGAPASS — exact backend-only scope
+          Scope: private landed acquisition/QUARTERMASTER document projection and bounded finance planner, exact replacement of existing leased finance routine (original fingerprint ae5b967311ca5a52641bfb482a078f6d, existing fee planner unchanged 38a4a7aaf3e5f8c12b696dc903b242da). Existing privacy hold, authorization, revision, canonical save and protected fees remain. Fixture canonical save stub, production save not yet accepted. Contention defers through existing timeout.
+          Edge: exact Marketplace v41 plus only local-parser import replacement and verified local parser module (remove external npm config/lock); exact scheduled jobs v29 plus new-sale-identity module, existing stable read module and verified local parser, only bounded import branch changed. Existing two readers, JWT modes, scheduler and privacy hold unchanged. Original release sources retained. No runtime npm dependencies in new parser. No scope expansion.
+          Connector publication only after recorded owner approval, fresh exact production source/ACL/lease/settings/fingerprint checks and successful isolated CI. Compare all deployed files and metadata, preserve existing data, verify read continuity, stop on drift or error. No provider invocation, privacy disposition, test-order deletion, commercial mutation, activation, credential change or Pages publication in this scope. Full backup not independently verified.
+          SCOPE
+  production_gate:
+    needs: verify
+    environment: phoenix66-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Confirm exact owner approval and protected target
+        env:
+          APPROVED_TARGET: ${{ vars.PHOENIX66_APPROVED_TARGET }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$APPROVED_TARGET" = 'apparition-instruments:production:43845328622'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" | jq -e 'any(.[]; .state=="approved" and .user.login=="lukewilliamsat-glitch" and any(.environments[]; .name=="phoenix66-production"))' >/dev/null
+          echo 'Approved exact gigapass backend-only SQL/Edge scope; no activation, data writes or Pages publication.' >> "$GITHUB_STEP_SUMMARY"
