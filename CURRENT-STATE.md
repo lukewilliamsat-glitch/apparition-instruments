@@ -2,7 +2,7 @@
 
 ## NEXUS Final Convergence · Pass 01 AUTONOMY · 16 December 2026
 
-**Production status at 17:33 GMT** · Both hourly retrievals are operating. Order import and financial reconciliation are configured for five minutes but remain disabled without capabilities. Listing stock and dispatch remain disabled. No commercial or privacy records changed during this engineering pass. Pass 01 is open and Pass 02 commercial activation is held.
+**Production status at 17:37 GMT** · Both hourly retrievals are operating. Order import and financial reconciliation are configured for five minutes but remain disabled without capabilities. Listing stock and dispatch remain disabled. No commercial or privacy records changed during this engineering pass. Pass 01 is open and Pass 02 commercial activation is held.
 
 | Area | Verified baseline |
 | --- | --- |
@@ -11,7 +11,7 @@
 | Evidence | 69 orders, 60 current financial records. 18 earlier deduct imports, 14 traceable to 23 units in tracked movements. 27 exact transaction fees and 13 verified advertising charges (£6.60). All 108 cited fee transaction IDs distinct. No eBay refund or credit positive control. |
 | Engineering | [Pass 01 source](https://github.com/lukewilliamsat-glitch/apparition-instruments/commit/ac7af5b46120bfb1d8fb03969a9519ace9f23364) and [PostgreSQL 17.6, worker and live readback acceptance](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49860411600) passed. Includes correction of the scheduled reader's cancellation enum, verified fee and refund reconciliation, journal checks and scoped safety stops. |
 | Protected review | [49860546509](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49860546509) verification passed. Awaiting `phoenix66-production` review on `engineering/phoenix66-preview` at `e51fa9fda7675eec869cb9ff68b29f034d2380a4`. Supersedes 49859211367. No publication from either review yet. |
-| Activation dependencies | 14,815 pending privacy notifications with zero observed stored matches. Unlinked archived record, retained stores, four unmatched sale references, two stock pools out of balance and nine unknown acquisition lines require attention. Use the genuine Admin Settings grant only after existing checks clear. |
+| Activation dependencies | 14,818 pending privacy notifications with zero observed stored matches. Unlinked archived record, retained stores, four unmatched sale references, two stock pools out of balance and nine unknown acquisition lines require attention. All four unmatched references showed Dispatched in eBay UK. Avoid further stock deductions until prior treatment is reconciled. Use the genuine Admin Settings grant only after existing checks clear. |
 
 See [release evidence, preflight and recovery](docs/operations/nexus-final-autonomy/PASS-01.md). Do not use the historical snapshots below as current deployment pointers.
 
