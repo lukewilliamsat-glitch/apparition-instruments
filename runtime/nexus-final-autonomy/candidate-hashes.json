@@ -1,0 +1,62 @@
+[
+  {
+    "schema": "marketplace116a",
+    "name": "autonomy_ad_document",
+    "hash": "fc2213a9b9b1f1a21064962224858e2f"
+  },
+  {
+    "schema": "marketplace116a",
+    "name": "autonomy_assert_import",
+    "hash": "ca20d3e4af8b5cc3d0be37b2833357d0"
+  },
+  {
+    "schema": "marketplace116a",
+    "name": "autonomy_claimed",
+    "hash": "9fd134f485cb4f65656c003293a26f18"
+  },
+  {
+    "schema": "marketplace116a",
+    "name": "autonomy_fee_plan",
+    "hash": "58fb6f29826520573298bbaf6e5b1aa5"
+  },
+  {
+    "schema": "marketplace116a",
+    "name": "autonomy_finance_document_plan",
+    "hash": "b222a5a6ec44450d051913bb66ec2545"
+  },
+  {
+    "schema": "marketplace116a",
+    "name": "autonomy_halt",
+    "hash": "1289fd628e5712c738528e6b2f82b46f"
+  },
+  {
+    "schema": "marketplace116a",
+    "name": "autonomy_refund_plan",
+    "hash": "23aff70e1ffcabcea463014629a19cc5"
+  },
+  {
+    "schema": "marketplace116a",
+    "name": "autonomy_verify_save",
+    "hash": "46e03c7b2dc83d1ef72d9b69729ade19"
+  },
+  {
+    "schema": "marketplace116a",
+    "name": "claim_due",
+    "hash": "cdcc494d28ede86e4b63ee38f31a411a"
+  },
+  {
+    "schema": "public",
+    "name": "marketplace116a_autonomy_finance",
+    "hash": "457450bf38834c1fed3bff0333ba465c"
+  },
+  {
+    "schema": "public",
+    "name": "marketplace116a_autonomy_import",
+    "hash": "a7ff03c8a879bfd631b3bcc546c2d173"
+  },
+  {
+    "schema": "public",
+    "name": "marketplace116a_job",
+    "hash": "71cd30c92dfe33bb79ad22f08ac8e96e"
+  }
+]

@@ -1,0 +1,59 @@
+name: NEXUS Final Autonomy - isolated PostgreSQL and worker acceptance
+on:
+  push:
+    branches: [engineering/nexus-final-autonomy]
+    paths: ['runtime/nexus-final-autonomy/**','.github/workflows/nexus-final-autonomy-acceptance.yml']
+permissions:
+  contents: read
+jobs:
+  isolated:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    services:
+      postgres:
+        image: postgres:17.6
+        env:
+          POSTGRES_PASSWORD: local-fixture
+          POSTGRES_DB: fixture
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d fixture"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: runtime/nexus-final-autonomy
+      - name: Validate sealed scheduled worker, privacy gate and refund proof
+        working-directory: runtime/nexus-final-autonomy
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+          node --check worker/handler.mjs
+          cp tests/*.mjs worker/
+          node worker/scheduled-import.test.mjs
+          node worker/refund.test.mjs
+      - name: Install guarded delta, exercise canonical ledger and undo exactly
+        env:
+          PGPASSWORD: local-fixture
+        working-directory: runtime/nexus-final-autonomy
+        run: |
+          set -euo pipefail
+          cat tests/fixture.sql recovery/original.sql tests/roles.sql install.sql tests/tests.sql recovery/recover.sql tests/end.sql | psql -X -h 127.0.0.1 -U postgres -d fixture -v ON_ERROR_STOP=1
+  readback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Reconcile earlier Pages readback against the exact live deployment
+        run: |
+          set -euo pipefail
+          check() {
+            status=$(curl -sS --max-time 18 --max-filesize 1000000 -o served -w '%{http_code}' "https://apparitioninstruments.co.uk$1")
+            test "$status" = '200'
+            actual=$(sha256sum served | cut -d' ' -f1)
+            echo "$1 HTTP $status sha256 $actual"
+            test "$actual" = "$2"
+          }
+          check /admin/marketplace/ a34d628ef496703af8053de4b09a988ca13822a0fb0b275d39fcafb875c9dc86
+          check '/admin/marketplace/workspace.mjs?build=nexus-capture-coverage' 73b8658f6e04b98c9c29a1053b4f9d68199ef5cbf670ddeb60055e7b1a553b44
