@@ -1,0 +1,32 @@
+name: NEXUS temporary stable identifier isolated acceptance
+on:
+  push:
+    branches: [engineering/nexus-privacy-integrity-review]
+    paths:
+      - '.github/workflows/nexus-resolution-stable-evidence.yml'
+      - 'runtime/nexus-resolution-stable/**'
+permissions:
+  contents: read
+jobs:
+  isolated:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.20.0'
+      - name: Test strict XML parser and evidence bridge with pinned isolated dependencies
+        run: |
+          set -euo pipefail
+          cd runtime/nexus-resolution-stable
+          npm install --ignore-scripts --no-audit --no-fund --save-exact saxes@6.0.0 xmlchars@2.2.0
+          node trading-stable-evidence.test.mjs
+          node -e "const l=require('./package-lock.json');for(const n of ['saxes','xmlchars']){const p=l.packages['node_modules/'+n];if(!p.integrity||!p.resolved.startsWith('https://registry.npmjs.org/'))process.exit(1);console.log(n,p.version,p.integrity)}"
+          cp package-lock.json "$RUNNER_TEMP/stable-evidence-package-lock.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stable-evidence-parser-lock
+          path: ${{ runner.temp }}/stable-evidence-package-lock.json
