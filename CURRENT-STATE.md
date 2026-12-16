@@ -1,5 +1,22 @@
 # CURRENT STATE — Apparition Instruments
 
+## NEXUS Final Convergence · Pass 01 AUTONOMY · 16 December 2026
+
+**Production status at 17:33 GMT** · Both hourly retrievals are operating. Order import and financial reconciliation are configured for five minutes but remain disabled without capabilities. Listing stock and dispatch remain disabled. No commercial or privacy records changed during this engineering pass. Pass 01 is open and Pass 02 commercial activation is held.
+
+| Area | Verified baseline |
+| --- | --- |
+| Pages | Cloudflare canonical `61a6bf3a-b8db-4783-ae2c-ede847d57f8b` at `dafbb2a0366056532403657576abe0718ee6a60c`, artifact 16984923049. Both changed Marketplace resources now match the sealed files. Workshop D, COMMAND and Marketplace preserved. Immediate Pages recovery `3bb8d0e9-c284-4244-a46c-6ec6a7ab260e`, artifact 16984056557. |
+| Backend | Marketplace v42, scheduler v30, database `20261216103127 nexus_gigapass_leased_finance_document_plan`. Seven successful post-release jobs per reader, all paired with durable activity. No scheduled local writer execution. |
+| Evidence | 69 orders, 60 current financial records. 18 earlier deduct imports, 14 traceable to 23 units in tracked movements. 27 exact transaction fees and 13 verified advertising charges (£6.60). All 108 cited fee transaction IDs distinct. No eBay refund or credit positive control. |
+| Engineering | [Pass 01 source](https://github.com/lukewilliamsat-glitch/apparition-instruments/commit/ac7af5b46120bfb1d8fb03969a9519ace9f23364) and [PostgreSQL 17.6, worker and live readback acceptance](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49860411600) passed. Includes correction of the scheduled reader's cancellation enum, verified fee and refund reconciliation, journal checks and scoped safety stops. |
+| Protected review | [49860546509](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49860546509) verification passed. Awaiting `phoenix66-production` review on `engineering/phoenix66-preview` at `e51fa9fda7675eec869cb9ff68b29f034d2380a4`. Supersedes 49859211367. No publication from either review yet. |
+| Activation dependencies | 14,815 pending privacy notifications with zero observed stored matches. Unlinked archived record, retained stores, four unmatched sale references, two stock pools out of balance and nine unknown acquisition lines require attention. Use the genuine Admin Settings grant only after existing checks clear. |
+
+See [release evidence, preflight and recovery](docs/operations/nexus-final-autonomy/PASS-01.md). Do not use the historical snapshots below as current deployment pointers.
+
+## Previous publication records
+
 ## Workshop Collection D · 16 December 2026
 
 Workshop C publication [49766657083](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49766657083) succeeded, canonical deployment `0a6c03d3-4885-4110-b1e2-4bff76d43262`. Subsequent NEXUS UI rebase [49768331900](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49768331900) succeeded, canonical deployment `e21462eb-24a9-45c3-b324-d412fe177fb8`, source `dde308e5f78464ff3015f8e895c21812356b98e6`, recovery artifact 16982304581.
@@ -12,7 +29,7 @@ Candidate `ea61d2c9d7f121e1f5c637f8870ee129f77bdba7` passed targeted Chromium an
 
 Verified production parent and recovery deployment `fcfdd8e5-0e78-44cd-99b0-995239741f7c`, source `dac07d0b1b1034a1ea673ada018c8489881fcfcd`, parent artifact 16906203613. The candidate preserves the full parent archive outside the component presentation changes. Approved transparent artwork is chosen by component type and circuit topology. Product HTML starts with a parchment loading shell, shares the initial catalogue response and loads options in parallel. All 13 product render and commercial regression checks passed in isolation. Direct entry, catalogue navigation and reload were checked for visible legacy frames. Push/pull and series RC were checked against representative future records.
 
-Updated 15 December 2026. Start here for current production and outstanding work.
+### Historical snapshot · 15 December 2026
 
 | Area | Verified state |
 | --- | --- |
