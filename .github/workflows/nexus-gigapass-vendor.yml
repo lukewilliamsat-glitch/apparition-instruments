@@ -1,0 +1,57 @@
+name: NEXUS gigapass — locally bundled parser evidence
+on:
+  push:
+    branches: [engineering/nexus-privacy-integrity-review]
+    paths: ['.github/workflows/nexus-gigapass-vendor.yml','runtime/nexus-gigapass/vendor-parser.mjs']
+permissions:
+  contents: read
+jobs:
+  vendor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.20.0'
+      - name: Build exact local parser from verified registry tarballs without install scripts
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/parser-vendor"
+          mkdir -p "$work/saxes" "$work/xmlchars"
+          npm pack --ignore-scripts --pack-destination "$work" saxes@6.0.0 xmlchars@2.2.0
+          test "$(openssl dgst -sha512 -binary "$work/saxes-6.0.0.tgz" | openssl base64 -A)" = 'xAg7SOnEhrm5zI3puOOKyy1OMcMlIJZYNJY7xLBwSze0UjhPLnWfj2GF2EpT0jmzaJKIWKHLsaSSajf35bcYnA=='
+          test "$(openssl dgst -sha512 -binary "$work/xmlchars-2.2.0.tgz" | openssl base64 -A)" = 'JZnDKK8B0RCDw84FNdDAIpZK+JuJw+s7Lz8nksI7SIuU3UXJJslUthsi+uWBUYOwPFwW7W7PRLRfUKpxjtjFCw=='
+          tar -xzf "$work/saxes-6.0.0.tgz" -C "$work/saxes" --strip-components=1
+          tar -xzf "$work/xmlchars-2.2.0.tgz" -C "$work/xmlchars" --strip-components=1
+          node runtime/nexus-gigapass/vendor-parser.mjs "$work/saxes" "$work/xmlchars" "$work/parser.mjs" > "$work/vendor.log"
+          node --input-type=module -e "import {SaxesParser} from 'file://$work/parser.mjs';const p=new SaxesParser({xmlns:true});let seen=false;p.on('opentag',t=>{if(t.local==='fixture')seen=true});p.write('<fixture/>').close();if(!seen)process.exit(1)"
+          echo "VENDOR_BLOB $(git hash-object "$work/parser.mjs")"
+          cat "$work/vendor.log"
+          cp "$work/parser.mjs" runtime/nexus-gigapass/saxes-local.mjs
+      - uses: denoland/setup-deno@667a34cdef165d8d2b2e98dde39547c9daac7282
+        with:
+          deno-version: 'v2.4.5'
+      - name: Exercise complete scheduled handler using only local parser modules
+        run: |
+          set -euo pipefail
+          cd runtime/nexus-gigapass
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('jobs-handler-candidate.mjs')
+          s=p.read_text()
+          assert s.count("'npm:saxes@6.0.0'")==1
+          p.write_text(s.replace("'npm:saxes@6.0.0'","'./saxes-local.mjs'"))
+          p=Path('scheduled-import.test.mjs')
+          s=p.read_text()
+          anchor="'new-sale-identity.mjs':await read('new-sale-identity.mjs'),"
+          assert s.count(anchor)==1
+          p.write_text(s.replace(anchor,anchor+"'saxes-local.mjs':await read('saxes-local.mjs'),"))
+          PY
+          deno run --no-config --no-lock --no-prompt --allow-read --allow-write --allow-env scheduled-import.test.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-local-parser
+          path: runtime/nexus-gigapass/saxes-local.mjs
