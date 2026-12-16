@@ -1,0 +1,45 @@
+name: NEXUS stable linkage isolated acceptance
+on:
+  push:
+    branches: [engineering/nexus-privacy-integrity-review]
+    paths: ['.github/workflows/nexus-resolution-capture.yml','runtime/nexus-resolution-capture/**']
+permissions:
+  contents: read
+jobs:
+  isolated:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_USER: fixture
+          POSTGRES_PASSWORD: fixture-local-only
+          POSTGRES_DB: nexus_capture_fixture
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U fixture -d nexus_capture_fixture"
+          --health-interval 5s --health-timeout 3s --health-retries 12
+    env:
+      PGHOST: 127.0.0.1
+      PGPORT: 5432
+      PGUSER: fixture
+      PGPASSWORD: fixture-local-only
+      PGDATABASE: nexus_capture_fixture
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Atomic linkage SQL fixture
+        run: psql -X -v ON_ERROR_STOP=1 -f runtime/nexus-resolution-capture/capture-fixture.sql
+      - uses: denoland/setup-deno@667a34cdef165d8d2b2e98dde39547c9daac7282
+        with:
+          deno-version: 'v2.4.5'
+      - name: Exact composed HTTP handler with frozen parser dependencies
+        run: |
+          set -euo pipefail
+          cd runtime/nexus-resolution-capture
+          cp ../nexus-resolution-stable/deno.lock "$RUNNER_TEMP/capture.lock"
+          deno cache --no-config --node-modules-dir=none --lock="$RUNNER_TEMP/capture.lock" --frozen npm:saxes@6.0.0 npm:xmlchars@2.2.0
+          deno run --no-config --node-modules-dir=none --no-prompt --allow-read --allow-write --allow-env --lock="$RUNNER_TEMP/capture.lock" --frozen capture-http.test.mjs
+          cmp "$RUNNER_TEMP/capture.lock" ../nexus-resolution-stable/deno.lock
