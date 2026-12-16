@@ -23,7 +23,7 @@ begin
  lock table marketplace116.financial_evidence,marketplace116.link,marketplace116a.order_archive,watchtower_b.test_orders,marketplace116a.privacy_events in share mode;
  if exists(select from marketplace116a.privacy_events p where (p.outcome is null or p.outcome='pending_review')) then raise exception 'Privacy review pending' using errcode='42501';end if;
  -- Stable read across the bounded cost plan and canonical save; contention defers the job.
- lock table ironclad69.order_average_cost,ironclad69.batches,ironclad69.receipts,ironclad69.purchase_orders,ironclad69.purchase_lines,ironclad69.opening_evidence,public.components,public.assemblies,quartermaster79.packing,quartermaster79.postage_evidence,quartermaster79.historical_packaging in share mode;
+ lock table ironclad69.order_average_cost,ironclad69.batches,ironclad69.receipts,ironclad69.purchase_orders,ironclad69.purchase_lines,ironclad69.opening_evidence,public.components,public.assemblies,public.inventory,quartermaster79.packing,quartermaster79.postage_evidence,quartermaster79.historical_packaging in share mode;
  perform set_config('request.jwt.claim.sub',actor::text,true);
  for item in select * from marketplace116a.autonomy_finance_document_plan(clock_timestamp()) loop
   if j.lease_until<=clock_timestamp() then raise exception 'Reconciliation lease expired' using errcode='42501';end if;
@@ -31,7 +31,7 @@ begin
   begin
    perform 1 from public.orders where id=item.order_id for share;
    perform 1 from public.order_financial_records where order_id=item.order_id for update;
-   select * into current_item from marketplace116a.autonomy_finance_document_plan(clock_timestamp()) p where p.order_id=item.order_id;
+   select * into current_item from marketplace116a.autonomy_finance_document_plan(clock_timestamp(),item.order_id) p where p.order_id=item.order_id;
    if not found or current_item.revision<>item.revision or current_item.basis<>item.basis or current_item.document is distinct from item.document then deferred:=deferred+1;continue;end if;
    receipt:=public.command63_financial_save(item.order_id,item.revision,item.basis,md5('autonomy-fee:'||p_job::text||':'||item.order_id::text)::uuid,item.document);
    if receipt->>'outcome'='committed' then applied:=applied+1;else deferred:=deferred+1;end if;
