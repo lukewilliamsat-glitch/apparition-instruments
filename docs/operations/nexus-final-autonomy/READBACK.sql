@@ -98,3 +98,26 @@ select action,count(*) receipts,max(at) latest
 from marketplace116.activity where env='production' and action in
  ('autonomy-order-import','autonomy-finance-reconciliation','autonomy-refund-reconciled','autonomy-safety-stop')
 group by 1;
+
+-- Match each writer to the same production retrieval and authoriser evidence used
+-- by marketplace116a_activate_local. No signatures, grant or Admin action.
+with consent as (
+  select max(at) as event_time from marketplace116.activity
+  where env='production' and action='seller-consent'
+)
+select now() checked,w.operation,w.minutes,w.enabled,
+  exists(select from marketplace116a.capabilities cap where cap.operation=w.operation) writer_grant,
+  exists(select from marketplace116.connection c where c.env='production' and c.expires_at>now()) seller_current,
+  exists(
+    select from marketplace116a.jobs j
+    join marketplace116.automation a on a.operation=j.operation and a.last_success=j.finished_at and a.enabled and a.failures=0
+    join marketplace116a.capabilities c on c.operation=j.operation
+    join public.admin_members m on m.user_id=c.authorizer cross join consent
+    where j.operation=case w.operation when 'Order import' then 'Order retrieval' else 'Financial retrieval' end
+    and j.status='succeeded' and j.code='OK' and j.finished_at>=consent.event_time
+    and j.finished_at between now()-interval '2 hours' and now() and c.provider_verified_at is not null
+  ) fresh_authorized_read,
+  (select count(*) from marketplace116a.privacy_events where outcome is null or outcome='pending_review') privacy_pending,
+  (select count(*) from marketplace116a.jobs j where j.operation=w.operation) writer_jobs
+from marketplace116.automation w
+where w.operation in ('Order import','Financial reconciliation') order by w.operation;
