@@ -8,7 +8,7 @@
 01950a9edc015f5508b5cdc8ee028161014acc55db13f9ebb82cc57f798fd52c  ./tests/fixture.sql
 c7cdd6a58fbee12f582b4fb5261b9282143285f9f7ecafb39bd58cb1e67ce066  ./tests/refund.test.mjs
 382923c20bcb5ad48cdc1c935e05bb76aafd2dfae7894571731d9ce161c60743  ./tests/roles.sql
-1776d60e9130f7466137ce426722ed736b93a5858d8d3ff08bb7ee8e1a9e0825  ./tests/scheduled-import.test.mjs
+0093675d16a385086e0582c6bd3713f4893206b7d200cbf380e7cd251847f455  ./tests/scheduled-import.test.mjs
 1476b7f6408d7d3e140338774f220e3e8f4b3dd5edf8a3bbafe552a30ce6fdc5  ./tests/tests.sql
 7604dd63441c53cf2d9ecd2ed969133699ef24e89bb83856ed78b18040fef8dd  ./worker/autonomy-commercial.mjs
 faa954504a39c2ff10a8d02d159c5f07bfa2542213afcf034361561dbff71e00  ./worker/autonomy-import-plan.mjs
@@ -17,7 +17,7 @@ b4bb31efabfb3065f9595616b614103aa8e63c7120fbd1c295b63fe56686a793  ./worker/auton
 e12861d1f33af6cc2cc587b2a85d8450d2888740ea0aa7152bc4dd4c9ff09808  ./worker/d4-normalize.mjs
 969fe30eac9e95515bc5c92b6896b881a2d0afff4ab367b3e423a8968b5d90e2  ./worker/d4d-guards.mjs
 b20b5fb6e47e3cd8b87bc28d6312ab182602770f821c9991c0300a3b210cd227  ./worker/deletion.mjs
-35066b32264988f7512e8fdb47d765aeb9085cc111b7d84084f7ac6470376cee  ./worker/handler.mjs
+8c4b4262f540b341dfcd6718c8fb566eaaeb7358617ed392295c318d2ba7d36d  ./worker/handler.mjs
 3d17fa9f44a6eeeca3f3035500a549f722f9ddd186a7c68995eb8287fcce40b9  ./worker/history.mjs
 7adf3209f4c3fdb8dc17df6b24ec3bda5b4f434fc616240a7ffab08a2b12a92b  ./worker/jobs.ts
 14aaa656c264541aaa1a4ec9ae39a2887a71c9923b7571839b02c72d54ef9ec8  ./worker/new-sale-identity.mjs
@@ -25,7 +25,7 @@ b20b5fb6e47e3cd8b87bc28d6312ab182602770f821c9991c0300a3b210cd227  ./worker/delet
 9f0d00acb5bb938ed8e2d37ed4a4b5010b1ba8897bce56bc42e9167d5a0ac55b  ./worker/orders.mjs
 ce7c1710b2bcf8e2808f4b16a12e562f826717fe8e3fa0c854c032e0419b985d  ./worker/provider-json.mjs
 35330ea45f5f75dfd4813d2b0335b36845552bde1f15a38d50670e88635d382a  ./worker/reconciliation.mjs
-331244cf97c1159e639d9ce6e7a96221b0732aee6afdbf2d9820f825dd71c3cd  ./worker/refund-proof.mjs
+86583655d5311f867a03abf379427dffecb31c88bac89228dad1e0d02c134f5d  ./worker/refund-proof.mjs
 98a977ec55f8fad8dc1ab7b1359d876da06bf4da0c417bc77f2ef429e08953ce  ./worker/saxes-local.mjs
 f2a1dc122b4f82ab660d1f05b60b454f643725a98e60b2fe660c1e2ecc99d8ee  ./worker/sign.mjs
 44bf039435ea6e202e750e4b8d4cc0b36c2b1725229dc1f8852e371d7c3a59a3  ./worker/trading-stable-evidence.mjs

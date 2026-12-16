@@ -9,16 +9,22 @@ const load=n=>import('./'+n);
  const overview={catalogue:[{listing:'123456789012',sku:'FIXTURE-CAP',target:'fixture-component',units:1}],mappings:[]};
  const cfg={SUPABASE_ANON_KEY:'fixture-anon',SUPABASE_SERVICE_ROLE_KEY:'fixture-service',EBAY116_CLIENT_ID:'fixture-client',EBAY116_CLIENT_SECRET:'fixture-secret',EBAY116_RUNAME:'fixture-runame',EBAY116_SELLER:seller.username,EBAY116_CUTOVER:new Date(now-86400000).toISOString(),EBAY116_DELETION_ENABLED:'true',EBAY116_DELETION_SALT:salt,EBAY116_DELETION_VERIFICATION_TOKEN:'b'.repeat(32)};
  const request=(body,headers={})=>new Request('https://fixture.invalid',{method:'POST',headers,body:JSON.stringify(body)});
- const run=async({pending=0,mode='stable',first=base,second=first,claimed=true,clock=now}={})=>{
-  let reads=0,trade=0,commit=0,finish=null,proof=null;
+ const run=async({pending=0,mode='stable',op='Order import',revisit=false,first=base,second=first,claimed=true,clock=now}={})=>{
+  let reads=0,trade=0,commit=0,finish=null,proof=null;const cleared=[],flagged=[];
   const fake=async(url,init={})=>{
    const u=new URL(url);
    if(u.hostname==='acdxpxvksvdwfajntzfx.supabase.co'){
     const b=JSON.parse(init.body);
     if(u.pathname.endsWith('/marketplace116b_operational')&&b.p_action==='scheduler-hash')return Response.json(createHash('sha256').update(secret).digest('hex'));
-    if(u.pathname.endsWith('/marketplace116a_job')&&b.p_action==='begin')return Response.json(claimed?{actor,operation:'Order import'}:null);
+    if(u.pathname.endsWith('/marketplace116a_job')&&b.p_action==='begin')return Response.json(claimed?{actor,operation:op}:null);
     if(u.pathname.endsWith('/marketplace116a_job')&&b.p_action==='finish'){finish=b.p_code;return Response.json(true);}
+    if(u.pathname.endsWith('/marketplace116a_admin')){
+     if(b.p_action==='overview')return Response.json({issues:revisit?[{ref,kind:'order-review',issue_key:'order:'+ref,detail:'Cancellation requires review'}]:[]});
+     if(b.p_action==='issueResolve'){cleared.push(...(b.p_data.keys??[]));return Response.json(true);}
+     if(b.p_action==='issueUpsert'){flagged.push(...b.p_data.rows);return Response.json(true);}
+    }
     if(u.pathname.endsWith('/marketplace116_server')){
+     if(['syncStart','syncEnd'].includes(b.p_action))return Response.json(true);
      if(b.p_action==='connection')return Response.json({subject:seller.userId,expiresAt:'2028-01-01T00:00:00Z'});
      if(b.p_action==='overview')return Response.json(overview);
      if(b.p_action==='token')return Response.json('fixture-refresh');
@@ -30,7 +36,7 @@ const load=n=>import('./'+n);
    }
    if(u.hostname==='api.ebay.com'&&u.pathname==='/identity/v1/oauth2/token')return Response.json({access_token:'fixture-token',expires_in:7200});
    if(u.hostname==='apiz.ebay.com'&&u.pathname==='/commerce/identity/v1/user')return Response.json(seller);
-   if(u.hostname==='api.ebay.com'&&u.pathname==='/sell/fulfillment/v1/order'){reads++;return Response.json({orders:[u.searchParams.has('orderIds')?second:first]});}
+   if(u.hostname==='api.ebay.com'&&u.pathname==='/sell/fulfillment/v1/order'){reads++; return Response.json({orders:u.searchParams.has('orderIds')?(second?[second]:[]):(revisit?[]:[first])});}
    if(u.hostname==='api.ebay.com'&&u.pathname==='/ws/api.dll'){
     trade++;assert.equal(init.headers['X-EBAY-API-CALL-NAME'],'GetOrders');assert(init.body.includes('<OrderID>'+ref+'</OrderID>'));
     if(mode==='denied')return new Response(null,{status:403});
@@ -45,7 +51,7 @@ const load=n=>import('./'+n);
   const denied=await handler(request({job}));assert.equal(denied.status,401);
   const response=await handler(request({job},{'x-marketplace-scheduler':secret}));
   assert.equal(response.status,204);
-  return {reads,trade,commit,finish,proof};
+  return {reads,trade,commit,finish,proof,flagged,cleared};
  };
  const expected=buyerHashes(salt,{username:base.buyer.username,eiasToken:'FixtureEIAS'});
  const success=await run();assert.equal(success.commit,1);assert.equal(success.trade,1);assert.deepEqual(success.proof.keys,expected);assert.equal(success.proof.document.feesComplete,false);
@@ -58,3 +64,26 @@ const load=n=>import('./'+n);
  const expired=await completeNewSaleIdentity({candidates:[{ref,proof:{order:{externalReference:ref},keys:buyerHashes(salt,base.buyer)},buyer:base.buyer}],readStable:async()=>({status:'retired',rows:[]}),salt,seller});assert.equal(expired.size,0);
  const explicitId=await completeNewSaleIdentity({candidates:[{ref,proof:{order:{externalReference:ref},keys:buyerHashes(salt,direct.buyer)},buyer:direct.buyer}],readStable:async()=>{throw Error('No retired API call permitted')},salt,seller});assert.equal(explicitId.size,1);
  console.log('Scheduled import integration: stable EIAS augmentation, direct immutable field, two-read mismatch, seller mismatch, missing token, permission denial, pending and unknown privacy holds, no lease and retired bridge deferral passed. No real provider or database request.');
+
+ const reader={op:'Order retrieval',pending:1};
+ const normal=await run(reader);
+ assert.equal(normal.finish,'OK');assert.equal(normal.commit,0);assert.equal(normal.reads,1);assert.equal(normal.flagged.length,0);assert.deepEqual(normal.cleared,['order:'+ref]);
+ for(const state of ['CANCEL_REQUESTED','CANCELED',null,'NONE']){
+  const input={...base,cancelStatus:{cancelState:state}};
+  const held=await run({...reader,first:input});
+  assert.equal(held.finish,'OK');assert.equal(held.cleared.length,0);assert.equal(held.flagged.length,1);
+  const previous=await run({...reader,revisit:true,second:input});
+  assert.equal(previous.reads,2);assert.deepEqual(previous.cleared,[]);
+ }
+ const rechecked=await run({...reader,revisit:true});
+ assert.deepEqual(rechecked.cleared,['order:'+ref]);assert.equal(rechecked.reads,2);assert.equal(rechecked.commit,0);
+ for(const second of [null,{...base,orderId:'01-12345-54321'},{...base,orderPaymentStatus:'UNPAID'},
+    {...base,cancelStatus:{cancelState:'NONE_REQUESTED',cancelRequests:[{}]}}]){
+   const unresolved=await run({...reader,revisit:true,second});
+   assert.equal(unresolved.finish,'OK');assert.equal(unresolved.reads,2);assert.deepEqual(unresolved.cleared,[]);
+ }
+ console.log('Scheduled retrieval and bounded cancellation review passed. No provider or commercial mutation.');
+ const inconsistent={...base,cancelStatus:{cancelState:'NONE_REQUESTED',cancelRequests:[{}]}};
+ assert.equal((await run({...reader,first:inconsistent})).flagged.length,1);
+ assert.equal((await run({first:inconsistent})).commit,0);
+ assert.equal((await run({second:inconsistent})).commit,0);

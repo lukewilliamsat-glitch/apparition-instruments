@@ -13,8 +13,11 @@ import {Buffer} from 'node:buffer';
 import {providerJSON} from './provider-json.mjs';
 import {ukFinanceSigner} from './sign.mjs';
 import {provisionFinanceKey, operationalSummary, reconcileOperationalOrders, validateFinanceKey} from './operations.mjs';
-import {orderIdentity,projectOrder,publicOrder,importPayload,reviewFingerprint,financeEvidence,pence} from './orders.mjs';
+import {projectOrder} from './autonomy-orders.mjs';
+import {orderIdentity,publicOrder,importPayload,reviewFingerprint,financeEvidence,pence} from './orders.mjs';
 
+const clearCancellation=row=>row?.cancelStatus?.cancelState==='NONE_REQUESTED' &&
+ (row.cancelStatus.cancelRequests==null || (Array.isArray(row.cancelStatus.cancelRequests) && row.cancelStatus.cancelRequests.length===0));
 const APP='https://apparitioninstruments.co.uk';
 const ROOT='https://acdxpxvksvdwfajntzfx.supabase.co';
 const ordersPath='/sell/fulfillment/v1/order',financePath='/sell/finances/v1/transaction',payoutPath='/sell/finances/v1/payout';
@@ -262,7 +265,7 @@ export function createHandler(get,fetcher=fetch,clock=Date.now,{scheduled=false}
     const raw=await pages(params=>readProvider(env,'api',ordersPath,access,{...params,filter:'creationdate:['+from+'..'+through+']'}),'orders');
     const refs=[...new Set(raw.flatMap(o=>[o.orderId,o.legacyOrderId]).filter(orderIdentity))],locals=[];
     for(let i=0;i<refs.length;i+=100){const batch=await db('locals',{refs:refs.slice(i,i+100)});if(!Array.isArray(batch))throw new Problem('Local identity evidence unavailable.');locals.push(...batch);}
-    const selected=chooseNew(raw,locals,overview,c.cutover,now);
+    const selected=chooseNew(raw,locals,overview,c.cutover,now).filter(x=>clearCancellation(x.raw));
     const result={examined:selected.length,imported:0,existing:0,deferred:0};
     if(!selected.length)return response(result);
     const exact=await readProvider(env,'api',ordersPath,access,{orderIds:selected.map(x=>x.row.ref).join(','),limit:'50'});check(exact);
@@ -270,7 +273,7 @@ export function createHandler(get,fetcher=fetch,clock=Date.now,{scheduled=false}
     const salt=get('EBAY116_DELETION_SALT'),candidates=[];
     for(const entry of selected){
      const matches=exact.body.orders.filter(x=>x.orderId===entry.row.ref),observed=clock();
-     const proof=matches.length===1?makeProof(entry,matches[0],overview,c.cutover,observed,body.job,salt):null;
+     const proof=matches.length===1&&clearCancellation(matches[0])?makeProof(entry,matches[0],overview,c.cutover,observed,body.job,salt):null;
      if(proof)candidates.push({ref:entry.row.ref,proof,buyer:matches[0].buyer,observed});
     }
     const complete=await completeNewSaleIdentity({candidates,readStable:refs=>readStableEvidence({refs,access,fetcher,Parser:SaxesParser,clock}),salt,seller:{username:seller.username??seller.userName,userId:seller.userId}});
@@ -288,7 +291,11 @@ export function createHandler(get,fetcher=fetch,clock=Date.now,{scheduled=false}
     for(let offset=0;offset<issueRows.length;offset+=200)await administration('issueUpsert',{rows:issueRows.slice(offset,offset+200)});
    }
    async function resolveIssue(key){await administration('issueResolve',{key});}
-   const item=row=>projectOrder(row,overview.catalogue,overview.mappings,Number.isFinite(c.cutover)?c.cutover:null);
+   const item=row=>{
+    const result=projectOrder(row,overview.catalogue,overview.mappings,Number.isFinite(c.cutover)?c.cutover:null);
+    if(!result.issue.length && !clearCancellation(row))result.issue.push('Cancellation requires review');
+    return result;
+   };
    if(action==='orders'){
     const dates=[Date.parse(body.from),Date.parse(body.to)];
     if(dates.some(v=>!Number.isFinite(v))||dates[0]>=dates[1]||dates[1]-dates[0]>90*86400000)throw new Problem('Choose a date range of up to 90 days.');
@@ -300,7 +307,29 @@ export function createHandler(get,fetcher=fetch,clock=Date.now,{scheduled=false}
      const from=new Date(incremental?Math.max(dates[0],initial-300000):dates[0]).toISOString();
      const raw=await pages(params=>readProvider(env,'api',ordersPath,access,{...params,
       filter:(incremental?'lastmodifieddate':'creationdate')+':['+from+'..'+through+']'}),'orders');
+     // A prior reader compared the seller cancellation enum to NONE. A
+     // last-modified cursor can otherwise leave its false alerts indefinitely.
+     // Recheck only affected open references. Never clear an alert on absence.
      const dedup=[...new Map(raw.map(row=>[row.orderId,row])).values()].map(item);
+     if(env==='production' && trustedJob?.operation==='Order retrieval' && body.incremental===true){
+      try {
+       const active=(await administration('overview')).issues;
+       const keys=new Set(dedup.map(x=>x.ref));
+       const revisit=active.filter(x=>x.kind==='order-review' && x.detail==='Cancellation requires review' &&
+        /^\d{2}-\d{5}-\d{5}$/.test(x.ref) && x.issue_key==='order:'+x.ref && !keys.has(x.ref))
+        .slice(0,10).map(x=>x.ref);
+       if(revisit.length && new Set(revisit).size===revisit.length){
+        const fresh=await readProvider(env,'api',ordersPath,access,{orderIds:revisit.join(','),limit:'50'});
+        check(fresh);
+        const again=fresh.body?.orders;
+        if(Array.isArray(again) && !fresh.body.next && again.length===revisit.length &&
+           revisit.every(ref=>again.filter(x=>x.orderId===ref).length===1)){
+         const clean=again.filter(clearCancellation).map(item).filter(x=>!x.issue.length);
+         dedup.push(...clean);
+        }
+       }
+      } catch { /* An unavailable secondary check leaves the existing alert open. */ }
+     }
      const locals=await db('locals',{refs:dedup.flatMap(row=>[row.ref,...(row.legacy?[row.legacy]:[])])});
      const existing=new Map(locals.map(row=>[row.external_reference.toLowerCase(),row]));
      const variations=dedup.flatMap(row=>row.lines).filter(x=>x.listing&&x.variationId&&x.sku)

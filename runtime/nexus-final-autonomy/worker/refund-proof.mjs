@@ -17,7 +17,7 @@ export function checkRefund(raw, order, now) {
      !zero(order.pricingSummary?.tax) || !Array.isArray(order.lineItems) ||
      !order.lineItems.length || order.lineItems.length > 10 ||
      order.lineItems.some(l => !empty(l.taxes) || !empty(l.ebayCollectAndRemitTaxes)) ||
-     order.cancelStatus?.cancelState !== 'NONE_REQUESTED') return null;
+     order.cancelStatus?.cancelState !== 'NONE_REQUESTED' || !empty(order.cancelStatus.cancelRequests)) return null;
  const events = [...(order.paymentSummary?.refunds ?? []), ...order.lineItems.flatMap(l=>l.refunds ?? [])];
  if (events.length !== 1) return null;
  const event = events[0];
