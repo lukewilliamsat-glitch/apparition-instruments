@@ -1,0 +1,168 @@
+name: NEXUS RESOLUTION verified identity capture release
+on:
+  push:
+    branches: [engineering/phoenix66-preview]
+    paths: [.github/workflows/nexus-capture-coverage-ui.yml]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: phoenix66-pages-publisher
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify exact parent and bounded backend-ready receipt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production" | jq -e '.name=="phoenix66-production" and .can_admins_bypass==false and .deployment_branch_policy.custom_branch_policies==true and any(.protection_rules[]; .type=="required_reviewers" and any(.reviewers[]; .type=="User" and .reviewer.login=="lukewilliamsat-glitch"))' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production/deployment-branch-policies" | jq -e 'any(.branch_policies[]; .type=="branch" and .name=="engineering/phoenix66-preview")' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49595200706" | jq -e '.conclusion=="success"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49766571082" | jq -e '.conclusion=="success" and .head_sha=="90ad8bacade5e51c39463434215328570552bfba"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49769630916" | jq -e '.conclusion=="success" and .head_sha=="2c4aa82837dfd150543f30a18086095fef72b286"' >/dev/null
+          source=2c4aa82837dfd150543f30a18086095fef72b286
+          check_blob() {
+            gh api "repos/$GITHUB_REPOSITORY/contents/runtime/nexus-resolution-capture/$1?ref=$source" | jq -e --arg sha "$2" '.sha==$sha' >/dev/null
+          }
+          check_blob capture.sql ab8c4feeeda13255f573ddcf31fe1c63d5dad7eb
+          check_blob capture-fixture.sql f589be35653b28a6694c642de5a7109e9101d7e8
+          check_blob coverage-candidate.mjs 4f1679b3f0a50ff04a423ab85467e9cc39c37827
+          check_blob handler-candidate.mjs f00ae8c5ea21097617b1b2f22741580dd4e4caf2
+          check_blob capture-http.test.mjs c365b0e61134d564ab42fad148ce8b0e52298215
+          cat >> "$GITHUB_STEP_SUMMARY" <<'SCOPE'
+          # RESOLUTION — verified identity linkage capture
+          Exact scope: new service-role-only capture RPC, two amended Edge modules on v40 with existing parser lock and JWT unchanged, two-file Marketplace Privacy UI overlay on exact Workshop D parent. Fresh authenticated provider verification required for any capture. Existing pseudonymous username links preserved; only verified EIAS hashes inserted atomically if no pending identity match. No case closure, deletion, activation, credential or commercial writes. User must explicitly invoke the capture control after deployment; no automatic execution.
+          Backend SQL and Edge publication performed separately through authenticated Supabase connector following recorded protected approval and exact baseline/release checks. Hosted dependency lock readback limitation remains; verify deployment integrity and do not proceed if new evidence is inconsistent. Pages job in this run publishes only the two UI files; all other Workshop D bytes must remain intact. No full backup independently verified.
+          SCOPE
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49769044309" | jq -e '.conclusion=="success" and .head_sha=="f57485994867454712e67ba8179df7e127875102"' >/dev/null
+          test "$(git hash-object runtime/nexus-capture-coverage-ui.mjs)" = '4cae3b3a3e176933b29f39d27ab12e041f43e362'
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16984056557/zip" > parent.zip
+          echo 'f0902abd63ef0db98e3d9027b0f8fe8b22dd5dbace62d8c101f658bfb89cf519  parent.zip' | sha256sum -c
+          unzip -q parent.zip -d parent
+          (cd parent && sha256sum -c SHA256SUMS)
+          unzip -q parent/static.zip -d static
+          test "$(cat parent/SOURCE)" = 'f57485994867454712e67ba8179df7e127875102'
+          # Preserve every file outside the Marketplace settings workspace.
+          (cd static && find . -type f ! -path './admin/marketplace/workspace.mjs' ! -path './admin/marketplace/index.html' -print0 | sort -z | xargs -0 sha256sum) > storefront.sha
+          node runtime/nexus-capture-coverage-ui.mjs static
+          (cd static && sha256sum -c ../storefront.sha --quiet)
+          node --check static/admin/marketplace/workspace.mjs
+          node --check static/admin/ironclad/app.mjs
+          node --check static/admin/ironclad/return-review.mjs
+          node --check static/admin/orders/nexus.mjs
+          node --check static/admin/orders/profitability.mjs
+          node --check static/admin/orders/cost-review.mjs
+          node --check static/admin/orders/reconciliation-review.mjs
+          node --check static/admin/orders/reconciliation-worklist.mjs
+          node --check static/admin/orders/app.mjs
+          node --check static/admin/orders/summary-loader.mjs
+          mkdir seal
+          (cd static && find . -type f -print0 | sort -z | xargs -0 sha256sum) > seal/FILES.sha256
+          (cd static && zip -qr ../seal/static.zip .)
+          echo "$GITHUB_SHA" > seal/SOURCE
+          (cd seal && sha256sum static.zip FILES.sha256 SOURCE > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-capture-coverage-ui-static
+          path: seal/
+  production_gate:
+    needs: verify
+    environment: phoenix66-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Confirm protected target and exact owner approval
+        env:
+          APPROVED_TARGET: ${{ vars.PHOENIX66_APPROVED_TARGET }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$APPROVED_TARGET" = 'apparition-instruments:production:43845328622'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" | jq -e 'any(.[]; .state=="approved" and .user.login=="lukewilliamsat-glitch" and any(.environments[]; .name=="phoenix66-production"))' >/dev/null
+          echo 'Approved exact stable linkage RPC, two Edge modules and two-file UI scope; no case disposition, deletion, activation, credential or commercial writes.' >> "$GITHUB_STEP_SUMMARY"
+  publish:
+    needs: production_gate
+    environment: phoenix66-preview
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: nexus-capture-coverage-ui-static
+          path: ${{ runner.temp }}/nexus-capture-coverage-ui
+      - name: Verify built manifest
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/nexus-capture-coverage-ui"
+          sha256sum -c SHA256SUMS
+          test "$(cat SOURCE)" = "$GITHUB_SHA"
+          unzip -q static.zip -d static
+          (cd static && sha256sum -c ../FILES.sha256 --quiet)
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.20.0'
+      - name: Prepare the approved Pages uploader
+        run: npm install --prefix "$RUNNER_TEMP/cloudflare-uploader" --ignore-scripts --no-audit --no-fund --package-lock=false --save=false wrangler@4.162.0
+      - name: Verify rollback, publish once and compare the served bytes
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.PHOENIX66_PAGES_EDIT_TOKEN }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/nexus-capture-coverage-ui"
+          endpoint="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/apparition-instruments"
+          prior='3bb8d0e9-c284-4244-a46c-6ec6a7ab260e'
+          echo "Recovery deployment $prior"
+          prior_source='f57485994867454712e67ba8179df7e127875102'
+          candidate="$GITHUB_SHA"
+          project() { curl -fsS --max-time 12 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint"; }
+          project | jq -e --arg id "$prior" --arg source "$prior_source" \
+            '.success and (.result.domains|index("apparitioninstruments.co.uk")!=null) and .result.production_branch=="production" and .result.canonical_deployment.id==$id and .result.canonical_deployment.environment=="production" and .result.canonical_deployment.latest_stage.status=="success" and .result.canonical_deployment.deployment_trigger.metadata.commit_hash==$source' >/dev/null
+          curl -fsS --max-time 12 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint/deployments/$prior" |
+            jq -e --arg id "$prior" '.success and .result.id==$id and .result.environment=="production" and .result.latest_stage.status=="success"' >/dev/null
+          cd "$work"
+          node --input-type=module <<'PROBE'
+          import assert from 'node:assert/strict';
+          import {pathToFileURL} from 'node:url';
+          const {publicBackendConfig:config}=await import(pathToFileURL(process.cwd()+'/static/backend/public-config.mjs').href);
+          assert.equal(new URL(config.url).hostname,'acdxpxvksvdwfajntzfx.supabase.co');
+          const headers={apikey:config.publishableKey,'Content-Type':'application/json'};
+          for(const [name,body] of [['command63_financial_nexus',{p_order_ids:[]}],['watchtower_b_test_orders',{p_action:'list'}],['nexus_resolution_coverage',{p_actor:'00000000-0000-4000-8000-000000000001',p_subject:'fixture-denied',p_action:'inventory',p_keys:[]}],['omniscience92_scope',{p_from:'2026-12-01',p_to:'2026-12-15'}]]){
+            const res=await fetch(config.url+'/rest/v1/rpc/'+name,{method:'POST',headers,body:JSON.stringify(body),signal:AbortSignal.timeout(12000)});
+            assert([401,403].includes(res.status),'Protected RPC must exist and deny anonymous access: '+name+' '+res.status);
+          }
+          console.log('Financial Core and protected administrative RPCs deny anonymous access; no provider requests performed.');
+          PROBE
+          "$RUNNER_TEMP/cloudflare-uploader/node_modules/.bin/wrangler" pages deploy "$work/static" \
+            --project-name=apparition-instruments --branch=production --commit-hash="$candidate" \
+            --commit-dirty=true --commit-message="NEXUS RESOLUTION stable linkage capture"
+          project | jq -e --arg old "$prior" --arg source "$candidate" \
+            'select(.success) | .result.canonical_deployment | select(.id!=$old and .environment=="production" and .latest_stage.status=="success" and .deployment_trigger.metadata.commit_hash==$source) | {id,environment,source:.deployment_trigger.metadata.commit_hash}' | tee -a "$GITHUB_STEP_SUMMARY"
+          readback() {
+            local route="$1" expected="$2" attempt status
+            for attempt in {1..6}; do
+              status=$(curl --silent --show-error --max-time 14 --max-filesize 3000000 --output served --write-out '%{http_code}' "https://apparitioninstruments.co.uk$route") || true
+              if [[ "$status" = "200" ]] && cmp -s "$work/static/$expected" served; then
+                printf 'MATCH %s\n' "$route"
+                return
+              fi
+              if [[ "$attempt" != 6 ]]; then sleep 6; fi
+            done
+            printf 'Readback differs for %s (HTTP %s)\n' "$route" "$status" >&2
+            return 1
+          }
+          for route in /components/ / /checkout/ /basket/ /admin/site-operations/ /admin/marketplace/ /admin/orders/ /admin/omniscience/ /admin/ironclad/ /les-paul-kits/ /products/ai-pot-ss-alphamini-a500k/; do
+            readback "$route" "${route#/}index.html"
+          done
+          for path in collection/design.mjs collection/design.css components/components.mjs products/app.mjs backend/providers.mjs admin/orders/app.mjs admin/orders/nexus.mjs admin/orders/financial-record.mjs admin/orders/financial-inputs.mjs admin/orders/financial-order.mjs admin/orders/profitability.mjs admin/orders/summary-loader.mjs admin/orders/order-retention.mjs admin/orders/watchtower-b-test-orders.mjs admin/omniscience/entry.mjs admin/omniscience/watchtower-repository.mjs admin/marketplace/workspace.mjs commercial/checkout-quote.mjs admin/ironclad/entry.mjs admin/ironclad/app.mjs admin/ironclad/return-review.mjs admin/orders/cost-review.mjs admin/orders/reconciliation-review.mjs admin/orders/reconciliation-worklist.mjs admin/orders/reconciliation.css; do
+            readback "/$path?build=nexus-capture-coverage" "$path"
+          done
+          echo 'Canonical routes and Financial Core modules match the verified RESOLUTION bundle.' >> "$GITHUB_STEP_SUMMARY"
