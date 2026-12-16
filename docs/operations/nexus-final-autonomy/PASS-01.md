@@ -1,6 +1,19 @@
 # NEXUS Final Convergence · Pass 01 · 16 December 2026
 
-## Hosted baseline
+## Production readback at 18:10 GMT
+
+[Protected run 49860546509](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49860546509/job/153643978723) passed with the designated owner approval for `phoenix66-production` on `e51fa9fda7675eec869cb9ff68b29f034d2380a4`. Published the corrected source `ac7af5b46120bfb1d8fb03969a9519ace9f23364` only. Marketplace v42 unchanged. Scheduled worker v31 and migration `20261216180726 nexus_final_autonomy_ledger_and_writer_safeguards` live. Both scheduled reads succeeded on v31. Five-minute writers have no grants or scheduled runs.
+
+Supabase worker `28a0745e-f306-40fe-b4c4-73f0aafacd32` v31 became active at 18:07:38 GMT with digest `247aac08ccc6e258d5fbad6015dcc999653a5f8d1990360c75c6ae3450304ffb`. All 19 hosted files matched. The scheduler challenge and JWT mode are unchanged. All 12 installed routine definitions and permissions matched, as did the six supporting routine hashes. Advisor warning and critical counts were unchanged.
+
+At 18:08:06 GMT the next due times of the two enabled readers were brought forward once. Both retained their normal hourly interval and ran through the production scheduler. Each job returned OK with one matching activity entry.
+
+- Financial retrieval completed at 18:09:04 GMT, job `7c6ccd1f-da00-4a1e-ab2a-9ef061d7a6ce`, 29 transactions.
+- Order retrieval completed at 18:10:03 GMT, job `f6f32208-0bfb-42f8-90c6-5632867711d6`, 0 order records.
+
+All eleven commercial, identity, grant and configuration fingerprints matched before and after. There were 14,866 pending privacy events, zero observed matches and no eligible fee or finance document plans. Both current authorised retrievals pass. Automatic stock deduction, financial writes and refund application remain unverified in live operation. No outbound write was enabled.
+
+## Pre-release baseline
 
 Supabase production `acdxpxvksvdwfajntzfx` runs PostgreSQL 17.6. [Protected backend review 49774288094](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49774288094) approved the prior backend. Its migration `20261216103127 nexus_gigapass_leased_finance_document_plan`, active Marketplace v42 (JWT required) and scheduled jobs v30 (existing scheduler challenge and lease) were independently checked. The v42 bundle digest is `5d7ee2fdfab3cdc36930113031b61d701103737b13443cfdbf6fad04c648673e`. The v30 digest is `5587708fadc3c6e723a4aa359af6006d29c39ca25c1739f7aaa37156cfb21f65`. All 18 worker source files matched the recovery inputs. The separate staging database lacks the current Marketplace release chain.
 
@@ -31,7 +44,7 @@ The alerts store review text without the raw cancellation state. The secondary r
 
 Worker v30 checks `NONE` in the scheduled order reader. The interactive reader and importer use the documented `NONE_REQUESTED`. See the [eBay Fulfillment schema](https://developer.ebay.com/api-docs/master/sell/fulfillment/openapi/3/sell_fulfillment_v1_oas3.json). The corrected worker shares the importer projection, rejects inconsistent requests, and checks up to ten stale open cancellation alerts against fresh exact seller responses. Missing or conflicting responses cannot clear the issue. No historical alert was manually cleared.
 
-The proposed delta changes six existing routines and adds six private helpers. It reuses frozen or fully covered landed acquisition evidence and inserts an unclaimed, verified single advertising debit only on an incomplete eligible document. It preserves manual charges and leaves fee completeness unasserted. Automatic first-refund accounting is limited to a completed GBP order, exact matching provider identities, zero evidenced marketplace tax and a reconciled seller debit plus any supported final value fee credit. Ambiguous, multiple, unrelated, stale, tax-uncertain and advertising-credit cases stay held. The worker adds a bounded Fulfillment lookup for refund evidence only when privacy is clear. It issues no payments or refunds.
+The deployed change changes six existing routines and adds six private helpers. It reuses frozen or fully covered landed acquisition evidence and inserts an unclaimed, verified single advertising debit only on an incomplete eligible document. It preserves manual charges and leaves fee completeness unasserted. Automatic first-refund accounting is limited to a completed GBP order, exact matching provider identities, zero evidenced marketplace tax and a reconciled seller debit plus any supported final value fee credit. Ambiguous, multiple, unrelated, stale, tax-uncertain and advertising-credit cases stay held. The worker adds a bounded Fulfillment lookup for refund evidence only when privacy is clear. It issues no payments or refunds.
 
 ## Protected release and recovery
 
@@ -46,8 +59,6 @@ Review 49859211367 is superseded and must not be used to publish. Its source lac
 All 19 files prepared for publication matched the sealed source. Both the release manifest and all 18 original recovery checksums passed. The hosted database remains at `20261216103127`. All eleven commercial and configuration fingerprints still match the preflight. Current seller consent and both recent authorised retrievals pass. Neither of the five-minute writer capabilities exists. There are 14,836 pending privacy events, with no current or stored buyer match. The seller connection and retrieval receipts do not resolve the separate privacy review.
 
 Worker v30 completed the scheduled finance read at 17:51:04 GMT (29 transactions, job `9a5179a9-8d20-43e7-89da-b416e4ba2d49`) and order read at 17:52:05 GMT (one order, job `71ca782e-fbd1-4c6f-bb68-6656e4d746e8`). Both returned `OK` and each has a single production activity record within its lease. All 16 successful reads since v30 have matching activity. The fee check again matched all 27 linked transactions and found no duplicate across 108 cited IDs. No scheduled imports, reconciliations or commercial changes were observed.
-
-After approval, recheck exact target, successful gate, fresh source and ACL fingerprints, no active lease, unchanged v42/v30, disabled local writers and business fingerprints. Use the pinned `install.sql` only, then the exact 19-file worker directory with entry `jobs.ts` and existing JWT mode. Confirm the candidate hashes, private privileges, Edge file parity, business fingerprints, new scheduled receipts and advisor delta before recording success. Hold on drift.
 
 The sealed [recovery directory](https://github.com/lukewilliamsat-glitch/apparition-instruments/tree/ac7af5b46120bfb1d8fb03969a9519ace9f23364/runtime/nexus-final-autonomy/recovery) contains the v30 handler, worker manifest and guarded SQL restore. To reconstruct v30, use the 17 unchanged worker files plus the v30 handler as `handler.mjs` and omit the new refund module. Verify all 18 SHA-256 entries. With writers stopped, no active jobs and the exact candidate still installed, use the protected recovery process for the worker and `recover.sql`. Recovery restores routines and code only. Investigate any actual business writes through the existing audited correction paths. Full database backup independently unverified.
 
