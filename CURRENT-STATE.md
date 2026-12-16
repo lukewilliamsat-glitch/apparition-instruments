@@ -1,4 +1,11 @@
 # CURRENT STATE — Apparition Instruments
+
+## Workshop Collection C · 16 December 2026
+
+Candidate `ea61d2c9d7f121e1f5c637f8870ee129f77bdba7` passed targeted Chromium and source manifest checks. [Protected publication run 49766657083](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49766657083) sealed artifact 16983068925. At 09:42 GMT the publish job was waiting for the designated phoenix66-preview environment reviewer. Live acceptance remains pending.
+
+Verified production parent and recovery deployment `fcfdd8e5-0e78-44cd-99b0-995239741f7c`, source `dac07d0b1b1034a1ea673ada018c8489881fcfcd`, parent artifact 16906203613. The candidate preserves the full parent archive outside the component presentation changes. Approved transparent artwork is chosen by component type and circuit topology. Product HTML starts with a parchment loading shell, shares the initial catalogue response and loads options in parallel. All 13 product render and commercial regression checks passed in isolation. Direct entry, catalogue navigation and reload were checked for visible legacy frames. Push/pull and series RC were checked against representative future records.
+
 Updated 15 December 2026. Start here for current production and outstanding work.
 
 | Area | Verified state |
