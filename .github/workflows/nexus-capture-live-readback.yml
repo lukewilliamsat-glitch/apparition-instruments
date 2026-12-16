@@ -1,0 +1,52 @@
+name: NEXUS capture live readback (read only)
+on:
+  push:
+    branches: [engineering/nexus-privacy-integrity-review]
+    paths: ['.github/workflows/nexus-capture-live-readback.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  readback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Compare published sealed asset bytes; no deployment or authenticated requests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16984923049/zip" > expected.zip
+          echo '0aa8c5e3da5462341fa576590768909c716cb667946501aa4b43d0f0c7619eac  expected.zip' | sha256sum -c
+          unzip -q expected.zip -d expected
+          (cd expected && sha256sum -c SHA256SUMS)
+          test "$(cat expected/SOURCE)" = 'dafbb2a0366056532403657576abe0718ee6a60c'
+          unzip -q expected/static.zip -d static
+          (cd static && sha256sum -c ../expected/FILES.sha256 --quiet)
+          python3 - <<'PY'
+          from concurrent.futures import ThreadPoolExecutor
+          import hashlib, subprocess, tempfile, pathlib, json
+          roots=['https://apparitioninstruments.co.uk','https://61a6bf3a.apparition-instruments.pages.dev']
+          routes=[('/admin/marketplace/','admin/marketplace/index.html'),('/admin/marketplace/workspace.mjs?build=nexus-capture-coverage','admin/marketplace/workspace.mjs')]
+          tests=[(root,path,file,mode) for root in roots for path,file in routes for mode in ['ordinary','fresh']]
+          def check(t):
+              root,path,file,mode=t
+              target=root+path
+              if mode=='fresh':target+=('&' if '?' in target else '?')+'readback=61a6bf3a'
+              with tempfile.TemporaryDirectory() as tmp:
+                  out=pathlib.Path(tmp)/'body'
+                  hdr=pathlib.Path(tmp)/'headers'
+                  p=subprocess.run(['curl','--silent','--show-error','--max-time','15','--max-filesize','3000000','--dump-header',str(hdr),'--output',str(out),'--write-out','%{http_code}',target],capture_output=True,text=True)
+                  body=out.read_bytes() if out.exists() else b''
+                  expected=pathlib.Path('static',file).read_bytes()
+                  h={}
+                  for l in hdr.read_text(errors='replace').splitlines() if hdr.exists() else []:
+                      k,sep,v=l.partition(':')
+                      if sep and k.lower() in ('cf-cache-status','age','content-type','etag'):h[k.lower()]=v.strip()
+                  return {'host':root,'route':path,'mode':mode,'status':p.stdout,'match':p.returncode==0 and p.stdout=='200' and body==expected,'expectedSha256':hashlib.sha256(expected).hexdigest(),'servedSha256':hashlib.sha256(body).hexdigest(),'bytes':len(body),'headers':h}
+          with ThreadPoolExecutor(max_workers=4) as pool:
+              results=list(pool.map(check,tests))
+          for result in results:print(json.dumps(result))
+          if not all(r['match'] for r in results):raise SystemExit('One or more marketplace routes differ; no publication performed.')
+          print('All Marketplace canonical and deployment alias byte comparisons passed.')
+          PY
