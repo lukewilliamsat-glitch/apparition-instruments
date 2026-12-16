@@ -1,0 +1,45 @@
+name: NEXUS gigapass — forward identity and leased finance acceptance
+on:
+  push:
+    branches: [engineering/nexus-privacy-integrity-review]
+    paths: ['.github/workflows/nexus-gigapass.yml','runtime/nexus-gigapass/**']
+permissions:
+  contents: read
+jobs:
+  isolated:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_USER: fixture
+          POSTGRES_PASSWORD: fixture-local-only
+          POSTGRES_DB: nexus_gigapass_fixture
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U fixture -d nexus_gigapass_fixture"
+          --health-interval 5s --health-timeout 3s --health-retries 12
+    env:
+      PGHOST: 127.0.0.1
+      PGPORT: 5432
+      PGUSER: fixture
+      PGPASSWORD: fixture-local-only
+      PGDATABASE: nexus_gigapass_fixture
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Leased finance plan and evidence projection (disposable fixture)
+        run: psql -X -v ON_ERROR_STOP=1 -f runtime/nexus-gigapass/finance-fixture.sql
+      - uses: denoland/setup-deno@667a34cdef165d8d2b2e98dde39547c9daac7282
+        with:
+          deno-version: 'v2.4.5'
+      - name: Test exact composed scheduled worker under frozen dependency lock
+        run: |
+          set -euo pipefail
+          cd runtime/nexus-gigapass
+          cp ../nexus-resolution-stable/deno.lock "$RUNNER_TEMP/gigapass.lock"
+          deno cache --no-config --node-modules-dir=none --lock="$RUNNER_TEMP/gigapass.lock" --frozen npm:saxes@6.0.0 npm:xmlchars@2.2.0
+          deno run --no-config --node-modules-dir=none --no-prompt --allow-read --allow-write --allow-env --lock="$RUNNER_TEMP/gigapass.lock" --frozen scheduled-import.test.mjs
+          cmp "$RUNNER_TEMP/gigapass.lock" ../nexus-resolution-stable/deno.lock
