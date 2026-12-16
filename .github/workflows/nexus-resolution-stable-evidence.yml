@@ -26,7 +26,18 @@ jobs:
           node trading-stable-evidence.test.mjs
           node -e "const l=require('./package-lock.json');for(const n of ['saxes','xmlchars']){const p=l.packages['node_modules/'+n];if(!p.integrity||!p.resolved.startsWith('https://registry.npmjs.org/'))process.exit(1);console.log(n,p.version,p.integrity)}"
           cp package-lock.json "$RUNNER_TEMP/stable-evidence-package-lock.json"
+      - uses: denoland/setup-deno@667a34cdef165d8d2b2e98dde39547c9daac7282
+        with:
+          deno-version: 'v2.4.5'
+      - name: Compose actual Edge module graph and test new authenticated action in Deno
+        run: |
+          set -euo pipefail
+          cd runtime/nexus-resolution-stable
+          deno run --no-prompt --allow-read --allow-write --allow-env --lock="$RUNNER_TEMP/stable-deno.lock" stable-http.test.mjs
+          node -e "const l=require(process.env.RUNNER_TEMP+'/stable-deno.lock');for(const n of ['saxes@6.0.0','xmlchars@2.2.0']){const p=l.npm[n];if(!p?.integrity)process.exit(1);console.log(n,p.integrity)}"
       - uses: actions/upload-artifact@v4
         with:
           name: stable-evidence-parser-lock
-          path: ${{ runner.temp }}/stable-evidence-package-lock.json
+          path: |
+            ${{ runner.temp }}/stable-evidence-package-lock.json
+            ${{ runner.temp }}/stable-deno.lock
