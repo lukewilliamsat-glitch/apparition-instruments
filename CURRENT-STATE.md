@@ -1,5 +1,11 @@
 # CURRENT STATE — Apparition Instruments
 
+## Workshop Collection D · 16 December 2026
+
+Workshop C publication [49766657083](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49766657083) succeeded, canonical deployment `0a6c03d3-4885-4110-b1e2-4bff76d43262`. Subsequent NEXUS UI rebase [49768331900](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49768331900) succeeded, canonical deployment `e21462eb-24a9-45c3-b324-d412fe177fb8`, source `dde308e5f78464ff3015f8e895c21812356b98e6`, recovery artifact 16982304581.
+
+Owner-authorised Workshop D candidate `f57485994867454712e67ba8179df7e127875102` submitted for [protected publication 49769044309](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49769044309). Exact NEXUS parent verified, 23 presentation/cache-reference file changes only, all other files byte-identical. Local Chromium layout fixtures at 1440/1024/390 px passed inherited ivory mask colour, matched illustration/schematic dimensions and no horizontal overflow; JS syntax passed. Not a full live-browser regression. No database, provider, inventory or artwork changes; no Astra execution. Publication and live owner acceptance remain pending; preserve both protected environment approvals and exact-parent checks.
+
 ## Workshop Collection C · 16 December 2026
 
 Candidate `ea61d2c9d7f121e1f5c637f8870ee129f77bdba7` passed targeted Chromium and source manifest checks. [Protected publication run 49766657083](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/49766657083) sealed artifact 16983068925. At 09:42 GMT the publish job was waiting for the designated phoenix66-preview environment reviewer. Live acceptance remains pending.
