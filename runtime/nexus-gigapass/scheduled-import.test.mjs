@@ -8,7 +8,7 @@ const read=n=>readFile(new URL(n,import.meta.url),'utf8');
 const p=JSON.parse(await read('../../docs/architecture/nexus-privacy-integrity/edge-full-release-candidate.json')).packages['marketplace116a-jobs'];
 const dir=await mkdtemp(join(tmpdir(),'nexus-forward-import-'));
 try{
- for(const [name,content] of Object.entries({...p.originals,...p.replacements,'handler.mjs':await read('jobs-handler-candidate.mjs'),'new-sale-identity.mjs':await read('new-sale-identity.mjs'),'trading-stable-evidence.mjs':await read('../nexus-resolution-stable/trading-stable-evidence.mjs')}))await writeFile(join(dir,name),content);
+ for(const [name,content] of Object.entries({...p.originals,...p.replacements,'handler.mjs':await read('jobs-handler-candidate.mjs'),'new-sale-identity.mjs':await read('new-sale-identity.mjs'),'saxes-local.mjs':await read('saxes-local.mjs'),'trading-stable-evidence.mjs':await read('../nexus-resolution-stable/trading-stable-evidence.mjs')}))await writeFile(join(dir,name),content);
  const load=n=>import(pathToFileURL(join(dir,n)).href);
  const {createHandler}=await load('handler.mjs'),{buyerHashes}=await load('deletion.mjs'),{completeNewSaleIdentity}=await load('new-sale-identity.mjs');
  const actor='00000000-0000-4000-8000-000000000001',job='00000000-0000-4000-8000-000000000002',secret='a'.repeat(64),salt='fixture_salt_not_a_real_secret_000001',ref='01-12345-12345';
