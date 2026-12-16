@@ -26,6 +26,8 @@ jobs:
           test "$(openssl dgst -sha512 -binary "$work/xmlchars-2.2.0.tgz" | openssl base64 -A)" = 'JZnDKK8B0RCDw84FNdDAIpZK+JuJw+s7Lz8nksI7SIuU3UXJJslUthsi+uWBUYOwPFwW7W7PRLRfUKpxjtjFCw=='
           tar -xzf "$work/saxes-6.0.0.tgz" -C "$work/saxes" --strip-components=1
           tar -xzf "$work/xmlchars-2.2.0.tgz" -C "$work/xmlchars" --strip-components=1
+          test "$(git hash-object runtime/nexus-gigapass/saxes-LICENSE.txt)" = '187f3ba399862022f4e670b2a3a1dbc6d7e6a800'
+          cp runtime/nexus-gigapass/saxes-LICENSE.txt "$work/saxes/LICENSE"
           node runtime/nexus-gigapass/vendor-parser.mjs "$work/saxes" "$work/xmlchars" "$work/parser.mjs" > "$work/vendor.log"
           node --input-type=module -e "import {SaxesParser} from 'file://$work/parser.mjs';const p=new SaxesParser({xmlns:true});let seen=false;p.on('opentag',t=>{if(t.local==='fixture')seen=true});p.write('<fixture/>').close();if(!seen)process.exit(1)"
           echo "VENDOR_BLOB $(git hash-object "$work/parser.mjs")"
