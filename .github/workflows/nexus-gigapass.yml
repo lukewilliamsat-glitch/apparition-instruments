@@ -35,11 +35,29 @@ jobs:
       - uses: denoland/setup-deno@667a34cdef165d8d2b2e98dde39547c9daac7282
         with:
           deno-version: 'v2.4.5'
-      - name: Test exact composed scheduled worker under frozen dependency lock
+      - name: Verify committed parser and run actual worker plus existing capture regressions without external runtime dependencies
         run: |
           set -euo pipefail
+          test "$(git hash-object runtime/nexus-gigapass/saxes-local.mjs)" = 'a2d73157756bc63894f6608efcb1265f9e2b95f8'
+          echo '98a977ec55f8fad8dc1ab7b1359d876da06bf4da0c417bc77f2ef429e08953ce  runtime/nexus-gigapass/saxes-local.mjs' | sha256sum -c
           cd runtime/nexus-gigapass
-          cp ../nexus-resolution-stable/deno.lock "$RUNNER_TEMP/gigapass.lock"
-          deno cache --no-config --node-modules-dir=none --lock="$RUNNER_TEMP/gigapass.lock" --frozen npm:saxes@6.0.0 npm:xmlchars@2.2.0
-          deno run --no-config --node-modules-dir=none --no-prompt --allow-read --allow-write --allow-env --lock="$RUNNER_TEMP/gigapass.lock" --frozen scheduled-import.test.mjs
-          cmp "$RUNNER_TEMP/gigapass.lock" ../nexus-resolution-stable/deno.lock
+          deno run --no-config --no-lock --no-prompt --allow-read --allow-write --allow-env scheduled-import.test.mjs
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('../nexus-resolution-capture/capture-http.test.mjs')
+          s=p.read_text()
+          a="'handler.mjs':await read('handler-candidate.mjs'),"
+          assert s.count(a)==1
+          s=s.replace(a,"'handler.mjs':await read('../nexus-gigapass/marketplace-handler-candidate.mjs'),'saxes-local.mjs':await read('../nexus-gigapass/saxes-local.mjs'),")
+          p.with_name('local-parser-fixture.test.mjs').write_text(s)
+          PY
+          deno run --no-config --no-lock --no-prompt --allow-read --allow-write --allow-env ../nexus-resolution-capture/local-parser-fixture.test.mjs
+          cd ../nexus-resolution-stable
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('trading-stable-evidence.test.mjs')
+          s=p.read_text()
+          assert s.count("from 'saxes'")==1
+          p.with_name('local-parser-fixture.test.mjs').write_text(s.replace("from 'saxes'","from '../nexus-gigapass/saxes-local.mjs'"))
+          PY
+          node local-parser-fixture.test.mjs
