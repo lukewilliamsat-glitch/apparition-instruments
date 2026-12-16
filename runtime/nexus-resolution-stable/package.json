@@ -1,0 +1,10 @@
+{
+  "name": "nexus-resolution-stable-fixture",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "saxes": "6.0.0",
+    "xmlchars": "2.2.0"
+  }
+}
