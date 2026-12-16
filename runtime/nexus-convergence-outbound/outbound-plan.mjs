@@ -81,14 +81,15 @@ export async function executeStock({read,claim,markAttempt,write,finish,clock=Da
  if(intent.state==='attempted')return {status:'held',reason:'prior-attempt-unresolved'};
  const latest=stockPlan({...await read(),now:clock()});
  if(latest.status!=='planned'||latest.poolRevision!==p.poolRevision||latest.allocationReceipt!==p.allocationReceipt||
- !latest.changes.some(c=>JSON.stringify(c)===JSON.stringify(change)))return {status:'held',reason:'allocation-or-listing-changed'};
+ JSON.stringify([...latest.changes].sort((a,b)=>Number(a.to>a.from)-Number(b.to>b.from)||key(a).localeCompare(key(b)))[0])!==JSON.stringify(change))return {status:'held',reason:'allocation-or-listing-changed'};
  if(await markAttempt(intent.id)!==true)return {status:'held',reason:'attempt-not-claimed'};
  try{await write(change);}catch{}
  let snapshot;
  try{snapshot=await read();}catch{}
  // A complete fresh seller-scoped observation is authoritative, not a write response.
  const observed=snapshot?.offers?.filter(o=>key(o)===key(change));
- if(snapshot&&snapshot.pool?.revision===p.poolRevision&&snapshot.allocation?.receipt===p.allocationReceipt&&observed?.length===1&&observed[0].sellerVerified===true&&observed[0].mappingVerified===true&&fresh(observed[0].observedAt,clock())&&observed[0].providerQuantity===change.to){
+ const finalPlan=snapshot?stockPlan({...snapshot,now:clock()}):null;
+ if(finalPlan&&['planned','current'].includes(finalPlan.status)&&snapshot.pool?.revision===p.poolRevision&&snapshot.allocation?.receipt===p.allocationReceipt&&observed?.length===1&&observed[0].sellerVerified===true&&observed[0].mappingVerified===true&&fresh(observed[0].observedAt,clock())&&observed[0].providerQuantity===change.to){
   await finish(intent.id,{state:'confirmed',quantity:change.to});return {status:'confirmed',listing:change.listing,sku:change.sku,quantity:change.to};
  }
  await finish(intent.id,{state:'uncertain'});return {status:'held',reason:'provider-outcome-unconfirmed'};
