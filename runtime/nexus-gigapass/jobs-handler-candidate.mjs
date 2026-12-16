@@ -2,7 +2,7 @@ import {buyerHashes} from './deletion.mjs';
 import {chooseNew,makeProof} from './autonomy-import-plan.mjs';
 import {completeNewSaleIdentity} from './new-sale-identity.mjs';
 import {readStableEvidence} from './trading-stable-evidence.mjs';
-import {SaxesParser} from 'npm:saxes@6.0.0';
+import {SaxesParser} from './saxes-local.mjs';
 import {withAttribution} from './d4-normalize.mjs';
 import {distinctFinanceObservations} from './d4d-guards.mjs';
 import {historyWindows} from './history.mjs';
