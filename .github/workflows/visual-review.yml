@@ -1,4 +1,4 @@
-name: Visual review without publication
+name: Visual review of Reforged without publication
 on:
   push:
     branches: [engineering/phoenix66-preview]
@@ -28,20 +28,19 @@ jobs:
           set -euo pipefail
           gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production" | jq -e '.name=="phoenix66-production" and .can_admins_bypass==false and .deployment_branch_policy.custom_branch_policies==true and any(.protection_rules[]; .type=="required_reviewers" and any(.reviewers[]; .type=="User" and .reviewer.login=="lukewilliamsat-glitch"))' >/dev/null
           gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production/deployment-branch-policies" | jq -e 'any(.branch_policies[]; .type=="branch" and .name=="engineering/phoenix66-preview")' >/dev/null
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17134359457/zip" > parent.zip
-          echo '3a5e2e227436d53fc2539403de004755b375496ae5ee7f2a7726d4ad07e84578  parent.zip' | sha256sum -c
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17140717085/zip" > parent.zip
+          echo 'e954a831d57b51eaef85d19a2a9ac81e323a0e1399340f607deaa29a452df5f4  parent.zip' | sha256sum -c
           unzip -q parent.zip -d parent
           (cd parent && sha256sum -c SHA256SUMS)
           unzip -q parent/static.zip -d static
-          test "$(cat parent/SOURCE)" = '65bbc00e3eaf94c5004d03806e26a2e1286c96e7'
+          test "$(cat parent/SOURCE)" = '650207e543ee177b968a8684a5a5048e8f5ae3c5'
           (cd static && find . -type f -print0 | sort -z | xargs -0 sha256sum) > baseline.sha
           cp -r static before
           npm install --prefix "$RUNNER_TEMP/pw" --ignore-scripts --no-audit --no-fund playwright@1.56.1
           export CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules"
-          python runtime/visual/apply.py
+          python runtime/reforged/apply.py
           result=0
-          node runtime/visual/orders.test.cjs || result=1
-          node runtime/visual/view.cjs || result=1
+          node runtime/reforged/test.cjs || result=1
           exit "$result"
       - uses: actions/upload-artifact@v4
         if: always()
@@ -49,5 +48,3 @@ jobs:
           name: visual-review
           path: review/
           retention-days: 7
-# Review desktop trace, orders and kit availability
-# Scope the active financial host and verify the full workspace
