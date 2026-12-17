@@ -1,5 +1,11 @@
 # CURRENT STATE — Apparition Instruments
 
+## Visual Convergence · Reforged · 17 December 2026
+
+**Engineering verified. Protected publication awaits owner approval.** [Release 50110943090](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/50110943090), source `85c37f9d6b554f38a37374ca1ded2d5232ac54f4`. Production baseline and recovery target `8050f251-9d35-4f4e-af3e-1e4d9f1d848d`.
+
+Only the Harness Collection and Signal Workshop HTML changed, with 13 new illustrative SVGs and a page-specific stylesheet. All 643 other existing files match the baseline, including Forge, the electrical renderer, the Studio, checkout and COMMAND. All 659 files in sealed artifact 17141852234 matched the reviewed build. [Chrome review](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/50110943090/artifacts/17142441765) covered both pages at 320, 390, 820, 1280 and 1440px with isolated catalogue fixtures. Builder availability, fitment, artwork loading, reduced motion and tool links passed. Configuration URLs were preserved verbatim. The illustrations and example curves are decorative.
+
 ## Visual Convergence · 17 December 2026
 
 **Published and verified.** Cloudflare Pages deployment `8050f251-9d35-4f4e-af3e-1e4d9f1d848d` succeeded at 16:56 UTC. All 37 live route and file checks matched. Four protected admin functions denied anonymous access. A live browser check confirmed Les Paul availability, the £39.99 default Studio configuration and circuit diagram, and the Signal Workshop handover into Forge with the neck pickup selected. Signal Lab rendered its response curve and frequency readout. Signed-in COMMAND workflows were tested with isolated fixtures only. [Protected release 50105226060](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/50105226060), engineering source `650207e543ee177b968a8684a5a5048e8f5ae3c5`. Recovery target `8f739d64-a033-45b9-b1bc-2533bf83df82` (ETERNITY).
