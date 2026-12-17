@@ -76,8 +76,28 @@ export async function mount(canvas,gl){
  let ready=true;
  renderer.debug.onShaderError=()=>{ready=false;console.error('SPECTRE shader error')};
  const parts=bench(),roots=[],updates=[];
- let control;
- function chapter(id){
+ const sources=new Map(),abort=new AbortController();
+ let vault;
+ async function prepare(id){
+  if(id===0||roots[id])return;
+  const key=id===2?3:1;
+  if(!sources.has(key)){
+   const pair=(async()=>{
+    vault??=import('./specimens.mjs');
+    const {specimen}=await vault;
+    return Promise.all([key,key+1].map(n=>specimen(n,abort.signal)));
+   })();
+   sources.set(key,pair);
+  }
+  const pair=await sources.get(key);
+  if(!abort.signal.aborted&&!roots[id])chapter(id,pair);
+ }
+ function dispose(){
+  abort.abort();
+  rig.dispose();
+  sources.clear();
+ }
+ function chapter(id,pair){
   const root=new T.Group();scene.add(root);roots[id]=root;
   if(id===0){
    root.add(pickup);
@@ -99,17 +119,17 @@ export async function mount(canvas,gl){
   const stage=new T.Group();root.add(stage);
   const stream=current(root,id);
   const dial=reticle();root.add(dial);dial.scale.setScalar(1.02);
-  const pot=()=>{control??=parts.potentiometer();return control.clone()};
+  const [first,second]=pair;
   let animate;
   if(id===1){
    const body=pickup.clone();
    // Share only the housing and metalwork. The hero's field stays at the top.
    for(const c of [...body.children])if(!c.isMesh)body.remove(c);
    const a=place(stage,body,.79,[-29,11,2],[-.46,.16,.39]);
-   const b=place(stage,pot(),1.05,[6,-8,9],[-.91,.28,-.08]);
+   const b=place(stage,parts.pot(first),1.05,[6,-8,9],[-.91,.28,-.08]);
    const c=place(stage,parts.toggle(),.91,[39,15,-6],[-.38,.23,-.17]);
    const d=place(stage,parts.output(),1.05,[41,-19,1],[-.48,.54,-.34]);
-   const e=place(stage,parts.drop('223J'),.76,[-24,-20,8],[.18,.01,.68]);
+   const e=place(stage,parts.drop(second),.79,[-24,-20,8],[.18,.01,.68]);
    e.rotation.z=1.13;
    shade(stage,-25,6,104,47,.41);shade(stage,12,-10,58,53,-.45);
    shade(stage,42,-19,39,35,0);shade(stage,39,16,35,41,0);shade(stage,-22,-26,29,21,1.13);
@@ -123,29 +143,22 @@ export async function mount(canvas,gl){
     stage.rotation.z=-.03+.055*s;
    };
   }else if(id===2){
-   const cap=place(stage,parts.drop('102J'),2.34,[3,9,-2],[-.28,-.28,.32]);
-   const resistor=place(stage,parts.resistor(),4.15,[-5,-11,12],[-.56,-.17,.32]);
+   const cap=place(stage,parts.mount(first),2.95,[3,9,-2],[-.28,-.28,.32]);
+   const resistor=place(stage,parts.resistor(second),3.63,[-5,-11,12],[-.56,-.17,.32]);
    dial.rotation.x=.44;
    animate=(t,s,x,y)=>{
-    cap.rotation.set(-.26+.19*s+.04*cos(t*.77),-.26+.12*x,.34+.09*s,'ZXY');
-    cap.position.set(4+2*s,9+2.65*s+.75*sin(t*.69),-2);
-    resistor.position.set(-8-2*s,-13-3.4*s-.39*sin(t*.69),11+2*s);
+    cap.rotation.set(-.21+.115*s+.04*cos(t*.77),-.26+.12*x,.34+.09*s,'ZXY');
+    cap.position.set(4+2*s,11.3+1.7*s+.75*sin(t*.69),-2);
+    resistor.position.set(-3.1-1.1*s,-15.6-1.4*s-.39*sin(t*.69),11+2*s);
     resistor.rotation.set(-.51+.079*cos(t*.44),-.13+.15*x,.34-.13*s,'ZXY');
     stage.rotation.y=-.21*s;
    };
   }else{
-   // A rear view of the hardware, with illustrative leads, not a wiring diagram.
-   const sockets=[];
-   for(const [x,y,ang] of [[-26,18,.12],[26,18,-.13],[-26,-18,3.14],[26,-18,3.27]]){
-    sockets.push(place(stage,pot(),1,[x,y,1],[PI,0,ang]));
-   }
-   const drops=[-1,1].map(m=>place(stage,parts.drop('223J',true),.96,[0,19*m,9],[-.12,.14,.12*m]));
-   place(stage,parts.leads(),1,[0,0,0],[0,0,0]);
-   stage.scale.setScalar(.961);
+   stage.add(parts.harness(first,second));
+   stage.scale.setScalar(.977);
    animate=(t,s,x,y)=>{
-    stage.rotation.set(-.55-s*.21+y*.06,.16+x*.04,.29+.085*s,'ZXY');
-    for(const p of sockets)p.position.z=1.5+s;
-    drops.forEach((d,i)=>{d.position.z=8+s*6+sin(t*.8+i)*1.55;d.rotation.y=.18+.18*s});
+    stage.rotation.set(-.51-s*.21+y*.06,.14+x*.04,.29+.085*s,'ZXY');
+    stage.position.set(0,.65*sin(.73*t),1+3*s);
    };
   }
   updates[id]=(t,s,x,y,px,q,f)=>{
@@ -164,11 +177,11 @@ export async function mount(canvas,gl){
  function render(id,t,s,x,y,focus=[0,0,0,0]){
   if(!roots[id])chapter(id);
   roots.forEach((root,i)=>{root.visible=id===i});
-  renderer.toneMappingExposure=id===1?1.03:id===0?1.06:.93;
+  renderer.toneMappingExposure=id===1?.99:id===0?1.06:id===2?.84:.85;
   scene.environmentIntensity=id===0?.72:.85;
   updates[id](t,s,x,y,canvas.height*camera.projectionMatrix.elements[5]*.5,q,focus);
   renderer.render(scene,camera);
   if(!ready||gl.isContextLost())throw Error('Unavailable renderer');
  }
- return {size,render,dispose:rig.dispose};
+ return {size,render,prepare,dispose};
 }

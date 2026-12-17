@@ -60,14 +60,16 @@ function detach(){
 }
 function controls(){
  page.classList.toggle('im-still',paused||!permitted());
- for(const {button} of scenes){
-  button.hidden=!rig||!permitted();
+ for(const s of scenes){
+  const {button}=s;
+  button.hidden=!rig||!permitted()||!!s.unavailable;
   button.title=paused?'Play workshop motion':'Pause workshop motion';
   button.setAttribute('aria-label',button.title);button.classList.toggle('paused',paused);
  }
 }
 function release(){
  detach();const old=rig;rig=null;
+ for(const s of scenes){s.load=null;s.ready=false;s.unavailable=false}
  controls();old?.dispose();
 }
 function fail(){broken=true;release()}
@@ -128,6 +130,21 @@ function measure(){
  }
  if(next<0){detach();return}
  if(!rig){if(!busy)enable();return}
+ // Leave each local poster visible during decoding. A missing model only
+ // affects its own presentation, never the pickup, tools or navigation.
+ if(next&&!scenes[next].ready){
+  const s=scenes[next],owner=rig;
+  detach();
+  if(s.unavailable||s.load||paused)return;
+  s.load=owner.prepare(next).then(()=>{
+   if(owner!==rig)return;
+   s.ready=true;requestMeasure();
+  }).catch(()=>{
+   if(owner!==rig)return;
+   s.unavailable=true;controls();
+  });
+  return;
+ }
  if(active!==next){
   detach();active=next;travel=paused?0:goal;x=y=tx=ty=0;
   scenes[next].box.append(canvas);
@@ -142,7 +159,7 @@ async function enable(){
  try{
   const gl=canvas.getContext('webgl2',{antialias:true,alpha:true,powerPreference:'low-power'});
   if(!gl||!gl.getExtension('EXT_color_buffer_float')){fail();return}
-  const module=await import('./gallery.mjs');
+  const module=await import('./gallery.mjs?v=sv3');
   if(!permitted()||!visible()||wanted<0)return;
   rig=await module.mount(canvas,gl);
   if(!permitted()){release();return}

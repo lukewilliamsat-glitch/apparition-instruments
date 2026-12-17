@@ -6,9 +6,17 @@ const list=root=>[...fs.readFileSync(root+'/interactive-tools/index.html','utf8'
 const original=list('before'),after=list('static');
 for(const a of original)assert(after.filter(x=>x===a).length>=original.filter(x=>x===a).length);
 assert.deepEqual([...new Set(original)].sort(),[...new Set(after)].sort());
-assert.equal(original.length,41);
+assert.equal(original.length,42);
 const bytes=name=>zlib.gzipSync(fs.readFileSync('static/visual/immersion/'+name)).length;
-assert(bytes('gallery.mjs')<185000&&bytes('workshop.mjs')<22000);
+const dir='static/visual/immersion/';
+const chunks=fs.readdirSync(dir);
+const initial=bytes('gallery.mjs')+bytes(chunks.find(n=>n.startsWith('chunk-')));
+const decode=bytes(chunks.find(n=>n.startsWith('specimens-')));
+assert(initial<190000&&bytes('workshop.mjs')<22000&&decode<26000);
+console.log('Initial gallery gzip',initial,'deferred loader gzip',decode);
+const models=['/assets/phantasm-home109/sv-001.glb','/assets/phantasm-home109/sv-002.glb',
+ '/assets/bleed115d/sv-003.glb','/assets/bleed115d/sv-004.glb'];
+const countModels=req=>req.filter(x=>x.endsWith('.glb')).sort();
 fs.mkdirSync('review',{recursive:true});
 const ok=[];
 (async()=>{
@@ -19,12 +27,14 @@ const ok=[];
  const b=await chromium.launch({executablePath:process.env.CHROME||'/tmp/chromium',args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
  const bad=[];
  try{
- for(const [width,mode,ratio=1] of [[1440,'motion'],[390,'motion',2],[320,'motion'],[820,'motion'],[1280,'motion'],[1280,'reduce'],[390,'no-gl'],[375,'save-data'],[820,'module-error'],[390,'no-script']]){
+ for(const [width,mode,ratio=1] of [[1440,'motion'],[390,'motion',2],[320,'motion'],[820,'motion'],[1280,'motion'],[1280,'reduce'],[390,'no-gl'],[375,'save-data'],[820,'module-error'],[390,'no-script'],[390,'model-error'],[1280,'slow-model']]){
   const tag=width+'-'+mode,height=width<600?844:920;
   const p=await b.newPage({viewport:{width,height},deviceScaleFactor:ratio,isMobile:width<600,hasTouch:width<600,
    reducedMotion:mode==='reduce'?'reduce':'no-preference',javaScriptEnabled:mode!=='no-script'});
   p.setDefaultTimeout(25000);
   const requests=[],errors=[];
+  let unblock;
+  const blocked=new Promise(r=>unblock=r);
   p.on('pageerror',e=>errors.push(e.message));
   p.on('console',m=>{if(/INVALID_OPERATION|shader error|not compiled/i.test(m.text()))errors.push(m.text())});
   await p.route('**/*',r=>{
@@ -37,6 +47,8 @@ const ok=[];
    }
    if(u.hostname!=='fixture.test')return r.fulfill({json:[],headers:{'access-control-allow-origin':'*'}});
    const f='static'+u.pathname+(u.pathname.endsWith('/')?'index.html':'');
+   if(mode==='model-error'&&u.pathname===models[1])return r.fulfill({status:404,body:''});
+   if(mode==='slow-model'&&u.pathname===models[0])return blocked.then(()=>r.fulfill({path:f}));
    if(mode==='module-error'&&f.endsWith('/gallery.mjs'))return r.abort();
    if(path.resolve(f).startsWith(path.resolve('static')+path.sep)&&fs.existsSync(f))
     return r.fulfill({path:f,contentType:f.endsWith('.mjs')?'application/javascript':undefined});
@@ -46,7 +58,7 @@ const ok=[];
    await p.addInitScript(mode=>{
     if(mode==='save-data')Object.defineProperty(navigator,'connection',{value:{saveData:true}});
     const get=HTMLCanvasElement.prototype.getContext;
-    window.renderers=new Set();window.clouds=0;
+    window.renderers=new Set();window.clouds=0;window.cts=0;window.cde=0;window.bleeds=0;
     HTMLCanvasElement.prototype.getContext=function(id,...args){
      if(id==='webgl2'&&mode==='no-gl')return null;
      const ctx=get.call(this,id,...args);
@@ -55,6 +67,15 @@ const ok=[];
     };
     const gl=window.WebGL2RenderingContext?.prototype;
     if(gl){
+     const triangles=gl.drawElements;
+     gl.drawElements=function(type,n,...args){
+      if(type===this.TRIANGLES){
+       if(n===46413*3)window.cts++;
+       if(n===61290*3)window.cde++;
+       if(n===952*3||n===96*3)window.bleeds++;
+      }
+      return triangles.call(this,type,n,...args);
+     };
      const draw=gl.drawArrays;
      gl.drawArrays=function(type,start,count){
       if(type===this.POINTS&&count>1000)window.clouds++;
@@ -62,7 +83,7 @@ const ok=[];
      };
     }
    },mode);
-   const shot=async(name,fullPage=false)=>p.screenshot({path:'review/'+name+'.jpg',quality:90,fullPage});
+   const shot=async(name,fullPage=false)=>p.screenshot({path:'review/'+name+'.jpg',quality:90,fullPage,scale:"css"});
    await p.goto(url);
    await p.evaluate(async()=>{await document.fonts.ready;
     await Promise.all([...document.querySelectorAll('main img')].map(i=>{i.loading='eager';return i.decode()}))});
@@ -89,8 +110,28 @@ const ok=[];
     if(['/circuit-forge/','/wiring-generator/','/treble-bleed-designer/'].includes(u.pathname))assert.equal(JSON.parse(u.searchParams.get('sf')).configuration.position,'neck');
    }
    const host=p.locator('[data-scene="0"]'),button=host.locator('button');
-   if(mode==='motion'){
+   const move=i=>p.evaluate(i=>document.querySelector('[data-scene="'+i+'"]').scrollIntoView({block:'center',behavior:'instant'}),i);
+   const live=i=>p.waitForFunction(i=>document.querySelector('[data-scene="'+i+'"].is-live canvas')!==null,i);
+   if(mode==='model-error'||mode==='slow-model'){
+    await live(0);
+    await Promise.all([p.waitForRequest(r=>r.url().endsWith(models[0])),move(1)]);
+    if(mode==='model-error')await p.locator('[data-scene="1"] button').waitFor({state:'hidden'});
+    assert(await p.locator('[data-scene="1"] img').isVisible());
+    await move(2);await live(2);
+    if(mode==='slow-model'){
+     unblock();await p.waitForTimeout(400);
+     assert(await p.locator('[data-scene="2"].is-live canvas').count());
+     await move(3);await live(3);
+    }else{
+     await move(3);await p.locator('[data-scene="3"] button').waitFor({state:'hidden'});
+     assert(await p.locator('[data-scene="3"] img').isVisible());
+    }
+    await move(0);await live(0);
+    assert.deepEqual(countModels(requests),[...models].sort());
+   }else if(mode==='motion'){
     await p.waitForFunction(()=>window.clouds>=6&&document.querySelector('[data-scene="0"].is-live'));
+    assert.deepEqual(countModels(requests),[]);
+    assert(!requests.some(x=>x.includes('/specimens-')));
     await button.focus();await p.keyboard.press('Space');
     assert.equal(await button.getAttribute('aria-label'),'Play workshop motion');
     const snap=await p.evaluate(()=>window.clouds);await p.waitForTimeout(190);assert.equal(await p.evaluate(()=>window.clouds),snap);
@@ -116,9 +157,22 @@ const ok=[];
       },i);
       await p.waitForFunction(([last,i])=>window.clouds>last&&document.querySelector('[data-scene="'+i+'"].is-live canvas'),[last,i]);
       assert.deepEqual(await p.evaluate(()=>[window.renderers.size,document.querySelectorAll('.is-live').length,document.querySelectorAll('main canvas').length]),[1,1,1]);
-      if(i&&width===1440){
+      if(i===1){
+       assert.deepEqual(countModels(requests),models.slice(0,2));
+       assert(await p.evaluate(()=>window.cts>0&&window.cde>0));
+      }
+      if(i===2){
+       assert.deepEqual(countModels(requests),[...models].sort());
+       assert(await p.evaluate(()=>window.bleeds>=2));
+      }
+      if(i===3){
+       const a=await p.evaluate(()=>[window.cts,window.cde]);
+       await p.waitForFunction(a=>window.cts>=a[0]+4&&window.cde>=a[1]+2,a);
+       assert.deepEqual(countModels(requests),[...models].sort());
+      }
+      if(i&&(width===1440||width===390)){
        await p.evaluate(()=>document.querySelector('.is-live button').click());
-       await shot('plate-'+i);await p.evaluate(()=>document.querySelector('.is-live button').click());
+       await shot('plate-'+width+'-'+i);await p.evaluate(()=>document.querySelector('.is-live button').click());
       }
      }
      await p.evaluate(()=>document.querySelector('.rf-copy a[href="#tools"]').click());
@@ -141,6 +195,7 @@ const ok=[];
     await p.emulateMedia({reducedMotion:'reduce'});await button.waitFor({state:'hidden'});
    }else{
     await p.waitForTimeout(320);
+    assert.deepEqual(countModels(requests),[]);
     assert.equal(requests.includes('/visual/immersion/gallery.mjs'),mode==='module-error');
     assert.equal(await p.locator('[data-scene] img:visible').count(),4);
     assert.equal(await p.locator('.sp-pause:visible').count(),0);
@@ -190,5 +245,5 @@ const ok=[];
  }
  }finally{await b.close()}
  fs.writeFileSync('review/results.txt',[...ok,...bad].join('\n')+'\n');
- assert.equal(bad.length,0);assert.equal(ok.length,10);
+ assert.equal(bad.length,0);assert.equal(ok.length,12);
 })().catch(e=>{console.error(e);process.exitCode=1});
