@@ -1,0 +1,69 @@
+name: NEXUS SINGULARITY — 0.022 single variation quantity
+on:
+  push:
+    branches: [engineering/phoenix66-preview]
+    paths: [.github/workflows/nexus-variation.yml]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: phoenix66-pages-publisher
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ac7af5b46120bfb1d8fb03969a9519ace9f23364
+          path: baseline
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.20.0'
+      - name: Verify precise Trading request serialization and existing automation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production" | jq -e '.name=="phoenix66-production" and .can_admins_bypass==false and any(.protection_rules[]; .type=="required_reviewers" and any(.reviewers[]; .type=="User" and .reviewer.login=="lukewilliamsat-glitch"))' >/dev/null
+          cp -r baseline/runtime/nexus-final-autonomy/worker ./fixture
+          cp runtime/finality/jobs/*.mjs fixture/
+          cp runtime/gigapass/jobs/*.mjs fixture/
+          cp runtime/integrity/jobs/*.mjs fixture/
+          cp runtime/integrity/transport/*.mjs fixture/
+          cp runtime/completion/jobs/*.mjs fixture/
+          cp runtime/omnipotence/jobs/*.mjs fixture/
+          cp runtime/singularity/jobs/*.mjs fixture/
+          cp runtime/variation/jobs/*.mjs fixture/
+          node runtime/variation/variation.test.mjs
+          node runtime/singularity/recovery.test.mjs
+          node runtime/omnipotence/multiplicity.test.mjs
+          node fixture/scheduled-import.test.mjs
+          node fixture/provider.test.mjs
+          node fixture/batch-progress.test.mjs
+          sudo systemctl start postgresql
+          sudo -u postgres createdb variations
+          cat runtime/omnipotence/{fixture,commerce,refunds,regression}.sql runtime/pooling/{fixture,pool,test}.sql runtime/singularity/{setup,release}.sql runtime/variation/release.sql runtime/singularity/tests.sql runtime/variation/tests.sql | sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d variations
+          sha256sum runtime/variation/{release.sql,jobs/outbound.mjs}
+          echo 'Single rejected variation on 128238107353. ReviseFixedPriceItem resubmits the same GBP price and variation specifics from two live reads, changing only quantity. No changes to the pair or other listings.' >> "$GITHUB_STEP_SUMMARY"
+  production_gate:
+    needs: verify
+    environment: phoenix66-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Verify owner approval and exact production target
+        env:
+          APPROVED_TARGET: ${{ vars.PHOENIX66_APPROVED_TARGET }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$APPROVED_TARGET" = 'apparition-instruments:production:43845328622'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" | jq -e 'any(.[]; .state=="approved" and .user.login=="lukewilliamsat-glitch" and any(.environments[]; .name=="phoenix66-production"))' >/dev/null
+          echo 'Approved runtime/variation/release.sql and jobs/outbound.mjs for marketplace116a-jobs. Check the single and pair quantities after the scheduled run. No Pages changes.' >> "$GITHUB_STEP_SUMMARY"
