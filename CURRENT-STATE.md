@@ -2,7 +2,7 @@
 
 ## Project SPECTRE III · Authenticity · 17 December 2026
 
-**Verified and awaiting protected owner review.** [Protected release 50165058580](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/50165058580) uses [source c6d2752d](https://github.com/lukewilliamsat-glitch/apparition-instruments/commit/c6d2752dd07803fc2d3bda92fbdbc96d1d6aaf12). SPECTRE II remains the last verified production and recovery deployment, `6be5a8cc-24fc-4090-9593-514e8f0e4a80`. Publication and live readback remain outstanding.
+**Published and verified at 21:55 UTC.** [Protected release 50165058580](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/50165058580) passed owner review. Cloudflare Pages deployment `a228e873-5640-4037-a411-877ef6c27e6d` serves [source c6d2752d](https://github.com/lukewilliamsat-glitch/apparition-instruments/commit/c6d2752dd07803fc2d3bda92fbdbc96d1d6aaf12). All 62 [production checks](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/50165058580/job/154702677227) matched the approved build, including the Workshop page, all four original 3D models, and the versioned scripts and fallback images. Four protected administrative functions denied anonymous access. SPECTRE II remains the recovery target at `6be5a8cc-24fc-4090-9593-514e8f0e4a80`.
 
 [The Signal Workshop](https://apparitioninstruments.co.uk/interactive-tools/) now shares SV-001 (CTS) and SV-002 (CDE 715P) across the Signal Forge and Kit Builder scenes. The exploded treble bleed uses SV-003 and SV-004 with illustrative 1 nF and 150 kΩ markings. Lead shaping, solder joints and finishes are confined to the presentation. The original models, humbucker, electrical engine, checkout and backend are unchanged.
 
