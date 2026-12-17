@@ -74,6 +74,7 @@ jobs:
           CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules" node runtime/omnipotence/bundle.test.cjs
           CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules" node runtime/pooling/pool.test.cjs
           CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules" node runtime/singularity/command.test.cjs
+          CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules" node runtime/transcendence/command.test.cjs
           python - <<'PYTHON'
           import hashlib, pathlib, re, json
           allowed=set(json.loads(pathlib.Path('runtime/transcendence/paths.json').read_text()))

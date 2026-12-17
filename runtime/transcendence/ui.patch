@@ -173,7 +173,26 @@
  import {financeRepository as originalRepository} from './repository.mjs?build=convergence92-report';
  import {createAdminAuth} from '../admin-auth.mjs?build=sentinel77a-c1';
  import {publicBackendConfig} from '../../backend/public-config.mjs?build=sentinel77a-c1';
-@@ -61,7 +62,7 @@
+@@ -8,7 +9,7 @@
+  async function read(path,body,outer,max=524288){
+   if(config.enabled===false)throw Error('Private financial data is not available.');
+   const timeout=AbortSignal.timeout(10000),signal=outer?AbortSignal.any([outer,timeout]):timeout;
+-  const token=await auth.accessToken({signal,bounded:true});
++  const token=await auth.accessToken({signal,bounded:true});signal.throwIfAborted();
+   const response=await request(config.url+'/rest/v1/'+path,{method:body===null?'GET':'POST',headers:{apikey:config.publishableKey,Authorization:'Bearer '+token,'Content-Type':'application/json'},...(body===null?{}:{body:JSON.stringify(body)}),signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'});
+   if(!response.ok)throw Error('Current financial evidence could not be retrieved.');
+   return boundedJSON(response,max,{signal});
+@@ -46,6 +47,9 @@
+    const saved=await original.orders(range,cursor,signal);
+    return {...saved,next:saved.next&&{...saved.next,legacy:true},rows:saved.rows.map(row=>({...row,currentEvidence:{kind:'unavailable'}}))};
+   }
++  return mapPage(value);
++ }
++ function mapPage(value){
+   const {page,records,scopeRevision:revision}=value;
+   return {revision,next:page.next&&{...page.next,revision},rows:page.rows.map(row=>{
+    const r=records.find(x=>x.orderId===row.id);
+@@ -61,7 +65,7 @@
    const [value,live]=await Promise.all([original.aggregate(range,signal),projection(range,signal).catch(()=>null)]);
    if(!live)return {...value,currentEvidence:{state:value.orderCount>500?'limited':'unavailable'}};
    if(live.ledgerRevision!==value.revision||live.records.length!==value.orderCount)throw Error('Ledger changed. Reload period.');
@@ -181,7 +200,7 @@
 +  return {...value,currentEvidence:{state:'loaded',groups:live.groups,revision:live.scopeRevision,commercial:commercialSummary(live.records,range)}};
   }
 - return {...original,orders,aggregate,exceptions:signal=>rpc('nexus_exceptions',{},signal)};
-+ return {...original,orders,aggregate,period:async(range,signal)=>{const data=await projection(range,signal);return periodRows(data.records,range);},exceptions:signal=>rpc('nexus_exceptions',{},signal)};
++ return {...original,orders,aggregate,period:async(range,signal)=>{const data=await projection(range,signal);signal?.throwIfAborted();const rows=periodRows(data.records,range);if(rows)return {rows,complete:true};const first=mapPage(data);return first.next?null:{rows:first.rows,complete:true};},exceptions:signal=>rpc('nexus_exceptions',{},signal)};
  }
 --- a/static/admin/overview.mjs
 +++ b/static/admin/overview.mjs
@@ -200,12 +219,23 @@
    exceptions:financial.exceptions,
 -  sales:(signal,range)=>collectPeriod(financial.orders,range,signal)
 +  sales:async(signal,range)=>{
-+   try {const rows=await financial.period(range,signal);if(rows)return {rows,complete:true};}catch{signal.throwIfAborted();}
++   try {const snapshot=await financial.period(range,signal);if(snapshot)return snapshot;}catch{signal.throwIfAborted();}
 +   return collectPeriod(financial.orders,range,signal);
 +  }
   };
  }
  
+@@ -159,6 +162,9 @@
+   }catch{if(!signal.aborted)reset('Report unavailable')}
+  }
+  head.append(period(refresh));
+- const dispose=()=>{life.abort();request?.abort();root.replaceChildren();status.textContent=''};
++ const cancel=()=>{life.abort();request?.abort();};
++ const hide=event=>{if(!event.persisted)cancel();};
++ d.defaultView?.addEventListener('pagehide',hide);
++ const dispose=()=>{cancel();d.defaultView?.removeEventListener('pagehide',hide);root.replaceChildren();status.textContent=''};
+  return {lock:dispose,destroy:dispose}
+ }
 --- a/static/admin/overview/index.html
 +++ b/static/admin/overview/index.html
 @@ -1 +1 @@
