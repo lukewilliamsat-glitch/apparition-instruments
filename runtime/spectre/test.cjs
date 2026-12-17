@@ -107,8 +107,9 @@ fs.mkdirSync('review',{recursive:true});
    await p.locator('.rf-copy a[href="#tools"]').click();
    await p.waitForURL('**/#tools');
    // Native smooth scroll duration varies with the viewport and renderer.
-   // Require the real canvas to have left the viewport before measuring idle draws.
-   await p.waitForFunction(()=>document.querySelector('.spectre canvas').getBoundingClientRect().bottom<0);
+   // Require the active canvas or fallback poster to exit before measuring idle draws.
+   await p.waitForFunction(selector=>document.querySelector(selector).getBoundingClientRect().bottom<0,
+      mode==='motion'?'.spectre canvas':'.spectre img');
    await p.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))));
    assert.equal(await p.locator('#tools h2').innerText(),'Choose your next step.');
    assert.equal(await p.locator('.vc-cards a').count(),4);

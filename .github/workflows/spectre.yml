@@ -50,7 +50,7 @@ jobs:
           assert actual==expected
           print(len(approved),'reviewed files, all other production bytes preserved')
           PYTHON
-          # Verify idle rendering after native scrolling completes.
+          # Verify idle rendering after the active canvas or poster leaves the viewport.
           node runtime/spectre/test.cjs
           echo 'Review Signal Workshop in visual-review. Five WebGL sizes, reduced motion, unavailable GPU, data saver and bundle failure. Other production files and existing links preserved.' >> "$GITHUB_STEP_SUMMARY"
           mkdir seal
