@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {commercialSummary,periodRows} from './commercial-summary.mjs';
+const range={from:'2026-12-01',to:'2026-12-30'};
+const base={day:'2026-12-02',channel:'EBAY',currency:'GBP',total:1000,refund:0,classifiedTest:false,archived:false,kind:'complete',contribution:250,advertisingEvidence:{observedPair:true,calculationPolicy:'verified'},adMinor:40,items:[{productId:'cap',sku:'S01',quantity:2,lineTotal:1000}]};
+const rows=[{...base,orderId:'a'},{...base,orderId:'b',kind:'estimated',contribution:100},{...base,orderId:'c',kind:'partial',contribution:null,advertisingEvidence:{observedPair:false},adMinor:null},{...base,orderId:'d',classifiedTest:true},{...base,orderId:'e',archived:true},{...base,orderId:'f',items:[...base.items,{productId:'pot',quantity:1,lineTotal:200}],advertisingEvidence:{observedPair:false},adMinor:null}];
+const c=commercialSummary(rows,range);
+assert.equal(c.ads[0].orders,4);assert.equal(c.ads[0].matched,2);assert.equal(c.ads[0].minor,80);
+assert.equal(c.products[0].units,8);assert.equal(c.products[0].rate,8);assert.equal(c.products[0].complete,250);assert.equal(c.products[0].estimated,100);assert.equal(c.products[0].unresolved,1);
+assert.equal(c.products[1].completeCount,0);assert.equal(periodRows(rows,range).filter(r=>!r.currentEvidence.excluded).length,4);
+assert.equal(commercialSummary([{...base,orderId:'z',day:null}],range),null);
+assert.equal(commercialSummary([...rows,rows[0]],range),null);
+console.log('Current commercial projection: test/archive exclusions, mixed-order cost isolation, observed rates, ad evidence and duplicate rejection passed.');
