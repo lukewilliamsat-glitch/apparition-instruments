@@ -1,0 +1,48 @@
+name: NEXUS central intelligence scoped privacy
+on:
+  push:
+    branches: [engineering/phoenix66-preview]
+    paths: [.github/workflows/nexus-central-intelligence.yml]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: phoenix66-backend-publisher
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ac7af5b46120bfb1d8fb03969a9519ace9f23364
+          path: baseline
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Verify bounded handler changes and scheduled integration
+        run: |
+          set -euo pipefail
+          p=runtime/nexus-central-intelligence
+          cp -r baseline/runtime/nexus-final-autonomy/worker ./fixture
+          cmp fixture/handler.mjs "$p/recovery/jobs-handler.mjs"
+          cp "$p/jobs-handler.mjs" fixture/handler.mjs
+          cp "$p/scheduled-import.test.mjs" fixture/scheduled-import.test.mjs
+          node --check "$p/interactive-handler.mjs"
+          node --check fixture/handler.mjs
+          node fixture/scheduled-import.test.mjs
+          echo 'Rollback-only database acceptance executed separately; review scope.sql and recovery before protected publication.' >> "$GITHUB_STEP_SUMMARY"
+  production_gate:
+    needs: verify
+    runs-on: ubuntu-24.04
+    environment: phoenix66-production
+    permissions:
+      contents: read
+    steps:
+      - run: echo 'Protected owner approval for exact scoped privacy backend candidate. Publication occurs separately via authenticated Supabase connector. No secrets or commercial writes from this job.'
