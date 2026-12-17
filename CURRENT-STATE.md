@@ -1,5 +1,11 @@
 # CURRENT STATE — Apparition Instruments
 
+## Visual Convergence · 17 December 2026
+
+**Engineering verified, pending protected publication.** ETERNITY remains the last verified production deployment. [Protected release 50105226060](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/50105226060), engineering source `650207e543ee177b968a8684a5a5048e8f5ae3c5`. Recovery target `8f739d64-a033-45b9-b1bc-2533bf83df82` (ETERNITY).
+
+COMMAND order tabs mirror ECLIPSE evidence. The Harness Collection, Configuration Studio, Signal Workshop, Forge and Signal Lab share the existing configuration and electrical engines. Delivery & Postage retained and regression-tested. The release verifies 16 presentation files against the sealed parent, with no changes to checkout, financial calculations, scheduling, provider writes or data. Chrome checks use isolated orders and catalogue fixtures at 1440, 1280 and 390px. Across nine layouts, 199 supported cases produced 597 equivalent renders outside the decorative layers and markings. 232 invalid combinations remained rejected. [Review screenshots and test matrix](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/50105226060/artifacts/17141321456). Static artifact 17140717085, SHA-256 `e954a831d57b51eaef85d19a2a9ac81e323a0e1399340f607deaa29a452df5f4`. All 645 sealed files verified independently.
+
 ## NEXUS ETERNITY · 17 December 2026
 
 **Live and independently verified at 16:10 UTC.** [Protected release 50096273812](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/50096273812), source `65bbc00e3eaf94c5004d03806e26a2e1286c96e7`, Pages deployment `8f739d64-a033-45b9-b1bc-2533bf83df82`. 73 served route/file matches; migration `20261217160924`, four routine bodies exact. Original approval run 50094897192 cancelled without publication after GitHub HTTP 500. Full verification passed on replacement. Worker v41 retained; all six automations enabled at five minutes, zero failures, 22/22 provider receipts confirmed and none pending. Existing 74 orders, 64 financial records/digest, 10 receipts, 61 movements, 19 batches and eight mapped physical stock quantities unchanged.
