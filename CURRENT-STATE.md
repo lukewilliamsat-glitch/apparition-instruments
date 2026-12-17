@@ -1,5 +1,11 @@
 # CURRENT STATE — Apparition Instruments
 
+## Project SPECTRE · 17 December 2026
+
+**Verified and awaiting protected production review.** [Release 50154337414](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/50154337414) targets `phoenix66-production` from [source 44f2ee0f](https://github.com/lukewilliamsat-glitch/apparition-instruments/commit/44f2ee0f04b7c56f49de6679afb74e7e1a95c210). Reforged remains the last verified production deployment and recovery target, `e3f7058b-0805-467e-b605-4e4a6e172299`. Confirm the publish job and live readback before treating SPECTRE as deployed.
+
+The Signal Workshop hero adds a 3D Apparition humbucker, gold particle field, pointer and scroll parallax, pause control and a static fallback. All 665 files in [artifact 17163850231](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/50154337414/artifacts/17163850231) match the clean build. Only `interactive-tools/index.html` changed, six files were added under `visual/spectre/` and the other 658 files are unchanged. All 41 link targets are preserved. [Nine Chrome cases](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/50154337414/artifacts/17162936780) passed at five widths, including reduced motion, data saver, unavailable WebGL and bundle failure. Software WebGL checks cover context recovery and offscreen suspension. Physical device performance remains unmeasured. No electrical, checkout, inventory or backend changes.
+
 ## Visual Convergence · Reforged · 17 December 2026
 
 **Published and verified at 17:49 UTC.** Cloudflare Pages deployment `e3f7058b-0805-467e-b605-4e4a6e172299` serves the approved source. All 52 live route and asset checks matched the sealed build, including both landing pages and every new illustration. Protected admin functions denied anonymous access. [Release 50110943090](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/50110943090), source `85c37f9d6b554f38a37374ca1ded2d5232ac54f4`. Production baseline and recovery target `8050f251-9d35-4f4e-af3e-1e4d9f1d848d`.
