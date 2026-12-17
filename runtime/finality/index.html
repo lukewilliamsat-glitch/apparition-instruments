@@ -1,0 +1,17 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Delivery &amp; Postage | Apparition Admin</title><link rel="stylesheet" href="/style.css?build=sentinel77a-c1"><link rel="stylesheet" href="/brand.css?build=sentinel77a-c1"><link rel="stylesheet" href="/admin/admin.css?build=sentinel77a-c1"><link rel="stylesheet" href="/admin/site-operations/operations.css?build=sentinel77a-c1"><link rel="stylesheet" href="./delivery.css?build=finality-1"><script type="module" src="/admin/admin-gate.mjs?build=nocturne89-nexus" data-admin-entry="./delivery.mjs?build=finality-1"></script><link rel="stylesheet" href="/admin/overseer-typography.css?build=sentinel77a-c1"></head><body class="admin-page overseer-delivery"><main class="admin-main"><section class="ops-workbench delivery-workbench" id="delivery-workbench"><header><p class="ops-kicker">COMMAND / Fulfilment</p><h2>Delivery &amp; Postage</h2></header>
+<p id="delivery-status" role="status" aria-live="polite">Loading delivery options…</p>
+<form id="delivery-form" hidden>
+<fieldset id="delivery-controls">
+<legend>UK delivery options</legend>
+<div id="delivery-methods"></div>
+<button id="delivery-add" type="button">+ Add delivery option</button>
+<div class="free-row">
+<label><input type="checkbox" name="free"> Free standard delivery</label>
+<label id="limit">On orders from (£)<input name="threshold" type="number" required min="0.01" max="10000" step="0.01"></label>
+</div>
+<output id="delivery-summary"></output>
+</fieldset>
+<button id="delivery-save" type="submit" disabled>Save settings</button>
+</form>
+<button type="button" id="retry" hidden>Reload settings</button>
+</section></main></body></html>

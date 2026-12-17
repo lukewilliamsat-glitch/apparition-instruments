@@ -1,0 +1,32 @@
+name: NEXUS delivery browser acceptance
+on:
+  push:
+    branches: [engineering/phoenix66-preview]
+    paths: [.github/workflows/finality-ui-test.yml]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: nexus-static-test
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test one-click delivery settings on mobile and desktop
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17100330790/zip" > parent.zip
+          echo '7856067f6f5d961840769b03f0396824795fd0172b4f3df185d5e62a770201ef  parent.zip' | sha256sum -c
+          unzip -q parent.zip -d parent
+          unzip -q parent/static.zip -d static
+          cp runtime/finality/{index.html,delivery.css,delivery.mjs} static/admin/delivery/
+          npm install --prefix "$RUNNER_TEMP/pw" --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules" node runtime/finality/delivery.test.cjs
