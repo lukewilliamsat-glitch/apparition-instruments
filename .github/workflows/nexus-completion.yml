@@ -1,4 +1,5 @@
 name: NEXUS COMPLETION shared stock, storefront and manufacturer completion
+# Browser network assertions scoped to the two public catalogue routes.
 on:
   push:
     branches: [engineering/phoenix66-preview]

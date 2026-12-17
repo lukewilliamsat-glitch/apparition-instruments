@@ -42,7 +42,7 @@ try{
    }else if(p.endsWith('/catalogue_wiring_kits'))data=[kitRow];
    else if(p.endsWith('/kit_permitted_components'))data=kit.permittedComponentIds.map(component_id=>({assembly_id:assembly.id,component_id}));
    else if(p.endsWith('/catalogue_options'))data=db.catalogue_options;
-   else if(p.endsWith('/catalogue_components')){const idFilter=url.searchParams.get('id');const fields=(url.searchParams.get('select')||'').split(',');if(fields.includes('image')){if(!idFilter)bulkPhotoReads++;else scopedPhotoReads++;}data=[component,cap].filter(r=>!idFilter||idFilter==='eq.'+r.id);}
+   else if(p.endsWith('/catalogue_components')){const idFilter=url.searchParams.get('id');const fields=(url.searchParams.get('select')||'').split(',');if(fields.includes('image')){if(/^\/(components|products)\//.test(new URL(route.request().frame().url()).pathname)){if(!idFilter){bulkPhotoReads++;console.log('Unscoped storefront photograph',route.request().frame().url(),url.search);}else scopedPhotoReads++;}}data=[component,cap].filter(r=>!idFilter||idFilter==='eq.'+r.id);}
    else if(p.endsWith('/catalogue_delivery_v2')){metadataReads++;assert(!(url.searchParams.get('select')||'').split(',').includes('image'));await new Promise(r=>setTimeout(r,650));data=[component,cap].map(({image,...rest})=>rest);}
    return route.fulfill({headers,contentType:'application/json',body:JSON.stringify(data)});
   }
