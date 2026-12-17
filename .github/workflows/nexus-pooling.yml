@@ -1,0 +1,185 @@
+name: QUARTERMASTER pooled packaging and eBay fee identity repair
+on:
+  push:
+    branches: [engineering/phoenix66-preview]
+    paths: [.github/workflows/nexus-pooling.yml]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: phoenix66-pages-publisher
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ac7af5b46120bfb1d8fb03969a9519ace9f23364
+          path: baseline
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.20.0'
+      - name: Test the production overlay, scheduled imports and outbound transports
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production" | jq -e '.name=="phoenix66-production" and .can_admins_bypass==false and .deployment_branch_policy.custom_branch_policies==true and any(.protection_rules[]; .type=="required_reviewers" and any(.reviewers[]; .type=="User" and .reviewer.login=="lukewilliamsat-glitch"))' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production/deployment-branch-policies" | jq -e 'any(.branch_policies[]; .type=="branch" and .name=="engineering/phoenix66-preview")' >/dev/null
+          echo 'Review runtime/pooling for pooled packaging, weighted remaining cost and manual import stable buyer evidence. No historical replay.' >> "$GITHUB_STEP_SUMMARY"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17127760411/zip" > parent.zip
+          echo '631e86682c40382c509e1ec0d7c66f45685650c7467536de7c69a61dc1be2d20  parent.zip' | sha256sum -c
+          unzip -q parent.zip -d parent
+          (cd parent && sha256sum -c SHA256SUMS)
+          unzip -q parent/static.zip -d static
+          test "$(cat parent/SOURCE)" = '8b6d7ee711cf84959eec40c229b51d0bc5c3837a'
+          (cd static && find . -type f -print0 | sort -z | xargs -0 sha256sum) > baseline.sha
+          node runtime/pooling/overlay.mjs
+          cp -r baseline/runtime/nexus-final-autonomy/worker ./fixture
+          cp runtime/finality/jobs/*.mjs fixture/
+          cp runtime/gigapass/jobs/*.mjs fixture/
+          cp runtime/integrity/jobs/*.mjs fixture/
+          cp runtime/integrity/transport/*.mjs fixture/
+          cp runtime/completion/jobs/*.mjs fixture/
+          cp runtime/omnipotence/jobs/*.mjs fixture/
+          node runtime/omnipotence/multiplicity.test.mjs
+          sudo systemctl start postgresql
+          sudo -u postgres createdb omnipotence
+          cat runtime/omnipotence/{fixture,commerce,refunds,regression}.sql | sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d omnipotence
+          node --check runtime/pooling/handler.mjs
+          cat runtime/pooling/{fixture,pool,test}.sql | sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d omnipotence
+          node fixture/scheduled-import.test.mjs
+          node fixture/provider.test.mjs
+          node fixture/batch-progress.test.mjs
+          npm install --prefix "$RUNNER_TEMP/pw" --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules" node runtime/marketplace-fix/marketplace.test.cjs
+          CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules" node runtime/reconciliation/ironclad.test.cjs
+          CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules" node runtime/gigapass/procurement.test.cjs
+          CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules" node runtime/completion/completion.test.cjs
+          CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules" node runtime/gigapass/delivery.test.cjs
+          CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules" node runtime/omnipotence/bundle.test.cjs
+          CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules" node runtime/pooling/pool.test.cjs
+          python - <<'PYTHON'
+          import hashlib, pathlib, re
+          allowed={'admin/quartermaster/'+p for p in ['index.html','history-entry.mjs','entry.mjs','production.mjs','workshop.mjs','hq.mjs','manage.mjs']}
+          assert len([f for f in pathlib.Path('static').rglob('*') if f.is_file()])==len(pathlib.Path('baseline.sha').read_text().splitlines())
+          changed=set()
+          for row in pathlib.Path('baseline.sha').read_text().splitlines():
+              digest,path=row.split('  ',1); path=path.removeprefix('./')
+              actual=hashlib.sha256((pathlib.Path('static')/path).read_bytes()).hexdigest()
+              if actual!=digest: changed.add(path)
+          assert changed==allowed,changed
+          print('Exact overlay; all other production bytes preserved.')
+          PYTHON
+          mkdir seal
+          (cd static && find . -type f -print0 | sort -z | xargs -0 sha256sum) > seal/FILES.sha256
+          (cd static && zip -qr ../seal/static.zip .)
+          echo "$GITHUB_SHA" > seal/SOURCE
+          (cd seal && sha256sum static.zip FILES.sha256 SOURCE > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-pooling-static
+          path: seal/
+  production_gate:
+    needs: verify
+    environment: phoenix66-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Confirm protected target and exact owner approval
+        env:
+          APPROVED_TARGET: ${{ vars.PHOENIX66_APPROVED_TARGET }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$APPROVED_TARGET" = 'apparition-instruments:production:43845328622'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" | jq -e 'any(.[]; .state=="approved" and .user.login=="lukewilliamsat-glitch" and any(.environments[]; .name=="phoenix66-production"))' >/dev/null
+          echo 'Approved NEXUS pooled QUARTERMASTER Pages, pool.sql and manual import handler.mjs.' >> "$GITHUB_STEP_SUMMARY"
+  publish:
+    needs: production_gate
+    environment: phoenix66-preview
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: nexus-pooling-static
+          path: ${{ runner.temp }}/nexus-pooling
+      - name: Verify built manifest
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/nexus-pooling"
+          sha256sum -c SHA256SUMS
+          test "$(cat SOURCE)" = "$GITHUB_SHA"
+          unzip -q static.zip -d static
+          (cd static && sha256sum -c ../FILES.sha256 --quiet)
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.20.0'
+      - name: Prepare the approved Pages uploader
+        run: npm install --prefix "$RUNNER_TEMP/cloudflare-uploader" --ignore-scripts --no-audit --no-fund --package-lock=false --save=false wrangler@4.162.0
+      - name: Verify rollback, publish once and compare the served bytes
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.PHOENIX66_PAGES_EDIT_TOKEN }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/nexus-pooling"
+          endpoint="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/apparition-instruments"
+          prior='748d412a-b28f-416f-81b7-4c45bfcb9074'
+          echo "Recovery deployment $prior"
+          prior_source='8b6d7ee711cf84959eec40c229b51d0bc5c3837a'
+          candidate="$GITHUB_SHA"
+          project() { curl -fsS --max-time 12 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint"; }
+          project | jq -e --arg id "$prior" --arg source "$prior_source" \
+            '.success and (.result.domains|index("apparitioninstruments.co.uk")!=null) and .result.production_branch=="production" and .result.canonical_deployment.id==$id and .result.canonical_deployment.environment=="production" and .result.canonical_deployment.latest_stage.status=="success" and .result.canonical_deployment.deployment_trigger.metadata.commit_hash==$source' >/dev/null
+          curl -fsS --max-time 12 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint/deployments/$prior" |
+            jq -e --arg id "$prior" '.success and .result.id==$id and .result.environment=="production" and .result.latest_stage.status=="success"' >/dev/null
+          cd "$work"
+          node --input-type=module <<'PROBE'
+          import assert from 'node:assert/strict';
+          import {pathToFileURL} from 'node:url';
+          const {publicBackendConfig:config}=await import(pathToFileURL(process.cwd()+'/static/backend/public-config.mjs').href);
+          assert.equal(new URL(config.url).hostname,'acdxpxvksvdwfajntzfx.supabase.co');
+          const headers={apikey:config.publishableKey,'Content-Type':'application/json'};
+          for(const [name,body] of [['command63_financial_nexus',{p_order_ids:[]}],['watchtower_b_test_orders',{p_action:'list'}],['nexus_resolution_coverage',{p_actor:'00000000-0000-4000-8000-000000000001',p_subject:'fixture-denied',p_action:'inventory',p_keys:[]}],['omniscience92_scope',{p_from:'2026-12-01',p_to:'2026-12-15'}]]){
+            const res=await fetch(config.url+'/rest/v1/rpc/'+name,{method:'POST',headers,body:JSON.stringify(body),signal:AbortSignal.timeout(12000)});
+            assert([401,403].includes(res.status),'Protected RPC must exist and deny anonymous access: '+name+' '+res.status);
+          }
+          console.log('Financial Core and protected administrative RPCs deny anonymous access; no provider requests performed.');
+          PROBE
+          "$RUNNER_TEMP/cloudflare-uploader/node_modules/.bin/wrangler" pages deploy "$work/static" \
+            --project-name=apparition-instruments --branch=production --commit-hash="$candidate" \
+            --commit-dirty=true --commit-message="NEXUS POOLING"
+          project | jq -e --arg old "$prior" --arg source "$candidate" \
+            'select(.success) | .result.canonical_deployment | select(.id!=$old and .environment=="production" and .latest_stage.status=="success" and .deployment_trigger.metadata.commit_hash==$source) | {id,environment,source:.deployment_trigger.metadata.commit_hash}' | tee -a "$GITHUB_STEP_SUMMARY"
+          readback() {
+            local route="$1" expected="$2" attempt status
+            for attempt in {1..6}; do
+              status=$(curl --silent --show-error --max-time 14 --max-filesize 3000000 --output served --write-out '%{http_code}' "https://apparitioninstruments.co.uk$route") || true
+              if [[ "$status" = "200" ]] && cmp -s "$work/static/$expected" served; then
+                printf 'MATCH %s\n' "$route"
+                return
+              fi
+              if [[ "$attempt" != 6 ]]; then sleep 6; fi
+            done
+            printf 'Readback differs for %s (HTTP %s)\n' "$route" "$status" >&2
+            return 1
+          }
+          for route in /admin/quartermaster/ /admin/bundles/ /admin/ /admin/catalogue-settings/ /admin/delivery/ /components/ / /checkout/ /basket/ /admin/site-operations/ /admin/marketplace/ /admin/orders/ /admin/omniscience/ /admin/ironclad/ /les-paul-kits/ /products/ai-pot-ss-alphamini-a500k/; do
+            readback "$route" "${route#/}index.html"
+          done
+          for path in admin/quartermaster/{entry,history-entry,hq,manage,production,workshop}.mjs admin/application.mjs admin/bundles/bundle.mjs admin/bundles/bundle.css basket/basket.mjs commercial/packs.mjs admin/component-repository.mjs backend/catalogue-options.mjs admin/assembly-ui.mjs admin/catalogue-settings/settings.mjs admin/delivery/delivery.css admin/delivery/delivery.mjs backend/operations-admin.mjs admin/admin-gate.mjs backend/providers.mjs admin/admin.mjs components/catalogue.mjs components/cards.mjs products/compare.mjs storefront/entry.mjs collection/design.mjs collection/design.css components/components.mjs products/app.mjs backend/providers.mjs admin/orders/app.mjs admin/orders/nexus.mjs admin/orders/financial-record.mjs admin/orders/financial-inputs.mjs admin/orders/financial-order.mjs admin/orders/profitability.mjs admin/orders/summary-loader.mjs admin/orders/order-retention.mjs admin/orders/watchtower-b-test-orders.mjs admin/omniscience/entry.mjs admin/omniscience/watchtower-repository.mjs admin/marketplace/workspace.mjs commercial/checkout-quote.mjs admin/ironclad/entry.mjs admin/ironclad/app.mjs admin/ironclad/return-review.mjs admin/orders/cost-review.mjs admin/orders/reconciliation-review.mjs admin/orders/reconciliation-worklist.mjs admin/orders/reconciliation.css; do
+            readback "/$path?build=completion-1" "$path"
+          done
+          readback "/admin/marketplace/workspace.mjs?build=omni1" "admin/marketplace/workspace.mjs"
+          readback "/admin/ironclad/app.mjs?build=reconciliation-1" "admin/ironclad/app.mjs"
+          readback "/admin/ironclad/entry.mjs?build=reconciliation-1" "admin/ironclad/entry.mjs"
+          echo 'Canonical routes and Financial Core modules match the verified packing bundle.' >> "$GITHUB_STEP_SUMMARY"
