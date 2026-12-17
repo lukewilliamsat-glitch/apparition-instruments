@@ -13,6 +13,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  });
  await page.goto('https://fixture.test/admin/delivery/index.html');
  await page.evaluate(async()=>{
+ document.body.classList.add('admin-authorized');
  document.body.setAttribute('data-overseer-fixture','');
  const {bootDelivery}=await import('./delivery.mjs');
  const base={id:'standard',name:'UK Delivery',description:'Standard UK delivery',price:399,minUnits:0,minOrder:0,deliveryDays:2,dispatchDays:1};
