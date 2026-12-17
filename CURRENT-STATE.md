@@ -1,5 +1,13 @@
 # CURRENT STATE — Apparition Instruments
 
+## NEXUS UNLOCK · 17 December 2026
+
+[Receipt validation candidate](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/50020591596) passed verification on engineering/phoenix66-preview at 959b7784c8dfc1def2a0764b3103e3f72a8462cc. Protected production approval outstanding at review. Verify deployment and readback before treating it as live. Preserve the overlay in subsequent builds. Defer the wider procurement overhaul.
+
+[Read-only check](docs/operations/nexus-final-autonomy/UNLOCK.sql) returned 172 Duncan (71 uncosted), 1 capacitor-only and 50 PRS against owner counts 171, 200 and 38. Historical purchase line balances 149, 49 and 0 are not instructions to receive stock. Confirm count timing and seek evidence for the 150 capacitor-only units beyond documented purchases. Preserve unknown costs. Nine historical lines still need cost evidence.
+
+Six sales absent locally. Seller Hub confirmed both additional sales dispatched 16 December. Reconcile as history with duplicate and stock checks. Do not dispatch again. Review prior cancellation flag separately. Privacy queue at review 15,796 pending. Check archived and missing order coverage, downloaded exports and Gmail before resolution. No commercial mutations or automation changes in this pass. Keep import, reconciliation, stock publication and dispatch held pending their respective checks.
+
 ## NEXUS Final Convergence · Pass 01 AUTONOMY · 16 December 2026
 
 **Production status at 18:10 GMT** · Both hourly retrievals are operating. Order import and financial reconciliation are configured for five minutes but remain disabled without capabilities. Listing stock and dispatch remain disabled. No order, ledger or stock changes were observed. Privacy intake continues and no cases were closed during this engineering pass. Pass 01 is open and Pass 02 commercial activation is held.
