@@ -105,10 +105,15 @@ fs.mkdirSync('review',{recursive:true});
     await p.screenshot({path:'review/'+tag+'.jpg',quality:90});
    }
    await p.locator('.rf-copy a[href="#tools"]').click();
-   await p.waitForURL('**/#tools');await p.waitForTimeout(820);
+   await p.waitForURL('**/#tools');
+   // Native smooth scroll duration varies with the viewport and renderer.
+   // Require the real canvas to have left the viewport before measuring idle draws.
+   await p.waitForFunction(()=>document.querySelector('.spectre canvas').getBoundingClientRect().bottom<0);
+   await p.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))));
    assert.equal(await p.locator('#tools h2').innerText(),'Choose your next step.');
    assert.equal(await p.locator('.vc-cards a').count(),4);
    const after=await p.evaluate(()=>window.clouds);await p.waitForTimeout(240);
+   await p.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))));
    assert.equal(await p.evaluate(()=>window.clouds),after);
    console.log('PASS',tag,await hero.getAttribute('class'));
   }catch(e){console.error(tag,e.message.slice(0,460));failures.push(tag+' '+e.stack)}
