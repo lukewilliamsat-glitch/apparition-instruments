@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en-GB"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Bundles | Apparition Instruments</title>
+<link rel="stylesheet" href="/admin/ironclad/armoury.css">
+<link rel="stylesheet" href="./bundle.css?build=omni1">
+<script type="module" src="/admin/admin-gate.mjs?build=omni1" data-admin-entry="./bundle.mjs?build=omni1"></script>
+</head><body class="admin-page">
+<main class="admin-main" data-admin-workspace-owns-title><div class="armoury" id="bundles">
+<header class="top"><div><p class="kicker">COMMAND / Catalogue</p><h1>Bundles &amp; multipacks</h1></div><button type="button" id="new">New configuration</button></header>
+<p id="notice" role="status">Loading catalogue…</p>
+<div class="workspace"><section id="library"><h2>Configurations</h2><div id="offers"></div><div id="list"></div></section>
+<form id="editor" hidden><div class="top"><h2 id="title">New configuration</h2><strong id="state"></strong></div>
+<div class="form-grid"><label>Product name<input id="name" required maxlength="120"></label><label>SKU<input id="sku" maxlength="80" required pattern="[A-Za-z0-9][A-Za-z0-9_.\-]{1,79}"></label></div>
+<label>Description<input id="description" maxlength="600"></label>
+<h3>Components</h3><label>Find a component<input type="search" id="search" placeholder="Name or SKU"></label>
+<div id="results"></div><div id="parts"></div>
+<h3>Pricing</h3>
+<div class="form-grid"><label>Price calculation<select id="mode"><option value="sum">Combined component prices</option><option value="fixed">Fixed price</option><option value="percent">Percentage discount</option><option value="discount">Fixed discount</option></select></label>
+<label id="valuebox"><span id="unit">Amount (£)</span><input id="amount" type="number" min="0.01" step="0.01" required></label></div>
+<div class="metrics" id="metrics"></div>
+<label class="check"><input type="checkbox" id="website" checked>Show on website when active</label>
+<div class="actions"><button class="primary" id="save" type="submit">Save draft</button><button type="button" id="activate"></button><button type="button" id="variant">Add upgrade option</button><button type="button" id="copy">Duplicate</button><button type="button" id="archive">Delete</button></div>
+<p id="hint"></p><a href="/admin/marketplace/#product-mappings">Map an active SKU to eBay as a fixed assembly ↗</a>
+</form></div></div></main></body></html>
