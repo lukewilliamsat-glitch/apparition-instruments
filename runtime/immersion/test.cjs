@@ -1,0 +1,194 @@
+const {chromium}=require('playwright');
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const path=require('node:path'),zlib=require('node:zlib');
+const url='https://fixture.test/interactive-tools/';
+const list=root=>[...fs.readFileSync(root+'/interactive-tools/index.html','utf8').matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(m=>m[1].replaceAll('&amp;','&'));
+const original=list('before'),after=list('static');
+for(const a of original)assert(after.filter(x=>x===a).length>=original.filter(x=>x===a).length);
+assert.deepEqual([...new Set(original)].sort(),[...new Set(after)].sort());
+assert.equal(original.length,41);
+const bytes=name=>zlib.gzipSync(fs.readFileSync('static/visual/immersion/'+name)).length;
+assert(bytes('gallery.mjs')<185000&&bytes('workshop.mjs')<22000);
+fs.mkdirSync('review',{recursive:true});
+const ok=[];
+(async()=>{
+ const {forgeCircuit}=await import('../../static/circuit-forge/model.mjs');
+ const {forgeResponse}=await import('../../static/circuit-forge/response.mjs');
+ const {inspectResponse}=await import('../../static/electronics/response/analysis.mjs');
+ const {captureCircuitState,circuitStateURL}=await import('../../static/electronics/state/circuit-state.mjs');
+ const b=await chromium.launch({executablePath:process.env.CHROME||'/tmp/chromium',args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+ const bad=[];
+ try{
+ for(const [width,mode,ratio=1] of [[1440,'motion'],[390,'motion',2],[320,'motion'],[820,'motion'],[1280,'motion'],[1280,'reduce'],[390,'no-gl'],[375,'save-data'],[820,'module-error'],[390,'no-script']]){
+  const tag=width+'-'+mode,height=width<600?844:920;
+  const p=await b.newPage({viewport:{width,height},deviceScaleFactor:ratio,isMobile:width<600,hasTouch:width<600,
+   reducedMotion:mode==='reduce'?'reduce':'no-preference',javaScriptEnabled:mode!=='no-script'});
+  p.setDefaultTimeout(25000);
+  const requests=[],errors=[];
+  p.on('pageerror',e=>errors.push(e.message));
+  p.on('console',m=>{if(/INVALID_OPERATION|shader error|not compiled/i.test(m.text()))errors.push(m.text())});
+  await p.route('**/*',r=>{
+   const u=new URL(r.request().url());requests.push(u.pathname);
+   // Same seeded catalogue adapter as Reforged for the destination tools.
+   // This route exists only inside the isolated browser fixture.
+   if(u.hostname==='fixture.test'&&['/admin/assembly-repository.mjs','/admin/component-repository.mjs'].includes(u.pathname)){
+    const fixture=fs.readFileSync('static'+u.pathname,'utf8').replace("typeof window==='undefined'","true");
+    return r.fulfill({body:fixture,contentType:'application/javascript'});
+   }
+   if(u.hostname!=='fixture.test')return r.fulfill({json:[],headers:{'access-control-allow-origin':'*'}});
+   const f='static'+u.pathname+(u.pathname.endsWith('/')?'index.html':'');
+   if(mode==='module-error'&&f.endsWith('/gallery.mjs'))return r.abort();
+   if(path.resolve(f).startsWith(path.resolve('static')+path.sep)&&fs.existsSync(f))
+    return r.fulfill({path:f,contentType:f.endsWith('.mjs')?'application/javascript':undefined});
+   return r.fulfill({status:404,body:''});
+  });
+  try{
+   await p.addInitScript(mode=>{
+    if(mode==='save-data')Object.defineProperty(navigator,'connection',{value:{saveData:true}});
+    const get=HTMLCanvasElement.prototype.getContext;
+    window.renderers=new Set();window.clouds=0;
+    HTMLCanvasElement.prototype.getContext=function(id,...args){
+     if(id==='webgl2'&&mode==='no-gl')return null;
+     const ctx=get.call(this,id,...args);
+     if(id==='webgl2'&&ctx)window.renderers.add(ctx);
+     return ctx;
+    };
+    const gl=window.WebGL2RenderingContext?.prototype;
+    if(gl){
+     const draw=gl.drawArrays;
+     gl.drawArrays=function(type,start,count){
+      if(type===this.POINTS&&count>1000)window.clouds++;
+      return draw.call(this,type,start,count);
+     };
+    }
+   },mode);
+   const shot=async(name,fullPage=false)=>p.screenshot({path:'review/'+name+'.jpg',quality:90,fullPage});
+   await p.goto(url);
+   await p.evaluate(async()=>{await document.fonts.ready;
+    await Promise.all([...document.querySelectorAll('main img')].map(i=>{i.loading='eager';return i.decode()}))});
+   const layout=await p.evaluate(()=>{
+    const qs=s=>Array.from(document.querySelectorAll(s));
+    const issues=[];
+    for(const e of qs('main a, main h2, main figcaption, main button:not([hidden]), .im-plot')){
+     const r=e.getBoundingClientRect();
+     if(r.width&& (r.left<-.5||r.right>innerWidth+.5))issues.push(e.outerHTML.slice(0,45));
+    }
+    for(const el of qs('.im-section .im-wrap')){
+     const a=el.firstElementChild.getBoundingClientRect(),c=el.lastElementChild.getBoundingClientRect();
+     if(el.querySelector('figure')&&a.bottom>c.top+1&&a.right>c.left+1&&a.left<c.right-1)issues.push(el.parentElement.className);
+    }
+    const a=document.querySelector('.rf-copy').getBoundingClientRect(),b=document.querySelector('.rf-stage figure').getBoundingClientRect();
+    if(a.bottom>b.top+1&&a.right>b.left+1)issues.push('hero');
+    if(document.documentElement.scrollWidth!==innerWidth)issues.push('overflow');
+    return issues;
+   });
+   assert.deepEqual(layout,[]);
+   assert.equal(await p.locator('#tools a').count(),5);
+   for(const address of await p.locator('main a').evaluateAll(els=>els.map(a=>a.href))){
+    const u=new URL(address);assert(fs.existsSync('static'+u.pathname+'index.html'),u.pathname);
+    if(['/circuit-forge/','/wiring-generator/','/treble-bleed-designer/'].includes(u.pathname))assert.equal(JSON.parse(u.searchParams.get('sf')).configuration.position,'neck');
+   }
+   const host=p.locator('[data-scene="0"]'),button=host.locator('button');
+   if(mode==='motion'){
+    await p.waitForFunction(()=>window.clouds>=6&&document.querySelector('[data-scene="0"].is-live'));
+    await button.focus();await p.keyboard.press('Space');
+    assert.equal(await button.getAttribute('aria-label'),'Play workshop motion');
+    const snap=await p.evaluate(()=>window.clouds);await p.waitForTimeout(190);assert.equal(await p.evaluate(()=>window.clouds),snap);
+    await button.evaluate(el=>el.blur());
+    await shot(tag,true);
+    await button.evaluate(el=>el.click());
+    await p.waitForFunction(last=>window.clouds>last,snap);
+    if(width===1440||width===390){
+     if(width===1440){
+      await p.mouse.move(1100,410);
+      await p.emulateMedia({reducedMotion:'reduce'});await button.waitFor({state:'hidden'});
+      await p.emulateMedia({reducedMotion:'no-preference'});await button.waitFor({state:'visible'});
+      const lose=await p.locator('main canvas').evaluate(c=>{
+       const ext=c.getContext('webgl2').getExtension('WEBGL_lose_context');
+       if(!ext)return false;window.restore=()=>ext.restoreContext();ext.loseContext();return true;
+      });
+      assert(lose);await button.waitFor({state:'hidden'});await p.waitForTimeout(210);
+      await p.evaluate(()=>window.restore());await button.waitFor({state:'visible'});
+     }
+     for(const i of [1,2,3,0]){
+      const last=await p.evaluate(i=>{
+       document.querySelector('[data-scene="'+i+'"]').scrollIntoView({block:'center',behavior:'instant'});return window.clouds
+      },i);
+      await p.waitForFunction(([last,i])=>window.clouds>last&&document.querySelector('[data-scene="'+i+'"].is-live canvas'),[last,i]);
+      assert.deepEqual(await p.evaluate(()=>[window.renderers.size,document.querySelectorAll('.is-live').length,document.querySelectorAll('main canvas').length]),[1,1,1]);
+      if(i&&width===1440){
+       await p.evaluate(()=>document.querySelector('.is-live button').click());
+       await shot('plate-'+i);await p.evaluate(()=>document.querySelector('.is-live button').click());
+      }
+     }
+     await p.evaluate(()=>document.querySelector('.rf-copy a[href="#tools"]').click());
+     await p.waitForURL('**/#tools');
+     await p.waitForFunction(()=>{
+      const r=document.querySelector('#tools').getBoundingClientRect();
+      const top=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0;
+      return Math.abs(r.top-top)<3&&r.bottom<=innerHeight;
+     });
+     await p.evaluate(()=>scrollTo({top:document.body.scrollHeight,behavior:'instant'}));
+     // The footer can still leave a partial plate onscreen. Verify suspension at
+     // the analysis chapter in a short viewport with no visible WebGL figures.
+     await p.setViewportSize({width,height:325});
+     await p.evaluate(()=>document.querySelector('.im-lab').scrollIntoView({block:'center',behavior:'instant'}));
+     await p.waitForFunction(()=>!document.querySelector('.is-live'));
+     const idle=await p.evaluate(()=>window.clouds);
+     await p.waitForTimeout(225);assert.equal(await p.evaluate(()=>window.clouds),idle);
+     await p.setViewportSize({width,height});
+    }
+    await p.emulateMedia({reducedMotion:'reduce'});await button.waitFor({state:'hidden'});
+   }else{
+    await p.waitForTimeout(320);
+    assert.equal(requests.includes('/visual/immersion/gallery.mjs'),mode==='module-error');
+    assert.equal(await p.locator('[data-scene] img:visible').count(),4);
+    assert.equal(await p.locator('.sp-pause:visible').count(),0);
+    await shot(tag,true);
+   }
+   if(mode!=='no-script'){
+    const controls=await p.evaluate(()=>{
+     const states=[];
+     for(const b of document.querySelectorAll('.im-stops button')){
+      b.click();states.push([b.getAttribute('aria-pressed'),document.querySelector('.im-path p').textContent]);
+     }
+     return states;
+    });
+    assert.equal(new Set(controls.map(row=>row[1])).size,4);assert(controls.every(r=>r[0]==='true'));
+    for(const view of ['switch','full','neck']){
+     const choice=p.locator('button[data-zoom="'+view+'"]');
+     await choice.evaluate(b=>b.click());assert.equal(await p.locator('.im-crop').getAttribute('data-view'),view);
+     assert.equal(await choice.getAttribute('aria-pressed'),'true');
+    }
+    const rows=await p.evaluate(()=>{
+     const input=document.querySelector('#im-volume'),rows=[];
+     for(let i=2;i<=20;i++){input.value=i/2;input.dispatchEvent(new Event('input'));
+      rows.push([Number(input.value),document.querySelector('#im-level span').textContent,document.querySelector('#im-analyse').getAttribute('href'),document.querySelector('.im-curve').getAttribute('d')]);
+     }
+     return rows;
+    });
+    for(const [v,db,address,line] of rows){
+     const c=forgeCircuit({position:'neck'},{neck:{volume:v,tone:10},bridge:{volume:7,tone:10}}).circuit;
+     const report=forgeResponse(c);
+     assert.equal(inspectResponse(report,3000).current.toFixed(1),db.replace('−','-'));
+     assert.equal(address,circuitStateURL('/circuit-forge/',captureCircuitState(c),{mode:'signal'}));
+     assert.equal(line.split('L').length,report.points.length);
+    }
+    if(width===1280&&mode==='reduce'){
+     await p.locator('#im-volume').focus();await p.keyboard.press('Home');await p.keyboard.press('ArrowRight');
+     assert.equal(await p.locator('#im-volume').inputValue(),'1.5');
+     await p.locator('#im-analyse').click();await p.waitForURL('**/circuit-forge/**');
+     await p.waitForFunction(()=>document.querySelector('#forge-response-volume')?.value==='1.5');
+     await p.locator('#forge-response-graph svg').first().waitFor({state:'visible'});
+     await p.waitForFunction(()=>document.querySelector('#forge-response-summary')?.textContent.includes('Volume 1.5'));
+    }
+   }
+   assert.deepEqual(errors,[]);
+   ok.push(tag);console.log('PASS',tag);
+  }catch(e){bad.push(tag+' '+e.stack.slice(0,640)+' '+errors.join(',').slice(0,300));console.error(bad.at(-1))}
+  finally{await p.close()}
+ }
+ }finally{await b.close()}
+ fs.writeFileSync('review/results.txt',[...ok,...bad].join('\n')+'\n');
+ assert.equal(bad.length,0);assert.equal(ok.length,10);
+})().catch(e=>{console.error(e);process.exitCode=1});

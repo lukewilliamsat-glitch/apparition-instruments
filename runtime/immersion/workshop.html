@@ -1,0 +1,130 @@
+<nav id="tools" class="im-rail" aria-label="Open a workshop tool">
+ <div><a href="[[2]]"><span>01</span>Signal Forge</a>
+ <a href="[[3]]"><span>02</span>Signal Lab</a>
+ <a href="[[10]]"><span>03</span>Treble Bleed Designer</a>
+ <a href="[[4]]"><span>04</span>Wiring Generator</a>
+ <a href="[[5]]"><span>05</span>Kit Builder</a></div>
+</nav>
+<section class="im-section im-paper im-forge" aria-labelledby="im-forge">
+ <div class="im-wrap">
+  <div class="im-copy">
+   <p class="vc-kicker">01 &nbsp; / &nbsp; Circuit design</p>
+   <h2 id="im-forge">Signal <em>Forge.</em></h2>
+   <p>Build a circuit, follow the active wires and inspect the terminals. Start with a Les Paul on the neck pickup.</p>
+   <div class="im-path" hidden>
+    <div class="im-stops" role="group" aria-label="Inspect the signal path">
+     <button type="button" aria-pressed="true">Pickup</button><button type="button" aria-pressed="false">Volume</button><button type="button" aria-pressed="false">Selector</button><button type="button" aria-pressed="false">Jack</button>
+    </div>
+    <p aria-live="polite">The neck pickup’s hot lead feeds lug 3 of the volume pot.</p>
+   </div>
+   <div class="vc-actions">
+    <a class="vc-btn" href="[[6]]">Enter Signal Forge</a>
+    <a class="vc-text" href="[[7]]">Forge Pro projects</a>
+   </div>
+  </div>
+  <figure class="im-figure spectre" data-scene="1">
+   <div class="sp-window">
+    <img width="1152" height="768" src="/visual/immersion/bench.webp" loading="lazy" alt="Humbucker, volume pot, tone capacitor, selector switch and output jack">
+    <div class="im-spot" hidden></div>
+   </div>
+   <figcaption><span>Fig. 02</span> Neck pickup &nbsp; / &nbsp; Modern wiring</figcaption>[[pause]]
+  </figure>
+ </div>
+</section>
+<section class="im-section im-dark im-lab" aria-labelledby="im-lab">
+ <div class="im-wrap im-flip">
+  <div class="im-copy">
+   <p class="vc-kicker">02 &nbsp; / &nbsp; Frequency response</p>
+   <h2 id="im-lab">Signal <em>Lab.</em></h2>
+   <p>See how turning down the neck pickup changes its high frequencies. The dashed line shows the same circuit at full volume.</p>
+   <div class="im-mixer" hidden>
+    <label for="im-volume">Neck volume <output for="im-volume" id="im-knob">7 / 10</output></label>
+    <input id="im-volume" type="range" min="1" max="10" step="0.5" value="7" aria-describedby="im-level">
+   </div>
+   <div class="vc-actions"><a id="im-analyse" class="vc-btn" href="[[9]]">Open Signal Lab</a></div>
+   <details class="im-assumptions"><summary>Model assumptions</summary><p>[[assumptions]]</p></details>
+  </div>
+  <figure class="im-report">
+   <div class="im-scope-title"><div><small>Output at 3 kHz</small><output for="im-volume" id="im-level"><span>[[decibels]]</span> dB</output></div><div class="im-legend"><span>Volume <b id="im-gain">7</b></span><span>Full volume</span></div></div>
+   <div class="im-plot">
+    <svg viewBox="0 0 600 240" role="img" id="im-chart" aria-label="Modelled voltage response from 20 hertz to 20 kilohertz" preserveAspectRatio="none">
+     <defs>
+      <linearGradient id="im-fill" x2="0" y2="1"><stop stop-color="#ffcd70" stop-opacity=".35"/><stop offset="1" stop-color="#b1782a" stop-opacity=".01"/></linearGradient>
+      <linearGradient id="im-stroke"><stop stop-color="#d59842"/><stop offset=".69" stop-color="#ffeab4"/><stop offset="1" stop-color="#df9a41"/></linearGradient>
+     </defs>
+     <path class="im-grid" d="[[grids]]"/>
+     <path class="im-under" d="[[line]]L600 240H0Z"/>
+     <path class="im-ref" d="[[reference]]"/>
+     <path class="im-ray" d="M[[xp]] 0V240"/>
+     <path class="im-glow" d="[[line]]"/><path class="im-curve" d="[[line]]"/>
+     <circle class="im-marker" cx="[[xp]]" cy="[[yp]]" r="4"/>
+    </svg>[[marks]][[vertical]]
+   </div>
+   <figcaption><span>Fig. 03</span> Modelled response &nbsp; / &nbsp; Hz &amp; dB</figcaption>
+  </figure>
+ </div>
+</section>
+<div class="im-interlude" aria-hidden="true">
+ <svg viewBox="0 0 1440 140" preserveAspectRatio="none" focusable="false">
+  <defs><linearGradient id="im-silk"><stop stop-color="#c18239" stop-opacity="0"/><stop offset=".33" stop-color="#efb768"/><stop offset=".55" stop-color="#ffe0a0"/><stop offset=".83" stop-color="#de8d31"/><stop offset="1" stop-color="#ce8b31" stop-opacity="0"/></linearGradient></defs>
+  [[ribbon]]
+ </svg>
+</div>
+<section class="im-section im-dark im-bleed" aria-labelledby="im-bleed">
+ <div class="im-wrap">
+  <div class="im-copy">
+   <p class="vc-kicker">03 &nbsp; / &nbsp; Volume control</p>
+   <h2 id="im-bleed">Treble Bleed<br><em>Designer.</em></h2>
+   <p>Choose how much brightness to keep as you turn down. Compare a capacitor on its own with series and parallel resistor networks.</p>
+   <div class="vc-actions"><a class="vc-btn" href="[[10]]">Design a treble bleed</a></div>
+  </div>
+  <figure class="im-figure spectre" data-scene="2">
+   <div class="sp-window"><img width="1152" height="768" src="/visual/immersion/bleed.webp" loading="lazy" alt="Exploded view of a one nanofarad capacitor and a 150 kilohm resistor"></div>
+   <figcaption><span>Fig. 04</span> 1 nF &nbsp; / &nbsp; 150 kΩ</figcaption>[[pause]]
+  </figure>
+ </div>
+</section>
+<section class="im-section im-paper im-wire" aria-labelledby="im-wire">
+ <div class="im-wrap im-flip">
+  <div class="im-copy">
+   <p class="vc-kicker">04 &nbsp; / &nbsp; Installation</p>
+   <h2 id="im-wire">Wiring<br><em>Generator.</em></h2>
+   <p>See the controls from the back of the guitar. Check the lug numbers, trace each conductor and export the diagram for your bench.</p>
+   <div class="im-zoom" role="group" aria-label="Wiring sheet detail" hidden>
+    <button type="button" aria-pressed="true" data-zoom="neck">Neck controls</button><button type="button" aria-pressed="false" data-zoom="switch">Selector</button><button type="button" aria-pressed="false" data-zoom="full">Full sheet</button>
+   </div>
+   <div class="vc-actions"><a class="vc-btn" href="[[8]]">Open Wiring Generator</a></div>
+  </div>
+  <figure class="im-blueprint">
+   <div class="im-page">
+    <div class="im-titleblock"><span>Apparition &nbsp; / &nbsp; Les Paul</span><span>Rear view</span></div>
+    <div class="im-crop" data-view="neck"><img loading="lazy" src="/visual/immersion/diagram.svg" alt="Neck controls from the modern Les Paul wiring diagram" width="1320" height="1275"></div>
+    <div class="im-sheetfoot">Modern wiring &nbsp; · &nbsp; 2 humbuckers</div>
+   </div>
+   <figcaption><span>Fig. 05</span> Wiring diagram &nbsp; / &nbsp; <b>Neck controls</b></figcaption>
+  </figure>
+ </div>
+</section>
+<section class="im-section im-dark im-kit" aria-labelledby="im-kit">
+ <div class="im-wrap">
+  <div class="im-copy">
+   <p class="vc-kicker">05 &nbsp; / &nbsp; Harness assembly</p>
+   <h2 id="im-kit">Kit <em>Builder.</em></h2>
+   <p>Put your Les Paul harness together. Choose the pots and capacitors, check the shaft length and review the parts before you order.</p>
+   <div class="vc-actions"><a class="vc-btn" href="[[11]]">Build your kit</a></div>
+  </div>
+  <figure class="im-figure spectre" data-scene="3">
+   <div class="sp-window"><img width="1152" height="768" loading="lazy" src="/visual/immersion/kit.webp" alt="Illustrative arrangement of four control pots and two orange capacitors"></div>
+   <figcaption><span>Fig. 06</span> Les Paul &nbsp; / &nbsp; Hardware study</figcaption>[[pause]]
+  </figure>
+ </div>
+</section>
+<section class="im-section im-notes im-paper" aria-labelledby="im-notes">
+ <div class="im-wrap">
+  <div><p class="vc-kicker">From the bench</p><h2 id="im-notes">Luthier <em>Hub.</em></h2>
+   <p>Read up on components, wiring styles and installation.</p>
+   <a class="vc-text" href="[[12]]">Explore the guides</a>
+  </div>
+  <img width="720" height="342" loading="lazy" src="/visual/reforged/singlecut.svg" alt="">
+ </div>
+</section>
