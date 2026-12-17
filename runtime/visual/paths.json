@@ -8,11 +8,11 @@
   "interactive-tools/index.html": "27c07b4497b49122c93301d541acf736878d6d87b0399ea12d6f0b489c21045f",
   "les-paul-kits/index.html": "ddb69a031d2d7335483512a16c518af06a9405aeae03b6cefcf6ed11d30069e2",
   "visual/assembly.svg": "f24723a1bdcc8badc7ab5a5f8525a2d7f0a406370c990e2c39879a64e221a789",
-  "visual/collection.css": "cdecd87773ae18c33315a2e0f629d0a4ca7e85efb137d45ccf7687437c6d2502",
-  "visual/orders.css": "10788b764bc48112e11f528597de66b493745d9f4bc6f25fa52a4b7fb976acdb",
-  "visual/orders.mjs": "6083a6e1a356a7db9d79c7c624abd13a4b08eefbffca96a33cc33ccfccfc0919",
-  "visual/studio.css": "f1cbe1ab91b0a017659cbb205e8cfd1f8a228be54f57f49ec90e7d103d1bac79",
-  "visual/workbench.css": "102c8718690d2080eb6b1165832f6c4d6ae42a1377ca91036e59642fa75a8f9d",
+  "visual/collection.css": "eebeffc78c1abc563ee098399ce439e2e900fdfbdd22359185f7778bd5ec40f1",
+  "visual/orders.css": "d8febcf9deaa3306e0719588bad4317d8e7668425e898a6ac861e04a0956f260",
+  "visual/orders.mjs": "0cc39aaf7b5694a515e48cad9391cd08658ba51f67d5a618fa6fdd05a04f26e6",
+  "visual/studio.css": "61f6ad29dabad50c58a22b531c92be9a4f3cf4e0c0148e74a28e69401916c1b9",
+  "visual/workbench.css": "461fa82d901e3005546997e3f381b5d2ad64dd892593335e5006a67d4cc5be6c",
   "wiring-kits/index.html": "fe19bbf29fb450e00c9387c51346c7b9189b9b39ba9bb7ec364af89cfa776726",
   "wiring-kits/landing.mjs": "bb9c17d3bf5b9caada6c85de03cb8da752196bf7582b2dbbc8e2e484d7c36191"
 }

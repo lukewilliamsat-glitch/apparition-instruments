@@ -9,7 +9,7 @@ const hash='f'.repeat(64);
  try{
  const {financeDraft}=await import('../../static/admin/orders/finance-ui.mjs');
  const doc=financeDraft(order);
- doc.lines[0].costState='estimated';doc.lines[0].unitCostMicro=400000;
+ doc.costs.shipping={minor:91,state:'confirmed',source:'Recorded postage evidence'};doc.costs.packaging={minor:10,state:'estimated',source:'QUARTERMASTER historical packaging fixture'};doc.lines[0].costState='estimated';doc.lines[0].unitCostMicro=400000;
  const calc={partialMinor:403,provisional:['Estimated acquisition'],unknown:['Missing advertising charge coverage'],conflicts:[],fulfilmentCosts:{shipping:91,packaging:10},netRevenueMinor:718,cogsMinor:80,transactionMinor:134,productRevenueMinor:718,refundMinor:0,discountDisplayMinor:0};
  for(const size of [1440,1280,390]){
  const p=await b.newPage({viewport:{width:size,height:size===1280?800:940}}),out='review/after-order-'+size;
@@ -32,13 +32,14 @@ const hash='f'.repeat(64);
   }
   let f='static'+path+(path.endsWith('/')?'index.html':'');
   if(/^\/admin\/(assembly|component)-repository.mjs$/.test(path))return r.fulfill({body:fs.readFileSync(f,'utf8').replace("typeof window==='undefined'","true").replace('if(browserRepository)return browserRepository;',''),contentType:'application/javascript'});
-  if(path==='/admin/admin-gate.mjs')return r.fulfill({body:fs.readFileSync(f,'utf8').replace("}catch{console.error('Admin startup failed","}catch(error){console.error('Admin startup failed '+error.stack+'"),contentType:'application/javascript'});
+
   if(path==='/backend/order-data.mjs')return r.fulfill({contentType:'application/javascript',body:fs.readFileSync(f,'utf8').replace('function currentAdminOrderRepository(){','function currentAdminOrderRepository(){return {list:async()=>['+JSON.stringify(order)+'],aftercare:async()=>[]};')});
   return fs.existsSync(f)?r.fulfill({path:f,contentType:f.endsWith('mjs')?'application/javascript':undefined}):r.fulfill({status:404,body:''})
  });
  try{
   await p.goto('https://fixture.test/admin/orders/?id='+id);
-  await p.waitForTimeout(850);
+  await p.waitForFunction(()=>document.querySelector('.vc-metrics')?.textContent.includes('£4.03'),null,{timeout:12000});
+  await p.evaluate(()=>document.fonts.ready);
   const tab=name=>p.locator('#vc-tab-'+name);
   await p.screenshot({path:out+'.jpg',quality:85,fullPage:true});
   fs.writeFileSync(out+'.html',await p.content());
@@ -62,6 +63,9 @@ const hash='f'.repeat(64);
     assert(await p.locator('.dispatch-details').isVisible());
    }
   }
+  await p.locator('.vc-edit').click();
+  assert(await p.locator('.external-order-edit').isVisible());
+  await p.locator('.external-order-edit').getByRole('button',{name:'Cancel',exact:true}).click();
   await tab('Overview').press('ArrowRight');assert(await p.locator('#vc-panel-Items').isVisible());
   await p.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
   await p.waitForTimeout(350);

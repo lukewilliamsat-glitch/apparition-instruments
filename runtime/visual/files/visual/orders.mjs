@@ -55,7 +55,17 @@ export function mountOrderWorkspace(order){
  };
  brief.append(jump('Items','View item details →'));
  const top=node('div',null,'vc-summary-grid');
- top.append(brief);if(cols)top.append(cols);
+ top.append(brief);
+ if(cols){
+  const meta=cols.lastElementChild,details=node('details',null,'vc-details');
+  if(meta&&meta!==cols.firstElementChild){
+   const compact=node('div',null,'vc-meta');
+   for(const value of [labels[0],order.externalReference])if(value)compact.append(node('span',value));
+   details.append(node('summary','All order details'),meta);
+   cols.append(compact,details);
+  }
+  top.append(cols);
+ }
  const exception=node('p');
  attention.append(node('h3','Financial review'),exception,jump('Financials','Review financials →'));
  timeline.append(node('h3','Order lifecycle'));
@@ -95,11 +105,13 @@ export function mountOrderWorkspace(order){
   if(focus){
    buttons[name].focus({preventScroll:true});
    buttons[name].scrollIntoView({block:'nearest',inline:'nearest'});
-   if(bar.getBoundingClientRect().top<4)bar.parentElement.scrollIntoView({block:'start'});
+   const top=document.querySelector('.admin-app-topbar')?.getBoundingClientRect().bottom||0;
+   if(root.getBoundingClientRect().top<bar.getBoundingClientRect().bottom-1||bar.getBoundingClientRect().top<top)
+    window.scrollBy({top:bar.parentElement.getBoundingClientRect().top-top,behavior:'instant'});
   }
  }
  tabs.addEventListener('keydown',event=>{
-  const i=names.indexOf(active),target={ArrowLeft:(i+5)%6,ArrowRight:(i+1)%6,Home:0,End:5}[event.key];
+  const i=names.indexOf(active),n=names.length,target={ArrowLeft:(i+n-1)%n,ArrowRight:(i+1)%n,Home:0,End:n-1}[event.key];
   if(target!=null){event.preventDefault();select(names[target],true)}
  });
  function fromLocation(){
@@ -115,18 +127,21 @@ export function mountOrderWorkspace(order){
   const metrics=[...panels.Financials.querySelectorAll('.watchtower-profit-card')];
   const row=name=>metrics.find(x=>x.querySelector('p')?.textContent.startsWith(name));
   const review=finance?.querySelector('.nocturne-review')?.textContent;
+  const session=finance?.querySelector(':scope > p')?.textContent;
+  const issue=finance&&['uncertain','denied','expired','unavailable','conflict'].includes(finance.dataset.state);
   const partial=row('Partial contribution'),profit=row('Contribution profit');
   const inputs=[['Order total',labels[3],'Recorded total']];
   for(const [key,item] of [['Acquisition',row('Acquisition')],[partial?'Partial contribution':'Contribution profit',partial||profit],['Contribution margin',row('Contribution margin')]]){
    const detail=item?.querySelector('small')?.textContent;
    const label=item?.querySelector('p')?.textContent;
-   inputs.push([key,item?.querySelector('strong')?.textContent||'Unavailable',
-    label?.includes('estimated')?'Includes estimated costs':detail||(item?profit?.querySelector('small')?.textContent:'Evidence unavailable')]);
+   const value=item?.querySelector('strong')?.textContent||'Unavailable';
+   const qualifier=key==='Acquisition'&&value==='Unknown'?'Cost evidence unavailable':label?.includes('estimated')?'Includes estimated costs':detail||(item?profit?.querySelector('small')?.textContent:'Evidence unavailable');
+   inputs.push([key,value,qualifier]);
   }
   cards.replaceChildren(...inputs.map(([label,value,detail])=>{
    const tile=node('div');tile.append(node('span',label),node('strong',value),node('small',detail));return tile;
   }));
-  exception.textContent=review||finance?.querySelector(':scope > p')?.textContent||'Financial evidence unavailable.';
+  exception.textContent=(issue||session?.startsWith('The original sold items changed')?[session,review].filter(Boolean).join(' · '):review||session)||'Financial evidence unavailable.';
   attention.hidden=!finance;
  }
  if(finance){observer=new MutationObserver(paint);observer.observe(finance,{subtree:true,childList:true,characterData:true})}

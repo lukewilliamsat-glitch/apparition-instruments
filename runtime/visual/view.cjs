@@ -19,7 +19,10 @@ const {chromium}=require('playwright'),fs=require('fs'),assert=require('node:ass
  });
  try{
  await p.goto('https://fixture.test/'+(name==='signal'?'circuit-forge/?mode=signal':name+'/'));
- await p.waitForTimeout(650);await p.evaluate(()=>document.fonts.ready);
+ const ready={'wiring-kits':'[data-kit-direct]:visible','interactive-tools':'.it-motion','les-paul-kits':'#live-diagram','circuit-forge':'#forge-viewport svg',signal:'[data-analyse=neck]'};
+ await p.locator(ready[name]).first().waitFor({timeout:12000});
+ await p.evaluate(()=>document.fonts.ready);
+ await p.waitForTimeout(250);
  const [width,title]=await p.evaluate(()=>[document.documentElement.scrollWidth,document.body.innerText.slice(0,190)]);
  console.log(out,width,title.replaceAll('\n',' '));
  if(size===1440||size===390) fs.writeFileSync(out+'.html',await p.content());
@@ -44,8 +47,7 @@ async function verify(p,name,size,out,width){
   assert.match(await q('#fitment-progress').innerText(),/1 of 5/);
  }
  if(name==='interactive-tools'){
-  const routes=await p.locator('.vc-collection a').evaluateAll(links=>links.map(x=>new URL(x.href)));
-  assert(routes.length>=11);
+  assert(await p.locator('.vc-collection a').count()>=11);
   for(const el of await p.locator('.vc-collection a').all()){
    const url=new URL(await el.getAttribute('href'),p.url());
    assert(fs.existsSync('static'+url.pathname+'index.html'),url.pathname);

@@ -5,7 +5,7 @@
 #order-detail [hidden]{display:none!important}
 #order-detail :is(.vc-order-panel,.vc-summary-grid>*,.order-columns>*,.nocturne-columns>*,.finance-record){min-width:0;max-width:100%;overflow-wrap:anywhere}
 #order-detail a,#order-detail .vc-jump{color:var(--brass)}
-#order-detail #vc-order-bar{background:#101112;position:sticky;top:0;z-index:8;padding:12px 0 8px;border-bottom:1px solid var(--stroke)}
+#order-detail #vc-order-bar{background:#101112;position:sticky;top:76px;z-index:8;padding:12px 0 8px;border-bottom:1px solid var(--stroke)}
 #order-detail .vc-order-identity{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px}
 #order-detail #detail-title{color:var(--ivory);font:400 clamp(28px,2.5vw,46px)/1.15 Georgia,serif;letter-spacing:-.02em;margin:0}
 #order-detail #order-summary{display:flex;align-items:center;flex-wrap:wrap;gap:8px;background:none;margin:0;padding:0;border:none}
@@ -38,7 +38,7 @@
 #order-detail .finance-record .vc-evidence{margin:16px 0}
 #order-detail summary{cursor:pointer;color:var(--brass)}
 #order-detail :focus-visible{outline:2px solid #efc279;outline-offset:-2px}
-#order-detail :is(input,select,textarea,summary,button){scroll-margin-top:260px}
+#order-detail :is(input,select,textarea,summary,button){scroll-margin-top:345px}
 @media(max-width:1260px){#order-detail .vc-summary-grid{grid-template-columns:1fr}#order-detail .vc-tabs button{padding-inline:11px}}
 @media(max-width:950px),(max-height:720px){
  #order-detail #vc-order-bar{position:static}
@@ -69,7 +69,16 @@
 #order-detail .vc-order-panel :is(input,select,textarea){max-width:100%;min-width:0}
 @media(min-width:1261px){
  #order-detail .vc-summary-grid{grid-template-columns:minmax(0,.82fr) minmax(0,1.35fr)}
- #order-detail .vc-summary-grid .order-columns{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr);gap:0}
- #order-detail .vc-summary-grid .order-columns>section+section{border-left:1px solid var(--stroke);border-top:0}
 }
 @media(max-width:860px){#order-detail .vc-summary-grid{grid-template-columns:minmax(0,1fr)}}
+
+#order-detail .vc-meta,#order-detail .vc-details{padding:8px 18px 12px;color:#e5ddce}
+#order-detail .vc-meta{display:flex;gap:14px;flex-wrap:wrap;overflow-wrap:anywhere;font-size:14px}
+#order-detail .vc-details{border-top:1px solid var(--stroke)}
+#order-detail .vc-details summary{min-height:38px;line-height:38px}
+#order-detail .vc-details section{border:0;padding:0}
+#order-detail .vc-order-panel .nocturne-columns dl>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+#order-detail .vc-order-panel .nocturne-columns dd{max-width:16ch;text-align:right}
+#order-detail .vc-order-panel .nocturne-columns dt{text-transform:none}
+#order-detail .finance-record>div:first-of-type{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+#order-detail .external-order-edit{scroll-margin-top:350px}
