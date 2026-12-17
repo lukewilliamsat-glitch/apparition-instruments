@@ -1,0 +1,51 @@
+/* Scope the presentation to individual orders, including injected ECLIPSE panels. */
+#main.admin-main:has(#order-detail:not([hidden])){max-width:none;width:100%;min-width:0}
+#main:has(#order-detail:not([hidden]))>.admin-title h1{font-size:20px;margin:0}
+#main #order-detail{--brass:#e4c282;--ivory:#f7eddc;--stroke:#413c33;--graphite:#1a1b1c;width:100%;max-width:none;margin:0;padding:0;min-width:0;color:var(--ivory);background:#101112;border:none;font-variant-numeric:tabular-nums}
+#order-detail [hidden]{display:none!important}
+#order-detail :is(.vc-order-panel,.vc-summary-grid>*,.order-columns>*,.nocturne-columns>*,.finance-record){min-width:0;max-width:100%;overflow-wrap:anywhere}
+#order-detail a,#order-detail .vc-jump{color:var(--brass)}
+#order-detail #vc-order-bar{background:#101112;position:sticky;top:0;z-index:8;padding:12px 0 8px;border-bottom:1px solid var(--stroke)}
+#order-detail .vc-order-identity{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px}
+#order-detail #detail-title{color:var(--ivory);font:400 clamp(28px,2.5vw,46px)/1.15 Georgia,serif;letter-spacing:-.02em;margin:0}
+#order-detail #order-summary{display:flex;align-items:center;flex-wrap:wrap;gap:8px;background:none;margin:0;padding:0;border:none}
+#order-detail #order-summary>:last-child{display:none}
+#order-detail .watchtower-order-actions{margin:0 0 0 auto;padding:0;border:none;color:var(--brass)}
+#order-detail .watchtower-order-actions[open]{max-height:30vh;overflow:auto;flex-basis:100%}
+#order-detail .vc-metrics,#order-detail .watchtower-profit-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+#order-detail :is(.vc-metrics>div,.watchtower-profit-card,.vc-brief,.vc-attention,.vc-timeline,.order-columns>section,.nocturne-columns>section,.order-item,.order-email-status,.vc-evidence){background:var(--graphite);border:1px solid var(--stroke);border-radius:7px;padding:16px;margin:0;min-width:0}
+#order-detail :is(.vc-metrics>div,.watchtower-profit-card){display:grid;align-content:start;gap:5px;font-size:14px;line-height:1.3;padding:12px 16px}
+#order-detail :is(.vc-metrics,.watchtower-profit-metrics) strong{font:400 clamp(21px,1.9vw,34px)/1.16 Georgia,serif;color:var(--ivory);overflow-wrap:anywhere}
+#order-detail :is(.vc-metrics,.watchtower-profit-metrics) small{color:#d6cbb7;font-size:13px;overflow-wrap:anywhere}
+#order-detail .vc-tabs{display:flex;gap:6px;overflow:auto;scrollbar-width:thin}
+#order-detail .vc-tabs button,#order-detail .vc-jump{padding:9px 15px;background:#191a19;color:var(--ivory);border:1px solid #52493a;border-radius:5px;font:inherit;min-height:40px;cursor:pointer}
+#order-detail .vc-tabs button[aria-selected=true],#order-detail .vc-jump:hover{color:#ffe2a5;background:#342b1c;border-color:#c09c60}
+#order-detail .vc-order-panel{display:grid;gap:14px;padding:15px 0}
+#order-detail .vc-summary-grid,#order-detail .order-columns,#order-detail .nocturne-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0}
+#order-detail .vc-summary-grid{grid-template-columns:minmax(0,.82fr) minmax(0,1.35fr)}
+#order-detail .order-columns{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr)}
+#order-detail .vc-order-panel h3{font:400 23px/1.25 Georgia,serif;letter-spacing:0;margin:0 0 12px;color:var(--ivory)}
+#order-detail .vc-order-panel :is(address,p,dl,small,label){color:#e5ddce}
+#order-detail .vc-brief>div,#order-detail .vc-order-panel dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:6px 14px;flex-wrap:wrap;border-bottom:1px solid #36342f;padding:8px 0}
+#order-detail .vc-order-panel :is(dt,dd){font-size:14px;line-height:1.4;margin:0;max-width:100%}
+#order-detail .vc-order-panel dd{color:var(--ivory);font-weight:600}
+#order-detail .vc-jump{margin:12px 10px 0 0;color:var(--brass)}
+#order-detail .vc-attention,#order-detail .nocturne-review{background:#252118;color:#f1dbb1;border:1px solid #615034;padding:16px;border-radius:6px}
+#order-detail .vc-attention p{margin:0}
+#order-detail .vc-timeline>div{display:flex;gap:18px;flex-wrap:wrap}
+#order-detail .vc-timeline>div>div{display:grid;gap:5px;flex:1;border-top:2px solid var(--brass);padding:8px 0}
+#order-detail .finance-record,#order-detail .finance-record>div>.nocturne-panel{width:100%;background:transparent;margin:0;border:none;padding:0}
+#order-detail .finance-record .vc-evidence{margin:16px 0}
+#order-detail summary{cursor:pointer;color:var(--brass)}
+#order-detail :focus-visible{outline:2px solid #efc279;outline-offset:-2px}
+#order-detail :is(input,select,textarea,summary,button){scroll-margin-top:260px}
+@media(max-width:1260px){#order-detail .vc-summary-grid{grid-template-columns:1fr}#order-detail .vc-tabs button{padding-inline:11px}}
+@media(max-width:950px),(max-height:720px){
+ #order-detail #vc-order-bar{position:static}
+ #order-detail .vc-metrics,#order-detail .watchtower-profit-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #order-detail .vc-order-panel :is(.order-columns,.nocturne-columns){grid-template-columns:minmax(0,1fr)}
+ #order-detail .vc-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ #order-detail .vc-tabs button{padding:10px 2px;font-size:14px}
+ #order-detail .watchtower-order-actions{margin-left:0}
+ #order-detail .vc-metrics>div{padding:10px}
+}

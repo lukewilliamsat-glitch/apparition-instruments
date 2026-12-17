@@ -1,9 +1,8 @@
-@font-face{font-family:Workshop;src:url(/collection/display.woff2) format("woff2");font-display:swap}
 body:has(.vc-collection){background:#0c0d0e}
 main.vc-collection{--gold:#dec188;--ink:#f5eee0;--line:#494033;--it-gold:#dbb976;--art-paper:#171813;width:100%;max-width:none;padding:0;margin:0;background:#0c0d0e;color:var(--ink);font:16px/1.6 system-ui,sans-serif;overflow:clip}
 .vc-collection [hidden]{display:none!important}
 .vc-collection .vc-wrap{width:min(89%,1440px);margin:auto;padding-block:clamp(46px,6vw,100px)}
-.vc-collection :is(h1,h2,h3){color:var(--ink);font:400 clamp(38px,4.5vw,76px)/1.06 Workshop,Georgia,serif;letter-spacing:-.035em;margin:0 0 .42em;text-transform:none}
+.vc-collection :is(h1,h2,h3){color:var(--ink);font:400 clamp(38px,4.5vw,76px)/1.06 Georgia,"Times New Roman",serif;letter-spacing:-.035em;margin:0 0 .42em;text-transform:none}
 .vc-collection h1{font-size:clamp(53px,6.5vw,116px);line-height:.98}
 .vc-collection h1 em{font-style:normal;color:var(--gold)}
 .vc-collection h3{font-size:clamp(25px,2vw,38px)}

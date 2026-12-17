@@ -117,7 +117,7 @@ paint('<circle class="screw" cx="${16+i*25}" cy="${y}" r="6"/>','''<circle cx="$
 for cls,x,y,w,h,r,colour,high in [('bobbin-dark',0,10,156,49,9,'#262723','#676960'),('bobbin-light',0,68,156,49,9,'#dabd87','#ffe7b5'),('bobbin-light',0,27,156,58,26,'#e6ce9e','#fff2cd'),('bobbin-dark',0,10,156,100,9,'#252622','#777871')]:
     paint(f'<rect class="{cls}" x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}"/>',f'<rect x="2" y="{y+2}" width="{w-4}" height="{h-4}" rx="{r-1}" fill="{colour}" stroke="{high}" stroke-width="1.5"/><path d="M{r} {y+5}H{w-r}" stroke="{high}" stroke-width="2"/><path d="M{r} {y+h-4}H{w-r}" stroke="#111" stroke-opacity=".4" stroke-width="3"/>')
 paint('<path class="rim" d="M-19-10h38M-19 10h38"/>','''${style==='disc'?'<circle r="18" fill="#bf752f" stroke="#edac51"/><path d="M-14 0A14 14 0 0 1 7-12" stroke="#ffd68d" stroke-width="2" fill="none"/>':'<rect x="-27" y="-14" width="54" height="28" rx="'+(style==='film'?2:8)+'" fill="'+(style==='film'?'#874126':'#c15a20')+'"/><path d="M-23-7Q-22-12-16-12H17Q22-12 23-7" stroke="#ffb961" stroke-width="2" fill="none"/><path d="M-22 8Q-20 12-15 12H17Q22 12 23 8" stroke="#87390f" stroke-width="3" fill="none"/>'}
-${c.value?'<text x="0" y="3" text-anchor="middle" fill="#ffefd2" stroke="none" style="font:bold 8px monospace;fill:#ffefd2;stroke:none">'+esc(String(c.value).length<=8?c.value:'')+'</text>':''}''')
+${c.value?'<text data-vc-mark="value" x="0" y="3" text-anchor="middle" fill="#ffefd2" stroke="none" style="font:bold 8px monospace;fill:#ffefd2;stroke:none">'+esc(String(c.value).length<=8?c.value:'')+'</text>':''}''')
 paint('<path class="resistor-body" d="M-28-7l6-5h44l6 5V7l-6 5h-44l-6-5z"/>','''<path d="M-26-6L-22-10H22L26-6" stroke="#fff4d7" stroke-width="2" fill="none"/><path d="M-26 6L-22 10H22L26 6" stroke="#8a714a" stroke-width="3" fill="none"/>''')
 paint('<path class="switch-wafer" d="M-66 32h132v47H-66z"/>','''<rect x="-64" y="34" width="128" height="43" rx="3" fill="#96633a" stroke="#674226"/><path d="M-61 36H61M-61 73H61" fill="none" stroke="#dfb374" stroke-width="2"/>''')
 paint('<rect class="switch-wafer" x="-34" y="-8" width="68" height="73" rx="3"/>','''<rect x="-32" y="-6" width="64" height="69" rx="2" fill="#875439" stroke="#e0b47b" stroke-width="2"/>''')
@@ -128,3 +128,15 @@ paint('<path class="ground-symbol" d="M0 0v12m-16 0h32m-25 7h18m-13 7h8"/>','''<
 art=re.sub(r'<g data-finish="vc".*?</g>',lambda m:m[0].replace('\n',''),art,flags=re.S)
 write(artpath,art)
 subprocess.run(['node',str(here/'assembly.mjs')],check=True)
+page=style(read('admin/orders/index.html'),'orders')
+page=once(page,'<h2 id="detail-title"></h2>','<div id="vc-order-bar"><h2 id="detail-title"></h2></div>')
+write('admin/orders/index.html',once(page,'./app.mjs?build=nexus-autonomy','./app.mjs?build=vc1'))
+app=read('admin/orders/app.mjs')
+app=once(app,'function render(){','function render(){\n resetOrderWorkspace();')
+app=once(app,'  return;}\n if(aftercareView)', '  mountOrderWorkspace(order);\n  return;}\n if(aftercareView)')
+write('admin/orders/app.mjs',"import {resetOrderWorkspace,mountOrderWorkspace} from '/visual/orders.mjs?v=vc1';\n"+app)
+profit=read('admin/orders/profitability.mjs')
+profit=once(profit,' panel.append(title.header,cards,columns,packing,review,reconcile,inputsHost,status);',""" const evidence=element(d,'details',null,'vc-evidence');
+ evidence.append(element(d,'summary','Acquisition and advertising evidence'),reconcile);
+ panel.append(title.header,columns,review,cards,evidence,packing,inputsHost,status);""")
+write('admin/orders/profitability.mjs',profit)

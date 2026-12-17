@@ -66,3 +66,14 @@ body.forge-page main.forge-main{width:100%;max-width:none;margin:0;padding:12px 
  #main .forge-app-shell .forge-presentation-modes{flex-wrap:wrap}
  #main .forge-app-shell #forge-response-graph{padding:0}
 }
+#main .forge-app-shell #forge-response-graph:empty{display:none}
+@media(max-width:650px){
+ #main .forge-app-shell .forge-build-actions{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;scrollbar-width:thin}
+ #main .forge-app-shell .forge-build-actions>*{flex:none;white-space:nowrap}
+ #main .forge-app-shell .forge-shell-appbar{gap:6px 12px;display:flex;flex-wrap:wrap;align-items:center}
+ #main .forge-app-shell .forge-shell-appbar .forge-shell-identity{flex:1 1 40%}
+ #main .forge-app-shell .forge-shell-appbar button{margin:0}
+ #main .forge-app-shell .forge-shell-views,#main .forge-app-shell .forge-shell-commands{display:flex;flex-wrap:nowrap;overflow:auto}
+ #main .forge-app-shell .forge-shell-workspacebar{gap:4px}
+ #main .forge-app-shell :is(.forge-shell-commands,.forge-shell-views)>button{font-size:12px;line-height:1.2;padding:5px;flex:1 1 25%;min-width:0}
+}
