@@ -3,6 +3,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
 try{
  const title='Sprague Duncan Style Orange Drop Treble Bleed Kit 1nF + 150K';
  const component={id:'bleed-premium',sku:'CAP',name:'Internal name',category:'treble-bleeds',manufacturer:'Apparition',description:'Legacy',specs:{Capacitor:'1nF',Resistor:'150kΩ',Topology:'Capacitor + resistor in parallel'},product_content:{productTitle:title,manufacturerKey:'apparition',shortDescription:'Short description',fullDescription:'**Retain your clarity.**\n\nSecond paragraph *italic*.\nNext line.\n\n## Technical specification\n\n- Capacitor\n- Resistor\n\n<img src=x onerror=alert(1)>',productSpecifications:[{label:'Manufacturer',value:'Apparition'},{label:'Tolerance',value:'10%'}]},individually:true,in_kits:false,sale_price:749,kit_price:null,kit_price_quantity:null,stock:2,image:null,image_identity:null,image_reference:null};
+ const {lesPaulKitAssembly:assembly}=await import('../../static/admin/assemblies.mjs');const kit=assembly.kitDefinition;const kitRow={id:assembly.id,sku:assembly.sku,name:assembly.name,category:assembly.category,slug:kit.family,base_price:kit.basePrice,show_on_wiring_kits:kit.showOnWiringKits,builder_enabled:kit.builderEnabled,default_wiring_style:kit.defaults.wiring,defaults:kit.defaults,builder_options:kit.builderOptions,component_resolvers:kit.componentResolvers};
  const id='00000000-0000-4000-8000-000000000001',base={id:'standard',name:'UK Delivery',description:'Standard delivery',price:399,minUnits:0,minOrder:0,deliveryDays:2,dispatchDays:1},config={methods:[base],freeEnabled:true,freeThreshold:5000,overrides:[],promo:null};
  const page=await browser.newPage({viewport:{width:1440,height:900}});page.setDefaultTimeout(14000);page.on('pageerror',e=>console.log('pageerror',e.message));page.on('console',m=>{if(m.type()==='error')console.log('browser',m.text().slice(0,250))});let seen=[],denied=false;
  await page.addInitScript(()=>localStorage.setItem('apparition.admin.supabase-session.v1',JSON.stringify({access_token:'fixture-token',refresh_token:'fixture-refresh',expires_at:Math.floor(Date.now()/1000)+3600})));
@@ -17,6 +18,8 @@ try{
    else if(p.endsWith('/overseer_delivery_admin_read')){assert.equal(route.request().headers().authorization,'Bearer fixture-token');seen.push('read');data={active:config,draft:config,revision:1};}
    else if(p.endsWith('/overseer_delivery_admin_preview')){seen.push('preview');data=[base];}
    else if(p.endsWith('/overseer_delivery_cost_intelligence')){seen.push('cost');data={orders:2,postageMinor:800,shippingMinor:399,shippingOrders:2,packagingOrders:2,contributionMinor:300};}
+   else if(p.endsWith('/catalogue_wiring_kits'))data=[kitRow];
+   else if(p.endsWith('/kit_permitted_components'))data=kit.permittedComponentIds.map(component_id=>({assembly_id:assembly.id,component_id}));
    else if(p.endsWith('/catalogue_options'))data=[{option_set:'manufacturer',option_key:'apparition',label:'Apparition Instruments',aliases:['Apparition'],active:true,sort_order:1}];
    else if(p.endsWith('/catalogue_components'))data=[component];
    else if(p.endsWith('/catalogue_delivery_v2')){const {image,...rest}=component;data=[rest];}
