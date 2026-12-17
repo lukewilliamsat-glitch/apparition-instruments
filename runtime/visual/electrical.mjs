@@ -16,9 +16,17 @@ for(const guitar of base.allowed.guitar)
  for(const wiring of base.allowed.wiring)
  for(const bleed of base.allowed.bleed)
  cases.push({guitar,position,wiring,bleed,shielding:cases.length%2?'no':'yes',colours:base.allowed.colours[cases.length%base.allowed.colours.length]});
+import {toneSplitModifier,bridgeSplitModifier,hshSplitModifier,prsSplitModifier} from '../../before/electronics/switching/devices.mjs';
+for(const pos of ['down','up']){
+ for(const guitar of ['les-paul','sg'])cases.push({guitar,position:'both',switching:[toneSplitModifier('neck',pos),toneSplitModifier('bridge',pos)]});
+ cases.push({guitar:'hss',controlLayout:'1V2T',position:'1',switching:[bridgeSplitModifier(pos)]},
+ {guitar:'prs-se',position:'2',switching:[prsSplitModifier(pos)]},
+ {guitar:'hsh',controlLayout:'1V2T',position:'3',switching:[hshSplitModifier('neck',pos),hshSplitModifier('bridge',pos)]});
+}
+cases.push({guitar:'les-paul',position:'neck',volumeBleeds:{neck:'duncan',bridge:'prs'},neckCap:'0.047',bridgeCap:'0.015'});
 for(const opts of cases){
  let a;
- try{a=base.makeCircuit(opts)}catch(e){assert.throws(()=>next.makeCircuit(opts));rejected++;continue}
+ try{a=base.makeCircuit(opts)}catch(e){if(opts.switching||opts.volumeBleeds)throw e;assert.throws(()=>next.makeCircuit(opts));rejected++;continue}
  const b=next.makeCircuit(opts);
  assert.deepEqual(b,a);next.validateCircuit(b);next.routeClearance(b);
  layouts.add(opts.guitar);count++;

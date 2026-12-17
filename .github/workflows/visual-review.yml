@@ -49,3 +49,4 @@ jobs:
           name: visual-review
           path: review/
           retention-days: 7
+# Review desktop trace, orders and kit availability

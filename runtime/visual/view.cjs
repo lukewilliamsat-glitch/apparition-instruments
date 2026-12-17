@@ -65,7 +65,10 @@ async function verify(p,name,size,out,width){
   const [download]=await Promise.all([p.waitForEvent('download'),click('#download-diagram')]);
   const svg=fs.readFileSync(await download.path(),'utf8');assert(svg.includes('<svg'));assert(!svg.includes('NaN'));
   await p.evaluate(()=>{window.apparitionStoreState={state:'OPEN'};dispatchEvent(new Event('apparition:store-status'))});
-  assert(await q('#add-to-basket').isEnabled());
+  assert(await q('#add-to-basket').isDisabled(),'out-of-stock selection must stay blocked');
+  await click('[data-option=caps] summary');
+  await click('.choice:has([name=caps][value="sbe-200"])');
+  assert(await q('#add-to-basket').isEnabled(),await q('#copy-status').innerText());
   await p.evaluate(()=>{window.apparitionStoreState={state:'ORDERS_PAUSED'};dispatchEvent(new Event('apparition:store-status'))});
   assert(await q('#add-to-basket').isDisabled());
  }

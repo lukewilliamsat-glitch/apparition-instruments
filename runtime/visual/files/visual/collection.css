@@ -67,3 +67,5 @@ main.vc-collection{--gold:#dec188;--ink:#f5eee0;--line:#494033;--it-gold:#dbb976
  .vc-workshop .vc-craft img{aspect-ratio:auto}
  .vc-end{padding-block:50px}
 }
+.vc-cards img[src^="/collection/art/"]{background:radial-gradient(#faf6ec,#dfd5bd);padding:6px;border-radius:4px}
+.vc-collection .vc-hero h1{font-weight:500}

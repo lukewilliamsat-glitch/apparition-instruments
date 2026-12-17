@@ -1,0 +1,18 @@
+{
+  "admin/orders/app.mjs": "0c4820d5ce3853be737097cd6abd3616143a5c4f048bf32046a4c6b312e7dda8",
+  "admin/orders/index.html": "033ea76e61f89c3f92d327d370dd02c360b7d979dd5efd9e2c398fd01f9491a6",
+  "admin/orders/profitability.mjs": "638ee91717b502ca90d03c6d22c28ca096f117710d127fde3b233cd5f7791afc",
+  "circuit-forge/application-shell.mjs": "2a897fb04b748108418368c9fce98f3589f2bc491eb9f86dc110f6b4ee3c8092",
+  "circuit-forge/index.html": "3fe569aba3d0568157063f88b024ce73d93036f3beff0ba4559d5652e22db3c3",
+  "electronics/presentation/component-artwork.mjs": "e50383b611bbbf81c0e4abc593a084f048d25914445998c70624c8178a52855d",
+  "interactive-tools/index.html": "27c07b4497b49122c93301d541acf736878d6d87b0399ea12d6f0b489c21045f",
+  "les-paul-kits/index.html": "ddb69a031d2d7335483512a16c518af06a9405aeae03b6cefcf6ed11d30069e2",
+  "visual/assembly.svg": "f24723a1bdcc8badc7ab5a5f8525a2d7f0a406370c990e2c39879a64e221a789",
+  "visual/collection.css": "cdecd87773ae18c33315a2e0f629d0a4ca7e85efb137d45ccf7687437c6d2502",
+  "visual/orders.css": "10788b764bc48112e11f528597de66b493745d9f4bc6f25fa52a4b7fb976acdb",
+  "visual/orders.mjs": "6083a6e1a356a7db9d79c7c624abd13a4b08eefbffca96a33cc33ccfccfc0919",
+  "visual/studio.css": "f1cbe1ab91b0a017659cbb205e8cfd1f8a228be54f57f49ec90e7d103d1bac79",
+  "visual/workbench.css": "102c8718690d2080eb6b1165832f6c4d6ae42a1377ca91036e59642fa75a8f9d",
+  "wiring-kits/index.html": "fe19bbf29fb450e00c9387c51346c7b9189b9b39ba9bb7ec364af89cfa776726",
+  "wiring-kits/landing.mjs": "bb9c17d3bf5b9caada6c85de03cb8da752196bf7582b2dbbc8e2e484d7c36191"
+}

@@ -77,3 +77,9 @@ body.forge-page main.forge-main{width:100%;max-width:none;margin:0;padding:12px 
  #main .forge-app-shell .forge-shell-workspacebar{gap:4px}
  #main .forge-app-shell :is(.forge-shell-commands,.forge-shell-views)>button{font-size:12px;line-height:1.2;padding:5px;flex:1 1 25%;min-width:0}
 }
+#main .forge-app-shell #forge-explore{display:block;min-width:0;margin:6px 0;padding:0}
+#main .forge-app-shell #forge-explore>summary,#main .forge-app-shell #forge-diagram-key>summary{display:flex;align-items:center;gap:12px;color:#ecd29d;min-height:38px;font-size:14px;cursor:pointer}
+#main .forge-app-shell #forge-explore>summary span{color:#dbd0bc}
+#main .forge-app-shell #forge-explore>summary:after,#main .forge-app-shell #forge-diagram-key>summary:after{content:"+";margin-left:auto}
+#main .forge-app-shell #forge-explore[open]>summary:after,#main .forge-app-shell #forge-diagram-key[open]>summary:after{content:"−"}
+#main .forge-app-shell #forge-explore .forge-role-views{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 10px}

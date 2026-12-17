@@ -14,6 +14,7 @@ const hash='f'.repeat(64);
  for(const size of [1440,1280,390]){
  const p=await b.newPage({viewport:{width:size,height:size===1280?800:940}}),out='review/after-order-'+size;
  p.setDefaultTimeout(4000);
+ p.on('console',m=>{if(m.text().includes('Admin startup failed'))errors.push(m.text())});
  p.on('pageerror',e=>errors.push(e.stack));
  await p.addInitScript(()=>localStorage.setItem('apparition.admin.supabase-session.v1',JSON.stringify({access_token:'fixture.eyJpc3MiOiJodHRwczovL2FjZHhweHZrc3Zkd2Zham50emZ4LnN1cGFiYXNlLmNvL2F1dGgvdjEifQ==.fixture',refresh_token:'fixture-refresh',expires_at:Math.floor(Date.now()/1000)+3600})));
  await p.route('**/*',async r=>{
@@ -30,6 +31,8 @@ const hash='f'.repeat(64);
    return r.fulfill({json,headers});
   }
   let f='static'+path+(path.endsWith('/')?'index.html':'');
+  if(/^\/admin\/(assembly|component)-repository.mjs$/.test(path))return r.fulfill({body:fs.readFileSync(f,'utf8').replace("typeof window==='undefined'","true").replace('if(browserRepository)return browserRepository;',''),contentType:'application/javascript'});
+  if(path==='/admin/admin-gate.mjs')return r.fulfill({body:fs.readFileSync(f,'utf8').replace("}catch{console.error('Admin startup failed","}catch(error){console.error('Admin startup failed '+error.stack+'"),contentType:'application/javascript'});
   if(path==='/backend/order-data.mjs')return r.fulfill({contentType:'application/javascript',body:fs.readFileSync(f,'utf8').replace('function currentAdminOrderRepository(){','function currentAdminOrderRepository(){return {list:async()=>['+JSON.stringify(order)+'],aftercare:async()=>[]};')});
   return fs.existsSync(f)?r.fulfill({path:f,contentType:f.endsWith('mjs')?'application/javascript':undefined}):r.fulfill({status:404,body:''})
  });
