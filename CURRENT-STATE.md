@@ -1,5 +1,13 @@
 # CURRENT STATE — Apparition Instruments
 
+## Project SPECTRE III · Authenticity · 17 December 2026
+
+**Verified and awaiting protected owner review.** [Protected release 50165058580](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/50165058580) uses [source c6d2752d](https://github.com/lukewilliamsat-glitch/apparition-instruments/commit/c6d2752dd07803fc2d3bda92fbdbc96d1d6aaf12). SPECTRE II remains the last verified production and recovery deployment, `6be5a8cc-24fc-4090-9593-514e8f0e4a80`. Publication and live readback remain outstanding.
+
+[The Signal Workshop](https://apparitioninstruments.co.uk/interactive-tools/) now shares SV-001 (CTS) and SV-002 (CDE 715P) across the Signal Forge and Kit Builder scenes. The exploded treble bleed uses SV-003 and SV-004 with illustrative 1 nF and 150 kΩ markings. Lead shaping, solder joints and finishes are confined to the presentation. The original models, humbucker, electrical engine, checkout and backend are unchanged.
+
+All 674 [sealed files](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/50165058580/artifacts/17166882990) match the independent rebuild. Six files changed, two were added and 666 are unchanged. [Twelve browser cases](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/50165058580/job/154697944192) passed, covering five viewport widths, shared model loading, a delayed response, a missing model, WebGL recovery and static fallbacks. All 42 links and 19 Signal Lab volume settings were preserved. Software-rendered tests used a fixture catalogue. Physical device frame rates remain unmeasured.
+
 ## Project SPECTRE II · Immersion · 17 December 2026
 
 **Published and verified at 21:18 UTC.** [Protected release 50159303429](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/50159303429) passed owner review. Cloudflare Pages deployment `6be5a8cc-24fc-4090-9593-514e8f0e4a80` serves [source 70521019](https://github.com/lukewilliamsat-glitch/apparition-instruments/commit/70521019237e4cfd9aa7f401b3faf67c86b909a4). All 51 [live checks](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/50159303429/job/154679199712) matched the sealed build, including [The Signal Workshop](https://apparitioninstruments.co.uk/interactive-tools/) and all seven new assets. Four protected administrative functions denied anonymous access. Recovery target is SPECTRE `8ebb73f7-87c5-45d6-b936-254bc917f42c`.
