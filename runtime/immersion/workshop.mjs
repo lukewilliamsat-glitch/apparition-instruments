@@ -2,9 +2,9 @@ const $=s=>document.querySelector(s);
 const page=$('.vc-workshop'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const steps=[
  ['The neck pickup’s hot lead feeds lug 3 of the volume pot.',29,32],
- ['The wiper on lug 2 sends the signal on. The tone capacitor branches from lug 3.',55,54],
- ['In the neck position, the toggle connects the neck volume control to the output.',79,24],
- ['The signal reaches the jack tip. The sleeve connects to ground.',80,69]
+ ['The wiper on lug 2 sends the signal on. The tone capacitor branches from lug 3.',53,56],
+ ['In the neck position, the toggle connects the neck volume control to the output.',80,29],
+ ['The signal reaches the jack tip. The sleeve connects to ground.',80,74]
 ];
 let focus=-1;
 function group(selector,act){
@@ -159,7 +159,7 @@ async function enable(){
  try{
   const gl=canvas.getContext('webgl2',{antialias:true,alpha:true,powerPreference:'low-power'});
   if(!gl||!gl.getExtension('EXT_color_buffer_float')){fail();return}
-  const module=await import('./gallery.mjs?v=sv3');
+  const module=await import('./gallery.mjs?v=sv4');
   if(!permitted()||!visible()||wanted<0)return;
   rig=await module.mount(canvas,gl);
   if(!permitted()){release();return}

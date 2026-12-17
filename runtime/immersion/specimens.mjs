@@ -1,38 +1,32 @@
 // Loaded on the first hardware plate only. Sources are the existing public
-// specimen files. Keep one decoded pair for both the trace and harness.
+// specimen files. Decode each GLB once per renderer.
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import * as T from 'three';
 
-const paths=['/assets/phantasm-home109/sv-001.glb','/assets/phantasm-home109/sv-002.glb',
- '/assets/bleed115d/sv-003.glb','/assets/bleed115d/sv-004.glb'];
+import {preserveCaseStamp} from './home/cts-relief.mjs';
+
+const paths={
+ 1:'/assets/phantasm-home109/sv-001.glb',
+ 2:'/assets/phantasm-home109/sv-002.glb',
+ 4:'/assets/bleed115d/sv-004.glb',
+ 12:'/visual/immersion/sv-012.glb'
+};
 const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 
-// The two generic bleed specimens are unmarked. Wrap the displayed values
-// around the original bodies without editing the source files or the catalogue.
-function printValue(body,isCap){
- const c=document.createElement('canvas');c.width=1024;c.height=512;
+function resistorBands(body){
+ const c=document.createElement('canvas');c.width=1024;c.height=4;
  const ctx=c.getContext('2d');
- if(isCap){
-  ctx.fillStyle='#d94312';ctx.fillRect(0,0,1024,512);
-  ctx.textAlign='center';ctx.fillStyle='#251815';
-  ctx.font='bold 106px monospace';ctx.fillText('102',512,267);
-  ctx.font='bold 41px monospace';ctx.fillText('1 nF',512,324);
- }else{
-  ctx.fillStyle='#bf985c';ctx.fillRect(0,0,1024,512);
-  // 15 × 10^4 ohms. Separate the tolerance band from the three value bands.
-  for(const [x,col] of [[107,'#602807'],[316,'#045132'],[516,'#ffab05'],[851,'#9d7529']]){
-   ctx.fillStyle=col;ctx.fillRect(x,0,83,512);
-  }
+ ctx.fillStyle='#bf985c';ctx.fillRect(0,0,1024,4);
+ // Brown, green, yellow = 15 × 10^4 ohms. Keep the tolerance band separate.
+ for(const [x,col] of [[107,'#602807'],[316,'#045132'],[516,'#ffab05'],[851,'#9d7529']]){
+  ctx.fillStyle=col;ctx.fillRect(x,0,83,4);
  }
  const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;
- const m=body.material;m.map=tex;m.color.set(0xffffff);m.roughness=isCap?.28:.39;
+ const m=body.material;m.map=tex;m.color.set(0xffffff);m.roughness=.39;
  const p=body.geometry.attributes.position;
  const uv=new T.BufferAttribute(new Float32Array(p.count*2),2);
- for(let i=0;i<p.count;i++){
-  const x=p.getX(i),y=p.getY(i);
-  uv.setXY(i,isCap?.5+x/1.78:.5+x/.65,isCap&&p.getZ(i)>0?.5+y/.89:0);
- }
+ for(let i=0;i<p.count;i++)uv.setXY(i,.5+p.getX(i)/.65,.5);
  body.geometry.setAttribute('uv',uv);
 }
 // Keep both the source tin normal and the stamped normal. The original
@@ -69,7 +63,7 @@ function caseFinish(mesh){
  };
 }
 export async function specimen(index,signal){
- const url=paths[index-1];
+ const url=paths[index];
  const response=await fetch(url,{signal});
  if(!response.ok)throw Error('Specimen unavailable');
  const {scene}=await loader.parseAsync(await response.arrayBuffer(),'');
@@ -80,6 +74,12 @@ export async function specimen(index,signal){
   const m=o.material;
   if(seen.has(m))return;
   seen.add(m);
+  if(index===12){
+   if(!m.name.startsWith('SV-012 '))throw Error('Unexpected selector finish');
+   if(m.metalness>.8)m.color.multiplyScalar(.52);
+   if(m.name.endsWith('insulator')){m.roughness=.30;m.side=T.DoubleSide;solid=true}
+   return;
+  }
   if(index===1){
    if(m.name.includes('recessed')||m.name.includes('satin tin'))caseFinish(o);
    else if(m.name.includes('phenolic resin'))m.color.set(0xa65428);
@@ -109,21 +109,15 @@ export async function specimen(index,signal){
   }else if(index>=2){
    m.onBeforeCompile=shader=>{
     shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',
-     'outgoingLight *= '+(index===2?'.32':index===4?'.46':'.74')+';\n#include <opaque_fragment>');
+     'outgoingLight *= '+(index===2?'.32':'.46')+';\n#include <opaque_fragment>');
    };
    m.customProgramCacheKey=()=> 'sv-'+index;
   }
-  if(index>=3&&o.name.endsWith('_body')){
-   printValue(o,index===3);solid=true;
+  if(index===4&&o.name==='SV-004_body'){
+   resistorBands(o);solid=true;
    m.onBeforeCompile=shader=>{
     shader.vertexShader='varying vec3 part;\n'+shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n part=position;');
-    const finish=index===3?`
-     float ink=smoothstep(.08,.5,diffuseColor.r);
-     float rim=pow(1.-max(0.,dot(normal,normalize(vViewPosition))),2.);
-     float satin=exp(-215.*pow(abs(part.y-.22),2.));
-     outgoingLight*=vec3(.77,.9,.67)*(.18+.82*ink);
-     outgoingLight+=ink*(vec3(.086,.006,.001)+.082*rim+.048*satin);
-    `:`
+    const finish=`
      float side=part.y-.17*part.z;
      float glint=exp(-2900.*pow(abs(side-.052),2.));
      float lip=smoothstep(.27,.32,abs(part.x));
@@ -136,6 +130,7 @@ export async function specimen(index,signal){
   }
  });
  if(!solid)throw Error('Incomplete specimen');
- scene.name='SV-00'+index;
+ if(index===1)preserveCaseStamp({pot0:scene});
+ scene.name='SV-'+String(index).padStart(3,'0');
  return scene;
 }

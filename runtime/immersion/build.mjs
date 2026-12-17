@@ -1,5 +1,6 @@
 import {build} from '../spectre/node_modules/esbuild/lib/main.js';
-import {readFileSync as read,writeFileSync as write,mkdirSync,copyFileSync as copy,readdirSync} from 'node:fs';
+import {readFileSync as read,writeFileSync as write,mkdirSync,copyFileSync as copy} from 'node:fs';
+import {basename} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
@@ -13,7 +14,7 @@ const dir=fileURLToPath(new URL('.',import.meta.url));
 const path='visual/immersion/',out='static/'+path,page='interactive-tools/index.html';
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const prior=read('static/'+page,'utf8');
-assert.equal(sha(prior),'a5fe07d7d62108065608d18d440fdf32a9fb156a7ff7934566f5e6e05aab6eaa','Recheck the live Workshop before applying Authenticity');
+assert.equal(sha(prior),'8b4a9b7e56973977ae2b1e6fe18bab2794c992eeca5f86474a9300d23e3de260','Recheck the live Workshop before applying SPECTRE IV');
 const links=h=>[...h.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(m=>m[1]);
 const href=links(prior.split('<main')[1].split('</main>')[0]);
 const raw=i=>href[i].replaceAll('&amp;','&');
@@ -50,20 +51,32 @@ for(let i=2;i<=20;i++){
 }
 const current=readings.find(a=>a.volume===7);
 assert.equal(current.url,raw(9));
-// Keep all delivered markup. Only revalidate the workshop script and the
-// three replacement posters. Existing hero and diagram remain byte-identical.
-const html=prior.replace(/(\/visual\/immersion\/(?:bench\.webp|kit\.webp|bleed\.webp|workshop\.mjs))"/g,'$1?v=sv3"');
-assert.equal(html.split('?v=sv3').length,5);
+// This assembly was extracted from a byte-identical rebuild of the home page.
+// Stop if either end changes, so the two views cannot silently drift apart.
+for(const [file,digest] of [
+ ['static/assets/bleed115d/scene.bundle.mjs','2ecc77938ab910cd5a15c20038ee119071f0e7825fe48752159b5011882e753c'],
+ [dir+'home/assembly.mjs','6a00204d8f623c3f325fab6af345f3d5a9b5c2d264c73662ebfedd08a393a683'],
+ [dir+'home/casing-ground.mjs','6cd8954f80e81f88d6fc204f1f38856598509ba60ca2ae6c4b01b2db95a3911e']
+])assert.equal(sha(read(file)),digest,'Reconcile landing page geometry: '+file);
+const html=prior.replaceAll('?v=sv3','?v=sv4')
+ .replace('Exploded view of a one nanofarad capacitor and a 150 kilohm resistor','One nanofarad Orange Drop capacitor with a 150 kilohm resistor soldered in parallel')
+ .replace('Illustrative arrangement of four control pots and two orange capacitors','Les Paul harness with four CTS controls, two Orange Drop capacitors and cloth-covered ground wire')
+ .replace('tone capacitor, selector switch and output jack','tone capacitor, three-way toggle switch and output jack');
+assert.equal(html.split('?v=sv4').length,5);
 assert.deepEqual(links(html),links(prior));
 write('static/'+page,html);
-for(const file of ['bench.webp','bleed.webp','kit.webp']) copy(dir+file,out+file);
+const assets=['bench.webp','bleed.webp','kit.webp','sv-012.glb'];
+for(const file of assets)copy(dir+file,out+file);
 const options={absWorkingDir:dir,bundle:true,minify:true,format:'esm',target:'es2020',legalComments:'inline',nodePaths:[dir+'../spectre/node_modules']};
 const license=read('static/assets/phantasm-home109/MESHOPT-LICENSE.txt','utf8');
-await build({...options,entryPoints:['gallery.mjs'],loader:{'.woff2':'dataurl'},outExtension:{'.js':'.mjs'},
+const modules=await build({...options,metafile:true,entryPoints:['gallery.mjs'],loader:{'.woff2':'dataurl'},outExtension:{'.js':'.mjs'},
  splitting:true,banner:{js:'/*! '+license+' */'},outdir:dir+'../../'+out});
-await build({...options,entryPoints:['workshop.mjs'],external:['./gallery.mjs?v=sv3'],define:{__TRACES__:JSON.stringify(readings)},outfile:dir+'../../'+out+'workshop.mjs'});
-const paths=[page,...readdirSync(out).filter(f=>!['diagram.svg','workshop.css'].includes(f)).sort().map(f=>path+f)];
-assert.equal(paths.length,8);
+await build({...options,entryPoints:['workshop.mjs'],external:['./gallery.mjs?v=sv4'],define:{__TRACES__:JSON.stringify(readings)},outfile:dir+'../../'+out+'workshop.mjs'});
+// Preserve previously fingerprinted chunks for open tabs. Only include
+// modules emitted by this build in the new review manifest.
+const files=[...assets,'workshop.mjs',...Object.keys(modules.metafile.outputs).map(f=>basename(f))];
+const paths=[page,...files.sort().map(f=>path+f)];
+assert.equal(paths.length,11);
 const digests=Object.fromEntries(paths.map(p=>[p,sha(read('static/'+p))]));
 if(process.argv.includes('--record'))write(dir+'paths.json',JSON.stringify(digests,null,2)+'\n');
 else assert.deepEqual(digests,JSON.parse(read(dir+'paths.json','utf8')));

@@ -1,10 +1,13 @@
 {
-  "interactive-tools/index.html": "8b4a9b7e56973977ae2b1e6fe18bab2794c992eeca5f86474a9300d23e3de260",
-  "visual/immersion/bench.webp": "8ff44dd00ab07c3f2ee477fa11da0ee3085e1814b4adc72b104f98968d276fde",
-  "visual/immersion/bleed.webp": "ca8d1dbf7c7c5292a8edf23152955e7f9bee7affe835fc3d97deb3cf780ac032",
-  "visual/immersion/chunk-KSD7SAAC.mjs": "ddad0f17ef3c4dc0f016863bbd4ed0f82cf1047fdda4bb669526d557c229a886",
-  "visual/immersion/gallery.mjs": "f9f040a9b3b2844788b2189a15fd004e681925427615340c088a74cf58bde2b0",
-  "visual/immersion/kit.webp": "6142421da867c66f4755bfb3dc9d09a23938af4a33f77087c57a67596b7e68d3",
-  "visual/immersion/specimens-IGPUEMH4.mjs": "1b85ede46b8b88dd92e763a06bd2f3015dfb1631a79e4ecff0082cf7d0c08fd1",
-  "visual/immersion/workshop.mjs": "fadec3138e6869c94a06cebe3c49d360c474af190e7d0957cac26a91a99e4cb4"
+  "interactive-tools/index.html": "6242adec2f6773d972ed74366f72d45a30aff3797d2e629e46278989c7fd7173",
+  "visual/immersion/bench.webp": "5518989ebec9a5efc5766bb9a6844dd09cc34dfec24c856bf8aebe11e5a30ca1",
+  "visual/immersion/bleed.webp": "c2da229e5d7c8d8214672d50c937fd9765db1ec7707119e242d4df73922a7247",
+  "visual/immersion/chunk-4ZES7IVG.mjs": "ac934fbfacbd88bf0ae30889868bc7e7812f7d82e8baa8500bb308316bb599fd",
+  "visual/immersion/chunk-BZASVCND.mjs": "6a56c89ab3e708ca2d1d4aed27b6993e4c6a601683127edb307b6252423fcd5e",
+  "visual/immersion/gallery.mjs": "b6d525c1536dfa13dcc6959550a4cff634610fafd9763495e1d407014b4e849c",
+  "visual/immersion/harness-NMMZNSIT.mjs": "c0f84c6d53efd92f47425d47577bc0619e75a64d5d346e69d2a70f504f0962b7",
+  "visual/immersion/kit.webp": "f48dd15b811a26b159410d20415a6acb2ff27bb5962af1cf6410f1f9f6d22b06",
+  "visual/immersion/specimens-YRMFJNJD.mjs": "bb474798575c049e5f6d350beefffcce8a925241847ed744c436171bbe5104b7",
+  "visual/immersion/sv-012.glb": "fc0e5ad281de1a51f08e259092948a98dad65b5bce420e85d7dc15afd36cb5b9",
+  "visual/immersion/workshop.mjs": "b2b8bde2509c6baffccc098ef8250b82ba2da3a9683f958be24dfccd3a0a57c1"
 }

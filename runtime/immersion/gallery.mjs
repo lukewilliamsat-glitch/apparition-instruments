@@ -2,6 +2,7 @@ import * as T from 'three';
 import {studio} from '../spectre/studio.mjs';
 import {field,reticle} from '../spectre/field.mjs';
 import {humbucker} from '../spectre/hardware.mjs';
+import {parallelBleed} from './bleed.mjs';
 import {bench} from './parts.mjs';
 const {sin,cos,PI}=Math;
 
@@ -80,24 +81,23 @@ export async function mount(canvas,gl){
  let vault;
  async function prepare(id){
   if(id===0||roots[id])return;
-  const key=id===2?3:1;
-  if(!sources.has(key)){
-   const pair=(async()=>{
-    vault??=import('./specimens.mjs');
-    const {specimen}=await vault;
-    return Promise.all([key,key+1].map(n=>specimen(n,abort.signal)));
-   })();
-   sources.set(key,pair);
-  }
-  const pair=await sources.get(key);
-  if(!abort.signal.aborted&&!roots[id])chapter(id,pair);
+  vault??=import('./specimens.mjs');
+  const {specimen}=await vault;
+  const needed=id===1?[1,2,12]:id===2?[2,4]:[1,2];
+  const models=await Promise.all(needed.map(n=>{
+   if(!sources.has(n))sources.set(n,specimen(n,abort.signal));
+   return sources.get(n);
+  }));
+  if(abort.signal.aborted||roots[id])return;
+  const assembly=id===3?(await import('./harness.mjs')).harness(...models):null;
+  if(!abort.signal.aborted&&!roots[id])chapter(id,models,assembly);
  }
  function dispose(){
   abort.abort();
   rig.dispose();
   sources.clear();
  }
- function chapter(id,pair){
+ function chapter(id,models,assembly){
   const root=new T.Group();scene.add(root);roots[id]=root;
   if(id===0){
    root.add(pickup);
@@ -119,16 +119,16 @@ export async function mount(canvas,gl){
   const stage=new T.Group();root.add(stage);
   const stream=current(root,id);
   const dial=reticle();root.add(dial);dial.scale.setScalar(1.02);
-  const [first,second]=pair;
+  const [first,second,selector]=models;
   let animate;
   if(id===1){
    const body=pickup.clone();
    // Share only the housing and metalwork. The hero's field stays at the top.
    for(const c of [...body.children])if(!c.isMesh)body.remove(c);
    const a=place(stage,body,.79,[-29,11,2],[-.46,.16,.39]);
-   const b=place(stage,parts.pot(first),1.05,[6,-8,9],[-.91,.28,-.08]);
-   const c=place(stage,parts.toggle(),.91,[39,15,-6],[-.38,.23,-.17]);
-   const d=place(stage,parts.output(),1.05,[41,-19,1],[-.48,.54,-.34]);
+   const b=place(stage,parts.pot(first),1.05,[3,-10,9],[-.91,.28,-.08]);
+   const c=place(stage,parts.toggle(selector),.895,[40,19,-6],[-1.0,.5,.10]);
+   const d=place(stage,parts.output(),1.05,[41,-24,1],[-.48,.54,-.34]);
    const e=place(stage,parts.drop(second),.79,[-24,-20,8],[.18,.01,.68]);
    e.rotation.z=1.13;
    shade(stage,-25,6,104,47,.41);shade(stage,12,-10,58,53,-.45);
@@ -137,28 +137,26 @@ export async function mount(canvas,gl){
    const group=[a,b,c,d];
    animate=(t,s,x,y,f)=>{
     a.rotation.y=.12+.21*s+x*.12;b.rotation.y=.16+.13*cos(t*.44)+s*.19;
-    c.rotation.x=-.42+.08*sin(t*.6);d.rotation.y=.64+.35*s-.04*x;
+    c.rotation.x=-1.04+.06*sin(t*.6);c.rotation.y=.408+.086*s+.05*x;d.rotation.y=.64+.35*s-.04*x;
     e.rotation.z=1.13+.14*s;
     for(let i=0;i<group.length;i++)group[i].position.z=[2,9,-6,1][i]+sin(t*.74+1.8*i)*.79+f[i]*7;
     stage.rotation.z=-.03+.055*s;
    };
   }else if(id===2){
-   const cap=place(stage,parts.mount(first),2.95,[3,9,-2],[-.28,-.28,.32]);
-   const resistor=place(stage,parts.resistor(second),3.63,[-5,-11,12],[-.56,-.17,.32]);
+   const network=parallelBleed(parts.drop(first,11.1),second);
+   network.position.y=5.25;stage.add(network);
+   stage.scale.setScalar(2.64);
    dial.rotation.x=.44;
    animate=(t,s,x,y)=>{
-    cap.rotation.set(-.21+.115*s+.04*cos(t*.77),-.26+.12*x,.34+.09*s,'ZXY');
-    cap.position.set(4+2*s,11.3+1.7*s+.75*sin(t*.69),-2);
-    resistor.position.set(-3.1-1.1*s,-15.6-1.4*s-.39*sin(t*.69),11+2*s);
-    resistor.rotation.set(-.51+.079*cos(t*.44),-.13+.15*x,.34-.13*s,'ZXY');
-    stage.rotation.y=-.21*s;
+    stage.rotation.set(-.19+.15*s+.06*cos(t*.77),-.21+.16*x-.24*s,.26+.09*s,'ZXY');
+    stage.position.set(.5,-1.5+.66*sin(t*.69),-2);
    };
   }else{
-   stage.add(parts.harness(first,second));
-   stage.scale.setScalar(.977);
+   stage.add(assembly);
+   stage.scale.setScalar(.935);
    animate=(t,s,x,y)=>{
-    stage.rotation.set(-.51-s*.21+y*.06,.14+x*.04,.29+.085*s,'ZXY');
-    stage.position.set(0,.65*sin(.73*t),1+3*s);
+    stage.rotation.set(-.64-s*.15+y*.06,.16+x*.055,.245+.085*s,'ZXY');
+    stage.position.set(0,4+.65*sin(.73*t),1+3*s);
    };
   }
   updates[id]=(t,s,x,y,px,q,f)=>{
