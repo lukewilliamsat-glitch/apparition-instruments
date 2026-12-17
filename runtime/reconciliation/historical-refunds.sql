@@ -73,20 +73,6 @@ from matched
 select id,reference,revision,order_basis_hash,tx_id,refund_id,amount,occurred,new_document from plans;
 $plan$;
 revoke all on function marketplace116a.resolution_historical_refund_plan() from public,anon,authenticated;
- and a.evidence->>'status'='PAYOUT') valid
- from marketplace116a.manual_sync_evidence a where a.run_id=t.run_id and a.provider_ref=t.external_reference and a.evidence->>'feeType'='AD_FEE') signed
- where signed.n>0 and signed.n=signed.valid and ad.v->>'category'='advertising' and ad.v->>'state'='confirmed' and ad.v->>'direction'='charge'
- and ad.v->>'source'='Signed eBay Finances evidence · '||signed.ids and ad.v->>'actualMinor'=signed.net::text
-)
-and not exists(select from public.order_financial_records f cross join lateral jsonb_array_elements(f.document->'adjustments') a where a->>'id'='ebay116-'||(r.v->>'id') or a->>'source'='Verified eBay Fulfillment evidence · '||(r.v->>'id'))
-), plans as (
-select id,reference,revision,order_basis_hash,items,currency,tx_id,refund->>'id' refund_id,(refund->>'minor')::bigint amount,(refund_evidence->>'at')::timestamptz occurred,
-jsonb_set(document,'{adjustments}',jsonb_build_array(jsonb_build_object('id','ebay116-'||(refund->>'id'),'kind','refund','minor',(refund->>'minor')::bigint,'state','confirmed','source','Verified eBay Fulfillment evidence · '||(refund->>'id')))) new_document
-from matched
-)
-select id,reference,revision,order_basis_hash,tx_id,refund_id,amount,occurred,new_document from plans;
-$plan$;
-revoke all on function marketplace116a.resolution_historical_refund_plan() from public,anon,authenticated;
 
 CREATE OR REPLACE FUNCTION public.marketplace116a_autonomy_finance(p_job uuid)
  RETURNS jsonb
@@ -231,4 +217,3 @@ begin
  return jsonb_build_object('examined',examined,'applied',applied,'deferred',deferred,'refunds',refunded,'feeCreditMinor',credited,'review',review_count,'stopped',stopped);
 end $function$
 ;
-
