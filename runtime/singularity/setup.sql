@@ -1,4 +1,5 @@
 -- Disposable GitHub runner only, extending the pooled packing and order fixtures.
+alter table marketplace116a.buyer_links add column order_id uuid;
 alter table public.orders add column order_date date, add column created_at timestamptz;
 alter table quartermaster79.postage_evidence add column minor bigint, add column id uuid;
 create table public.admin_members(user_id uuid primary key);

@@ -26,7 +26,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22.20.0'
-      - name: Test the production overlay, scheduled imports and outbound transports
+      - name: Test stock recovery, current finance, scoped identities and outbound transports
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
