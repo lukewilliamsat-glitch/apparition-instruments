@@ -1,0 +1,68 @@
+/* Keep the shell's own collapsed widths, focus management and mobile drawers. */
+body.forge-page{background:#0c0d0e}
+body.forge-page main.forge-main{width:100%;max-width:none;margin:0;padding:12px clamp(10px,1.35vw,32px);background:#0c0d0e;color:#f7efdc}
+#main.forge-main .forge-app-shell{--forge-text:#f7efde;--forge-edge:#433e34;--forge-gold:#e5c283;--forge-muted:#ddd5c4;--forge-surface:#121315;background:var(--forge-surface);border:1px solid var(--forge-edge);border-radius:8px;overflow:clip}
+#main .forge-app-shell :is(.forge-shell-appbar,.forge-shell-workspacebar,.forge-shell-status){padding:8px 14px;background:#151617;border-color:var(--forge-edge)}
+#main .forge-app-shell .forge-shell-appbar strong{font:700 18px/1.3 system-ui;letter-spacing:.07em;color:#f8eacf}
+#main .forge-app-shell .forge-shell-appbar .forge-shell-identity{color:var(--forge-gold);font:500 13px/1.4 ui-monospace,monospace}
+#main .forge-app-shell :is(button,select,summary){border-radius:4px;font-size:13px}
+#main .forge-app-shell button{min-height:38px;background:#222323;color:#f7f1e3;border:1px solid #504b41;padding:7px 12px}
+#main .forge-app-shell button:hover:not(:disabled){border-color:#dcb677}
+#main .forge-app-shell button:is([aria-pressed=true],[aria-current=true]),#main .forge-shell-appbar button:last-child{background:#e4c384;border-color:#e9d19d;color:#16140e;font-weight:650}
+#main .forge-app-shell .forge-build-actions{display:flex;align-items:center;gap:6px 24px;flex-wrap:wrap;border-bottom:1px solid var(--forge-edge);margin:0;padding:5px 14px;background:#191916}
+#main .forge-app-shell .forge-build-actions a{display:inline-flex;align-items:center;min-height:32px;text-decoration:none;color:#e7cc96;font:500 13px/1.45 system-ui}
+#main .forge-build-actions a:hover{text-decoration:underline}
+#main .forge-app-shell .forge-build-actions button{margin-left:auto;min-height:32px;padding-block:4px}
+#main .forge-app-shell .forge-shell-grid{background:#0e0f10;gap:8px;padding:8px}
+#main .forge-app-shell :is(.forge-shell-browser,.forge-shell-properties,.forge-shell-workspace){background:#191a1b;color:#f7efde;border:1px solid #3e3b34;border-radius:6px;padding:12px;min-width:0}
+#main .forge-app-shell .forge-shell-workspace{background:#131415;min-height:0}
+#main .forge-app-shell .forge-shell-grid :is(aside,section)>h2:first-of-type,#main .forge-app-shell #forge-inspector-title{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#e4c182;margin:2px 0 12px}
+#main .forge-app-shell .forge-shell-workspace>h2{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+#main .forge-app-shell :is(.forge-browser-configuration,.forge-shell-properties) details{background:transparent;border-color:#484237}
+#main .forge-app-shell :is(.forge-browser-configuration,.forge-shell-properties) summary{font-size:13px;color:#eed9ae}
+#main .forge-app-shell .forge-circuit-state{background:#22211d;border:1px solid #514737;border-radius:5px}
+#main .forge-app-shell :is(.bench-modebar,.forge-presentation-modes,.forge-mobile-zoom){gap:5px;padding:0;margin:0 0 8px}
+#main .forge-app-shell .forge-viewport{height:clamp(420px,calc(100dvh - 265px),1200px);border:1px solid #83785d;border-radius:4px;background:#f3f1eb}
+#main .forge-app-shell .forge-response-lab{width:100%;max-width:none;background:#141516;min-width:0;padding:0}
+#main .forge-app-shell .forge-response-content{background:#161819;color:#faf3e4;width:100%;max-width:none;border:0;padding:clamp(8px,1vw,18px);min-width:0}
+#main .forge-app-shell .forge-response-content :is(p,small,div,h2,h3,h4,label,summary,output,span,strong,li,dd,dt){color:#f0ebdf;border-color:#4c493f}
+#main .forge-app-shell .forge-response-content :is(div,section,article,details,summary,fieldset){background-color:transparent;border-color:#4c493f}
+#main .forge-response-content :is(label,small,p,summary,button){font-size:14px;line-height:1.5}
+#main .forge-app-shell .forge-response-content button{background:#232426;color:#f2eee2}
+#main .forge-app-shell .forge-response-content button[aria-pressed=true]{background:#e4c384;color:#171611}
+#main .forge-app-shell #forge-response-graph{display:block;width:100%;background:#101212;border:1px solid #414239;border-radius:6px;padding:8px 4px;margin:8px 0 12px}
+#main #forge-response-graph svg{display:block;background:#101212;width:100%;height:auto;max-height:none}
+#main #forge-response-graph .response-grid{stroke:#353836}
+#main #forge-response-graph .response-zero{stroke:#837766}
+#main #forge-response-graph .response-axis{fill:#e7e3d5}
+#main #forge-response-graph .response-current{stroke:#f6c16f;stroke-width:3}
+#main #forge-response-graph .response-reference{stroke:#9bcabe;stroke-width:2.5;stroke-dasharray:7 5}
+#main #forge-response-graph .response-inspection line{stroke:#fdf6e5}
+#main #forge-response-graph .response-inspection-current{fill:#f6c16f}
+#main #forge-response-graph .response-inspection-reference{fill:#9bcabe}
+#main .forge-response-content #forge-response-key .forge-response-current{color:#f6c16f}
+#main .forge-response-content #forge-response-key .forge-response-reference{color:#9bcabe}
+#main .forge-response-content #forge-response-inspect{font:500 14px/1.6 ui-monospace,monospace;color:#ffe1ac}
+#main .forge-response-content :is(#forge-response-comparison,#forge-response-controls,.forge-response-explanation){padding-block:12px;margin-block:8px}
+#main .forge-response-content input[type=range]{accent-color:#deb876}
+#main .forge-app-shell :focus-visible{outline:3px solid #ebc07a;outline-offset:2px}
+@media(min-width:1101px){
+ #main .forge-app-shell:not([data-browser-collapsed=true]){--forge-browser-width:clamp(222px,17.5vw,330px)}
+ #main .forge-app-shell:not([data-properties-collapsed=true]){--forge-inspector-width:clamp(232px,19vw,365px)}
+ #main .forge-app-shell .forge-shell-grid>aside{max-height:calc(100dvh - 35px);position:sticky;top:12px;overflow:auto;scrollbar-width:thin}
+}
+@media(max-width:1100px){
+ #main .forge-app-shell .forge-shell-grid{gap:0;padding:4px}
+ #main .forge-app-shell button{min-height:44px;padding:8px}
+ #main .forge-app-shell .forge-viewport{height:clamp(330px,59dvh,720px)}
+}
+@media(max-width:650px){
+ body.forge-page main.forge-main{padding:4px}
+ #main .forge-app-shell :is(.forge-shell-appbar,.forge-shell-workspacebar,.forge-shell-workspace,.forge-shell-status){padding:7px}
+ #main .forge-app-shell :is(.forge-shell-views,.forge-shell-commands){display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+ #main .forge-app-shell .forge-build-actions{gap:4px 16px;padding:4px 9px}
+ #main .forge-app-shell .forge-build-actions a{font-size:12px;min-height:38px}
+ #main .forge-app-shell .forge-edit-actions{margin:0}
+ #main .forge-app-shell .forge-presentation-modes{flex-wrap:wrap}
+ #main .forge-app-shell #forge-response-graph{padding:0}
+}

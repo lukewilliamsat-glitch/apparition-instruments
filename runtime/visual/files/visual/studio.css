@@ -1,0 +1,62 @@
+@font-face{font-family:Workshop;src:url(/collection/display.woff2) format("woff2");font-display:swap}
+body.kit-page{background:#0c0d0e}
+.kit-page .kit-main{--ink:#f8f0de;--metal:#e4c485;--edge:#484135;--face:#191a19;background:#0c0d0e;color:var(--ink);width:min(94%,1780px);max-width:none;margin:auto;padding:28px 0 118px}
+.kit-main [hidden]{display:none!important}
+.kit-page .kit-main .kit-intro{display:block;margin:0 0 28px;padding:0;border:none;max-width:none}
+.kit-main .kit-intro .text-link{float:right}
+.kit-page .kit-main .kit-intro h1{font:400 clamp(36px,4vw,64px)/1.12 Workshop,Georgia,serif;letter-spacing:-.03em;margin:12px 0;color:var(--ink);max-width:none}
+.kit-main .kit-intro p{color:#d8d4c9;font-size:16px;margin:0;max-width:none}
+.kit-page .kit-main :is(.eyebrow,.section-selection,.text-button,.text-link){color:var(--metal)}
+.kit-main .kit-intro .eyebrow,.kit-main .circuit-title .eyebrow{font:600 12px/1.6 ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase}
+.kit-page .kit-main .kit-layout{display:grid;gap:22px;grid-template-columns:minmax(345px,.78fr) minmax(0,1.38fr);align-items:start;margin:0}
+.kit-page .kit-main .kit-aside{position:static;display:flex;flex-direction:column;gap:16px;min-width:0;max-height:none;overflow:visible}
+.kit-page .kit-main :is(.kit-form,.kit-summary,.circuit-card){background:var(--face);border:1px solid var(--edge);border-radius:8px;padding:clamp(14px,1.5vw,26px);margin:0;width:100%;min-width:0;color:var(--ink)}
+.kit-page .kit-main .kit-form{position:sticky;top:12px;max-height:calc(100dvh - 110px);overflow:auto;scrollbar-width:thin;scroll-padding:12px}
+.kit-page .kit-main .form-heading{display:flex;justify-content:space-between;gap:8px;padding:0 0 12px;margin:0}
+.kit-page .kit-main :is(.form-heading h2,#kit-type){font:400 clamp(24px,2vw,38px)/1.2 Workshop,Georgia,serif;letter-spacing:-.02em;color:var(--ink);margin:0}
+.kit-page .kit-main details.kit-section{padding:0 14px;border:1px solid #393831;border-radius:5px;background:#141514;margin:8px 0}
+.kit-page .kit-main details.kit-section[open]{border-color:#a68751;background:#201e19}
+.kit-main .kit-section>summary{padding:12px 25px 12px 0;min-height:48px;color:var(--ink)}
+.kit-main .kit-section .section-heading{font-size:16px;color:var(--ink)}
+.kit-page .kit-main .kit-section .section-selection{margin-top:2px;font-size:13px}
+.kit-main .kit-section:is([data-option=pots],[data-option=caps],[data-option=bleed]) .section-heading:after{content:"";display:inline-block;vertical-align:middle;width:48px;height:30px;margin-left:10px;background:center/contain no-repeat var(--part)}
+.kit-main [data-option=pots]{--part:url(/collection/art/potentiometer-standard.png)}
+.kit-main [data-option=caps]{--part:url(/collection/art/treble-bleed-capacitor-only.svg)}
+.kit-main [data-option=bleed]{--part:url(/collection/art/treble-bleed-parallel-rc.svg)}
+.kit-page .kit-main .choice{border-radius:4px;padding:12px;color:var(--ink);background:#171817}
+.kit-page .kit-main .choice:has(input:checked){border-color:var(--metal);background:#30291e}
+.kit-page .kit-main .circuit-card{background-color:#151613;background-image:linear-gradient(#ffdfa009 1px,transparent 1px),linear-gradient(90deg,#ffdfa009 1px,transparent 1px);background-size:24px 24px;position:relative}
+.kit-page .kit-main :is(.kit-view-controls,.architect-modes,.circuit-title){display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px}
+.kit-main .circuit-title{justify-content:space-between}
+.kit-page .kit-main :is(.kit-view-controls,.architect-modes) button{flex:1 1 auto;min-height:40px;padding:7px 10px;border:1px solid #514a3f;border-radius:4px;background:#1d1e1a;color:var(--ink);font-size:14px}
+.kit-page .kit-main :is(.kit-view-controls,.architect-modes) button[aria-pressed=true]{background:#3b3122;border-color:var(--metal);color:#ffe5af}
+.kit-main #kit-view-note,.kit-main .diagram-note{color:#d9d2c0;font-size:14px;margin:6px 0}
+.kit-page .kit-main .diagram-tools{margin:5px 0}
+.kit-page .kit-main #diagram-scroll:not(.enlarged){border-radius:5px}
+.kit-main #kit-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));column-gap:26px}
+.kit-main #kit-summary dd{overflow-wrap:anywhere}
+.kit-page .kit-main .builder-total-bar{display:flex;position:fixed;z-index:25;top:auto;bottom:0;left:0;right:0;width:100%;max-width:none;padding:12px 3% max(12px,env(safe-area-inset-bottom));margin:0;gap:22px;align-items:center;justify-content:flex-end;border-top:1px solid #716040;background:#201f1aff;color:var(--ink);box-shadow:0 -8px 25px #0004}
+.kit-main .builder-total-bar>span{margin-right:auto;letter-spacing:.1em}
+.kit-main .builder-total-bar a{color:var(--ink);font-size:14px}
+.kit-main .builder-total-bar #builder-total{color:var(--metal);font-size:23px;margin-left:8px}
+.kit-page .kit-main .builder-total-bar .kit-action-row{display:block;margin:0;padding:0;width:auto}
+.kit-main .builder-total-bar #add-to-basket{min-height:46px;padding:12px 24px;border-radius:4px;font-size:16px}
+body.kit-page footer{margin-bottom:88px}
+.kit-main :is(a,button,summary,input,select,#kit-review,#live-preview){scroll-margin-block:24px 105px}
+@media(min-width:960px){
+ .kit-page .kit-main .kit-aside{position:sticky;top:12px;max-height:calc(100dvh - 110px);overflow:auto;scrollbar-width:thin;scroll-padding-bottom:30px}
+ .kit-page .kit-main .kit-layout{min-height:calc(100dvh - 105px)}
+}
+@media(max-width:959px){
+ .kit-page .kit-main .kit-layout{grid-template-columns:minmax(0,1fr)}
+ .kit-page .kit-main .kit-form{position:static;max-height:none;overflow:visible}
+ .kit-page .kit-main .mobile-kit-links{display:flex;justify-content:space-between;position:static;margin:12px 0}
+ .kit-main .kit-intro .text-link{float:none;display:block;margin-bottom:14px}
+ .kit-page .kit-main .builder-total-bar>span{display:none}
+ .kit-page .kit-main .builder-total-bar{justify-content:space-between;gap:8px}
+ .kit-page .kit-main .builder-total-bar a{display:flex;flex-direction:column;font-size:13px}
+ .kit-main .builder-total-bar a span{display:none}
+ .kit-main .builder-total-bar #builder-total{font-size:18px;margin:0}
+ .kit-main .builder-total-bar #add-to-basket{font-size:14px;padding:10px 12px}
+}
+@media print{.kit-page .kit-main .builder-total-bar{display:none}.kit-page .kit-main :is(.kit-form,.kit-aside){position:static;max-height:none;overflow:visible}}
