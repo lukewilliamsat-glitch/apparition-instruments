@@ -50,9 +50,9 @@ file,head,old,tail=load('wiring-kits')
 kit=old[:old.index('<section')]+hero('Your guitar.<br><em>Your circuit.</em>','The Harness Collection',
     img('harness','Rear view of a four-control harness with two tone capacitors',True),'Fig. 01','Les Paul style &nbsp; / &nbsp; Rear view',
     old[old.index('<div class="vc-actions">'):old.index('</div></div>')+6],
-    'Choose the wiring, controls and capacitors for your guitar. We assemble and test each harness by hand in the UK.')
+    'Choose your wiring, controls and capacitors. We assemble and test each harness by hand in the UK.')
 kit+=old[old.index('<div class="vc-index">'):old.index('<article class="vc-flagship"')]
-kit+=f'''<article class="vc-flagship" hidden><div class="rf-drawing">{img("singlecut","Single-cut guitar with four controls")}<small>LP &nbsp; / &nbsp; Two volume &nbsp; · &nbsp; Two tone</small></div>
+kit+=f'''<article class="vc-flagship" hidden><div class="rf-drawing">{img("controls","Selector, volume and tone control positions on a single-cut guitar")}<small>LP &nbsp; / &nbsp; Two volume &nbsp; · &nbsp; Two tone</small></div>
 <div><small>Featured harness</small><h3></h3><p>Choose 50s, 60s or Modern wiring. Specify the shaft length, then select a tone capacitor for each pickup.</p>
 <a class="vc-btn" hidden>Configure your harness ↗</a></div></article>'''
 families=old[old.index('<div class="family-browser">'):old.index('<section id="components"')]
@@ -65,7 +65,7 @@ kit+=cards([
  (img('bleed'),'Treble bleeds','03 / Volume','Add an optional network to retain high frequencies as you lower the volume.')])
 kit+='''</section><section class="vc-paper"><div class="vc-wrap">
 <div class="rf-checks"><div><p class="vc-kicker">03 / Workshop checks</p><h2>From our bench <br>to your guitar.</h2><a class="vc-text" href="/wiring-kits/help-me-choose/">Compare wiring options →</a></div>
-<ol><li><strong>Confirm the fit</strong>Check your instrument against the five measurements and layout checks below.</li>
+<ol><li><strong>Confirm the fit</strong>Check the control layout and mounting dimensions against your guitar.</li>
 <li><strong>Hand assembly</strong>We wire the controls to your chosen specification in our UK workshop.</li>
 <li><strong>Electrical testing</strong>We test each assembled harness before it leaves the bench.</li></ol></div>'''
 kit+=old[old.index('<details class="fitment-panel"'):]

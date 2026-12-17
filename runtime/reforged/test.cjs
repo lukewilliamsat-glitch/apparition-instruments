@@ -4,9 +4,9 @@ const {chromium}=require('playwright'),fs=require('fs'),assert=require('node:ass
  fs.mkdirSync('review',{recursive:true});
  let errors=[];
  try{
- for(const size of [1440,390,820,320]){
+ for(const size of [1440,390,820,320,1280]){
  for(const name of ['wiring-kits','interactive-tools']){
- const p=await b.newPage({viewport:{width:size,height:size===1280?800: size<600?844:960},reducedMotion:'reduce'});
+ const p=await b.newPage({viewport:{width:size,height:size===1280?800: size<600?844:960},reducedMotion:size===1280?'no-preference':'reduce'});
  p.setDefaultTimeout(4000);
  const base=!!process.env.BASE, src=base?'before':'static', out='review/'+(base?'before-':'after-')+name+'-'+size;
  p.on('pageerror',e=>errors.push(out+' '+e.stack)); 
@@ -44,10 +44,27 @@ const {chromium}=require('playwright'),fs=require('fs'),assert=require('node:ass
 async function verify(p,name,size,out,width){
  const q=s=>p.locator(s).first(),click=s=>q(s).click();
  assert.equal(width,size,'page overflow');
+ assert.equal(await p.locator('main h1').count(),1);
+ assert.deepEqual(await p.locator('main img,main h1,main h2,main h3,main a[href]').evaluateAll(elements=>elements.filter(el=>{
+   const box=el.getBoundingClientRect();
+   return el.getClientRects().length && (box.left< -1 || box.right>innerWidth+1);
+ }).map(el=>el.outerHTML.slice(0,84))),[]);
+ for(const link of await p.locator('main a[href^="#"]').all()){
+   assert.equal(await p.locator(await link.getAttribute('href')).count(),1);
+ }
+ assert(await q('.rf-object img').isVisible());
+ assert.equal(await p.locator('.rf-detail img').count(),name==='wiring-kits'?3:4);
  if(name==='wiring-kits'){
   assert.equal(await q('[data-kit-direct]').getAttribute('href'),'/les-paul-kits/');
   assert.equal(await q('.vc-flagship a').getAttribute('href'),'/les-paul-kits/');
   assert.equal(await q('.vc-art img').evaluate(el=>el.naturalWidth>0),true);
+  assert.equal(await p.locator('.family-row > img').count(),3);
+  assert.equal(await p.locator('.family-row > div a[href]').count(),1);
+  assert.equal(await p.locator('.family-row > div span a').count(),0);
+  assert.equal(await q('.vc-flagship').isVisible(),true);
+  await click('a[href="#fitment"]');
+  await q('#fitment[open]').waitFor();
+  await click('#fitment summary');
   await click('#fitment summary');await click('#fitment input');
   assert.match(await q('#fitment-progress').innerText(),/1 of 5/);
  }
@@ -58,6 +75,11 @@ async function verify(p,name,size,out,width){
    assert(fs.existsSync('static'+url.pathname+'index.html'),url.pathname);
    if(['/circuit-forge/','/wiring-generator/','/treble-bleed-designer/'].includes(url.pathname))assert(url.searchParams.get('sf'));
   }
-  assert.equal(await p.locator('.it-motion.is-in-view').count(),0);
+  if(size===1280)await q('.it-motion.is-in-view').waitFor();
+  else assert.equal(await p.locator('.it-motion.is-in-view').count(),0);
+  assert.equal(await p.locator('.vc-cards a').count(),4);
+  await click('a[href="#tools"]');
+  assert.equal(new URL(p.url()).hash,'#tools');
+  assert.equal(await q('#tools h2').innerText(),'Choose your next step.');
  }
 }

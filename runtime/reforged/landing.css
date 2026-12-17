@@ -55,20 +55,21 @@ main.vc-collection{
 .rf-drawing:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#876b311d 1px,transparent 1px),linear-gradient(90deg,#876b311d 1px,transparent 1px);background-size:22px 22px;mask-image:radial-gradient(ellipse,#000 45%,transparent 78%)}
 .rf-drawing img{display:block;aspect-ratio:720/342;width:100%;object-fit:contain}
 .rf-drawing small{display:block;text-align:center;margin:3px 0 9px}
-.vc-collection .family-browser,.vc-cards{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:26px}
+.vc-collection .family-browser,.vc-cards{border-top:0;margin-bottom:0;display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:26px}
 .vc-collection .family-row,.vc-cards>*{display:block;padding:0;border-radius:5px;border:1px solid var(--rule);text-decoration:none;overflow:hidden}
 .vc-collection .family-row{padding:18px 21px;background:linear-gradient(120deg,#fff5,#bf9c550a)}
 .vc-collection .family-row img{display:block;width:100%;aspect-ratio:720/342;object-fit:contain;margin:0 auto 16px}
 .vc-collection .family-row h3{font-size:clamp(22px,1.8vw,26px);padding-bottom:12px;border-bottom:1px solid var(--rule)}
 .vc-collection .family-row :is(a,span){display:flex;align-items:center;gap:4px;justify-content:space-between;flex-wrap:wrap;margin-top:9px;font-size:14px}
-.vc-collection .family-row a{font-weight:600;min-height:32px}
-.vc-collection .family-row small{font-size:10px;letter-spacing:.04em}
+.vc-collection .family-row a{font-weight:600;min-height:30px;border:0;padding:0}
+.vc-collection .family-row>div{display:block}
+.vc-collection .family-row small{margin:0;font-size:10px;letter-spacing:.04em}
 .vc-collection .family-row span small{color:#61594b}
 .vc-cards>*{background:#181917;border-color:#3c3a32}
 .rf-detail{position:relative;display:grid;place-items:center;overflow:hidden;background:#eae2ce;background-image:radial-gradient(#faf6eb,transparent 85%),linear-gradient(90deg,#ac925920 1px,transparent 1px),linear-gradient(#ac925920 1px,transparent 1px);background-size:auto,22px 22px,22px 22px;aspect-ratio:1.67}
-.rf-detail img{display:block;position:absolute;top:4%;left:5%;height:80%;width:90%;object-fit:contain;transition:transform .45s ease}
-.rf-detail img[src*="potentiometer"]{mix-blend-mode:multiply;height:76%;top:6%;transform:rotate(-12deg)}
-.rf-detail small{position:absolute;left:18px;bottom:12px;font-size:10px;color:#61461a}
+.rf-detail img{display:block;position:absolute;top:4%;left:5%;height:78%;width:90%;object-fit:contain;transition:transform .45s ease}
+.rf-detail img[src*="potentiometer"]{mix-blend-mode:multiply;height:90%;top:-1%;transform:rotate(-12deg)}
+.vc-collection .rf-detail small{position:absolute;left:18px;bottom:12px;font-size:10px;color:#61461a}
 .rf-note{padding:clamp(18px,2vw,30px)}
 .rf-note h3{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .rf-note h3 span{font:22px system-ui;color:var(--gold)}
@@ -89,9 +90,9 @@ main.vc-collection{
 .vc-end h2,.vc-craft h2,.rf-hub h2{margin-bottom:18px}
 .vc-collection .vc-craft{grid-template-columns:1fr 1.1fr}
 .vc-workshop .vc-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
-.vc-workshop .rf-detail{aspect-ratio:2.36;background-color:#111310;background-image:var(--grid),radial-gradient(ellipse,#34322699,transparent 82%);background-size:26px 26px,26px 26px,auto;border-bottom:1px solid var(--rule)}
-.vc-workshop .rf-detail img{top:3%;height:82%;left:0;width:100%}
-.vc-workshop .rf-detail small{color:var(--gold)}
+.vc-workshop .rf-detail{aspect-ratio:2.2;background-color:#111310;background-image:var(--grid),radial-gradient(ellipse,#34322699,transparent 82%);background-size:26px 26px,26px 26px,auto;border-bottom:1px solid var(--rule)}
+.vc-workshop .rf-detail img{top:3%;height:78%;left:0;width:100%}
+.vc-collection.vc-workshop .rf-detail small{color:var(--gold)}
 .vc-workshop .vc-cards a:is(:hover,:focus-visible){border-color:var(--gold)}
 .vc-workshop .vc-cards a:is(:hover,:focus-visible) img{transform:scale(1.055)}
 .vc-collection .rf-hub{text-align:center}
@@ -127,21 +128,30 @@ main.vc-collection{
  .vc-collection .family-browser{gap:12px}
  .vc-collection .family-row{display:grid;grid-template-columns:36% 1fr;gap:0 14px}
  .vc-collection .family-row h3{font-size:20px;grid-column:2}
- .vc-collection .family-row img{grid-row:1/3;margin:auto}
+ .vc-collection .family-row img{grid-row:1/3;margin:auto;width:100%}
  .vc-collection .family-row :is(a,span){display:block;margin-top:6px;font-size:13px}
  .vc-collection .family-row small{display:block}
  .rf-note p{font-size:14px}
  .rf-checks h2 br{display:none}
- .rf-checks h2 br:after{content:" "}
  .rf-checks li{padding-left:36px}
  .vc-workshop .rf-detail{aspect-ratio:2}
+ .vc-collection .rf-detail small{font-size:10px;bottom:9px;left:12px}
  .vc-workshop .rf-detail img{height:75%}
  .vc-collection summary .eyebrow{display:block}
  .vc-collection .vc-cards,.rf-drawing{width:min(100%,490px);margin-inline:auto}
 }
 @media(max-width:370px){
+ .vc-collection .vc-actions{gap:7px}
+ .vc-collection .vc-btn{padding-inline:10px}
  .vc-collection .vc-index{display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:0}
  .vc-collection .vc-index a:first-child:nth-last-child(3){grid-column:1/-1}
  .vc-collection .vc-btn,.vc-collection .vc-text{font-size:13px}
  .rf-plate figcaption span{padding-right:6px}
+}
+
+@media(min-width:791px) and (max-width:1080px){
+ .vc-collection .family-row :is(a,span){display:block}
+ .vc-collection .family-row small{display:block}
+ .vc-workshop .rf-detail{aspect-ratio:2}
+ .vc-workshop .rf-detail img{height:74%}
 }

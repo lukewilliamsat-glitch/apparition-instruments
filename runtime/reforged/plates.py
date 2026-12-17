@@ -75,17 +75,19 @@ def defs():
 
 def assembly():
     # A rear-facing product illustration. One side of the grounding bus stays open.
-    s=lead('M-18 3L-18 271L258 271L258 3',7)
+    s=''
     for x in [0,276]:
         pair=use('can')+use('can',0,274,180)
         pair+=lead('M35 96 Q54 96 54 74V39 Q54 31 45 30L33 28',5)
-        pair+=lead('M35 178 Q52 178 52 196V238 Q52 246 35 246',5)
+        pair+=lead('M-35 178 Q-52 178-52 196V238 Q-52 246-35 246',5)
         pair+=lead('M-35 96H-73 Q-85 96-85 109V130 Q-85 137-68 137 M67 137 Q85 137 85 147V165 Q85 178 69 178 H0',5)
         pair+=use('cap',0,137,0,.9)
-        for u,v in [(-18,3),(-18,271),(-35,96),(35,96),(35,178),(0,178),(35,246),(33,28)]:
+        side=-1 if x==0 else 1
+        pair+=group(0,0,lead('M54 0H90Q107 0 107 17V257Q107 274 90 274H54',6) if side>0 else lead('M-54 0H-90Q-107 0-107 17V257Q-107 274-90 274H-54',6))
+        for u,v in [(54*side,0),(54*side,274),(-35,96),(35,96),(-35,178),(0,178),(-35,246),(33,28)]:
             pair+=circle(u,v,8,'url(#solder)','#817764')
         s+=group(x,0,pair)
-    return s
+    return s+lead('M46 274H230',6)+circle(46,274,8,'url(#solder)')+circle(230,274,8,'url(#solder)')
 
 def hero():
     s='<g filter="url(#lift)">'+group(244,143,assembly(),-10)+'</g>'
@@ -188,8 +190,8 @@ def scope():
 def card(i):
     if i==0:
         s=group(148,116,pickup(),0,.47)+use('can',468,95,0,.94)
-        s+=path('M186 157V186Q186 197 197 197H425Q435 197 435 185','#db8546',5)
-        s+=path('M220 157V181H352Q364 181 364 169V109Q364 95 379 95H453','#e5dfc9',4)
+        s+=path('M186 167V186Q186 197 197 197H425Q435 197 435 185','#db8546',5)
+        s+=path('M220 167V181H352Q364 181 364 169V109Q364 95 379 95H453','#e5dfc9',4)
         s+=circle(453,95,7,'url(#solder)')
         return s
     if i==1:return scope()
@@ -197,7 +199,7 @@ def card(i):
         s=lead('M-65-20H-78Q-88-20-88-10V39Q-88 50-103 50H-142 M65-20H78Q88-20 88-10V39Q88 50 103 50H142 M-88 30H88',4)
         s+=use('res',0,30)+use('mini',0,-20,0,.91)
         return group(310,113,s,0,1.63)
-    return group(309,121,use('can',-154,-12,0,.86)+lead('M-124 70V8Q-124 0-114 0H114Q124 0 124 8V70',4)+use('can',154,-12,0,.86)+use('cap',0,0,0,1.09),-6,1.15)
+    return group(309,121,use('can',-180,-12,0,.86)+lead('M-91 39V6Q-91 0-75 0H75Q91 0 91 6V39',4)+use('can',180,-12,0,.86)+use('cap',0,0,0,1.09),-6,1.15)
 
 def draw(root):
     out=root/'visual'/'reforged'
@@ -222,6 +224,14 @@ def draw(root):
         assert set(re.findall(r'(?:href="|url\()#([a-z]+)',artwork))<=set(parts)|{'stamp'}
         (out/(name+'.svg')).write_text(artwork)
     svg('harness',800,510,hero())
+    # Detail crop of the featured body, with individual control callouts.
+    focus=group(125,171,instrument(0),0,1.43)
+    for x,y,dx,dy,label in [(442,102,520,46,'SELECTOR'),(195,210,71,252,'TONE'),(250,237,389,322,'VOLUME')]:
+        focus+=path(f'M{x} {y}L{dx} {dy}h{148 if x<dx else -56}','#fdf1c9',3)
+        focus+=path(f'M{x} {y}L{dx} {dy}h{148 if x<dx else -56}','#846027',1.6)
+        focus+=circle(x,y,16,'none','#fbcb6a',2)
+        focus+=note(dx if x<dx else 14,dy-10,label,'start',16,'#5d451f')
+    svg('controls',720,342,focus)
     svg('field',800,500,wave())
     for i,name in enumerate(['singlecut','doublecut','offset']):
         svg(name,720,342,elevation(i))
@@ -229,6 +239,6 @@ def draw(root):
         svg(name,620,240,card(i))
     svg('drop',360,220,group(182,83,lead('M-67 18Q-67 39-52 46V90M67 18Q67 39 52 46V90',3)+use('cap'),-12,1.34))
     svg('bleed',360,220,group(180,98,lead('M-65 12V70M65 12V70M-65 44H65',3)+use('mini',0,0,0,.90)+use('res',0,44,0,.85),-12,1.45))
-    svg('inspect',620,300,group(138,143,pickup(),-15,.55)+path('M211 227V252H422','#bd691b',4)+use('can',466,133,0,1.26)+circle(422,252,15,'none','#995721',2)+circle(422,252,19,'none','#995721',1)+path('M401 259H305L280 277H125','#995721',1.5)+note(124,268,'TERMINAL','start',13,'#78471b'))
+    svg('inspect',620,300,group(138,143,pickup(),-15,.55)+path('M211 187V235Q211 252 228 252H422','#bd691b',4)+use('can',466,133,0,1.26)+circle(422,252,15,'none','#995721',2)+circle(422,252,19,'none','#995721',1)+path('M401 259H305L280 277H125','#995721',1.5)+note(124,268,'TERMINAL','start',13,'#78471b'))
 if __name__=='__main__':draw(Path('static'))
 
