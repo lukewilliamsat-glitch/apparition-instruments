@@ -195,3 +195,4 @@ jobs:
           readback "/admin/ironclad/app.mjs?build=reconciliation-1" "admin/ironclad/app.mjs"
           readback "/admin/ironclad/entry.mjs?build=reconciliation-1" "admin/ironclad/entry.mjs"
           echo 'Canonical routes and Financial Core modules match the verified SINGULARITY bundle.' >> "$GITHUB_STEP_SUMMARY"
+# Fresh protected approval request: original run 50094897192 was cancelled following repeated GitHub HTTP 500 approval errors.
