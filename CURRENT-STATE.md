@@ -1,5 +1,11 @@
 # CURRENT STATE — Apparition Instruments
 
+## NEXUS scoped privacy — production live · 17 December 2026
+
+Protected run [50029172910](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/50029172910) approved and passed. Migration `20261217102544 nexus_central_intelligence_scoped_privacy` applied after exact original routine/worker preflight. Marketplace scheduled worker v32 (digest `8fe1886a2717b3b8a178a14d7b79c8de5df2d4d562441ddf7f1f578a52199b60`), interactive Marketplace v43 (digest `6fa36d1e36753b03a31cec02240412049feb43054926f48329d6f988ec76df38`); matched all 19 and 18 source files respectively. JWT/scheduler settings unchanged. Service-only grants preserved. Scope ready with 15,848 pending, zero stored matches; no privacy cases closed. Existing exact identities remain eligible under scoped checks.
+
+One-time accelerated scheduled retrieval readback: financial 10:27:05 GMT OK, order 10:28:03 GMT OK, each paired with one activity entry; hourly intervals unchanged. Current order count 69, financial records 60; Duncan 171, capacitor-only 200, PRS 38. Read-only financial plan returned zero eligible changes at verification. No commercial writers enabled at 10:28 readback. Owner must authorise Order import and Financial reconciliation at five-minute intervals through the existing signed-in Marketplace Settings confirmation (extension returned 401). Verify actual scheduled executions and live commercial mutations before acceptance. No outbound provider writes.
+
 ## NEXUS central intelligence — scoped privacy · 17 December 2026
 
 [Protected release 50029172910](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/50029172910) passed scheduled worker fixtures and is awaiting the established production gate. [Exact candidate source](https://github.com/lukewilliamsat-glitch/apparition-instruments/commit/55af74f57f548af056c4a964a4a401d898d39476).
