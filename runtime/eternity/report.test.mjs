@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {commercialSummary} from '../../static/admin/omniscience/commercial-summary.mjs';
+const range={from:'2026-11-01',to:'2026-11-30'};
+const base={day:'2026-11-02',channel:'EBAY',currency:'GBP',total:1000,refund:0,classifiedTest:false,archived:false,kind:'estimated',contribution:250,items:[{productId:'cap',sku:'S01',quantity:2,lineTotal:1000}]};
+const linked={status:'linked-amount',calculationPolicy:'provisional',observedPair:false};
+const pairs=[{...base,orderId:'a',advertisingEvidence:{...linked,observedPair:true},adMinor:41,linkedAdMinor:41},{...base,orderId:'b',advertisingEvidence:linked,linkedAdMinor:59},{...base,orderId:'c',advertisingEvidence:{...linked,calculationPolicy:'hold'},linkedAdMinor:70},{...base,orderId:'d',advertisingEvidence:{status:'review'},linkedAdMinor:80},{...base,orderId:'e',classifiedTest:true,advertisingEvidence:linked,linkedAdMinor:500},{...base,orderId:'f',archived:true,advertisingEvidence:linked,linkedAdMinor:500},{...base,orderId:'g',advertisingEvidence:linked,linkedAdMinor:null}];
+const c=commercialSummary(pairs,range);
+assert.deepEqual(c.ads,[{currency:'GBP',orders:5,linked:2,linkedMinor:100,matched:1,minor:41}]);
+assert.equal(c.products[0].units,10);
+assert.equal(c.products[0].rate,10);
+console.log('Verified advertising debit coverage, paired subset, withheld/unknown evidence, test and archive exclusions passed.');

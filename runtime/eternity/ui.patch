@@ -1,0 +1,119 @@
+--- a/static/admin/ironclad/app.mjs
++++ b/static/admin/ironclad/app.mjs
+@@ -98,19 +98,22 @@
+  const renderers={
+  async inventory(signal,p){
+   const [rows,filterSuppliers]=await Promise.all([read('inventory',defaultPage(p),signal),read('suppliers',{limit:100},signal)]),box=section('Inventory overview','Physical is the existing stock count. Available is physical less holds, committed sets and quality exclusions. Incoming stock has not arrived.');
+-  const rates=rows.length&&repository.weighted?await repository.weighted(rows.map(r=>r.component_id),signal).catch(()=>({})):{};
+-  const totals=el('div',null,'metrics');for(const [label,x] of [['Available',rows.reduce((n,r)=>n+Number(r.available),0)],['Physical',rows.reduce((n,r)=>n+Number(r.physical),0)],['Incoming',rows.reduce((n,r)=>n+Number(r.incoming),0)],['Reconcile',rows.filter(r=>r.reconciliation).length],['Acquisition gaps',gapCount(rows)]]){
+-   const b=el('div');b.append(el('span',label+' (page)'),el('b',qtyText(x)));totals.append(b);
++  const missingRates=rows.filter(r=>!r.pool).map(r=>r.component_id);
++  const rates=missingRates.length&&repository.weighted?await repository.weighted(missingRates,signal).catch(()=>({})):{}; // backwards-compatible during release
++  const rate=r=>r.pool??rates[r.component_id];
++  const available=r=>rate(r)?rate(r).available:r.available;
++  const totals=el('div',null,'metrics');for(const [label,x] of [['Available',rows.some(r=>available(r)==null)?null:rows.reduce((n,r)=>n+Number(available(r)),0)],['Physical',rows.reduce((n,r)=>n+Number(r.physical),0)],['Incoming',rows.reduce((n,r)=>n+Number(r.incoming),0)],['Reconcile',rows.filter(r=>r.reconciliation).length],['Acquisition gaps',gapCount(rows)]]){
++   const b=el('div');b.append(el('span',label+' (page)'),el('b',x==null?'Review':qtyText(x)));totals.append(b);
+   }
+   const q=field('Search components',{value:p.q}),cat=field('Category',{value:p.category,options:categoryOptions('All categories')}),stock=field('Stock status',{value:p.status,options:[['','All stock'],['low','Low stock'],['out','Out of stock'],['incoming','Incoming'],['reconciliation','Needs reconciliation']]}),supplier=field('Supplier',{value:p.supplierId,options:[['','All suppliers'],...filterSuppliers.map(s=>[s.id,s.name])]}),batch=field('Batch ID',{value:p.batchId}),measured=field('Measured only',{type:'checkbox',value:p.measured});
+   box.append(form('Find stock','',[q,cat,stock,supplier,batch,measured],'Apply filters',()=>go('inventory',Object.fromEntries(Object.entries({q:q.value(),category:cat.value(),status:stock.value(),supplierId:supplier.value(),batchId:batch.value(),measured:measured.value()}).filter(([,v])=>v)))),totals);
+   const unenrolled=unenrolledIds(rows);
+   if(unenrolled.length)box.append(el('p',unenrolled.length+' component(s) on this page need an opening stock count before acquisition costs can be recorded.'),actions(button('Count unenrolled stock on this page',()=>go('stocktakes',{componentIds:unenrolled.slice(0,50).join(',')}))));
+   box.append(table(['Component','Physical','Available','Reserved / allocated / held','Incoming','Reorder','Known value','Acquisition coverage','Weighted average landed cost','Inspect'],rows.map(r=>[
+-   r.name+' · '+r.sku+' · '+r.stock_unit,qtyText(r.physical),rates[r.component_id]?rates[r.component_id].available==null?'Review':qtyText(rates[r.component_id].available):qtyText(r.available),[r.reserved,r.allocated,r.quality_held].map(qtyText).join(' / '),qtyText(r.incoming),rates[r.component_id]?.reservationIntegrity==='review'||rates[r.component_id]?.balanceDelta!==undefined&&rates[r.component_id].balanceDelta!==0?'Review':r.suggested??'Not set',
++   r.name+' · '+r.sku+' · '+r.stock_unit,qtyText(r.physical),available(r)==null?'Review':qtyText(available(r)),[r.reserved,r.allocated,r.quality_held].map(qtyText).join(' / '),qtyText(r.incoming),r.reconciliation||rate(r)?.reservationIntegrity==='review'||rate(r)?.balanceDelta!==undefined&&rate(r).balanceDelta!==0?'Review':r.suggested??'Not set',
+    r.known_value_minor==null?'Unknown':money(r.known_value_minor)+' · '+qtyText(r.known_units)+' covered',
+    acquisitionCoverage(r).label,
+- rates[r.component_id]?.unitMicro==null?'Not available':'£'+(rates[r.component_id].unitMicro/1000000).toFixed(4)+' · '+rates[r.component_id].costedUnits+'/'+rates[r.component_id].units+' costed',
++ rate(r)?.unitMicro==null?'Not available':'£'+(rate(r).unitMicro/1000000).toFixed(4)+' · '+rate(r).costedUnits+'/'+rate(r).units+' costed',
+    actions(button('Digital asset',()=>{location.href='/admin/?edit=component&component='+encodeURIComponent(r.component_id);} ),button('Batches',()=>go('batches',{componentId:r.component_id})),button('Movements',()=>go('movements',{componentId:r.component_id})),
+    button('Count and stock rules',()=>inventoryDetail(box,r)),...(!['complete','empty'].includes(acquisitionCoverage(r).state)?[button('Review acquisition evidence',()=>r.revision==null?inventoryDetail(box,r):go('batches',{componentId:r.component_id}))]:[]))])),pager(rows));return [box];
+  },
+--- a/static/admin/ironclad/index.html
++++ b/static/admin/ironclad/index.html
+@@ -6,7 +6,7 @@
+ <meta name="robots" content="noindex,nofollow">
+ <title>IRONCLAD | Apparition Instruments</title>
+ <link rel="stylesheet" href="/admin/ironclad/armoury.css">
+-<script type="module" src="/admin/admin-gate.mjs?build=marketplace116a" data-admin-entry="./entry.mjs?build=transcendence1"></script>
++<script type="module" src="/admin/admin-gate.mjs?build=marketplace116a" data-admin-entry="./entry.mjs?build=eternity1"></script>
+ </head>
+ <body class="admin-page">
+ <a class="skip armoury-skip" href="#armoury">Skip to inventory</a>
+--- a/static/admin/ironclad/entry.mjs
++++ b/static/admin/ironclad/entry.mjs
+@@ -1,4 +1,4 @@
+-import {mountArmoury} from './app.mjs?build=transcendence1';
++import {mountArmoury} from './app.mjs?build=eternity1';
+ import {createArmouryRepository} from './repository.mjs?build=marketplace116a';
+ const root=document.querySelector('#armoury');
+ const mounted=mountArmoury(root,createArmouryRepository());
+--- a/static/admin/omniscience/commercial-summary.mjs
++++ b/static/admin/omniscience/commercial-summary.mjs
+@@ -18,8 +18,12 @@
+  const products=new Map(),ads=new Map();let excludedLines=0;
+  for(const r of records.filter(eligible)){
+   if(r.channel==='EBAY'){
+-   let a=ads.get(r.currency);if(!a){a={currency:r.currency,orders:0,matched:0,minor:0};ads.set(r.currency,a);}
++   let a=ads.get(r.currency);if(!a){a={currency:r.currency,orders:0,linked:0,linkedMinor:0,matched:0,minor:0};ads.set(r.currency,a);}
+    a.orders++;
++   // Verified gross debit attribution is separate from the stricter matched transaction+advertising pair.
++   if(r.advertisingEvidence?.status==='linked-amount'&&r.advertisingEvidence?.calculationPolicy!=='hold'&&integer(r.linkedAdMinor)&&r.linkedAdMinor>=0){
++    a.linked++;a.linkedMinor+=r.linkedAdMinor;
++   }
+    if(r.advertisingEvidence?.observedPair===true&&r.advertisingEvidence?.calculationPolicy!=='hold'&&integer(r.adMinor)){
+     a.matched++;a.minor+=r.adMinor;
+    }
+--- a/static/admin/omniscience/entry.mjs
++++ b/static/admin/omniscience/entry.mjs
+@@ -1,4 +1,4 @@
+-import {financeRepository} from './watchtower-repository.mjs?build=transcendence1';
++import {financeRepository} from './watchtower-repository.mjs?build=eternity1';
+ import {parsePounds,pricePlan,reportRange,validateRange,report,csv,channels} from './model.mjs';
+ import {collectPeriod, financialDashboard, previousPeriod} from './dashboard.mjs?build=convergence92-report';
+ import {londonDay} from '../orders/commercial-date.mjs?build=sentinel77a-c1';
+@@ -116,8 +116,8 @@
+  else current.append(e('p',evidence?.state==='limited'?'Choose a period with 500 orders or fewer for current-evidence totals. Verified totals remain available.':'Current evidence unavailable. Reload the period; verified saved-record totals remain available.'));
+  if(evidence?.commercial){
+   const c=evidence.commercial;
+-  current.append(e('h3','Advertising evidence'),e('p','Independently matched order charges only. Missing fees are not treated as zero; campaign-wide return on advertising spend is not inferred.'));
+-  table(current,'Observed advertising charges',['Currency','eBay orders','With verified matched fees','Matched advertising (net)'],c.ads.map(g=>[g.currency,g.orders,g.matched,money(g.matched?g.minor:null,g.currency)]));
++  current.append(e('h3','Advertising evidence'),e('p','Linked debits are verified against signed eBay evidence. Matched pairs also have verified transaction fees. Gross debits and the matched subset are not additive; missing fees or credits are not treated as zero.'));
++  table(current,'Observed advertising charges',['Currency','eBay orders','Orders with linked debits','Linked advertising debits (gross)','Matched fee pairs (subset)'],c.ads.map(g=>[g.currency,g.orders,g.linked,money(g.linked?g.linkedMinor:null,g.currency),g.matched]));
+   current.append(e('h3','Product demand and contribution'),e('p','Observed demand across paid commercial orders in this period; not a forecast. Profit is attributed only to single-item orders with complete or estimated evidence. Mixed orders are not allocated.'));
+   const head=['SKU / product','Channel','Currency','Sold units (gross)','Units / 30 days (observed)','Line sales (gross)','Complete contribution','Estimated contribution','Orders with unresolved cost'];
+   const values=(exporting=false)=>c.products.map(g=>[g.product,channels[g.channel]||g.channel,g.currency,g.units,g.rate,
+--- a/static/admin/omniscience/watchtower-repository.mjs
++++ b/static/admin/omniscience/watchtower-repository.mjs
+@@ -1,4 +1,4 @@
+-import {commercialSummary,periodRows} from './commercial-summary.mjs?build=transcendence1';
++import {commercialSummary,periodRows} from './commercial-summary.mjs?build=eternity1';
+ import {financeRepository as originalRepository} from './repository.mjs?build=convergence92-report';
+ import {createAdminAuth} from '../admin-auth.mjs?build=sentinel77a-c1';
+ import {publicBackendConfig} from '../../backend/public-config.mjs?build=sentinel77a-c1';
+--- a/static/admin/omniscience/index.html
++++ b/static/admin/omniscience/index.html
+@@ -6,7 +6,7 @@
+ <meta name="robots" content="noindex,nofollow">
+ <title>Omniscience | Apparition Instruments</title>
+ <link rel="stylesheet" href="/admin/omniscience/workspace.css">
+-<script type="module" src="/admin/admin-gate.mjs?build=nocturne89-nexus" data-admin-entry="./entry.mjs?build=transcendence1"></script>
++<script type="module" src="/admin/admin-gate.mjs?build=nocturne89-nexus" data-admin-entry="./entry.mjs?build=eternity1"></script>
+ <link rel="stylesheet" href="/admin/nocturne.css?build=nocturne90"><link rel="stylesheet" href="/admin/business-dashboard.css?build=nocturne90-dashboard"></head>
+ <body class="admin-page">
+ <main class="admin-main omniscience" id="main" data-admin-workspace-owns-title><div id="omniscience-workspace"></div></main>
+--- a/static/admin/overview.mjs
++++ b/static/admin/overview.mjs
+@@ -2,7 +2,7 @@
+ import {boundedJSON} from './command/bounded-json.mjs?build=sentinel77a-c1';
+ import {productionTransport} from './quartermaster/workshop.mjs?build=nocturne89-nexus';
+ import {publicBackendConfig} from '../backend/public-config.mjs?build=sentinel77a-c1';
+-import {financeRepository} from './omniscience/watchtower-repository.mjs?build=transcendence1';
++import {financeRepository} from './omniscience/watchtower-repository.mjs?build=eternity1';
+ import {collectPeriod} from './omniscience/dashboard.mjs?build=nocturne90-dashboard';
+ import {reportRange,report} from './omniscience/model.mjs';
+ import {controls} from './panels.mjs?v=1';
+--- a/static/admin/overview/index.html
++++ b/static/admin/overview/index.html
+@@ -1 +1 @@
+-<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Overview | Apparition Admin</title><link rel="stylesheet" href="/style.css?build=sentinel77a-c1"><link rel="stylesheet" href="/brand.css?build=sentinel77a-c1"><link rel="stylesheet" href="/admin/admin.css?build=sentinel77a-c1"><script type="module" src="/admin/admin-gate.mjs?build=nocturne89-nexus" data-admin-entry="../overview.mjs?build=transcendence1"></script><link rel="stylesheet" href="/admin/nocturne.css?build=nocturne90"><link rel="stylesheet" href="/admin/business-dashboard.css?build=nocturne90-dashboard"><link rel="stylesheet" href="/admin/panels.css?v=1"></head><body class="admin-page"><a class="skip" href="#main">Skip to Overview</a><main id="main" class="admin-main"><h1>Workspace Overview</h1><p id="overview-status" role="status">Choose a workspace to continue.</p><div id="overview-content"></div></main></body></html>
++<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Overview | Apparition Admin</title><link rel="stylesheet" href="/style.css?build=sentinel77a-c1"><link rel="stylesheet" href="/brand.css?build=sentinel77a-c1"><link rel="stylesheet" href="/admin/admin.css?build=sentinel77a-c1"><script type="module" src="/admin/admin-gate.mjs?build=nocturne89-nexus" data-admin-entry="../overview.mjs?build=eternity1"></script><link rel="stylesheet" href="/admin/nocturne.css?build=nocturne90"><link rel="stylesheet" href="/admin/business-dashboard.css?build=nocturne90-dashboard"><link rel="stylesheet" href="/admin/panels.css?v=1"></head><body class="admin-page"><a class="skip" href="#main">Skip to Overview</a><main id="main" class="admin-main"><h1>Workspace Overview</h1><p id="overview-status" role="status">Choose a workspace to continue.</p><div id="overview-content"></div></main></body></html>
