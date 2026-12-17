@@ -1,5 +1,5 @@
 name: NEXUS RECONCILIATION — inventory category and historical accounting
-# Three-file production overlay; private historical refund migration applied only after the protected gate.
+# Verified gigapass cache-key baseline; three-file production overlay; private historical refund migration applied only after the protected gate.
 on:
   push:
     branches: [engineering/phoenix66-preview]

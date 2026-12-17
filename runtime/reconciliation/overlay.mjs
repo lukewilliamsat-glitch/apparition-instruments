@@ -5,4 +5,4 @@ replace(app,"import {adjustmentPayload", "import {categories} from '../data.mjs?
 replace(app,"cat=field('Category',{value:p.category})","cat=field('Category',{value:p.category,options:categoryOptions('All categories')})");
 replace(app,"category=field('Or category')","category=field('Or category',{value:p.category,options:categoryOptions('Choose a category')})");
 replace('static/admin/ironclad/entry.mjs','./app.mjs?build=gigapass-1','./app.mjs?build=reconciliation-1');
-replace('static/admin/ironclad/index.html','./entry.mjs?build=unlock-receipts-1','./entry.mjs?build=reconciliation-1');
+replace('static/admin/ironclad/index.html','./entry.mjs?build=gigapass-1','./entry.mjs?build=reconciliation-1');
