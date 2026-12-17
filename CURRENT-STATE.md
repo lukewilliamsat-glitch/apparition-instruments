@@ -1,5 +1,15 @@
 # CURRENT STATE — Apparition Instruments
 
+## NEXUS central intelligence — scoped privacy · 17 December 2026
+
+[Protected release 50029172910](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/50029172910) passed scheduled worker fixtures and is awaiting the established production gate. [Exact candidate source](https://github.com/lukewilliamsat-glitch/apparition-instruments/commit/55af74f57f548af056c4a964a4a401d898d39476).
+
+Existing order/finance writers: replace blanket pending-case hold with identity-scoped eligibility. Keep global fail-closed for incomplete/legacy pending notices; require two or three distinct valid buyer hashes and no matching retained identities or matched order IDs. Finance plans, refund proof retrieval, scheduler leases, settings and import commits obey scope. Existing privacy intake, case disposition, seller consent, cutover, idempotence, financial journal and inventory protections unchanged. No mailbox access. No display or storefront changes. Current UK seller scope still read-only externally; both outbound operations remain held.
+
+Rollback-only SQL tests passed: complete unrelated notice permits eligible identities, matching or malformed identities held, malformed notice blocks scope, service-only refund proof RPC denied to anonymous/authenticated roles. Temporary routines and indexes rolled back. Scheduled import fixtures passed unrelated backlog and matching privacy-held receipt, malformed scope, no lease and existing cancellation and seller checks. No real sale or scheduled financial write verified yet. Exact original definitions and two handler files in recovery. Before publishing verify protected gate and existing worker versions, disabled writers, exact original SQL definitions. After publication verify live readback, fresh retrievals, then use genuinely signed-in Marketplace Settings once to authorise each 5-minute writer.
+
+At review 15,832 pending (complete keysets), no cases closed. All ten listing stock pools reconciled, shared with website, two ambiguous identities. Two recent dispatch candidates lack verified tracking. Existing order and finance retrieval enabled. All four writer/outbound automations still disabled. No operational data changes.
+
 ## NEXUS consolidated passes 01–04 · 17 December 2026
 
 Owner explicitly authorised all four passes and confirmed final counts 171 Duncan, 200 capacitor-only and 38 PRS. Production stock was reconciled atomically using existing `ironclad69.change_qty` with system operator (null actor, documented owner confirmation) and movement source `17122026-1710-4000-8000-000000000038`. Receipt verification passed for all three, including reservation integrity and zero pool balance delta. Do not replay the count script. Outstanding historical purchase quantities were deliberately not received again. Remaining cost coverage: Duncan 101/171, capacitor-only 1/200, PRS 38/38. Capacitor-only has 199 uncosted pending receipt-cost reclassification; 150 lack purchase evidence. Do not receive the outstanding 49 on top of the confirmed count.
