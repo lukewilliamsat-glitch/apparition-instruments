@@ -29,7 +29,7 @@ create table marketplace116.mapping(env text,subject text,listing text,sku text,
 create table marketplace116.catalogue(listing text,sku text,alias text,variation text,target text,units integer,issue text);
 create table coronation122b.rules(id uuid primary key,revision int,kind text,state text,name text,description text,starts_at timestamptz,ends_at timestamptz,code text,priority integer,data jsonb);
 create table coronation122b.rule_versions(id uuid,revision int,actor uuid,body jsonb);
-create function coronation122b.admin_actor() returns uuid language sql as 'select command63_finance_actor()';
+create function coronation122b.admin_actor() returns uuid language sql as 'select public.command63_finance_actor()';
 create function dominion79.unavailable(text) returns bigint language sql as 'select 0::bigint';
 create function ironclad69.nexus_stock(text) returns jsonb language sql as $$select jsonb_build_object('reservationIntegrity','consistent','balanceDelta',0,'available',quantity) from public.inventory where component_id=$1$$;
 create function marketplace116a.autonomy_stock_readiness(timestamptz) returns table(listing text,sku text,available_units bigint,blockers text[]) language sql as $$select c.listing,c.sku,i.quantity,array[]::text[] from marketplace116.catalogue c join public.inventory i on i.component_id=c.target$$;
