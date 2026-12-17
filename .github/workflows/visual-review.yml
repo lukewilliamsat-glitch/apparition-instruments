@@ -1,0 +1,47 @@
+name: Visual review without publication
+on:
+  push:
+    branches: [engineering/phoenix66-preview]
+    paths: [.github/workflows/visual-review.yml]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: visual-convergence-review
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.20.0'
+      - name: Verify production baseline and test presentation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production" | jq -e '.name=="phoenix66-production" and .can_admins_bypass==false and .deployment_branch_policy.custom_branch_policies==true and any(.protection_rules[]; .type=="required_reviewers" and any(.reviewers[]; .type=="User" and .reviewer.login=="lukewilliamsat-glitch"))' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production/deployment-branch-policies" | jq -e 'any(.branch_policies[]; .type=="branch" and .name=="engineering/phoenix66-preview")' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17134359457/zip" > parent.zip
+          echo '3a5e2e227436d53fc2539403de004755b375496ae5ee7f2a7726d4ad07e84578  parent.zip' | sha256sum -c
+          unzip -q parent.zip -d parent
+          (cd parent && sha256sum -c SHA256SUMS)
+          unzip -q parent/static.zip -d static
+          test "$(cat parent/SOURCE)" = '65bbc00e3eaf94c5004d03806e26a2e1286c96e7'
+          (cd static && find . -type f -print0 | sort -z | xargs -0 sha256sum) > baseline.sha
+          cp -r static before
+          npm install --prefix "$RUNNER_TEMP/pw" --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          export CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules"
+          BASE=1 node runtime/visual/view.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: visual-review
+          path: review/
+          retention-days: 7
