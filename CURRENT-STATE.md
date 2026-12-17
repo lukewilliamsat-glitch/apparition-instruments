@@ -2,7 +2,7 @@
 
 ## Visual Convergence · Reforged · 17 December 2026
 
-**Engineering verified. Protected publication awaits owner approval.** [Release 50110943090](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/50110943090), source `85c37f9d6b554f38a37374ca1ded2d5232ac54f4`. Production baseline and recovery target `8050f251-9d35-4f4e-af3e-1e4d9f1d848d`.
+**Published and verified at 17:49 UTC.** Cloudflare Pages deployment `e3f7058b-0805-467e-b605-4e4a6e172299` serves the approved source. All 52 live route and asset checks matched the sealed build, including both landing pages and every new illustration. Protected admin functions denied anonymous access. [Release 50110943090](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/50110943090), source `85c37f9d6b554f38a37374ca1ded2d5232ac54f4`. Production baseline and recovery target `8050f251-9d35-4f4e-af3e-1e4d9f1d848d`.
 
 Only the Harness Collection and Signal Workshop HTML changed, with 13 new illustrative SVGs and a page-specific stylesheet. All 643 other existing files match the baseline, including Forge, the electrical renderer, the Studio, checkout and COMMAND. All 659 files in sealed artifact 17141852234 matched the reviewed build. [Chrome review](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/50110943090/artifacts/17142441765) covered both pages at 320, 390, 820, 1280 and 1440px with isolated catalogue fixtures. Builder availability, fitment, artwork loading, reduced motion and tool links passed. Configuration URLs were preserved verbatim. The illustrations and example curves are decorative.
 
