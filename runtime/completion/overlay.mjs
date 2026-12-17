@@ -38,6 +38,9 @@ edit('admin/catalogue-settings/settings.mjs',s=>{
  s=once(s,"repo.rename(set,option.option_key,input.value),'Label saved.'","repo.rename(set,option.option_key,input.value,shortInput?.value),'Label saved.'");
  return s;
 });
+// The basket/kit snapshot imports the general repository from collection pages.
+// Those non-visual consumers need metadata only; the kit configurator keeps its own images.
+edit('admin/component-repository.mjs',s=>once(s,"doc?.getElementById('component-status')||doc?.getElementById('kit-options')","doc?.getElementById('kit-options')"));
 // Use the existing public metadata projection, not a 13MB embedded image catalogue.
 edit('components/catalogue.mjs',s=>{
  s=s.replace('backend/catalogue-options.mjs?build=sentinel77a-c1','backend/catalogue-options.mjs?build='+token);

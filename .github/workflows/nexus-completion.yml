@@ -1,5 +1,5 @@
 name: NEXUS COMPLETION shared stock, storefront and manufacturer completion
-# Browser network assertions scoped to the two public catalogue routes.
+# Prevent the indirect kit snapshot import from loading the entire photo catalogue.
 on:
   push:
     branches: [engineering/phoenix66-preview]
@@ -57,7 +57,7 @@ jobs:
           CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules" node runtime/gigapass/delivery.test.cjs
           python - <<'PYTHON'
           import hashlib, pathlib, re
-          allowed={'admin/admin-gate.mjs','admin/catalogue-settings/index.html','admin/catalogue-settings/settings.mjs','backend/catalogue-options.mjs','components/catalogue.mjs','components/components.mjs','components/cards.mjs','products/app.mjs','products/compare.mjs','storefront/entry.mjs','collection/design.css','collection/design.mjs'}
+          allowed={'admin/component-repository.mjs','admin/admin-gate.mjs','admin/catalogue-settings/index.html','admin/catalogue-settings/settings.mjs','backend/catalogue-options.mjs','components/catalogue.mjs','components/components.mjs','components/cards.mjs','products/app.mjs','products/compare.mjs','storefront/entry.mjs','collection/design.css','collection/design.mjs'}
           changed=[]
           for row in pathlib.Path('baseline.sha').read_text().splitlines():
               digest,path=row.split('  ',1); path=path.removeprefix('./')
@@ -173,7 +173,7 @@ jobs:
           for route in /admin/ /admin/catalogue-settings/ /admin/delivery/ /components/ / /checkout/ /basket/ /admin/site-operations/ /admin/marketplace/ /admin/orders/ /admin/omniscience/ /admin/ironclad/ /les-paul-kits/ /products/ai-pot-ss-alphamini-a500k/; do
             readback "$route" "${route#/}index.html"
           done
-          for path in backend/catalogue-options.mjs admin/assembly-ui.mjs admin/catalogue-settings/settings.mjs admin/delivery/delivery.css admin/delivery/delivery.mjs backend/operations-admin.mjs admin/admin-gate.mjs backend/providers.mjs admin/admin.mjs components/catalogue.mjs components/cards.mjs products/compare.mjs storefront/entry.mjs collection/design.mjs collection/design.css components/components.mjs products/app.mjs backend/providers.mjs admin/orders/app.mjs admin/orders/nexus.mjs admin/orders/financial-record.mjs admin/orders/financial-inputs.mjs admin/orders/financial-order.mjs admin/orders/profitability.mjs admin/orders/summary-loader.mjs admin/orders/order-retention.mjs admin/orders/watchtower-b-test-orders.mjs admin/omniscience/entry.mjs admin/omniscience/watchtower-repository.mjs admin/marketplace/workspace.mjs commercial/checkout-quote.mjs admin/ironclad/entry.mjs admin/ironclad/app.mjs admin/ironclad/return-review.mjs admin/orders/cost-review.mjs admin/orders/reconciliation-review.mjs admin/orders/reconciliation-worklist.mjs admin/orders/reconciliation.css; do
+          for path in admin/component-repository.mjs backend/catalogue-options.mjs admin/assembly-ui.mjs admin/catalogue-settings/settings.mjs admin/delivery/delivery.css admin/delivery/delivery.mjs backend/operations-admin.mjs admin/admin-gate.mjs backend/providers.mjs admin/admin.mjs components/catalogue.mjs components/cards.mjs products/compare.mjs storefront/entry.mjs collection/design.mjs collection/design.css components/components.mjs products/app.mjs backend/providers.mjs admin/orders/app.mjs admin/orders/nexus.mjs admin/orders/financial-record.mjs admin/orders/financial-inputs.mjs admin/orders/financial-order.mjs admin/orders/profitability.mjs admin/orders/summary-loader.mjs admin/orders/order-retention.mjs admin/orders/watchtower-b-test-orders.mjs admin/omniscience/entry.mjs admin/omniscience/watchtower-repository.mjs admin/marketplace/workspace.mjs commercial/checkout-quote.mjs admin/ironclad/entry.mjs admin/ironclad/app.mjs admin/ironclad/return-review.mjs admin/orders/cost-review.mjs admin/orders/reconciliation-review.mjs admin/orders/reconciliation-worklist.mjs admin/orders/reconciliation.css; do
             readback "/$path?build=completion-1" "$path"
           done
           echo 'Canonical routes and Financial Core modules match the verified COMPLETION bundle.' >> "$GITHUB_STEP_SUMMARY"
