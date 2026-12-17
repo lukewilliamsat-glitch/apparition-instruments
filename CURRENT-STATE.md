@@ -1,8 +1,14 @@
 # CURRENT STATE — Apparition Instruments
 
+## RESOLUTION · 17 December 2026
+
+Read-only reconciliation after UNLOCK. AI-010033 and AI-010042 each show one confirmed eBay refund (£1.31 and £1.72 respectively) in historical order evidence with matching finance amounts. Both local orders still show zero refunded. Ignore incomplete UNKNOWN snapshots as proof of another refund. Reconcile existing transactions once after checking ledger links. Never issue the refunds again. AI-010036 has an 80p provider discount and matching £7.18 total. Review discount basis before editing.
+
+Stored sale evidence shows funds on hold for all six missing sales, five with postage and three with advertising fees. One cancellation warning remains. Privacy review found 15,813 pending and no stored or current buyer matches. Coverage gaps remain as below. No commercial writes or activation. 
+
 ## NEXUS UNLOCK · 17 December 2026
 
-[Receipt validation candidate](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/50020591596) passed verification on engineering/phoenix66-preview at 959b7784c8dfc1def2a0764b3103e3f72a8462cc. Protected production approval outstanding at review. Verify deployment and readback before treating it as live. Preserve the overlay in subsequent builds. Defer the wider procurement overhaul.
+[Receipt validation candidate](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/50020591596) passed verification on engineering/phoenix66-preview at 959b7784c8dfc1def2a0764b3103e3f72a8462cc. Protected approval, publication and served-byte comparison all passed in that run. Preserve the overlay in subsequent builds. Defer the wider procurement overhaul.
 
 [Read-only check](docs/operations/nexus-final-autonomy/UNLOCK.sql) returned 172 Duncan (71 uncosted), 1 capacitor-only and 50 PRS against owner counts 171, 200 and 38. Historical purchase line balances 149, 49 and 0 are not instructions to receive stock. Confirm count timing and seek evidence for the 150 capacitor-only units beyond documented purchases. Preserve unknown costs. Nine historical lines still need cost evidence.
 
