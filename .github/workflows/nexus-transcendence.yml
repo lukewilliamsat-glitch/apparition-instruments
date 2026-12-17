@@ -68,6 +68,7 @@ jobs:
           CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules" node runtime/marketplace-fix/marketplace.test.cjs
           CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules" node runtime/reconciliation/ironclad.test.cjs
           CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules" node runtime/gigapass/procurement.test.cjs
+          CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules" node runtime/transcendence/ui.test.cjs
           CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules" node runtime/completion/completion.test.cjs
           CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules" node runtime/gigapass/delivery.test.cjs
           CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules" node runtime/omnipotence/bundle.test.cjs

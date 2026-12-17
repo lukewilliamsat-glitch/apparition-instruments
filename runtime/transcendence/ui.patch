@@ -39,7 +39,7 @@
      s.append(audit);
     }
 -   if(['ordered','partial'].includes(r.state)){
-+   if(['ordered','partial'].includes(record.header.state)){
++   if(['ordered','partial'].includes(record.header.state??r.state)){
      const ref=field('Delivery receipt reference',{required:true}),notes=field('Receipt notes'),lineFields=items.filter(l=>Number(l.quantity)>Number(l.received)).map(l=>({l,q:field((l.name||l.component_id)+' · Receive now (up to '+(l.quantity-l.received)+')',{value:'',type:'number',min:0,maxValue:Number(l.quantity)-Number(l.received),step:1,inputMode:'numeric'}),lot:field('Manufacturer lot for '+l.component_id)}));
 -    const receive=form('Receive delivery','Enter only units arriving now. Use Stocktake for stock already on hand.',[ref,notes,...lineFields.flatMap(l=>[l.q,l.lot])],'Receive selected quantities',
 +    const receive=form('Receive delivery','Use for new physical stock only. For historical purchases already included in stock, use the separate option below.',[ref,notes,...lineFields.flatMap(l=>[l.q,l.lot])],'Receive selected quantities',
