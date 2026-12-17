@@ -1,0 +1,9 @@
+{
+  "name": "apparition-spectre",
+  "private": true,
+  "dependencies": {
+    "@fontsource/unifrakturmaguntia": "5.3.1",
+    "esbuild": "0.25.12",
+    "three": "0.180.0"
+  }
+}

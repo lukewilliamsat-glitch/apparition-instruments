@@ -1,0 +1,9 @@
+{
+  "interactive-tools/index.html": "8f1e236cc05d884ce6cd1440bdb33d8660ef00cb9a11e30113aafa210c938dee",
+  "visual/spectre/stage.mjs": "549bf29e93d4a5cf4627d05c9be445cbe3188c3339b4e25b03bcc21930ec39f1",
+  "visual/spectre/boot.mjs": "cad054988fbb41ce487e3bee6d771d39209bd55a10765745d820878ccabdf24a",
+  "visual/spectre/stage.css": "5a284aa4879d4db90d742951710e9baae790ab9c3b020bf1283236288e2af8c1",
+  "visual/spectre/pickup.webp": "30abeb51140ea7a5a7c7a20c9f07edec401b83a093613bc0b64e30605694ae4e",
+  "visual/spectre/three-license.txt": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601",
+  "visual/spectre/unifraktur-license.txt": "e8605adc7f5c2ff7feada3b0920156ced20a96f7e65e6f65bcc077f2af106ea5"
+}
