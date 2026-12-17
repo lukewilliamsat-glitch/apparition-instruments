@@ -166,3 +166,5 @@ jobs:
             readback "/$path?build=gigapass-1" "$path"
           done
           echo 'Canonical routes and Financial Core modules match the verified GIGAPASS bundle.' >> "$GITHUB_STEP_SUMMARY"
+
+# Responsive checkout radio correction

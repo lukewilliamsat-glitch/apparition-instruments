@@ -31,7 +31,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  await page.waitForFunction(()=>document.getElementById('preview-total').textContent==='£50.00');
  await page.locator('#preview-options input').last().check();assert.equal(await page.locator('#preview-total').textContent(),'£54.99');
  assert.equal(await page.locator('#contribution').textContent(),'Unavailable');
- assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ const overflow=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,elements:[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).map(e=>[e.tagName,e.id,e.className,e.getBoundingClientRect().right]).slice(0,12)}));assert(overflow.scroll<=overflow.width,JSON.stringify(overflow));
  await page.locator('[name=price]').first().fill('2.45');
  await page.locator('#delivery-add').click();
  await page.locator('[name=methodName]').last().fill('Tracked');
