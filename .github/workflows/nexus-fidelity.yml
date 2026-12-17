@@ -161,3 +161,5 @@ jobs:
           echo 'Canonical routes and Financial Core modules match the verified FIDELITY bundle.' >> "$GITHUB_STEP_SUMMARY"
 
 # Responsive checkout radio correction
+
+# Product fixture startup diagnostics

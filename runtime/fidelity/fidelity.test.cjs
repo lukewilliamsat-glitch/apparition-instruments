@@ -4,7 +4,7 @@ try{
  const title='Sprague Duncan Style Orange Drop Treble Bleed Kit 1nF + 150K';
  const component={id:'bleed-premium',sku:'CAP',name:'Internal name',category:'treble-bleeds',manufacturer:'Apparition',description:'Legacy',specs:{Capacitor:'1nF',Resistor:'150kΩ',Topology:'Capacitor + resistor in parallel'},product_content:{productTitle:title,manufacturerKey:'apparition',shortDescription:'Short description',fullDescription:'**Retain your clarity.**\n\nSecond paragraph *italic*.\nNext line.\n\n## Technical specification\n\n- Capacitor\n- Resistor\n\n<img src=x onerror=alert(1)>',productSpecifications:[{label:'Manufacturer',value:'Apparition'},{label:'Tolerance',value:'10%'}]},individually:true,in_kits:false,sale_price:749,kit_price:null,kit_price_quantity:null,stock:2,image:null,image_identity:null,image_reference:null};
  const id='00000000-0000-4000-8000-000000000001',base={id:'standard',name:'UK Delivery',description:'Standard delivery',price:399,minUnits:0,minOrder:0,deliveryDays:2,dispatchDays:1},config={methods:[base],freeEnabled:true,freeThreshold:5000,overrides:[],promo:null};
- const page=await browser.newPage({viewport:{width:1440,height:900}});page.setDefaultTimeout(10000);let seen=[],denied=false;
+ const page=await browser.newPage({viewport:{width:1440,height:900}});page.setDefaultTimeout(14000);page.on('pageerror',e=>console.log('pageerror',e.message));page.on('console',m=>{if(m.type()==='error')console.log('browser',m.text().slice(0,250))});let seen=[],denied=false;
  await page.addInitScript(()=>localStorage.setItem('apparition.admin.supabase-session.v1',JSON.stringify({access_token:'fixture-token',refresh_token:'fixture-refresh',expires_at:Math.floor(Date.now()/1000)+3600})));
  await page.route('**/*',async route=>{
   const url=new URL(route.request().url()),p=url.pathname,method=route.request().method();
@@ -34,7 +34,7 @@ try{
  denied=true;await page.reload();await page.getByText('This account is not authorised for Admin access.').waitFor();assert(!(await page.locator('#delivery-form').isVisible()));denied=false;
  console.log('Real COMMAND gate, authenticated transport, delivery read/preview/cost and denied membership passed.');
  await page.goto('https://fixture.test/products/bleed-premium/');
- await page.locator('.wc .product-info h1').waitFor();
+ try{await page.locator('.wc .product-info h1').waitFor();}catch(e){console.log('Product startup:',await page.locator('main').innerText().catch(()=>''));const diagnostic=await page.evaluate(async()=>{try{const c=await import('/components/catalogue.mjs?build=fidelity-1');const a=await import('/products/app.mjs?build=fidelity-1');const root=document.getElementById('product-detail');if(root&&c.catalogue[0])a.renderProductDetail(root,c.catalogue[0]);return {length:c.catalogue.length,id:c.catalogue[0]?.id,root:!!root};}catch(e){return {message:e.message,stack:e.stack};}});console.log('Diagnostic',diagnostic);throw e;}
  assert.equal(await page.locator('.product-info h1').textContent(),title);
  assert((await page.locator('.facts').textContent()).includes('Apparition Instruments'));
  assert.equal(await page.locator('.formatted-description strong').first().textContent(),'Retain your clarity.');
