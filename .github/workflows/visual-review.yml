@@ -50,3 +50,4 @@ jobs:
           path: review/
           retention-days: 7
 # Review desktop trace, orders and kit availability
+# Scope the active financial host and verify the full workspace

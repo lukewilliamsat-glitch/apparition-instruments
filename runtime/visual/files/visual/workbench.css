@@ -83,3 +83,9 @@ body.forge-page main.forge-main{width:100%;max-width:none;margin:0;padding:12px 
 #main .forge-app-shell #forge-explore>summary:after,#main .forge-app-shell #forge-diagram-key>summary:after{content:"+";margin-left:auto}
 #main .forge-app-shell #forge-explore[open]>summary:after,#main .forge-app-shell #forge-diagram-key[open]>summary:after{content:"−"}
 #main .forge-app-shell #forge-explore .forge-role-views{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 10px}
+#main #forge-response-graph .response-tick{fill:#d5d4c8;font-size:12px}
+#main #forge-response-graph .response-axis{font-size:12px}
+#main .forge-app-shell #forge-response-key .forge-response-current:before{border-color:#f6c16f}
+#main .forge-app-shell #forge-response-key .forge-response-reference:before{border-color:#9bcabe}
+#main .forge-app-shell .forge-response-content :is(select,input:not([type=range])){color:#f6efdf;background:#232421;border-color:#6c6251}
+#main .forge-app-shell .forge-response-content .response-inspection-current{stroke:#f2c67a}

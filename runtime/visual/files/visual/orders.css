@@ -1,5 +1,5 @@
 /* Scope the presentation to individual orders, including injected ECLIPSE panels. */
-#main.admin-main:has(#order-detail:not([hidden])){max-width:none;width:100%;min-width:0}
+#main.admin-main:has(#order-detail:not([hidden])){max-width:none;width:auto;min-width:0}
 #main:has(#order-detail:not([hidden]))>.admin-title h1{font-size:20px;margin:0}
 #main #order-detail{--brass:#e4c282;--ivory:#f7eddc;--stroke:#413c33;--graphite:#1a1b1c;width:100%;max-width:none;margin:0;padding:0;min-width:0;color:var(--ivory);background:#101112;border:none;font-variant-numeric:tabular-nums}
 #order-detail [hidden]{display:none!important}
@@ -49,3 +49,27 @@
  #order-detail .watchtower-order-actions{margin-left:0}
  #order-detail .vc-metrics>div{padding:10px}
 }
+#main.admin-main:has(#order-detail:not([hidden]))>.admin-page-description{display:none}
+#main.admin-main:has(#order-detail:not([hidden]))>.admin-title{padding:0;margin:0 0 8px}
+#main.admin-main:has(#order-detail:not([hidden]))>.aftercare-navigation{margin-block:8px}
+#main.admin-main:has(#order-detail:not([hidden]))>#order-message:empty{margin:0;min-height:0;padding:0}
+#order-detail .vc-order-identity .vc-edit{margin:0 0 0 auto;width:auto;min-height:36px;padding:6px 16px;background:#231f19;border:1px solid #695537;color:#eac687;border-radius:4px}
+#order-detail .vc-order-identity .vc-edit+.watchtower-order-actions{margin-left:0}
+#order-detail .vc-order-panel dl{margin:6px 0}
+#order-detail .vc-order-panel .order-columns dl>div{padding-block:5px}
+#order-detail .vc-order-panel .vc-attention{background:#272218;border-color:#625035}
+#order-detail .vc-summary-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}
+#order-detail .vc-summary-grid .order-columns{display:block;border:1px solid var(--stroke);border-radius:7px;background:var(--graphite)}
+#order-detail .vc-summary-grid .order-columns>section{background:none;border:none;padding:14px 18px}
+#order-detail .vc-summary-grid .order-columns>section+section{border-top:1px solid var(--stroke)}
+#order-detail .vc-summary-grid .order-columns h3{font-size:19px;margin:4px 0}
+#order-detail .vc-summary-grid .order-columns dl>div{display:grid;grid-template-columns:minmax(110px,1fr) minmax(0,1.2fr);gap:8px}
+#order-detail .vc-summary-grid .order-columns dd{text-align:right}
+#order-detail .vc-order-panel :is(.nocturne-panel,.finance-record,form){min-width:0}
+#order-detail .vc-order-panel :is(input,select,textarea){max-width:100%;min-width:0}
+@media(min-width:1261px){
+ #order-detail .vc-summary-grid{grid-template-columns:minmax(0,.82fr) minmax(0,1.35fr)}
+ #order-detail .vc-summary-grid .order-columns{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr);gap:0}
+ #order-detail .vc-summary-grid .order-columns>section+section{border-left:1px solid var(--stroke);border-top:0}
+}
+@media(max-width:860px){#order-detail .vc-summary-grid{grid-template-columns:minmax(0,1fr)}}

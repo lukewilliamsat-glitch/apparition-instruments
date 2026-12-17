@@ -64,3 +64,13 @@ body.kit-page footer{margin-bottom:88px}
 .kit-page .kit-main .builder-total-bar a{flex-shrink:0}
 @media(max-width:640px){.kit-page .kit-main .builder-total-bar .kit-action-row{max-width:62%}.kit-page .kit-main .builder-total-bar .product-feedback{max-width:100%}}
 .kit-main .kit-section:is([data-option=pots],[data-option=caps],[data-option=bleed]) .section-heading:after{border-radius:3px;background-color:#f2ead7}
+/* Show the complete light installation sheet until the customer enlarges it. */
+.kit-page #live-preview:not(:has(#diagram-zoom[aria-pressed=true])) #live-diagram{min-width:0;height:auto;max-height:clamp(340px,calc(100dvh - 360px),760px);background:#f3f1eb;display:block}
+.kit-page #live-preview:not(:has(#diagram-zoom[aria-pressed=true])) #diagram-scroll{max-height:none}
+.kit-page .kit-main .kit-form{max-height:none;position:static;overflow:visible}
+.kit-page .kit-main .kit-aside{scrollbar-color:#8f7b54 #171818;scrollbar-gutter:stable}
+.kit-page .kit-main #kit-review{scroll-margin-top:8px}
+@media(max-width:959px){
+ .kit-page .kit-main .kit-aside{scrollbar-gutter:auto}
+ .kit-page #live-preview:not(:has(#diagram-zoom[aria-pressed=true])) #live-diagram{max-height:none}
+}

@@ -38,7 +38,7 @@ export function mountOrderWorkspace(order){
   tab.addEventListener('click',()=>select(name,true));
   tabs.append(tab);
  }
- const finance=root.querySelector('.finance-record,.eclipse-finance'),history=root.querySelector('#order-history'),cols=root.querySelector('.order-columns');
+ const finance=root.querySelector(':scope > .finance-record'),history=root.querySelector('#order-history'),cols=root.querySelector('.order-columns');
  const fulfil=panels.Fulfilment,form=document.querySelector('#order-status-form');
  const original=[...root.children];
  const overview=panels.Overview,brief=node('section',null,'vc-brief'),attention=node('section',null,'vc-attention'),timeline=node('section',null,'vc-timeline');
@@ -73,6 +73,8 @@ export function mountOrderWorkspace(order){
   else if(item.matches('.order-email-status'))fulfil.append(item);
   else if(item.matches('#order-items,.order-item,#order-pricing,dl'))panels.Items.append(item);
   else if(item.matches('.watchtower-order-actions'))identity.append(item);
+  else if(item.matches('.order-date-correction'))panels.History.append(item);
+  else if(item.matches('button')&&item.textContent==='Edit Order'){item.classList.add('vc-edit');identity.insertBefore(item,identity.querySelector('.watchtower-order-actions'))}
   else if(item.matches('button,.status-message,.storage-note'))overview.prepend(item);
   else overview.append(item);
  }
