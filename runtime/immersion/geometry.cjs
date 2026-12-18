@@ -27,7 +27,7 @@ module.exports=async function verifyGeometry(browser){
   });
   await page.waitForFunction(()=>document.querySelector('#home').dataset.progress==='1.0000');
   const result=await page.evaluate(async()=>{
-   const {mount}=await import('/visual/immersion/gallery.mjs?v=sv4');
+   const {mount}=await import('/visual/immersion/gallery.mjs?v=sv5');
    const canvas=document.querySelector('#work');
    const viewer=await mount(canvas,canvas.getContext('webgl2',{alpha:true,antialias:true}));
    viewer.size(450,300,1);
@@ -52,7 +52,34 @@ module.exports=async function verifyGeometry(browser){
      if(Math.max(...z)>level&&Math.min(...z)<level){tip=true;break}
     }
    });
+   // Measure the actual nine assembled jack parts in the socket's local frame.
+   const jack=get(gallery,'SV-013'),inverse=jack.matrixWorld.clone().invert();
+   const bounds=[Infinity,Infinity,Infinity,-Infinity,-Infinity,-Infinity];
+   const parts=['barrel','insulation1','insulation2','insulation3','nut1','nut2','washer','spring1','spring2'];
+   const partMeshes=parts.map(name=>get(jack,'SV-013_'+name).getObjectByProperty('isMesh',true));
+   if(!partMeshes.every(Boolean)||new Set(partMeshes).size!==9)throw Error('Missing or duplicated jack parts');
+   let pieces=0;
+   jack.traverseVisible(o=>{
+    if(!o.isMesh)return;
+    pieces++;
+    const transform=inverse.clone().multiply(o.matrixWorld),p=o.geometry.attributes.position;
+    const v=jack.position.clone();
+    for(let i=0;i<p.count;i++){
+     v.fromBufferAttribute(p,i).applyMatrix4(transform).multiplyScalar(1000);
+     for(let k=0;k<3;k++){
+      bounds[k]=Math.min(bounds[k],v.getComponent(k));
+      bounds[k+3]=Math.max(bounds[k+3],v.getComponent(k));
+     }
+    }
+   });
+   const marks=new WeakMap(),proto=CanvasRenderingContext2D.prototype,fill=proto.fillText;
+   proto.fillText=function(label,...params){
+    if(!marks.has(this.canvas))marks.set(this.canvas,[]);
+    marks.get(this.canvas).push(label);
+    return fill.call(this,label,...params);
+   };
    await present(2);
+   proto.fillText=fill;
    const rc=get(gallery,'Parallel RC'),body=epoxy(rc);
    const axial=get(rc,'SV-004'),joints=[];
    for(const s of [-1,0,1]){
@@ -60,13 +87,29 @@ module.exports=async function verifyGeometry(browser){
     for(const [i,sign] of [-1,1].entries()){
      const leg=get(rc,'SV-002_straight_lead_'+i);
      const end=get(axial,sign<0?'SV-004a':'SV-004b');
-     const point=end.localToWorld(end.position.clone().set(0,.25,0));
-     const local=leg.worldToLocal(point.clone());
-     const joint=rc.children[2+i];
-     joints.push(Math.hypot(local.x,local.z)<1e-6&&Math.abs(local.y)<.01625&&
-      joint.getWorldPosition(point.clone()).distanceTo(point)<.001);
+     const wrap=get(rc,'wrap-'+i),bend=get(rc,'bend-'+i),joint=get(rc,'solder-'+i);
+     const path=wrap.geometry.parameters.path;
+     const tip=end.localToWorld(end.position.clone().set(0,.25,0));
+     const start=wrap.localToWorld(path.getPoint(0));
+     const pin=point=>rc.worldToLocal(leg.localToWorld(point)).clone();
+     const top=pin(leg.position.clone().set(0,.01625,0));
+     const exit=bend.localToWorld(bend.geometry.parameters.path.getPoint(1));
+     const foot=pin(leg.position.clone().set(0,-.01625,0));
+     let connected=tip.distanceTo(start)<.001&&top.distanceTo(rc.worldToLocal(exit))<.001;
+     let turns=0,prev=0;
+     for(let j=0;j<=96;j++){
+      const point=joint.worldToLocal(wrap.localToWorld(path.getPoint(j/96)));
+      const angle=Math.atan2(point.x,point.z);
+      if(j)turns+=Math.atan2(Math.sin(angle-prev),Math.cos(angle-prev));
+      prev=angle;
+      connected&&=Math.abs(Math.hypot(point.x,point.z)-.88)<.001&&point.y<=.001&&point.y>=-3.3;
+     }
+     const centre=rc.worldToLocal(joint.getWorldPosition(joint.position.clone()));
+     joints.push(connected&&Math.abs(turns)>6*Math.PI&&Math.abs(centre.x-top.x)<.001&&
+      Math.abs(centre.z-top.z)<.001&&centre.y<top.y&&centre.y-3.3>foot.y);
     }
    }
+   const labels=[body,get(axial,'SV-004_body')].map(o=>marks.get(o.material.map.image));
    await present(3);
    const kit=get(gallery,'Landing page harness');
    const isolated=body.geometry===original.geometry&&body.material.map!==print&&
@@ -96,8 +139,12 @@ module.exports=async function verifyGeometry(browser){
    }
    const home=await signature(landing),workshop=await signature(kit);
    viewer.dispose();
-   return {home,workshop,isolated,joints,solids,tip};
+   return {home,workshop,isolated,joints,solids,tip,pieces,bounds,labels};
   });
+  assert.equal(result.pieces,9);
+  const expected=[-12.378,-9.925,0,13.244,11.888,35.7];
+  assert(result.bounds.every((v,i)=>Math.abs(v-expected[i])<.05),'SV-013 dimensions '+result.bounds);
+  assert.deepEqual(result.labels,[['CDE225P100V','102K  2620'],['DALE','CMF55','150K']]);
   assert.equal(result.solids,24);assert(result.tip,'SV-012 tip surface');
   assert(result.isolated,'SV-002 must share geometry and isolate the 1 nF print');
   assert.deepEqual(result.joints,Array(6).fill(true),'Parallel joints at both leads throughout motion');
@@ -108,6 +155,6 @@ module.exports=async function verifyGeometry(browser){
    assert(pose.every((value,j)=>Math.abs(value-matrix[j])<1e-10),'Landing page transform '+i);
    assert.deepEqual(actual,geometry,'Landing page mesh '+i);
   });
-  console.log('PASS 24 selector parts, connected tip, both RC joints, isolated capacitor print and',result.home.length,'matching landing page meshes');
+  console.log('PASS 9 jack parts and bounds, CDE and Dale print, two soldered wraps, 24 selector parts, connected tip, both RC joints, isolated capacitor print and',result.home.length,'matching landing page meshes');
  }finally{await page.close()}
 };

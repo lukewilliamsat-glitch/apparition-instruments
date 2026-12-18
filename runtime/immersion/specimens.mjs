@@ -10,25 +10,11 @@ const paths={
  1:'/assets/phantasm-home109/sv-001.glb',
  2:'/assets/phantasm-home109/sv-002.glb',
  4:'/assets/bleed115d/sv-004.glb',
- 12:'/visual/immersion/sv-012.glb'
+ 12:'/visual/immersion/sv-012.glb',
+ 13:'/visual/immersion/sv-013.glb'
 };
 const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 
-function resistorBands(body){
- const c=document.createElement('canvas');c.width=1024;c.height=4;
- const ctx=c.getContext('2d');
- ctx.fillStyle='#bf985c';ctx.fillRect(0,0,1024,4);
- // Brown, green, yellow = 15 × 10^4 ohms. Keep the tolerance band separate.
- for(const [x,col] of [[107,'#602807'],[316,'#045132'],[516,'#ffab05'],[851,'#9d7529']]){
-  ctx.fillStyle=col;ctx.fillRect(x,0,83,4);
- }
- const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;
- const m=body.material;m.map=tex;m.color.set(0xffffff);m.roughness=.39;
- const p=body.geometry.attributes.position;
- const uv=new T.BufferAttribute(new Float32Array(p.count*2),2);
- for(let i=0;i<p.count;i++)uv.setXY(i,.5+p.getX(i)/.65,.5);
- body.geometry.setAttribute('uv',uv);
-}
 // Keep both the source tin normal and the stamped normal. The original
 // quantised mesh has a non-unit local scale. Resolve it once on the CPU.
 function caseFinish(mesh){
@@ -74,6 +60,10 @@ export async function specimen(index,signal){
   const m=o.material;
   if(seen.has(m))return;
   seen.add(m);
+  if(index===13){
+   if(!m.name.startsWith('SV-013 '))throw Error('Unexpected jack finish');
+   solid=true;return;
+  }
   if(index===12){
    if(!m.name.startsWith('SV-012 '))throw Error('Unexpected selector finish');
    if(m.metalness>.8)m.color.multiplyScalar(.52);
@@ -113,22 +103,13 @@ export async function specimen(index,signal){
    };
    m.customProgramCacheKey=()=> 'sv-'+index;
   }
-  if(index===4&&o.name==='SV-004_body'){
-   resistorBands(o);solid=true;
-   m.onBeforeCompile=shader=>{
-    shader.vertexShader='varying vec3 part;\n'+shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n part=position;');
-    const finish=`
-     float side=part.y-.17*part.z;
-     float glint=exp(-2900.*pow(abs(side-.052),2.));
-     float lip=smoothstep(.27,.32,abs(part.x));
-     outgoingLight*=.10+.5*smoothstep(-.125,.024,side);
-     outgoingLight+=.15*glint+.067*lip;
-    `;
-    shader.fragmentShader='varying vec3 part;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',finish+'\n#include <opaque_fragment>');
-   };
-   m.customProgramCacheKey=()=> 'sv-body-'+index;
-  }
+  if(index===4&&o.name==='SV-004_body')solid=true;
  });
+ if(index===13){
+  let meshes=0;
+  scene.traverse(o=>{if(o.isMesh)meshes++});
+  if(meshes!==9)throw Error('Incomplete output jack');
+ }
  if(!solid)throw Error('Incomplete specimen');
  if(index===1)preserveCaseStamp({pot0:scene});
  scene.name='SV-'+String(index).padStart(3,'0');

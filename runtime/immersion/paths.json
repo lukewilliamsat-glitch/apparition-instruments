@@ -1,13 +1,14 @@
 {
-  "interactive-tools/index.html": "6242adec2f6773d972ed74366f72d45a30aff3797d2e629e46278989c7fd7173",
-  "visual/immersion/bench.webp": "5518989ebec9a5efc5766bb9a6844dd09cc34dfec24c856bf8aebe11e5a30ca1",
-  "visual/immersion/bleed.webp": "c2da229e5d7c8d8214672d50c937fd9765db1ec7707119e242d4df73922a7247",
-  "visual/immersion/chunk-4ZES7IVG.mjs": "ac934fbfacbd88bf0ae30889868bc7e7812f7d82e8baa8500bb308316bb599fd",
-  "visual/immersion/chunk-BZASVCND.mjs": "6a56c89ab3e708ca2d1d4aed27b6993e4c6a601683127edb307b6252423fcd5e",
-  "visual/immersion/gallery.mjs": "b6d525c1536dfa13dcc6959550a4cff634610fafd9763495e1d407014b4e849c",
-  "visual/immersion/harness-NMMZNSIT.mjs": "c0f84c6d53efd92f47425d47577bc0619e75a64d5d346e69d2a70f504f0962b7",
+  "interactive-tools/index.html": "fe26539d8b1e5286df7025382a2853c04b1c4b6cc93cc4cf30c2e0b2288ae4be",
+  "visual/immersion/bench.webp": "28e2e38c38b279eb1a072ec2eba0dd065003c306ada01c20c5852e759e32d832",
+  "visual/immersion/bleed.webp": "177815333821b7b1a517b67e768596bdce4ea8ea23ae9a58509dc5ca5ae2c7ee",
+  "visual/immersion/chunk-AAIR5T54.mjs": "75996a8a92680fbf50aa184a622ade4e768ebea0933b019cb3bc6ecfb80c7059",
+  "visual/immersion/chunk-WUKBLF5G.mjs": "da2cf1b4d9aed4bc299474a0aa16326e48c8a4c5173e6c5c3c90af27861ea953",
+  "visual/immersion/gallery.mjs": "4c79005fe7853082f7c168ee4f98c45741bbdbc6eff62602a27d8b8c6c837245",
+  "visual/immersion/harness-7MC2OXHS.mjs": "94e40fc07369650036a3cda1eecec06f691f673d111bbbf665631e66d98ef44b",
   "visual/immersion/kit.webp": "f48dd15b811a26b159410d20415a6acb2ff27bb5962af1cf6410f1f9f6d22b06",
-  "visual/immersion/specimens-YRMFJNJD.mjs": "bb474798575c049e5f6d350beefffcce8a925241847ed744c436171bbe5104b7",
+  "visual/immersion/specimens-JQFCDCL5.mjs": "97d67a4dbb0ef7b783ab861eb8c11204e98d93837174c9622592259e7d076620",
   "visual/immersion/sv-012.glb": "fc0e5ad281de1a51f08e259092948a98dad65b5bce420e85d7dc15afd36cb5b9",
-  "visual/immersion/workshop.mjs": "b2b8bde2509c6baffccc098ef8250b82ba2da3a9683f958be24dfccd3a0a57c1"
+  "visual/immersion/sv-013.glb": "2768870f824d266cdde806cee4e3765bc5a64b139cd71f4d414fb796e36acd55",
+  "visual/immersion/workshop.mjs": "752584e35f8c1ae0782169539901e8ee247a3f2be669c96e87259adca092ddd1"
 }

@@ -30,7 +30,7 @@ function current(root,kind){
     #elif SCENE == 2
       float width=2.4+11.*smoothstep(.03,.38,abs(.5-u));
       y=10.*sin(u*17.+s*1.75+t*.24)+width*sin(a)+5.*sin(a*2.+u*13.)+x*.16;
-      z+=9.*sin(u*13.+b);
+      z=min(z+9.*sin(u*13.+b),-20.);
     #else
       float r=4.*sin(a)+cos(4.*a)+tail*13.;
       float angle=u*6.283185;
@@ -83,7 +83,7 @@ export async function mount(canvas,gl){
   if(id===0||roots[id])return;
   vault??=import('./specimens.mjs');
   const {specimen}=await vault;
-  const needed=id===1?[1,2,12]:id===2?[2,4]:[1,2];
+  const needed=id===1?[1,2,12,13]:id===2?[2,4]:[1,2];
   const models=await Promise.all(needed.map(n=>{
    if(!sources.has(n))sources.set(n,specimen(n,abort.signal));
    return sources.get(n);
@@ -119,7 +119,7 @@ export async function mount(canvas,gl){
   const stage=new T.Group();root.add(stage);
   const stream=current(root,id);
   const dial=reticle();root.add(dial);dial.scale.setScalar(1.02);
-  const [first,second,selector]=models;
+  const [first,second,selector,jack]=models;
   let animate;
   if(id===1){
    const body=pickup.clone();
@@ -128,7 +128,7 @@ export async function mount(canvas,gl){
    const a=place(stage,body,.79,[-29,11,2],[-.46,.16,.39]);
    const b=place(stage,parts.pot(first),1.05,[3,-10,9],[-.91,.28,-.08]);
    const c=place(stage,parts.toggle(selector),.895,[40,19,-6],[-1.0,.5,.10]);
-   const d=place(stage,parts.output(),1.05,[41,-24,1],[-.48,.54,-.34]);
+   const d=place(stage,parts.output(jack),.945,[41,-24,1],[-.37,.75,-.97]);
    const e=place(stage,parts.drop(second),.79,[-24,-20,8],[.18,.01,.68]);
    e.rotation.z=1.13;
    shade(stage,-25,6,104,47,.41);shade(stage,12,-10,58,53,-.45);
@@ -137,15 +137,15 @@ export async function mount(canvas,gl){
    const group=[a,b,c,d];
    animate=(t,s,x,y,f)=>{
     a.rotation.y=.12+.21*s+x*.12;b.rotation.y=.16+.13*cos(t*.44)+s*.19;
-    c.rotation.x=-1.04+.06*sin(t*.6);c.rotation.y=.408+.086*s+.05*x;d.rotation.y=.64+.35*s-.04*x;
+    c.rotation.x=-1.04+.06*sin(t*.6);c.rotation.y=.408+.086*s+.05*x;d.rotation.y=.777+.13*s-.05*x;
     e.rotation.z=1.13+.14*s;
     for(let i=0;i<group.length;i++)group[i].position.z=[2,9,-6,1][i]+sin(t*.74+1.8*i)*.79+f[i]*7;
     stage.rotation.z=-.03+.055*s;
    };
   }else if(id===2){
-   const network=parallelBleed(parts.drop(first,11.1),second);
-   network.position.y=5.25;stage.add(network);
-   stage.scale.setScalar(2.64);
+   const network=parallelBleed(parts.drop(first),second);
+   network.position.y=6.4;stage.add(network);
+   stage.scale.setScalar(2.60);
    dial.rotation.x=.44;
    animate=(t,s,x,y)=>{
     stage.rotation.set(-.19+.15*s+.06*cos(t*.77),-.21+.16*x-.24*s,.26+.09*s,'ZXY');

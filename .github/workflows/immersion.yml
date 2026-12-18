@@ -1,4 +1,4 @@
-name: Apparition SPECTRE IV - Hardware
+name: Apparition SPECTRE V - Output jack and treble bleed
 on:
   push:
     branches: [engineering/phoenix66-preview]
@@ -28,12 +28,12 @@ jobs:
           set -euo pipefail
           gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production" | jq -e '.name=="phoenix66-production" and .can_admins_bypass==false and .deployment_branch_policy.custom_branch_policies==true and any(.protection_rules[]; .type=="required_reviewers" and any(.reviewers[]; .type=="User" and .reviewer.login=="lukewilliamsat-glitch"))' >/dev/null
           gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production/deployment-branch-policies" | jq -e 'any(.branch_policies[]; .type=="branch" and .name=="engineering/phoenix66-preview")' >/dev/null
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17166882990/zip" > parent.zip
-          echo 'e9e70f930cb89d5a4c87b2c91fecb40d498ee0590d74099de5aa2040f2663b65  parent.zip' | sha256sum -c
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17173472723/zip" > parent.zip
+          echo '35f308fda775f75b937ba2972d162554b3f9c2f5a59741a19d8effffdbd702b8  parent.zip' | sha256sum -c
           unzip -q parent.zip -d parent
           (cd parent && sha256sum -c SHA256SUMS)
           unzip -q parent/static.zip -d static
-          test "$(cat parent/SOURCE)" = 'c6d2752dd07803fc2d3bda92fbdbc96d1d6aaf12'
+          test "$(cat parent/SOURCE)" = '674c6c5f5c33fc17529f6f4f6a23de17718ee1bc'
           (cd static && find . -type f -print0 | sort -z | xargs -0 sha256sum) > baseline.sha
           cp -r static before
           npm install --prefix "$RUNNER_TEMP/pw" --ignore-scripts --no-audit --no-fund playwright@1.56.1
@@ -45,12 +45,14 @@ jobs:
           approved=json.loads(pathlib.Path('runtime/immersion/paths.json').read_text())
           expected={line.split('  ',1)[1].removeprefix('./'):line.split('  ',1)[0] for line in pathlib.Path('baseline.sha').read_text().splitlines()}
           root_path='visual/immersion/'
-          assert set(approved) & set(expected)=={'interactive-tools/index.html'}|{root_path+name for name in ('gallery.mjs','workshop.mjs','kit.webp','bleed.webp','bench.webp')}
+          assert set(approved) & set(expected)=={'interactive-tools/index.html'}|{root_path+name for name in ('gallery.mjs','workshop.mjs','kit.webp','bleed.webp','bench.webp','sv-012.glb')}
           import re
+          for name in ('sv-012.glb','kit.webp'):
+              assert approved[root_path+name]==expected[root_path+name]
           extra=set(approved)-set(expected)
-          assert root_path+'sv-012.glb' in extra
-          assert all(re.fullmatch(r'visual/immersion/(chunk|specimens|harness)-[A-Z0-9]{8}\.mjs',p) for p in extra-{root_path+'sv-012.glb'})
-          assert len(approved)==11
+          assert root_path+'sv-013.glb' in extra
+          assert all(re.fullmatch(r'visual/immersion/(chunk|specimens|harness)-[A-Z0-9]{8}\.mjs',p) for p in extra-{root_path+'sv-013.glb'})
+          assert len(approved)==12 and len(extra)==5
           expected.update(approved)
           root=pathlib.Path('static')
           actual={str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file()}
@@ -59,7 +61,7 @@ jobs:
           PYTHON
           # Exercise one shared renderer, all display plates and the Signal Lab handover.
           node runtime/immersion/test.cjs
-          echo 'Review Signal Workshop in visual-review. SV-012 with 24 parts, both parallel RC joints, shared Orange Drop with independent print and exact landing page mesh comparison. Fifteen browser cases cover download reuse, failed and delayed model loads, five WebGL sizes, single-context reuse, reduced motion, GPU and module fallback, data saver, no script, wiring details and 19 Signal Lab settings. Original links preserved.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Review both Workshop scenes in visual-review. Nine SV-013 jack parts, CDE and Dale markings, both wraps and solder joints, unchanged selector and harness geometry. Sixteen browser cases cover motion, data saving, failed loads, mobile layouts and Signal Lab handover.' >> "$GITHUB_STEP_SUMMARY"
           mkdir seal
           (cd static && find . -type f -print0 | sort -z | xargs -0 sha256sum) > seal/FILES.sha256
           (cd static && zip -qr ../seal/static.zip .)
@@ -67,7 +69,7 @@ jobs:
           (cd seal && sha256sum static.zip FILES.sha256 SOURCE > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         with:
-          name: spectre-iv-static
+          name: spectre-v-static
           path: seal/
       - uses: actions/upload-artifact@v4
         if: always()
@@ -89,7 +91,7 @@ jobs:
           set -euo pipefail
           test "$APPROVED_TARGET" = 'apparition-instruments:production:43845328622'
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" | jq -e 'any(.[]; .state=="approved" and .user.login=="lukewilliamsat-glitch" and any(.environments[]; .name=="phoenix66-production"))' >/dev/null
-          echo 'Approved SPECTRE IV presentation only. No database, worker or provider changes.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Approved SPECTRE V presentation only. No database, worker or provider changes.' >> "$GITHUB_STEP_SUMMARY"
   publish:
     needs: production_gate
     environment: phoenix66-preview
@@ -98,7 +100,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: spectre-iv-static
+          name: spectre-v-static
           path: ${{ runner.temp }}/spectre
       - name: Verify built manifest
         run: |
@@ -121,9 +123,9 @@ jobs:
           set -euo pipefail
           work="$RUNNER_TEMP/spectre"
           endpoint="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/apparition-instruments"
-          prior='a228e873-5640-4037-a411-877ef6c27e6d'
+          prior='5c137d84-b71a-4267-9e83-5630aceba49d'
           echo "Recovery deployment $prior"
-          prior_source='c6d2752dd07803fc2d3bda92fbdbc96d1d6aaf12'
+          prior_source='674c6c5f5c33fc17529f6f4f6a23de17718ee1bc'
           candidate="$GITHUB_SHA"
           project() { curl -fsS --max-time 12 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint"; }
           project | jq -e --arg id "$prior" --arg source "$prior_source" \
@@ -145,7 +147,7 @@ jobs:
           PROBE
           "$RUNNER_TEMP/cloudflare-uploader/node_modules/.bin/wrangler" pages deploy "$work/static" \
             --project-name=apparition-instruments --branch=production --commit-hash="$candidate" \
-            --commit-dirty=true --commit-message="Apparition SPECTRE IV - Hardware"
+            --commit-dirty=true --commit-message="Apparition SPECTRE V - Output jack and treble bleed"
           project | jq -e --arg old "$prior" --arg source "$candidate" \
             'select(.success) | .result.canonical_deployment | select(.id!=$old and .environment=="production" and .latest_stage.status=="success" and .deployment_trigger.metadata.commit_hash==$source) | {id,environment,source:.deployment_trigger.metadata.commit_hash}' | tee -a "$GITHUB_STEP_SUMMARY"
           readback() {
@@ -178,7 +180,7 @@ jobs:
             readback "/$path" "$path"
           done
           for file in bench.webp kit.webp bleed.webp gallery.mjs workshop.mjs; do
-            readback "/visual/immersion/$file?v=sv4" "visual/immersion/$file"
+            readback "/visual/immersion/$file?v=sv5" "visual/immersion/$file"
           done
           readback "/visual/reforged/landing.css?v=rf1" "visual/reforged/landing.css"
-          echo 'Canonical routes and modules match the protected SPECTRE IV bundle.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Canonical routes and modules match the protected SPECTRE V bundle.' >> "$GITHUB_STEP_SUMMARY"
