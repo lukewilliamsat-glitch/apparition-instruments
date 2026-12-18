@@ -159,7 +159,7 @@ async function enable(){
  try{
   const gl=canvas.getContext('webgl2',{antialias:true,alpha:true,powerPreference:'low-power'});
   if(!gl||!gl.getExtension('EXT_color_buffer_float')){fail();return}
-  const module=await import('./gallery.mjs?v=sv5');
+  const module=await import('./gallery.mjs?v=sv6');
   if(!permitted()||!visible()||wanted<0)return;
   rig=await module.mount(canvas,gl);
   if(!permitted()){release();return}

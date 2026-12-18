@@ -1,8 +1,7 @@
 import * as T from 'three';
 import {studio} from '../spectre/studio.mjs';
 import {field,reticle} from '../spectre/field.mjs';
-import {humbucker} from '../spectre/hardware.mjs';
-import {parallelBleed} from './bleed.mjs';
+import {humbucker,premiumBleed} from '../vault/models.mjs';
 import {bench} from './parts.mjs';
 const {sin,cos,PI}=Math;
 
@@ -143,7 +142,7 @@ export async function mount(canvas,gl){
     stage.rotation.z=-.03+.055*s;
    };
   }else if(id===2){
-   const network=parallelBleed(parts.drop(first),second);
+   const network=premiumBleed(first,second);
    network.position.y=6.4;stage.add(network);
    stage.scale.setScalar(2.60);
    dial.rotation.x=.44;

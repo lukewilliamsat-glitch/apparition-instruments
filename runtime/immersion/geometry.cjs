@@ -27,7 +27,7 @@ module.exports=async function verifyGeometry(browser){
   });
   await page.waitForFunction(()=>document.querySelector('#home').dataset.progress==='1.0000');
   const result=await page.evaluate(async()=>{
-   const {mount}=await import('/visual/immersion/gallery.mjs?v=sv5');
+   const {mount}=await import('/visual/immersion/gallery.mjs?v=sv6');
    const canvas=document.querySelector('#work');
    const viewer=await mount(canvas,canvas.getContext('webgl2',{alpha:true,antialias:true}));
    viewer.size(450,300,1);

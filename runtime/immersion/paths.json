@@ -1,14 +1,21 @@
 {
-  "interactive-tools/index.html": "fe26539d8b1e5286df7025382a2853c04b1c4b6cc93cc4cf30c2e0b2288ae4be",
+  "interactive-tools/index.html": "dd4eefbfba17374e37139876476060a5f309aa468e95ab9b7e2a3046655b479e",
   "visual/immersion/bench.webp": "28e2e38c38b279eb1a072ec2eba0dd065003c306ada01c20c5852e759e32d832",
   "visual/immersion/bleed.webp": "177815333821b7b1a517b67e768596bdce4ea8ea23ae9a58509dc5ca5ae2c7ee",
   "visual/immersion/chunk-AAIR5T54.mjs": "75996a8a92680fbf50aa184a622ade4e768ebea0933b019cb3bc6ecfb80c7059",
   "visual/immersion/chunk-WUKBLF5G.mjs": "da2cf1b4d9aed4bc299474a0aa16326e48c8a4c5173e6c5c3c90af27861ea953",
-  "visual/immersion/gallery.mjs": "4c79005fe7853082f7c168ee4f98c45741bbdbc6eff62602a27d8b8c6c837245",
+  "visual/immersion/gallery.mjs": "b0d3ba99e15bba74891c9f0beef68b79a6ecd2f945ad576e45699cfa88c2c300",
   "visual/immersion/harness-7MC2OXHS.mjs": "94e40fc07369650036a3cda1eecec06f691f673d111bbbf665631e66d98ef44b",
   "visual/immersion/kit.webp": "f48dd15b811a26b159410d20415a6acb2ff27bb5962af1cf6410f1f9f6d22b06",
   "visual/immersion/specimens-JQFCDCL5.mjs": "97d67a4dbb0ef7b783ab861eb8c11204e98d93837174c9622592259e7d076620",
   "visual/immersion/sv-012.glb": "fc0e5ad281de1a51f08e259092948a98dad65b5bce420e85d7dc15afd36cb5b9",
   "visual/immersion/sv-013.glb": "2768870f824d266cdde806cee4e3765bc5a64b139cd71f4d414fb796e36acd55",
-  "visual/immersion/workshop.mjs": "752584e35f8c1ae0782169539901e8ee247a3f2be669c96e87259adca092ddd1"
+  "visual/immersion/workshop.mjs": "8355b54e7943fd46fc7b17ae9bc98bf5ab3f9b7788bca218ca1a8bae1ed81cc3",
+  "assets/specimens/sv-020.glb": "860a528d13d9e7173d90a21d1fd12888e3cf4ebbfa782a60c2fb04748c387a07",
+  "assets/specimens/sv-020.webp": "bd273d226d7ce9f20aa3c2da440fc3e1cb8b37b8b1b83a7a54dc99d6d2074a76",
+  "assets/specimens/sv-021.glb": "1dfc64ed58012cab0305b4c6d5ec9cc93e9f52983dc7146ae4c004f8e1810ce6",
+  "assets/specimens/sv-021.webp": "ed5ef08e39c5472dd907dd2d9de52028342f0e6c1d2a758d0f272b6d5aa3483a",
+  "admin/specimen-vault/index.html": "b75f51cc43399948940c83fc668c969a12613a79a47eaca15d8b919714ece604",
+  "specimen-vault/index.html": "b75f51cc43399948940c83fc668c969a12613a79a47eaca15d8b919714ece604",
+  "specimen-vault/app.mjs": "81796b54b18fb0d7573c255e38574c31f0cac3bd38b3e67659d7d5d48661cc4d"
 }
