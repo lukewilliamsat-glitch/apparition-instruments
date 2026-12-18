@@ -1,5 +1,13 @@
 # CURRENT STATE — Apparition Instruments
 
+## Project SPECTRE VI · Specimen Vault · 18 December 2026
+
+**Awaiting protected production review.** [Run 50271117866](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/50271117866) verified [590356ac](https://github.com/lukewilliamsat-glitch/apparition-instruments/commit/590356ac24fd0258e60964336ccdffbe289a70c5). All 688 files in [the sealed artifact](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/50271117866/artifacts/17215262970) matched local SHA-256 checks. Six files changed, four were added and 678 were preserved. All 16 Workshop cases and the Vault inspection test passed. Local fixed-time screenshots for all four Workshop scenes matched SPECTRE V byte for byte in software Chromium.
+
+SV-020 Apparition Humbucker (1,174,672 bytes, 66,938 triangles) and SV-021 Premium Orange Drop Treble Bleed (2,451,168 bytes, 74,754 triangles) are registered as representative drafts in specimen115b.specimen. The Workshop and GLB exporter share runtime/vault/models.mjs. Use /assets/specimens/sv-020.glb and /assets/specimens/sv-021.glb with MeshoptDecoder after publication. The GLBs approximate procedural finishes. SV-006 and private SV-011 are unchanged.
+
+After Luke approves and live readback succeeds, verify both SHA-256 digests and activate the two unchanged revision 1 drafts per runtime/vault/README.md. Confirm active records, public URLs and thumbnails. No inventory or electrical bindings. SPECTRE V remains the recovery target.
+
 ## Project SPECTRE V · Output jack and treble bleed · 18 December 2026
 
 **Published and verified at 09:24 UTC.** After owner review, [release 50265066925](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/50265066925) deployed [source f75f3769](https://github.com/lukewilliamsat-glitch/apparition-instruments/commit/f75f376980387bbd34b06664c01b03eb800f897e) to Cloudflare Pages. Production deployment `66869647-0dfe-4486-8d05-e0fe308c7d18` passed all [72 live checks](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/50265066925/job/155035179490), including the Workshop page, SV-013, versioned scripts and fallback images. Four protected administrative functions denied anonymous access. SPECTRE IV is the recovery target at `5c137d84-b71a-4267-9e83-5630aceba49d`.
