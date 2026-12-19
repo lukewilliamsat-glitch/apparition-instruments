@@ -16,8 +16,8 @@ def run():
           now()-interval '3 minutes',last_success,'OK' from marketplace116.automation where operation like '%retrieval';
  update marketplace116.automation set revision=2,failures=5,next_due=now()+interval '40 minutes',
    last_error='Provider or local prerequisite failed' where operation in ('Dispatch','Listing stock');
- insert into marketplace116.activity(actor,env,action,data)
-   select authorizer,'production','automation-setting',jsonb_build_object('operation',operation,'revision',4,'enabled',true)
+ insert into marketplace116.activity(actor,env,action,data,at)
+   select authorizer,'production','automation-setting',jsonb_build_object('operation',operation,'revision',4,'enabled',true),timestamptz '2026-12-17 14:00:00+00'
    from marketplace116a.capabilities where operation in ('Order import','Financial reconciliation');
  insert into marketplace116a.jobs(operation,due_at,lease_until,status,finished_at,code)
    select operation,timestamptz '2026-12-19 05:49:00+00',timestamptz '2026-12-19 05:53:00+00','retry',
