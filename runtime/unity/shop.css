@@ -1,0 +1,115 @@
+/* Warm paper for shopping, a separate instrument study for each family. */
+body[data-unity] .wc-pending h1{font:400 clamp(34px,4vw,64px)/1.08 var(--u-serif);letter-spacing:-.04em;text-transform:none}
+body[data-unity] .wc-pending.collection-pending{background:var(--u-stage);color:#f9eedb;min-height:31vh}
+#main.wc.components-main{--gutter:max(16px,3.4vw,(100vw - 1400px)/2);padding:0 var(--gutter)}
+#main.wc .intro:has(.plate){--pad:var(--gutter);position:relative;margin:0 calc(-1 * var(--pad)) 22px;display:grid;grid-template-columns:1fr 1fr;gap:4%;min-height:0;padding:30px max(5vw,(100vw - 1340px)/2);background:radial-gradient(ellipse 45% 115% at 72% 49%,#392d1f,transparent),#10110f;color:var(--u-cream);isolation:isolate;overflow:hidden}
+#main.wc .intro:has(.plate):before{content:'';position:absolute;inset:0;z-index:-1;background-image:var(--u-grid);background-size:32px 32px;mask-image:linear-gradient(90deg,transparent 28%,#000 70%,transparent)}
+#main.wc .intro .rule{color:var(--u-gold);font:600 11px/1.4 var(--u-mono);letter-spacing:.15em}
+#main.wc .intro .rule:after{background:#b59a6870;max-width:70px}
+#main.wc .intro h1{font:400 clamp(42px,5vw,84px)/1.04 var(--u-serif);letter-spacing:-.044em;text-transform:none;margin:14px 0}
+#main.wc .intro p{font:15px/1.55 var(--u-sans);max-width:45ch;color:inherit}
+#main.wc .intro:has(.plate) p{color:#cec6b8}
+#main.wc .intro .u-browse{display:inline-flex;align-items:center;min-height:42px;font:600 14px var(--u-sans);color:var(--u-gold);margin-top:8px}
+#main.wc .plate.u-plate{display:grid;grid-template-columns:1.6fr 1fr;align-items:center;gap:0;min-height:0;padding:0;background:none;border:none}
+#main.wc .u-specimen{position:relative;isolation:isolate;display:grid;place-items:center;min-height:234px}
+#main.wc .u-specimen:before,#main.wc .u-specimen:after{content:'';position:absolute;width:60%;aspect-ratio:1;max-width:240px;border-radius:50%;border:1px solid #cba56547;z-index:-1}
+#main.wc .u-specimen:after{width:69%;max-width:276px;border:1px dashed #c9a46235}
+#main.wc img.u-sample{display:block;object-fit:contain;filter:drop-shadow(0 14px 12px #0006)}
+#main.wc .u-specimen img{width:115%;max-width:440px;height:auto;transform:translateY(calc(var(--phase,0) * 14px)) rotate(-4deg)}
+#main.wc .u-label{display:grid;gap:7px;padding-left:18px;border-left:1px solid var(--u-line)}
+#main.wc .u-label small{font:600 10px/1.4 var(--u-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--u-gold)}
+#main.wc .u-label strong{font:400 clamp(20px,1.75vw,30px)/1.1 var(--u-serif)}
+#main.wc .u-label span{font:13px/1.4 var(--u-sans);color:#ddd3c3}
+#main.wc .u-label button{width:max-content;max-width:100%;font:600 13px var(--u-sans);margin-top:8px;background:#191811b0;border:1px solid #a69066;color:#f2d7a9;padding:9px 13px}
+#main.wc .u-label button:before{content:'＋';margin-right:7px}
+#main.wc .u-label button:hover{background:var(--u-gold);color:#161510}
+#main.wc .tabs{margin-bottom:20px}
+#main.wc .tabs button{padding:10px 14px;gap:10px;align-items:center;background:#fff9ec88;border-radius:4px}
+#main.wc .tabs .u-sample{width:78px;height:62px;filter:drop-shadow(0 3px 4px #45230933)}
+#main.wc .tabs button strong{font:400 clamp(20px,1.8vw,30px)/1.15 var(--u-serif);letter-spacing:-.03em;text-transform:none}
+#main.wc .tabs button small{display:block;margin-top:4px;line-height:1.4}
+#main.wc .tabs button:is(:hover,[aria-pressed=true]){background:#221f19;color:#fae9cd}
+#main.wc .tabs button:is(:hover,[aria-pressed=true]) small{color:#ddcba9}
+#main.wc .tools{gap:7px;margin-bottom:10px}
+#main.wc .tools :is(button,input,select){min-height:42px}
+#main.wc .tools input{width:clamp(180px,18vw,300px)}
+#main.wc .tools button[aria-pressed]{display:grid;place-items:center;min-width:42px;padding:9px}
+#main.wc .tools :is(.u-grid,.u-list){width:15px;height:15px;background:conic-gradient(currentColor 0 0);mask:linear-gradient(black,black) 0 0/6px 6px space}
+#main.wc .tools .u-list{mask:repeating-linear-gradient(black 0 3px,transparent 3px 6px)}
+#main.wc .u-chips{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 8px}
+#main.wc .u-chips button{font:500 13px/1.4 var(--u-sans);color:#392e1c;border:1px solid #b09a76;background:#f9f1e3;min-height:36px;padding:7px 12px;border-radius:22px}
+#main.wc .u-chips .u-clear,#main.wc .u-chips button:hover{background:#211e19;color:#f7e6c6}
+#main.wc .component-card{background:#fffaf1b0;border-color:#c3b69f}
+#main.wc .component-card .component-detail-image:has(.drawing){background:radial-gradient(ellipse at 50% 30%,#483928,#1c1b16 85%)}
+#main.wc .component-card .drawing span:not(.cutout),#main.wc .product-visual .drawing span:not(.cutout){text-transform:none}
+#main.wc :is(.component-card-body h3 a,.product-identity h1,.product-related a strong){text-transform:none;overflow-wrap:anywhere}
+#main.wc .button{font:600 14px/1.35 var(--u-sans);letter-spacing:0;text-transform:none;padding:12px 15px;min-height:44px}
+#main.wc .component-purchase .button{font-size:13px;padding:10px 12px}
+#main.wc .product-info .product-identity h1[data-length]{font:400 clamp(36px,3.65vw,64px)/1.04 var(--u-serif);letter-spacing:-.038em;text-wrap:balance}
+#main.wc .product-info .product-identity h1[data-length=long]{font-size:clamp(32px,3.15vw,52px)}
+#main.wc .product-info .technical-line{font:500 14px/1.5 var(--u-mono);color:#624720;letter-spacing:0;text-transform:none}
+#main.wc .product-purchase .button{font:600 16px var(--u-sans)}
+#main.wc .product-purchase .product-price{font-weight:600;font-size:clamp(28px,2.8vw,42px)}
+#main.wc .product-info .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;padding:16px 0}
+#main.wc .product-info .facts>div{padding:0;border:0;min-width:0;font:14px/1.45 var(--u-sans);text-transform:none}
+#main.wc .product-info .facts small{font:600 10px/1.4 var(--u-mono);letter-spacing:.12em;color:#6c512d;margin:0 0 4px}
+#main.wc .u-jumps{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:6px}
+#main.wc .u-jumps a{display:inline-flex;align-items:center;font:600 13px/1.4 var(--u-sans);min-height:44px;color:#68491f}
+#main.wc :is(.technical,.product-details){gap:24px}
+#main.wc :is(.product-specifications,.product-comparison,.product-fitment,.shop){scroll-margin-top:20px}
+#main.wc #compare{border:1px solid #baa786;padding:clamp(14px,2vw,32px);background:#fff9ed73;text-align:left}
+#main.wc #compare h2{margin-bottom:16px}
+#main.wc #compare select{margin:0;max-width:min(100%,480px);min-height:44px}
+#main.wc .product-comparison-result{width:100%;overflow:auto}
+#main.wc .product-comparison-result table{table-layout:fixed;width:100%;min-width:0;border-collapse:collapse;font:14px/1.45 var(--u-sans)}
+#main.wc .product-comparison-result :is(th,td){padding:12px 10px;border-bottom:1px solid #cbbda7;overflow-wrap:anywhere;white-space:normal;text-transform:none}
+#main.wc #compare tr.u-different>*{background:#efdfbf}
+#main.wc #compare tr.u-different th{box-shadow:inset 3px 0 #986726}
+#main.wc #compare .u-difference:not(:empty){padding:16px 0 0;font-size:14px}
+#main.wc .u-study{position:fixed;inset:0;margin:auto;padding:28px;width:min(92vw,660px);max-height:90dvh;overflow:auto;border:1px solid #8a7756;border-radius:6px;color:#f9efdc;background:var(--u-stage)}
+#main.wc .u-study::backdrop{background:#090905cd}
+#main.wc .u-study #u-study-title{font:30px/1.1 var(--u-serif);text-transform:none;letter-spacing:-.02em;padding:8px 0;display:block}
+#main.wc .u-study #u-study-title:after{display:none}
+#main.wc .u-study p{font:14px/1.45 var(--u-sans);color:#dec8a2}
+#main.wc .u-study button{float:right;border-color:var(--u-line);font:14px var(--u-sans)}
+#main.wc .u-stage{aspect-ratio:3/2;clear:both}
+#main.wc .u-stage :is(img,canvas){display:block;width:100%;height:auto}
+#main.wc .u-study input{width:100%;min-height:44px;accent-color:var(--u-gold)}
+body:has(.u-study[open]){overflow:hidden}
+@media(max-width:960px){
+ #main.wc .tabs button small{display:none}
+ #main.wc .tabs button{padding:10px;gap:6px}
+ #main.wc .tabs button .u-sample{width:54px;height:50px}
+ #main.wc .intro:has(.plate){grid-template-columns:1fr 1fr;gap:10px;padding-inline:4%}
+ #main.wc .u-label{padding-left:8px}
+ #main.wc .u-label button{padding:10px}
+ #main.wc .u-label button:before{content:none}
+}
+@media(max-width:720px){
+ #main.wc .intro:has(.plate){grid-template-columns:1fr;gap:6px;padding:22px 6% 14px;margin-bottom:14px}
+ #main.wc .intro h1{font-size:clamp(36px,10.6vw,56px);margin:8px 0 10px}
+ #main.wc .intro p{font-size:14px}
+ #main.wc .intro .u-browse{display:none}
+ #main.wc .plate.u-plate{grid-template-columns:1fr 1fr;gap:10px}
+ #main.wc .u-specimen{min-height:0;height:clamp(126px,35vw,170px)}
+ #main.wc .u-specimen img{width:124%;max-width:230px;max-height:100%}
+ #main.wc .u-specimen:before{width:70%}
+ #main.wc .u-specimen:after{width:81%}
+ #main.wc .u-label{padding-left:13px;gap:4px}
+ #main.wc .u-label span{font-size:11px}
+ #main.wc .u-label small{font-size:9px}
+ #main.wc .u-label strong{font-size:18px}
+ #main.wc .u-label button{margin:4px 0 0;min-height:38px;font-size:12px}
+ #main.wc .tabs{gap:6px;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:14px}
+ #main.wc .tabs:has(>a:only-child){grid-template-columns:1fr}
+ #main.wc .tabs button{display:flex;flex-direction:column;justify-content:center;gap:3px;padding:8px 2px;text-align:center}
+ #main.wc .tabs button>span{display:none}
+ #main.wc .tabs button strong{font:600 clamp(10px,2.95vw,14px)/1.4 var(--u-sans);letter-spacing:-.03em}
+ #main.wc .tabs button .u-sample{width:64px;height:42px}
+ #main.wc .tools input{width:100%}
+ #main.wc .product-info .product-identity h1[data-length]{font-size:clamp(31px,8vw,42px)}
+ #main.wc .u-jumps{gap:0 12px;justify-content:space-between}
+ #main.wc .u-jumps a{font-size:12px}
+ #main.wc .product-comparison-result :is(th,td){font-size:12px;padding:10px 5px}
+ #main.wc .u-study{padding:18px}
+}
