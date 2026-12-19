@@ -1,4 +1,4 @@
-name: SENTINEL scheduler and recovery rehearsal with historical consent
+name: SENTINEL scheduler and recovery rehearsal with elapsed-time checks
 on:
   push:
     branches: [engineering/phoenix66-preview]

@@ -55,7 +55,7 @@ def run():
  print("""do $$begin
   assert (select count(*)=6 from marketplace116.automation where enabled);
   assert (select count(*)=2 from marketplace116.automation where failures=1 and revision=6 and next_due is not null and last_error like '%lease');
-  assert (select count(*)=2 from marketplace116.automation where failures=5 and revision=2 and next_due<=now()+interval '1 minute');
+  assert (select count(*)=2 from marketplace116.automation where failures=5 and revision=2 and next_due<=clock_timestamp()+interval '1 minute');
   assert (select count(*)=4 from marketplace116a.jobs);
   assert (select count(*)=0 from marketplace116a.provider_intent);
   raise notice 'PASS recovery via settings, failure history retained, no jobs or intents generated';
