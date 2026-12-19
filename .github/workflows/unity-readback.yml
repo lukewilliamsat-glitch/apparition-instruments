@@ -1,0 +1,91 @@
+name: UNITY IV-VI production verification (read only)
+on:
+  push:
+    branches: [engineering/phoenix66-preview]
+    paths: [.github/workflows/unity-readback.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  readback:
+    if: github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.actor == 'lukewilliamsat-glitch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify approved UNITY IV-VI package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17308986674/zip" > release.zip
+          echo 'aab936ae88d9640f1d58d8422c29169e2505d3753e0eba8f8c617e88cad983f6  release.zip' | sha256sum -c
+          unzip -q release.zip -d release
+          (cd release && sha256sum -c SHA256SUMS)
+          test "$(cat release/SOURCE)" = '4c95fc94bbfd08fcb3dd5208b1b2453a15a92253'
+          unzip -q release/static.zip -d static
+          (cd static && sha256sum -c --quiet ../release/FILES.sha256)
+      - name: Compare the public site with the signed-off build
+        run: |
+          set -euo pipefail
+          work="$PWD"
+          npm install --prefix "$RUNNER_TEMP/pw" --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          export CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules"
+          failed=0
+          readback() {
+            local route="$1" expected="$2" attempt status
+            for attempt in {1..6}; do
+              status=$(curl --silent --show-error --max-time 14 --max-filesize 3000000 --output served --write-out '%{http_code}' "https://apparitioninstruments.co.uk$route") || true
+              if [[ "$status" = "200" ]] && cmp -s "$work/static/$expected" served; then
+                printf 'MATCH %s\n' "$route"
+                return
+              fi
+              if [[ "$route" = /privacy/ && "$status" = 200 ]] && grep -q '/cloudflare-static/email-decode.min.js' served; then
+                if node runtime/convergence/verify-privacy.cjs; then
+                  echo 'RENDER MATCH /privacy/'
+                  return
+                fi
+                break
+              fi
+              if [[ "$attempt" != 6 ]]; then sleep 6; fi
+            done
+            printf 'Readback differs for %s (HTTP %s)\n' "$route" "$status" >&2
+            failed=1
+          }
+          declare -A checked=()
+          for route in /specimen-vault/ /admin/specimen-vault/ /admin/overview/ /admin/orders/ /admin/delivery/ /components/ / /checkout/ /basket/ /admin/marketplace/ /wiring-kits/ /wiring-kits/help-me-choose/ /les-paul-kits/ /interactive-tools/ /circuit-forge/ /circuit-forge/projects/ /wiring-generator/ /treble-bleed-designer/ /luthier-hub/; do
+            readback "$route" "${route#/}index.html"
+            checked["$route"]=1
+          done
+          while IFS= read -r file; do
+            path="${file#static/}"
+            route="/${path%index.html}"
+            if [[ ! ${checked[$route]+present} ]]; then readback "$route" "$path"; fi
+          done < <(grep -rl --include=index.html 'data-cv=' static | sort)
+          for path in admin/orders/app.mjs admin/orders/profitability.mjs circuit-forge/application-shell.mjs electronics/presentation/component-artwork.mjs visual/assembly.svg visual/collection.css visual/orders.css visual/orders.mjs visual/studio.css visual/workbench.css wiring-kits/landing.mjs admin/delivery/delivery.mjs admin/orders/financial-order.mjs wiring-generator/model.mjs wiring-generator/render.mjs circuit-forge/app.mjs les-paul-kits/kits.mjs; do
+            readback "/$path" "$path"
+          done
+          readback "/electronics/presentation/component-artwork.mjs?build=sentinel77a-c1" "electronics/presentation/component-artwork.mjs"
+          readback "/admin/orders/profitability.mjs?build=nexus-autonomy" "admin/orders/profitability.mjs"
+          readback "/circuit-forge/application-shell.mjs?build=afbac1358e782b588d222960eebb03f170a026bb" "circuit-forge/application-shell.mjs"
+          readback "/specimen-vault/app.mjs?v=sv6" "specimen-vault/app.mjs"
+          for file in static/products/index.html static/products/*/index.html static/components/*/index.html; do
+            path="${file#static/}"
+            readback "/${path%index.html}" "$path"
+          done
+          for asset in static/visual/convergence/*/* static/visual/unity/*/* static/visual/mastercraft/* static/visual/mastercraft/sv-017-*/* static/assets/specimens/* static/visual/spectre/* static/visual/immersion/*; do
+            if [[ -d "$asset" ]]; then continue; fi
+            path="${asset#static/}"
+            readback "/$path" "$path"
+          done
+          for path in assets/phantasm-home109/sv-00{1,2}.glb assets/bleed115d/sv-004.glb assets/bleed115d/scene.bundle.mjs; do
+            readback "/$path" "$path"
+          done
+          for file in bench.webp kit.webp bleed.webp gallery.mjs workshop.mjs; do
+            readback "/visual/immersion/$file?v=sv6" "visual/immersion/$file"
+          done
+          readback "/visual/reforged/landing.css?v=rf1" "visual/reforged/landing.css"
+          test "$failed" = 0
+          echo 'Production routes and assets verified against the approved UNITY IV–VI package. No deployment performed.' >> "$GITHUB_STEP_SUMMARY"
