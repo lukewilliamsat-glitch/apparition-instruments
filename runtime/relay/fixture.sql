@@ -50,6 +50,3 @@ create function public.sample() returns jsonb language sql stable as $$
  'ref',l.ref,'created',now(),'total',1200,'postage',100,'payment','PAID','fulfilment','FULFILLED','cancel','NONE_REQUESTED','refunds',0,
  'lines',jsonb_build_array((l.evidence->0)-'mapping')))) from marketplace116.link l
 $$;
-create function public.attempt(rows jsonb) returns jsonb language sql as $$
- select public.marketplace116a_fulfilment_watch('00000000-0000-4000-8000-000000000001','seller',now(),rows)
-$$;

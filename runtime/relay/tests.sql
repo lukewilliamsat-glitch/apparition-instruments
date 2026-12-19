@@ -1,3 +1,6 @@
+create function public.attempt(rows jsonb) returns jsonb language sql as $$
+ select public.marketplace116a_fulfilment_watch('00000000-0000-4000-8000-000000000001','seller',now(),rows)
+$$;
 create trigger nexus_wake_stock after insert on marketplace116.activity for each row execute function marketplace116a.wake_stock_after_import();
 do $$
 declare
