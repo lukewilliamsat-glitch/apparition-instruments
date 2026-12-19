@@ -1,0 +1,21 @@
+name: SENTINEL II fulfilment safety rehearsal
+on:
+  push:
+    branches: [engineering/phoenix66-preview]
+    paths: [.github/workflows/relay-sql.yml]
+permissions:
+  contents: read
+jobs:
+  fulfilment:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Rehearse order isolation, duplicate protection, import-only retries and rollback
+        run: |
+          set -euo pipefail
+          sudo systemctl start postgresql
+          sudo -u postgres createdb relay
+          cat runtime/relay/{fixture,migration,tests,rollback,migration}.sql | sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d relay
