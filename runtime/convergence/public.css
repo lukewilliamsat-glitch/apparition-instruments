@@ -1,0 +1,78 @@
+/* Share the shipped UNITY masthead, fonts and keyboard treatment. Leave print layouts alone. */
+@media screen{
+body[data-cv]{
+ --cv-paper:#f3ecdf;--cv-brown:#694b21;--cv-edge:#cbbb9f;--cv-border:1px solid var(--u-line);
+ --cv-muted:#cdc6b7;--cv-card:#191a16;--cv-width:min(91%,1420px);
+}
+body[data-cv] :where(a,button,input,textarea,select,summary):focus-visible{outline:2px solid #e4b35f;outline-offset:4px}
+body[data-cv] :where(button,summary,select,a){touch-action:manipulation}
+body[data-cv] .site-header .components-menu a:focus-visible,body[data-cv] .mobile-nav a:focus-visible{outline-offset:0}
+body[data-cv] .site-header a,body[data-cv] .site-header summary,body[data-cv] .mobile-nav{font-family:var(--u-sans)}
+body[data-cv]>.mobile-nav:not([hidden]){z-index:95}
+body[data-cv]>footer{color:var(--cv-muted);background:var(--u-ink);border-top:var(--cv-border);gap:18px 32px;padding:32px max(4vw,(100% - 1500px)/2);min-width:0}
+body[data-cv]>footer p,body[data-cv]>footer a{font:13px/1.55 var(--u-sans)}
+body[data-cv]>footer .footer-links{display:flex;gap:2px 20px;flex-wrap:wrap;align-items:center}
+body[data-cv]>footer .footer-links a{display:inline-flex;min-height:40px;align-items:center;color:var(--cv-muted)}
+body[data-cv]>footer .footer-links a:is(:focus-visible,:hover){color:var(--u-gold);text-decoration:underline}
+body[data-unity=public]:not(:is([data-cv=interactive-tools],[data-cv=wiring-kits])){background-color:#10110f}
+body[data-unity=public] main:not(.vc-collection) :is(.page-intro h1,.workshop-hero h1,.hub-hero h1,.hub-wrap>header h1,.hub-article-head h1),
+body[data-unity=public] .news-main h1,body[data-unity=public] .guide-main>h1{
+ font:400 clamp(40px,5.1vw,80px)/1.07 var(--u-serif);letter-spacing:-.04em;text-wrap:balance;color:var(--u-cream);overflow-wrap:anywhere
+}
+body[data-unity=public] main:not(.vc-collection) :is(.hub-article-head,.page-intro,.workshop-hero,.hub-hero,.hub-wrap>header) h1 em{font-style:italic;color:var(--u-gold)}
+body[data-cv=guide] main .hub-article-head h1,body[data-cv=guide] main .page-intro h1{font-size:clamp(36px,4.6vw,66px)}
+body[data-unity=public] main:not(.vc-collection) :is(.hub-article-head,.page-intro,.news-main,.contact-main,.workshop-hero,.hub-hero) :is(.eyebrow,.hub-kicker){
+ font:600 11px/1.5 var(--u-mono);letter-spacing:.14em;color:var(--u-gold);text-transform:uppercase
+}
+body[data-cv] :is(.article-copy,.faq-group,.contact-main,.news-main,.order-section) :is(p,li,dd){line-height:1.68;overflow-wrap:anywhere}
+body[data-cv] :is(.article-copy,.faq-group,.contact-main,.news-main,.workshop-main) h2{font:400 clamp(26px,2.6vw,43px)/1.14 var(--u-serif);letter-spacing:-.025em}
+body[data-cv] :is(.contact-main,.workshop-main,.guide-main,.news-main,.guitar-project-page,.account-main) .button{
+ font:600 15px/1.35 var(--u-sans);letter-spacing:0;border-radius:4px;min-height:46px;text-transform:none
+}
+body[data-cv] :is(.contact-main,.workshop-main,.guide-main,.account-main) .button:not(.secondary){background:var(--u-gold);color:#16140e}
+body[data-cv] :is(.faq-group,.article-copy) summary{padding-block:16px;line-height:1.5;min-height:48px}
+body[data-cv=faq] main.page-main{width:min(92%,1150px);padding:clamp(32px,4vw,68px) 0 70px;margin:auto}
+body[data-cv=faq] .faq-group{display:grid;grid-template-columns:1fr 2.35fr;gap:0 5%;max-width:none;align-items:start;padding:26px 0;margin:0;border-top:var(--cv-border)}
+body[data-cv=faq] .faq-group h2{grid-column:1;margin:12px 0;color:var(--u-gold)}
+body[data-cv=faq] .faq-group details{grid-column:2;margin:0;min-width:0}
+body[data-cv=faq] .faq-group details:first-of-type{grid-row:1;border-top:0}
+body[data-cv=faq] .faq-group summary{color:var(--u-cream);font:500 16px/1.55 var(--u-sans)}
+body[data-cv=faq] .faq-group details[open] summary{color:var(--u-gold)}
+body[data-cv=faq] .faq-group details p{color:var(--cv-muted);font-size:15px}
+body[data-cv] :is(.contact-main,.guide-main,.workshop-main) :is(input:not([type=radio],[type=checkbox]),select,textarea){font:16px/1.45 var(--u-sans);border-radius:4px;min-width:0}
+body[data-cv] .hub-v4>nav.hub-wrap{font:14px/1.6 var(--u-sans);padding-block:12px;color:var(--cv-muted);border-bottom:var(--cv-border)}
+body[data-cv] .hub-v4>nav.hub-wrap a{color:var(--u-gold);text-underline-offset:4px}
+body[data-cv] .hub-study-parts .hub-study-part{min-width:0}
+@media(max-width:760px){
+ body[data-cv]>footer{display:flex;align-items:flex-start;flex-direction:column;padding:26px 6%;gap:12px}
+ body[data-cv]>footer .footer-links{justify-content:flex-start}
+ body[data-cv=faq] .faq-group{display:block;padding:20px 0}
+ body[data-cv] .page-intro p:not(.eyebrow){font-size:15px;line-height:1.55}
+}
+@media(prefers-reduced-motion:no-preference){
+ body[data-cv] :is(.site-header,.mobile-nav,footer) a{transition:color .16s}
+ body[data-cv] :is(.account-panel,.account-view,.order-section,.basket-total,.basket-item,.cv-follow,.faq-group details[open]>p){animation:cv-arrive .16s ease-out}
+ @keyframes cv-arrive{from{opacity:.78;translate:0 2px}}
+}
+@media(prefers-reduced-motion:reduce){
+ html:has(body[data-cv]){scroll-behavior:auto}
+ body[data-cv] :is(.button,.account-view,.basket-item,.cv-steps,.page-intro,.hub-article-head,.faq-group details,.generator-heading,.designer-intro){animation:none;transition:none}
+}
+}
+@media screen{
+body[data-cv] .guide-main{width:min(92%,970px);margin:auto;padding:clamp(24px,4vw,60px) 0 64px}
+body[data-cv] .guide-main #guide-stage{border:var(--cv-border);border-radius:6px;background:linear-gradient(135deg,#242017,#151611 65%);padding:clamp(16px,3vw,42px);margin-top:23px;overflow-wrap:anywhere}
+body[data-cv] #guide-stage h1{font:400 clamp(32px,4vw,56px)/1.07 var(--u-serif);letter-spacing:-.036em;margin:0 0 24px;color:var(--u-cream)}
+body[data-cv] .guide-main .guide-note{color:var(--cv-muted);line-height:1.6;font-size:15px}
+body[data-cv] #guide-stage .guide-choice{cursor:pointer;border:1px solid #665941;border-radius:4px;color:var(--u-cream);background:#141411;min-width:0;font-size:15px;padding:15px}
+body[data-cv] #guide-stage .guide-choice:has(input:checked){color:#f6d599;background:#322919;border-color:var(--u-gold)}
+body[data-cv] #guide-stage .guide-choice input,#guide-meter{accent-color:var(--u-gold)}
+body[data-cv] #guide-stage .recommendation-price{color:var(--u-gold)}
+body[data-cv] #guide-stage .recommendation-spec>div{gap:10px}
+body[data-cv] #guide-stage :is(legend,h2){color:var(--u-cream)}
+@media(max-width:540px){
+ body[data-cv] #guide-stage .guide-choices{grid-template-columns:minmax(0,1fr)}
+ body[data-cv] .guide-main .guide-note{font-size:14px}
+ body[data-cv] #guide-stage .guide-choice{padding:12px}
+}
+}

@@ -1,0 +1,165 @@
+@media screen{
+body:is([data-unity=wire],[data-unity=bleed],[data-unity=forge]){
+ background:var(--u-night);color:var(--u-cream);font-family:var(--u-sans)
+}
+body[data-cv] #main :is(.cv-tools,.cv-handover,.cv-families) [hidden]{display:none!important}
+body[data-cv] #main:is(.generator-main,.designer-main){
+ margin:0 auto;width:min(92%,1580px);padding:0 0 56px;max-width:none
+}
+body[data-cv] #main.designer-main{max-width:1380px}
+#main :is(.generator-heading,.designer-intro){
+ display:block;margin:0;border:0;padding:clamp(23px,2.4vw,46px) 0;position:relative;max-width:none
+}
+#main :is(.generator-heading,.designer-intro) h1{
+ margin:0 0 8px;font:400 clamp(38px,4vw,68px)/1.04 var(--u-serif);color:var(--u-cream);letter-spacing:-.042em
+}
+#main :is(.generator-heading,.designer-intro) h1 em{font-weight:400;color:var(--u-gold)}
+#main :is(.generator-heading,.designer-intro) p{font:15px/1.55 var(--u-sans);color:var(--cv-muted);max-width:none;margin:0}
+#main :is(.generator-heading,.designer-intro) .eyebrow{font:600 11px/1.45 var(--u-mono);letter-spacing:.14em;color:var(--u-gold);margin:0 0 12px;text-transform:uppercase}
+#main .designer-intro p.example-note{font-size:13px;margin-top:5px}
+#main .designer-intro{padding-right:32%}
+#main .designer-intro:after{content:'';position:absolute;inset:8% 0 7% 67%;background:url(/visual/mastercraft/bleed.webp) center/contain no-repeat,var(--u-grid),var(--u-stage);background-size:contain,28px 28px,28px 28px,100% 100%;mask-image:linear-gradient(90deg,transparent,#000 27%,#000 78%,transparent)}
+#main .cv-tools{display:flex;align-items:stretch;gap:4px 26px;flex-wrap:wrap;border-block:var(--cv-border);margin:0 0 18px;padding:5px 0}
+#main .cv-tools :is(button,a){display:flex;align-items:center;justify-content:center;min-height:40px;color:var(--u-gold);font:550 14px/1.3 var(--u-sans);padding:4px 0;margin:0;text-decoration:none;border:0;background:none;cursor:pointer;border-radius:4px}
+#main .cv-tools a:first-child{color:var(--cv-muted);padding-right:22px;border-radius:0;border-right:var(--cv-border)}
+#main .cv-tools :is(button,a):hover{text-decoration:underline;text-underline-offset:4px}
+#main .cv-tools>:last-child,#main .cv-tools button:last-of-type:not([hidden]):has(+a[hidden]:last-child){
+ background:var(--u-gold);padding-inline:18px;color:#18140e;margin-left:auto;font-weight:650
+}
+#main :is(.designer-layout,.generator-layout){margin-top:0;gap:clamp(12px,1.3vw,24px);align-items:start}
+#main :is(.designer-layout,.generator-layout)>*{min-width:0;scroll-margin:16px}
+#main :is(.response-panel,#designer-inputs,#generator-options,.guided-workshop,.inspection-panel){
+ background:var(--cv-card);padding:clamp(14px,1.45vw,26px);border:var(--cv-border);border-radius:6px;min-width:0;margin:0
+}
+#main #designer-inputs,#main #generator-options{background:linear-gradient(155deg,#242118,#151612 48%)}
+#main :is(.generator-layout,.designer-layout) :is(button,.button,select,input:not([type=range])){
+ border-radius:4px;min-height:42px;font-family:var(--u-sans)
+}
+#main :is(.generator-layout,.designer-layout) :is(select,input:not([type=range])){
+ background:#10100d;border-color:#685e49;color:#f7efdf;padding:8px;font-size:15px;max-width:100%;min-width:0
+}
+#main :is(.generator-layout,.designer-layout) label{color:var(--cv-muted);font:500 14px/1.5 var(--u-sans);min-width:0}
+#main :is(.generator-layout,.designer-layout) :is(summary,legend){color:#ebcd97}
+#main :is(.designer-layout,.generator-layout) :is(h2,#generator-options>summary){
+ font:400 clamp(24px,2.15vw,35px)/1.12 var(--u-serif);letter-spacing:-.025em;color:var(--u-cream);margin:0 0 12px
+}
+#main #generator-options>summary{font-size:24px}
+#main #generator-options:not([open])>summary{margin:0}
+#main :is(.generator-layout,.designer-layout) button:is([aria-pressed=true],[aria-selected=true]):not(:disabled),
+#main :is(.guided-build,.reference-actions,#matching-products) button:first-of-type:not(:disabled){
+ background:var(--u-gold);border-color:var(--u-gold);color:#16120d;font-weight:600
+}
+#main #generator-form{padding:0;margin:0}
+#main .generator-layout .bench-control-region{background:#1d1c16;border:var(--cv-border);border-radius:6px;margin:0 0 12px;padding:12px;min-width:0}
+#main .generator-layout .generator-viewport{border-radius:5px;border-color:#a89776;scroll-margin-top:12px}
+#main .guided-workshop{margin:14px 0;scroll-margin:12px}
+#main .guided-workshop .guided-build{background:transparent;padding:0;border:0}
+#main .guided-build h3{font:600 18px/1.45 var(--u-sans);margin:8px 0}
+#main .guided-build :is(output,small){color:#e6cb9b}
+#main .generator-actions :is(a,button){font-size:14px;white-space:normal}
+#main .generator-actions #build-kit:not([hidden]){background:var(--u-gold);color:#16120d}
+#main :is(#designer-import-note,#generator-shared-summary):empty{display:none}
+#main :is(#designer-import-note,#designer-source-circuit){grid-column:1/-1;margin:0}
+#main #designer-inputs fieldset{padding:12px 0 18px;margin:0;min-width:0;border:0}
+#main #designer-inputs legend{font:550 16px/1.38 var(--u-sans);color:var(--u-cream);padding:0}
+#main #designer-inputs legend small{font:600 11px/1.55 var(--u-mono);letter-spacing:.1em;color:var(--u-gold)}
+#main #designer-inputs label{font-size:13px}
+#main #designer-inputs .numeric-grid{gap:10px}
+#main #designer-inputs :is(input,select){width:100%}
+#main #designer-inputs :disabled{opacity:.62}
+#main .cv-measurements{padding:0;margin:0 0 8px;border-block:var(--cv-border)}
+#main .cv-measurements>summary{padding:14px 0;font:550 14px/1.45 var(--u-sans);cursor:pointer}
+#main .response-panel .volume-control{padding:0 0 12px;border:0;margin:0 0 14px;border-bottom:var(--cv-border)}
+#main .response-panel .volume-control output{color:var(--u-gold);font:500 18px/1.3 var(--u-mono)}
+#main .response-panel .volume-control input[type=range]{accent-color:var(--u-gold);min-height:30px;margin:0}
+#main .response-panel .volume-control .volume-ends{color:var(--cv-muted)}
+#main #response-graph{background:#10120e;border-radius:4px}
+#main #matching-products:not([hidden]){border:1px solid #816a41;border-radius:5px;background:#242016;padding:20px;margin:18px 0}
+#main #matching-products a{color:var(--u-gold);min-height:42px;display:inline-flex;align-items:center;margin-right:16px}
+#main #matching-products button{padding:8px 16px}
+#main .cv-catalogue{padding:8px 0 14px}
+#main .cv-catalogue h3{font:400 28px/1.1 var(--u-serif);letter-spacing:-.025em;color:var(--u-cream);margin:0}
+#main .cv-catalogue p{font:14px/1.5 var(--u-sans);margin:8px 0 14px;color:var(--cv-muted)}
+#main .cv-families{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#main .cv-families a{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;background:var(--u-grid),var(--u-stage);background-size:32px 32px,32px 32px,100% 100%;border:var(--cv-border);border-radius:4px;padding:10px 4px 14px;color:var(--u-gold);font:550 14px/1.4 var(--u-sans);text-decoration:none;overflow-wrap:anywhere}
+#main .cv-families img{width:94%;height:clamp(65px,7vw,112px);object-fit:contain}
+#main .cv-families a:hover{border-color:var(--u-gold);text-decoration:underline}
+body[data-cv] #main.forge-main{background:var(--u-night)}
+body[data-cv] #main .forge-app-shell{--forge-edge:#504633;--forge-gold:var(--u-gold);--forge-surface:#161712}
+#main .forge-app-shell :is(.forge-shell-appbar,.forge-shell-workspacebar,.forge-shell-status){background:#191913}
+#main .forge-app-shell .forge-shell-appbar{background:linear-gradient(106deg,#302718,#181914 64%)}
+#main .forge-app-shell .forge-shell-appbar strong{font:400 25px/1.1 var(--u-serif);letter-spacing:-.03em;text-transform:capitalize;color:#f5ddaf}
+#main .forge-app-shell .forge-shell-grid{background:var(--u-night)}
+#main .forge-app-shell :is(.forge-shell-browser,.forge-shell-properties,.forge-shell-workspace,.forge-response-content,.forge-response-lab){background:#171814;border-color:#443d2d}
+#main .forge-app-shell .forge-response-content #forge-signal-title{color:var(--u-cream);font:400 29px/1.1 var(--u-serif);letter-spacing:-.025em;margin:0 0 14px}
+#main #forge-response-lab .forge-response-pickup{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#main #forge-response-lab .forge-response-pickup button{min-width:0;padding-inline:4px;width:100%}
+#main .forge-app-shell .forge-build-actions .cv-continue{display:none}
+#main .forge-app-shell .forge-build-actions .cv-handover{display:flex;gap:6px 12px;align-items:center;flex-wrap:wrap;width:100%}
+#main .forge-app-shell .cv-handover a{border-radius:4px;border-color:#51432e;background:#211f18;padding:7px 10px}
+#main #forge-logical-parts details{margin:0;border-top:var(--cv-border);padding:14px 0}
+#main #forge-logical-parts details>summary{font:600 15px/1.45 var(--u-sans);color:var(--u-gold)}
+#main #forge-logical-parts details>ul{list-style:none;padding:0}
+#main #forge-logical-parts details>ul>li{padding:10px 0;border-bottom:var(--cv-border);font:14px/1.5 var(--u-sans);color:var(--u-cream)}
+#main #forge-logical-parts details :is(button,a){color:var(--u-gold)}
+#main #forge-logical-parts details button:not(:disabled){background:var(--u-gold);color:#16120d}
+@media(min-width:1100px){
+ #main .generator-layout{grid-template-columns:minmax(274px,22%) minmax(0,1fr)}
+ #main .designer-layout{grid-template-columns:minmax(340px,29%) minmax(0,1fr)}
+}
+@media(max-width:1040px){
+ #main .forge-app-shell .forge-build-actions{display:block;overflow:visible;height:auto;max-height:none;padding:6px 8px}
+ #main .forge-app-shell .forge-build-actions .cv-continue{display:flex;align-items:center;justify-content:space-between;background:#29251b;color:var(--u-gold);width:100%;margin:0;min-height:40px;font-size:14px}
+ #main .forge-build-actions .cv-continue:after{content:'+';font-size:20px;font-weight:400}
+ #main .forge-build-actions .cv-continue[aria-expanded=true]:after{content:'−'}
+ #main .forge-app-shell .forge-build-actions .cv-handover{display:grid;gap:6px;margin-top:6px;white-space:normal}
+ #main .forge-app-shell .cv-handover :is(a,button){width:100%;margin:0;min-height:42px;justify-content:center;white-space:normal}
+ #main .forge-app-shell .forge-build-actions .cv-continue[aria-expanded=false]+.cv-handover{display:none}
+}
+@media(max-width:900px){
+ #main .designer-layout{grid-template-columns:minmax(0,1fr)}
+ #main .designer-intro{padding:24px 0 16px}
+ #main .designer-intro:after{display:none}
+ #main .designer-intro .example-note{font-size:13px}
+ #main :is(.generator-layout,.designer-layout) :is(select,input:not([type=range])){font-size:16px}
+ #main .cv-tools{gap:4px 14px;margin-bottom:14px}
+ #main .cv-tools :is(button,a){font-size:13px}
+ #main .cv-tools a:first-child{padding-right:0;border:0}
+ #main .cv-tools>:last-child,#main .cv-tools button:last-of-type:not([hidden]):has(+a[hidden]:last-child){padding-inline:10px}
+ #main .generator-heading{padding:20px 0 14px}
+ #main :is(.generator-heading,.designer-intro) h1{font-size:clamp(32px,7.9vw,46px)}
+ #main :is(.generator-heading,.designer-intro) p{font-size:14px}
+ #main .generator-layout .bench-control-region{padding:8px}
+ #main .forge-app-shell :is(.forge-shell-views,.forge-shell-commands)>button{min-height:43px}
+ #main .cv-families{gap:5px}
+ #main .cv-families a{font-size:12px;letter-spacing:-.015em}
+ #main .cv-families img{height:58px}
+}
+@media(max-width:540px){
+ #main .cv-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ #main .cv-tools :is(a,button){width:100%;background:#201f18;min-height:42px}
+ #main .cv-tools .cv-revisit:not(:last-child){grid-column:1/-1}
+ #main .forge-app-shell .forge-shell-appbar{display:grid;grid-template-columns:1fr auto auto;gap:5px 12px;padding:10px}
+ #main .forge-app-shell .forge-shell-appbar strong{font-size:21px;grid-column:1/3}
+ #main .forge-app-shell .forge-shell-appbar span{min-width:0}
+ #main .forge-app-shell .forge-shell-appbar .forge-shell-identity{max-width:none;grid-column:1/-1;grid-row:2}
+ #main .forge-app-shell .forge-shell-appbar span:empty{display:none}
+ #main .forge-app-shell .forge-shell-appbar [aria-live]{grid-column:1/-1;grid-row:3}
+ #main .forge-app-shell .forge-shell-appbar button{grid-row:1;grid-column:3;min-height:40px}
+ #main .forge-app-shell .forge-shell-appbar a{grid-row:4;min-height:30px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #main .cv-families img{transition:transform .2s}
+ #main .cv-families a:hover img{transform:translateY(-2px)}
+}
+}
+@media print{.cv-tools,.cv-catalogue,.cv-continue{display:none!important}}
+@media screen and (max-width:800px){
+ #main .cv-tools .cv-config{display:none}
+ #main .generator-layout #generator-options{width:100%}
+ #main .generator-layout .generator-options{width:100%;min-width:0}
+}
+@media screen and (max-width:370px){
+ #main .forge-app-shell .forge-shell-workspacebar .forge-shell-commands{display:grid;grid-template-columns:1fr 1fr}
+ #main .forge-app-shell .forge-shell-workspacebar .forge-shell-commands button{padding:4px}
+}
