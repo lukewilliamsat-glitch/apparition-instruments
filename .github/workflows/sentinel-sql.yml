@@ -1,0 +1,21 @@
+name: SENTINEL isolated scheduler rehearsal
+on:
+  push:
+    branches: [engineering/phoenix66-preview]
+    paths: [.github/workflows/sentinel-sql.yml]
+permissions:
+  contents: read
+jobs:
+  scheduler:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Reproduce lease loss, test protections and restore the previous routines in a throwaway PostgreSQL database
+        run: |
+          set -euo pipefail
+          sudo systemctl start postgresql
+          sudo -u postgres createdb sentinel
+          python3 runtime/sentinel/database.py | sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d sentinel
