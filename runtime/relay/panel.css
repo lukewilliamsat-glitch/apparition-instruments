@@ -1,0 +1,25 @@
+.market-layout .relay-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.market-layout .relay-grid article{min-width:0;display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding:15px;background:#131416;border:1px solid #393a39;border-radius:10px;overflow-wrap:anywhere}
+.market-layout .relay-grid h4{margin:0;font:600 13px/1.5 Inter,system-ui,sans-serif;color:#ddd6c7}
+.market-layout .relay-grid strong{font:600 18px/1.32 Inter,system-ui,sans-serif;color:#ded9d1}
+.market-layout .relay-grid [data-tone="hold"] strong,.market-layout .relay-warning strong{color:#ffd196}
+.market-layout .relay-grid [data-tone="good"] strong{color:#a5ecc6}
+.market-layout .relay-grid :is(time,small),.market-layout .relay-warning small{font:400 13px/1.45 Inter,system-ui,sans-serif;color:#c2c1bc}
+.market-layout .relay-details{margin-top:12px;min-width:0}
+.market-layout .relay-details summary{font:600 14px/1.5 Inter,system-ui,sans-serif;color:#eac880;cursor:pointer;padding:10px 2px}
+.market-layout .relay-grid button,.market-layout .relay-warning button{font:600 13px/1.45 Inter,system-ui,sans-serif;min-height:42px;padding:9px 12px;margin:5px 0 0;white-space:normal}
+.market-layout .relay-warning{display:grid;gap:5px;overflow-wrap:anywhere}
+.market-layout :is(.relay-panel,.relay-warning) :focus-visible{outline:2px solid #efc06a;outline-offset:3px}
+@media(max-width:900px){.market-layout .relay-grid{grid-template-columns:1fr}.market-layout .relay-grid button{width:100%}}
+.admin-main .market-layout .market-scroll table{min-width:0;width:100%;max-width:100%}
+@media(max-width:850px){
+ .admin-main .market-layout .market-scroll :is(table,tbody,tr,td){min-width:0;max-width:100%;width:100%;box-sizing:border-box}
+ .admin-main .market-layout .market-scroll :is(td,td>div,.market-toolbar){overflow-wrap:anywhere;white-space:normal}
+ .admin-main .market-layout .market-scroll button{min-height:44px;max-width:100%;white-space:normal}
+ .admin-main .market-layout .market-toolbar :is(label,select,input:not([type=checkbox])){max-width:100%;min-width:0}
+}
+@media(max-width:520px){
+ .admin-main .market-layout .market-scroll td:has(.market-toolbar,select,.relay-warning){grid-template-columns:1fr}
+ .admin-main .market-layout .market-scroll .market-toolbar{margin:0}
+ .admin-main .market-layout .market-scroll button{width:100%}
+}
