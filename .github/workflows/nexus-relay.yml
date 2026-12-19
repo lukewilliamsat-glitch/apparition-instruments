@@ -62,8 +62,6 @@ jobs:
           node runtime/singularity/recovery.test.mjs
           node runtime/omnipotence/multiplicity.test.mjs
           sudo systemctl start postgresql
-          sudo -u postgres createdb relay
-          cat runtime/relay/{fixture,migration,tests,rollback,migration}.sql | sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d relay
           sudo -u postgres createdb sentinel
           python3 runtime/sentinel/database.py | sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d sentinel
           sudo -u postgres createdb omnipotence
@@ -73,6 +71,8 @@ jobs:
           cat runtime/singularity/{setup,release}.sql runtime/variation/release.sql runtime/transcendence/financial.sql runtime/singularity/tests.sql runtime/variation/tests.sql runtime/transcendence/{setup,counted,writer,tests}.sql | sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d omnipotence
           cat runtime/eternity/{setup,weighted,stock,inventory,financial,tests,review-fixture,reviews,review-tests,reviews,review-tests}.sql | sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d omnipotence
           (printf "begin;\n"; cat runtime/eternity/rollback.sql; printf "\nrollback;\n") | sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d omnipotence
+          sudo -u postgres createdb relay
+          cat runtime/relay/{fixture,migration,tests,rollback,migration}.sql | sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d relay
           node fixture/scheduled-import.test.mjs
           node fixture/provider.test.mjs
           node fixture/batch-progress.test.mjs
@@ -81,6 +81,7 @@ jobs:
           cp runtime/relay/{watch,scheduled}.test.mjs fixture/
           node fixture/watch.test.mjs
           node fixture/scheduled.test.mjs
+          node fixture/scheduled-import.test.mjs
           node fixture/provider.test.mjs
           node fixture/batch-progress.test.mjs
           npm install --prefix "$RUNNER_TEMP/pw" --ignore-scripts --no-audit --no-fund playwright@1.56.1
