@@ -1,0 +1,14 @@
+.cp-market .cp-grid.sentinel-jobs{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cp-market .sentinel-jobs .cp-box{display:flex;flex-direction:column;align-items:flex-start;min-width:0;gap:5px;padding:15px}
+.cp-market .sentinel-jobs .cp-badge{margin:3px 0;font-size:13px;line-height:1.35}
+.cp-market .sentinel-jobs small,.sentinel-strip small{color:#c5c3ba;font:13px/1.5 Inter,system-ui,sans-serif;overflow-wrap:anywhere}
+.cp-market .sentinel-jobs .amber,.market-automation [data-health="amber"]{border-color:#896336;background:linear-gradient(125deg,#261e14,#15130f)}
+.cp-market .sentinel-jobs .amber .cp-badge,.market-automation [data-health="amber"] .market-automation-state{color:#ffcd88}
+.cp-market .sentinel-jobs :is(.off,.unknown) .cp-badge{color:#d0cdc4;border-color:#68655d}
+.market-automation [data-health="green"] .market-automation-state{color:#96e7b7}
+.market-layout .sentinel-strip{display:flex;gap:8px 18px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:12px 0;margin:0 0 12px;border-block:1px solid #75634968}
+.market-layout .sentinel-strip strong{font-size:15px;color:#f5dfb6}
+.market-layout .sentinel-strip button{margin:0;min-height:42px;padding:8px 14px;font:600 14px/1.4 Inter,system-ui,sans-serif}
+.market-layout .sentinel-strip button:focus-visible{outline:2px solid #f0bf75;outline-offset:3px}
+@media(max-width:980px){.cp-market .cp-grid.sentinel-jobs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.cp-market .cp-grid.sentinel-jobs{grid-template-columns:minmax(0,1fr)}.market-layout .sentinel-strip button{width:100%}}
