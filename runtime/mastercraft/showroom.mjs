@@ -39,7 +39,7 @@ export function mount(canvas,gl){
  }
  const key=new T.DirectionalLight(0xffefd6,1.35);
  key.position.set(-75,105,100);
- key.castShadow=true;key.shadow.mapSize.set(768,768);
+ key.castShadow=true;key.shadow.mapSize.set(1024,1024);
  Object.assign(key.shadow.camera,{left:-66,right:66,top:65,bottom:-65,near:45,far:260});
  key.shadow.camera.updateProjectionMatrix();key.shadow.normalBias=.065;key.shadow.bias=-.00018;
  scene.add(key);renderer.shadowMap.type=T.PCFSoftShadowMap;
@@ -68,19 +68,19 @@ export function mount(canvas,gl){
     camera.position.set(6*x,-5*y,182+39*amount-5*s);camera.lookAt(0,0,0);
     stream(t,s,canvas.height*camera.projectionMatrix.elements[5]*.5,q*.6);
    };
-  }else if(['lp','sg','dc','st'].includes(id)){
-   const interior=id==='lp'?harness(pot,cap):null;
-   const guitar=instrument(id,interior);
+  }else if(id==='lp'){
+   const interior=harness(pot,cap);
+   const guitar=await instrument(interior,controller.signal);
+   if(dead){guitar.traverse(o=>{o.geometry?.dispose();o.material?.map?.dispose();o.material?.dispose()});return}
    const pivot=new T.Group();pivot.add(guitar);stage.add(pivot);
    guitar.scale.setScalar(.21);
    pose=({t,x,y,amount})=>{
-    const back=id==='lp'?amount:0;
-    stage.rotation.set(-.41+y*.08+.026*sin(t*.53),.16+x*.15+.055*sin(t*.42),.27-.41*back,'ZXY');
-    if(interior)interior.visible=back>.28;
+    const back=T.MathUtils.smoothstep(amount,0,.87),zoom=T.MathUtils.smoothstep(amount,.56,1);
+    stage.rotation.set(-.565+.51*zoom+.40*sin(PI*back)+y*.073+.026*sin(t*.53),.245+x*.115+.055*sin(t*.42)-.35*zoom,.205-.48*back,'ZXY');
+    interior.visible=back>.25;
     pivot.rotation.y=PI*back;
-    pivot.position.x=(id==='lp'?11:15)*(2*back-1);
-    pivot.position.y=1.5+back*2.5;
-    camera.position.set(0,0,(id==='lp'?161:162)+sin(PI*back)*21);
+    pivot.position.set(-11+22*back-34*zoom,4+16*zoom,0);
+    camera.position.set(0,0,156+sin(PI*back)*16-90*zoom);
     camera.lookAt(0,0,0);
    };
   }else{
@@ -99,7 +99,7 @@ export function mount(canvas,gl){
  }
  function render(id,{t=0,s=0,x=0,y=0,amount=0,q=1}={}){
   for(const [k,v] of views)v.root.visible=k===id;
-  const body=['lp','sg','dc','st'].includes(id);
+  const body=id==='lp';
   key.visible=renderer.shadowMap.enabled=body;
   fill.intensity=body?1.13:2.21;rim.intensity=body?3.1:4.85;
   fill.position.set(-2+x,3.4+y,4);rim.position.set(2.2-x,3.5,-1+.73*cos(t*.76));

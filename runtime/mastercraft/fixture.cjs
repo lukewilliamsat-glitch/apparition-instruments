@@ -28,6 +28,7 @@ exports.page=async(b,width=1366,mode='motion',route='/wiring-kits/',height=900)=
   if(u.origin!=='https://fixture.test')return r.fulfill({json:[],headers:{'access-control-allow-origin':'*'}});
   const f=path.resolve('static'+u.pathname+(u.pathname.endsWith('/')?'index.html':''));
   if(!f.startsWith(path.resolve('static')+'/')||!fs.existsSync(f))return r.abort();
+  if(mode==='no-guitar'&&f.endsWith('/sv-017.glb')||mode==='no-wood'&&f.endsWith('/woods.webp'))return r.abort();
   if(mode==='missing'&&f.endsWith('sv-001.glb')||mode==='module'&&f.endsWith('showroom.mjs'))return r.abort();
   if(u.pathname==='/admin/assembly-repository.mjs'||u.pathname==='/admin/component-repository.mjs'){
    let body=fs.readFileSync(f,'utf8').replace("typeof window==='undefined'","true");

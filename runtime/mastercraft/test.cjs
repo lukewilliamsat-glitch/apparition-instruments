@@ -11,6 +11,9 @@ async function exercise(b,w,mode){
  try{
   const screenshot=async(s,fullPage=false)=>p.screenshot({path:'review/kit-'+s+'.jpg',quality:90,scale:'css',fullPage});
   const choice=p.locator('[data-kit-direct]'),panel=p.locator('.vc-flagship'),hero=p.locator('[data-view=hero]'),lp=p.locator('[data-view=lp]');
+  assert.equal(await p.locator('.family-row img').count(),0);
+  assert.deepEqual(await p.locator('.family-row .mc-soon').allTextContents(),['Coming soon','Coming soon']);
+  assert.equal(await p.locator('.family-row:has(.mc-soon) a').count(),0);
   const cards=p.locator('.mc-loupe');
   if(mode==='no-script'){
    assert.equal(await p.locator('main button:visible').count(),0);
@@ -38,11 +41,20 @@ async function exercise(b,w,mode){
     const r=el.getBoundingClientRect();
     if(r.width&&(r.left<-1||r.right>innerWidth+1))issues.push(el.tagName+' '+el.className+' '+r.left+'-'+r.right);
    }
-   for(const img of document.querySelectorAll('.family-row img'))if(Math.abs(img.clientHeight-.6*img.clientWidth)>1)issues.push('family aspect');
    if(document.documentElement.scrollWidth!==innerWidth)issues.push('overflow');
    return issues;
   });
   assert.deepEqual(layout,[],name);
+  if(mode==='no-guitar'||mode==='no-wood'){
+   await lp.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+   await p.waitForFunction(()=>performance.getEntriesByType('resource').some(e=>e.name.endsWith('/sv-017.glb')||e.name.endsWith('/woods.webp')),{},{timeout:45000});
+   assert(req.some(u=>u.endsWith('sv-017.glb'))&&req.some(u=>u.endsWith('woods.webp')));
+   await lp.getByRole('button',{name:'Inside the cavity'}).click();
+   await lp.locator('img').evaluate(img=>img.decode());
+   assert(await lp.locator('img').evaluate(i=>i.src.endsWith('rear.webp')&&getComputedStyle(i).opacity==='1'));
+   assert(!await lp.locator('canvas').count());
+   assert.deepEqual(errors,[]);return;
+  }
   if(mode==='motion'){
    p.setDefaultTimeout(60000);
    await p.waitForSelector('[data-view=hero].mc-live');
@@ -53,7 +65,7 @@ async function exercise(b,w,mode){
    assert.equal(await hero.locator('.mc-pause').getAttribute('aria-label'),'Play motion');
   }else{
    await p.waitForTimeout(200);
-   if(['calm','save','no-gl'].includes(mode))assert(!req.some(r=>r.endsWith('showroom.mjs')||r.endsWith('.glb')));
+   if(['calm','save','no-gl'].includes(mode))assert(!req.some(r=>r.endsWith('showroom.mjs')||r.endsWith('.glb')||r.endsWith('woods.webp')));
    assert.equal(await hero.locator('.mc-pause').isVisible(),false);
   }
   if(['motion','calm'].includes(mode))await screenshot(name,true);
@@ -70,6 +82,7 @@ async function exercise(b,w,mode){
   await click(hero,0);
   await lp.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
   if(mode==='motion')await p.waitForSelector('[data-view=lp].mc-live');
+  if(mode==='motion'||mode==='calm')await screenshot(name+'-front');
   await click(lp,1);
   assert((await lp.locator('img').getAttribute('src')).endsWith('/rear.webp'));
   if(mode==='motion'||mode==='calm')await screenshot(name+'-back');
@@ -84,7 +97,7 @@ async function exercise(b,w,mode){
    assert(await b.evaluate(button=>document.activeElement===button));
   }
   if(mode==='motion'){
-   for(const file of ['sv-001.glb','sv-002.glb','sv-004.glb'])assert.equal(req.filter(u=>u.endsWith(file)).length,1);
+   for(const file of ['sv-001.glb','sv-002.glb','sv-004.glb','sv-017.glb','woods.webp'])assert.equal(req.filter(u=>u.endsWith(file)).length,1);
    assert.equal(await p.evaluate(()=>window.contexts.size),1);
    await p.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
    await p.waitForSelector('[data-view=hero].mc-live');
@@ -97,6 +110,7 @@ async function exercise(b,w,mode){
   const checks=p.locator('#fitment input');
   for(let i=0;i<5;i++)await checks.nth(i).check();
   assert.match(await p.locator('#fitment-progress').textContent(),/^5 of 5/);
+  assert(!req.some(path=>/\/(sg|dc|st)\.webp$/.test(path)));
   assert.deepEqual(errors,[]);
  }finally{await p.close()}
 }
@@ -132,7 +146,7 @@ async function flow(b){
 (async()=>{
  const b=await launch();
  try{
-  const cases=[[1440,'calm'],[1280,'save'],[820,'no-gl'],[390,'calm'],[320,'calm'],[390,'no-script'],[390,'module'],[820,'missing'],[390,'empty'],[820,'unavailable'],[390,'motion'],[1130,'motion']];
+  const cases=[[1440,'calm'],[1280,'save'],[820,'no-gl'],[390,'calm'],[320,'calm'],[390,'no-script'],[390,'module'],[390,'no-guitar'],[1130,'no-wood'],[820,'missing'],[390,'empty'],[820,'unavailable'],[390,'motion'],[1130,'motion']];
   for(const [w,mode] of cases){
    if(process.argv[2]&&![mode,w+'-'+mode].some(key=>process.argv.slice(2).includes(key)))continue;
    await exercise(b,w,mode);console.log('PASS',w,mode);

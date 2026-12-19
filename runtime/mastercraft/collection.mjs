@@ -70,7 +70,7 @@ function tick(now){
   const dt=Math.min(.085,elapsed/1000),ease=1-Math.exp(-dt*6);
   time+=dt;x+=(aimX-x)*ease;y+=(aimY-y)*ease;
   const diff=active.desired-active.angle;
-  active.angle=Math.abs(diff)<.0001?active.desired:active.angle+Math.sign(diff)*Math.min(Math.abs(diff),elapsed*.00148);
+  active.angle=Math.abs(diff)<.0001?active.desired:active.angle+Math.sign(diff)*Math.min(Math.abs(diff),elapsed*(active===guitar?.00094:.00148));
   slow=Math.max(0,slow+(elapsed>56?1:-.45));
   if(slow>4&&quality>.95){quality=Math.max(.95,quality-.35);slow=0;size()}
   draw();

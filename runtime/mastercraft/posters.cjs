@@ -13,6 +13,7 @@ const {build}=require('../spectre/node_modules/esbuild');
    if(u.origin!=='https://fixture.test')return route.abort();
    if(u.pathname==='/')return route.fulfill({contentType:'text/html',body:'<canvas></canvas>'});
    if(u.pathname==='/model.mjs')return route.fulfill({contentType:'application/javascript',body:out.outputFiles[0].text});
+   if(/^\/visual\/mastercraft\/(sv-017.glb|woods.webp)$/.test(u.pathname))return route.fulfill({path:'runtime/mastercraft/'+path.basename(u.pathname)});
    if(!/^\/assets\/(phantasm-home109|bleed115d)\/sv-00[124]\.glb$/.test(u.pathname))return route.abort();
    return route.fulfill({path:'static'+u.pathname});
   });
@@ -21,7 +22,7 @@ const {build}=require('../spectre/node_modules/esbuild');
    window.canvas=document.querySelector('canvas');
    const mod=await import('/model.mjs');const gl=canvas.getContext('webgl2',{alpha:true,antialias:true,preserveDrawingBuffer:true});window.viewer=mod.mount(canvas,gl);
   });
-  for(const [file,w,h] of [['hero',1152,768],['open',1152,768],['lp',1260,840],['rear',1260,840],['sg',900,540],['dc',900,540],['st',900,540],['pot',900,600],['cap',900,600],['bleed',900,600]]){
+  for(const [file,w,h] of [['hero',1152,768],['open',1152,768],['lp',1260,840],['rear',1260,840],['pot',900,600],['cap',900,600],['bleed',900,600]]){
    if(process.argv[2]&&!process.argv.slice(2).includes(file))continue;
    const data=await p.evaluate(async({file,w,h})=>{
     const id=({open:'hero',rear:'lp'})[file]||file;
