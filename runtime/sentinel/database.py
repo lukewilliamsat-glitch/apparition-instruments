@@ -27,7 +27,7 @@ def run():
  """)
  resume=read('resume')
  # Use nested exception blocks so each refusal must be deliberate and atomic.
- body=resume.split('do $resume$')[1].strip()+';'
+ body=resume.split('$resume$')[1].strip()+';'
  def reject(what,setup,expected):
   print(f"""savepoint attempt;
    {setup}

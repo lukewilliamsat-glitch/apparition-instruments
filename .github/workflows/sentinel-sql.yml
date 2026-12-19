@@ -1,4 +1,4 @@
-name: SENTINEL isolated scheduler rehearsal
+name: SENTINEL scheduler and recovery rehearsal
 on:
   push:
     branches: [engineering/phoenix66-preview]
