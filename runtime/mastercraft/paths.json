@@ -1,10 +1,8 @@
 {
-  "wiring-kits/index.html": "ec48d926821cd71cc5b253b9cf78c756adb82da8835e35831ea13b8d34ca8497",
-  "visual/mastercraft/collection.css": "5e43a978860095bbb9561ee9bd473505dd84fefee9db4eb5e375a4500c64277a",
-  "visual/mastercraft/collection.mjs": "b0856113c8ec1c5efaf119c8f97d8442307cce6b9d9e963352453324dd369c05",
-  "visual/mastercraft/lp.webp": "522b51096a28f61bd62da688a3b6023460185e2a5d2d21add3e5e25ca9fe9333",
-  "visual/mastercraft/rear.webp": "1f3ea72146f25a24afa6d8a4df884afec48d40f6b900f7fa617b151ca4af56c8",
-  "visual/mastercraft/woods.webp": "67f8316c9df8d7531c1220534bf1023eb47c8c8052ed60f736fe9e7ea5214cae",
-  "visual/mastercraft/sv-017.glb": "6ba64c74e0320230d99e54b7abff5c242a0cbc4267d5fbfa9077f5878b0f0f82",
-  "visual/mastercraft/showroom.mjs": "5123ac2f27082219679891c82ee5ccb7ebdae533fbb9995ee52197f630db486f"
+  "visual/mastercraft/sv-017-1435cdc03c48e65d/collection.css": "5e43a978860095bbb9561ee9bd473505dd84fefee9db4eb5e375a4500c64277a",
+  "visual/mastercraft/sv-017-1435cdc03c48e65d/collection.mjs": "b0856113c8ec1c5efaf119c8f97d8442307cce6b9d9e963352453324dd369c05",
+  "visual/mastercraft/sv-017-1435cdc03c48e65d/showroom.mjs": "5123ac2f27082219679891c82ee5ccb7ebdae533fbb9995ee52197f630db486f",
+  "visual/mastercraft/sv-017-1435cdc03c48e65d/lp.webp": "522b51096a28f61bd62da688a3b6023460185e2a5d2d21add3e5e25ca9fe9333",
+  "visual/mastercraft/sv-017-1435cdc03c48e65d/rear.webp": "1f3ea72146f25a24afa6d8a4df884afec48d40f6b900f7fa617b151ca4af56c8",
+  "wiring-kits/index.html": "34be67353ab06b47835c798d24b2b830a1fc545fca6dcf5705a6c6f5ad810820"
 }

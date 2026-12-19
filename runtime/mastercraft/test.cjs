@@ -1,6 +1,7 @@
-const {launch,page}=require('./fixture.cjs');
+const {launch,page,viewer}=require('./fixture.cjs');
 const fs=require('node:fs'),zlib=require('node:zlib'),assert=require('node:assert/strict');
-const compressed=file=>zlib.gzipSync(fs.readFileSync('static/visual/mastercraft/'+file)).length;
+assert.match(viewer,/^\/visual\/mastercraft\/sv-017-[a-f0-9]{16}\/$/);
+const compressed=file=>zlib.gzipSync(fs.readFileSync('static'+(file==='flow.mjs'?'/visual/mastercraft/':viewer)+file)).length;
 assert(compressed('collection.mjs')+compressed('flow.mjs')<5000);
 assert(compressed('showroom.mjs')<190000);
 fs.mkdirSync('review',{recursive:true});
@@ -11,6 +12,8 @@ async function exercise(b,w,mode){
  try{
   const screenshot=async(s,fullPage=false)=>p.screenshot({path:'review/kit-'+s+'.jpg',quality:90,scale:'css',fullPage});
   const choice=p.locator('[data-kit-direct]'),panel=p.locator('.vc-flagship'),hero=p.locator('[data-view=hero]'),lp=p.locator('[data-view=lp]');
+  assert.equal(await lp.locator('img').getAttribute('src'),viewer+'lp.webp');
+  assert.equal(await lp.locator('.mc-switch').getAttribute('data-other'),viewer+'rear.webp');
   assert.equal(await p.locator('.family-row img').count(),0);
   assert.deepEqual(await p.locator('.family-row .mc-soon').allTextContents(),['Coming soon','Coming soon']);
   assert.equal(await p.locator('.family-row:has(.mc-soon) a').count(),0);
@@ -112,7 +115,37 @@ async function exercise(b,w,mode){
   assert.match(await p.locator('#fitment-progress').textContent(),/^5 of 5/);
   assert(!req.some(path=>/\/(sg|dc|st)\.webp$/.test(path)));
   assert.deepEqual(errors,[]);
- }finally{await p.close()}
+ }finally{
+  await p.close();
+  assert.deepEqual(req.filter(path=>/^\/visual\/mastercraft\/(lp\.webp|rear\.webp|collection\.(css|mjs)|showroom\.mjs)$/.test(path)),[]);
+ }
+}
+// Keep the GLB pending until the loading image has actually painted.
+async function firstView(b,w){
+ const {p,errors,req}=await page(b,w,'motion',kit,844);
+ let resume;
+ const held=new Promise(resolve=>{resume=resolve});
+ try{
+  const lp=p.locator('[data-view=lp]');
+  await p.route('**/sv-017.glb',async route=>{await held;await route.fallback()});
+  const waiting=p.waitForRequest('**/sv-017.glb',{timeout:60000});
+  await lp.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+  await waiting;
+  const poster=await lp.locator('img').evaluate(async img=>{
+   await img.decode();
+   return [new URL(img.currentSrc).pathname,getComputedStyle(img).opacity,img.naturalWidth];
+  });
+  assert.deepEqual(poster,[viewer+'lp.webp','1',1260]);
+  assert.equal(await lp.locator('canvas').count(),0);
+  await lp.screenshot({path:'review/kit-'+w+'-loading.png'});
+  resume();
+  await p.waitForSelector('[data-view=lp].mc-live canvas',{timeout:60000});
+  assert.equal(await lp.locator('img').evaluate(i=>getComputedStyle(i).opacity),'0');
+  for(const file of ['collection.css','collection.mjs','showroom.mjs','lp.webp'])assert(req.includes(viewer+file));
+  await lp.screenshot({path:'review/kit-'+w+'-live.png'});
+  assert.deepEqual(errors,[]);
+  console.log('PASS',w,'SV-017 loading image, delayed model and live viewer');
+ }finally{resume();await p.close()}
 }
 async function flow(b){
  const {p,errors}=await page(b,870,'motion','/interactive-tools/');
@@ -151,6 +184,7 @@ async function flow(b){
    if(process.argv[2]&&![mode,w+'-'+mode].some(key=>process.argv.slice(2).includes(key)))continue;
    await exercise(b,w,mode);console.log('PASS',w,mode);
   }
+  if(!process.argv[2]||process.argv.includes('loading'))for(const w of [390,1130])await firstView(b,w);
   if(!process.argv[2]||process.argv.includes('flow'))await flow(b);
  }finally{await b.close()}
 })();

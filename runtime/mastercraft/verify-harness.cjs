@@ -1,4 +1,4 @@
-const {launch}=require('./fixture.cjs'),fs=require('fs'),assert=require('assert/strict');
+const {launch,viewer}=require('./fixture.cjs'),fs=require('fs'),assert=require('assert/strict');
 // Read back the sealed Workshop model and the model used in each view.
 const glb=fs.readFileSync('static/visual/mastercraft/sv-017.glb');
 assert(glb.length<750000 && glb.readUInt32LE(8)===glb.length);
@@ -21,10 +21,10 @@ assert(fs.statSync('static/visual/mastercraft/woods.webp').size<250000);
   return r.fulfill({body,contentType:'text/javascript'});
  });
  await p.goto('https://fixture.test');
- const report=await p.evaluate(async()=>{
+ const report=await p.evaluate(async viewer=>{
   const c=document.querySelector('canvas'),gl=c.getContext('webgl2',{alpha:true,antialias:true});window.samples=[];
   const current=(await import('/visual/immersion/gallery.mjs')).mount;
-  const update=(await import('/visual/mastercraft/showroom.mjs')).mount;
+  const update=(await import(viewer+'showroom.mjs')).mount;
   const prior=await current(c,gl);prior.size(320,210,1);await prior.prepare(3);prior.render(3,1,0,0,0);
   const hash=async a=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',a))).join(',');
   const snap=async root=>{
@@ -49,7 +49,7 @@ assert(fs.statSync('static/visual/mastercraft/woods.webp').size<250000);
   await v.prepare('lp');v.render('lp',{amount:1});const inside=await equal(samples[2]);
   v.dispose();
   return {count:original.length,start,opened,reset,inside,pins};
- });
+ },viewer);
  assert.equal(report.count,76);assert(report.start&&report.opened&&report.reset&&report.inside&&report.pins.length===4);
  console.log('PASS SV-017 web copy and all 76 homepage harness meshes before and after separation and inside the guitar');
  }finally{await b.close()}

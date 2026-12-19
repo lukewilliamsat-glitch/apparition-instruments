@@ -1,5 +1,8 @@
 const fs=require('node:fs'),path=require('node:path');
 const {chromium}=require('playwright');
+const manifest=require('./paths.json');
+const bundle=Object.keys(manifest).find(key=>key.endsWith('/collection.mjs'));
+exports.viewer='/'+path.posix.dirname(bundle)+'/';
 exports.launch=()=>chromium.launch({executablePath:process.env.CHROME||'/tmp/chromium',args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 exports.page=async(b,width=1366,mode='motion',route='/wiring-kits/',height=900)=>{
  const p=await b.newPage({viewport:{width,height},reducedMotion:mode==='calm'?'reduce':'no-preference',

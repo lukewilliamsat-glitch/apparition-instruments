@@ -1,4 +1,4 @@
-name: Apparition SPECTRE VIII - Les Paul
+name: Apparition SPECTRE IX - Les Paul loading fix
 on:
   push:
     branches: [engineering/phoenix66-preview]
@@ -28,12 +28,12 @@ jobs:
           set -euo pipefail
           gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production" | jq -e '.name=="phoenix66-production" and .can_admins_bypass==false and .deployment_branch_policy.custom_branch_policies==true and any(.protection_rules[]; .type=="required_reviewers" and any(.reviewers[]; .type=="User" and .reviewer.login=="lukewilliamsat-glitch"))' >/dev/null
           gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production/deployment-branch-policies" | jq -e 'any(.branch_policies[]; .type=="branch" and .name=="engineering/phoenix66-preview")' >/dev/null
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17301809596/zip" > parent.zip
-          echo '685bbccbd42884b0a74cb934c483e546fb20aec5c0579b3906c6eabc6d08fe93  parent.zip' | sha256sum -c
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17302819284/zip" > parent.zip
+          echo '6023cb25ec12e5502096c2d3e30ced6a144a258146423804e598bbb8e4627148  parent.zip' | sha256sum -c
           unzip -q parent.zip -d parent
           (cd parent && sha256sum -c SHA256SUMS)
           unzip -q parent/static.zip -d static
-          test "$(cat parent/SOURCE)" = 'fecf229b2296a31d5306764bcbca472af3a9e39b'
+          test "$(cat parent/SOURCE)" = '5bd9e0bf0d69308c0cbbf09669778e2538085821'
           (cd static && find . -type f -print0 | sort -z | xargs -0 sha256sum) > baseline.sha
           cp -r static before
           npm install --prefix "$RUNNER_TEMP/pw" --ignore-scripts --no-audit --no-fund playwright@1.56.1
@@ -44,16 +44,19 @@ jobs:
           import hashlib,pathlib,json
           approved=json.loads(pathlib.Path('runtime/mastercraft/paths.json').read_text())
           expected={line.split('  ',1)[1].removeprefix('./'):line.split('  ',1)[0] for line in pathlib.Path('baseline.sha').read_text().splitlines()}
-          assert len(expected)==702
+          assert len(expected)==701
           base='visual/mastercraft/'
-          added={base+'woods.webp',base+'sv-017.glb'}
-          changed={'wiring-kits/index.html'} | {base+file for file in ['showroom.mjs','collection.css','collection.mjs','lp.webp','rear.webp']}
-          retired={base+file for file in ['sg.webp','dc.webp','st.webp']}
-          assert retired <= set(expected)
-          for path in retired: del expected[path]
-          assert set(approved)==added | changed
-          assert set(approved)-set(expected)==added
-          assert {k for k in approved.keys() & expected.keys() if approved[k]!=expected[k]}==changed
+          kit='wiring-kits/index.html'
+          names=['collection.css','collection.mjs','showroom.mjs','lp.webp','rear.webp']
+          assets=[[name,expected[base+name]] for name in names]
+          rev='sv-017-'+hashlib.sha256(json.dumps(assets,separators=(',',':')).encode()).hexdigest()[:16]+'/'
+          assert set(approved)=={kit}|{base+rev+name for name in names}
+          for name in names:
+              assert approved[base+rev+name]==expected.pop(base+name)
+          original=pathlib.Path('before',kit).read_bytes()
+          updated=pathlib.Path('static',kit).read_bytes()
+          assert updated.count(rev.encode())==4
+          assert updated.replace((base+rev).encode(),base.encode())==original
           expected.update(approved)
           root=pathlib.Path('static')
           actual={str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file()}
@@ -65,7 +68,7 @@ jobs:
           node runtime/mastercraft/verify-harness.cjs
           node runtime/immersion/test.cjs
           node runtime/vault/test.cjs
-          echo 'Review kit images in visual-review. Only the Harness Collection changes. SV-017 is an owner-cleared display copy. No CAD source, catalogue or payment changes.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Compare kit-390-loading and kit-390-live in visual-review. Only the Wiring Kits page references change. The five moved assets match the approved SPECTRE VIII files.' >> "$GITHUB_STEP_SUMMARY"
           mkdir seal
           (cd static && find . -type f -print0 | sort -z | xargs -0 sha256sum) > seal/FILES.sha256
           (cd static && zip -qr ../seal/static.zip .)
@@ -73,7 +76,7 @@ jobs:
           (cd seal && sha256sum static.zip FILES.sha256 SOURCE > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         with:
-          name: spectre-viii-static
+          name: spectre-ix-static
           path: seal/
       - uses: actions/upload-artifact@v4
         if: always()
@@ -95,7 +98,7 @@ jobs:
           set -euo pipefail
           test "$APPROVED_TARGET" = 'apparition-instruments:production:43845328622'
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" | jq -e 'any(.[]; .state=="approved" and .user.login=="lukewilliamsat-glitch" and any(.environments[]; .name=="phoenix66-production"))' >/dev/null
-          echo 'Approved SPECTRE VIII presentation only. No database, worker or provider changes.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Approved SPECTRE IX presentation only. No database, worker or provider changes.' >> "$GITHUB_STEP_SUMMARY"
   publish:
     needs: production_gate
     environment: phoenix66-preview
@@ -104,7 +107,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: spectre-viii-static
+          name: spectre-ix-static
           path: ${{ runner.temp }}/spectre
       - name: Verify built manifest
         run: |
@@ -127,9 +130,9 @@ jobs:
           set -euo pipefail
           work="$RUNNER_TEMP/spectre"
           endpoint="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/apparition-instruments"
-          prior='5c4f16b6-1e9e-4cab-8e37-11d89ba085ca'
+          prior='4deeeaa9-9644-42f7-95ec-c61f89ef2725'
           echo "Recovery deployment $prior"
-          prior_source='fecf229b2296a31d5306764bcbca472af3a9e39b'
+          prior_source='5bd9e0bf0d69308c0cbbf09669778e2538085821'
           candidate="$GITHUB_SHA"
           project() { curl -fsS --max-time 12 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint"; }
           project | jq -e --arg id "$prior" --arg source "$prior_source" \
@@ -151,7 +154,7 @@ jobs:
           PROBE
           "$RUNNER_TEMP/cloudflare-uploader/node_modules/.bin/wrangler" pages deploy "$work/static" \
             --project-name=apparition-instruments --branch=production --commit-hash="$candidate" \
-            --commit-dirty=true --commit-message="Apparition SPECTRE VIII - Les Paul"
+            --commit-dirty=true --commit-message="Apparition SPECTRE IX - Les Paul loading fix"
           project | jq -e --arg old "$prior" --arg source "$candidate" \
             'select(.success) | .result.canonical_deployment | select(.id!=$old and .environment=="production" and .latest_stage.status=="success" and .deployment_trigger.metadata.commit_hash==$source) | {id,environment,source:.deployment_trigger.metadata.commit_hash}' | tee -a "$GITHUB_STEP_SUMMARY"
           readback() {
@@ -177,7 +180,8 @@ jobs:
           readback "/admin/orders/profitability.mjs?build=nexus-autonomy" "admin/orders/profitability.mjs"
           readback "/circuit-forge/application-shell.mjs?build=afbac1358e782b588d222960eebb03f170a026bb" "circuit-forge/application-shell.mjs"
           readback "/specimen-vault/app.mjs?v=sv6" "specimen-vault/app.mjs"
-          for asset in static/visual/mastercraft/* static/assets/specimens/* static/visual/spectre/* static/visual/immersion/*; do
+          for asset in static/visual/mastercraft/* static/visual/mastercraft/sv-017-*/* static/assets/specimens/* static/visual/spectre/* static/visual/immersion/*; do
+            if [[ -d "$asset" ]]; then continue; fi
             path="${asset#static/}"
             readback "/$path" "$path"
           done
@@ -188,4 +192,4 @@ jobs:
             readback "/visual/immersion/$file?v=sv6" "visual/immersion/$file"
           done
           readback "/visual/reforged/landing.css?v=rf1" "visual/reforged/landing.css"
-          echo 'Canonical routes and modules match the protected SPECTRE VIII bundle.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Canonical routes and modules match the protected SPECTRE IX bundle.' >> "$GITHUB_STEP_SUMMARY"
