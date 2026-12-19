@@ -81,7 +81,19 @@ try{
  console.log('Actual product and collection routes preserve saved title, manufacturer, paragraphs, safe formatting and contrast.');
  await page.goto('https://fixture.test/components/capacitors/');
  await page.locator('.wc #cde-715p-600 h3').waitFor();
- // The hero schematic is rendered from a short name, never a truncated canonical identity.
+ // UNITY replaces the schematic with a labelled workshop specimen on the live route.
+ const specimen=page.locator('.plate.u-plate .u-label strong');
+ await specimen.waitFor();
+ assert.equal(await specimen.count(),1);
+ assert.equal(await specimen.innerText(),'CDE 715P');
+ await page.waitForFunction(()=>document.querySelector('.plate .u-specimen img')?.naturalWidth>0);
+ assert.equal(await page.locator('.plate .u-specimen img').getAttribute('src'),'/visual/mastercraft/cap.webp');
+ assert((await page.locator('#cde-715p-600 dl').textContent()).includes('Cornell Dubilier / Knowles (CDE)'));
+ // Independently prove the original short-name engraving when the enhancement is unavailable.
+ await page.route('**/visual/unity/*/shop.mjs',r=>r.abort(),{times:1});
+ await page.reload();
+ await page.locator('.wc #cde-715p-600 h3').waitFor();
+ assert.equal(await page.locator('.plate.u-plate').count(),0);
  const brandText=page.locator('.plate svg text').filter({hasText:'CDE 715P'});
  assert.equal(await brandText.count(),1);
  assert((await page.locator('#cde-715p-600 dl').textContent()).includes('Cornell Dubilier / Knowles (CDE)'));

@@ -278,3 +278,49 @@ jobs:
           done
           readback "/visual/reforged/landing.css?v=rf1" "visual/reforged/landing.css"
           echo 'SENTINEL Marketplace, commercial modules and public routes match the sealed candidate. Verify the transformed privacy page independently. Database recovery still requires the operator preflight.' >> "$GITHUB_STEP_SUMMARY"
+
+  verify_privacy:
+    needs: publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: nexus-sentinel-static
+          path: approved
+      - name: Independently verify the rendered privacy page and contact link
+        run: |
+          set -euo pipefail
+          (cd approved && sha256sum -c SHA256SUMS)
+          test "$(cat approved/SOURCE)" = "$GITHUB_SHA"
+          unzip -q approved/static.zip -d static
+          (cd static && sha256sum -c ../approved/FILES.sha256 --quiet)
+          work="$PWD"
+          npm install --prefix "$RUNNER_TEMP/pw" --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          export CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules"
+          failed=0
+          readback() {
+            local route="$1" expected="$2" attempt status
+            for attempt in {1..6}; do
+              status=$(curl --silent --show-error --max-time 14 --max-filesize 3000000 --output served --write-out '%{http_code}' "https://apparitioninstruments.co.uk$route") || true
+              if [[ "$status" = "200" ]] && cmp -s "$work/static/$expected" served; then
+                printf 'MATCH %s\n' "$route"
+                return
+              fi
+              if [[ "$route" = /privacy/ && "$status" = 200 ]] && grep -q '/cloudflare-static/email-decode.min.js' served; then
+                if node runtime/convergence/verify-privacy.cjs; then
+                  echo 'RENDER MATCH /privacy/'
+                  return
+                fi
+                break
+              fi
+              if [[ "$attempt" != 6 ]]; then sleep 6; fi
+            done
+            printf 'Readback differs for %s (HTTP %s)\n' "$route" "$status" >&2
+            failed=1
+          }
+          readback /privacy/ privacy/index.html
+          test "$failed" = 0
