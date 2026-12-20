@@ -18,6 +18,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
     assert(authorized);let data=[];
     if(p==='/auth/v1/user')data={id:actor};
     else if(p.endsWith('/admin_members'))data=[{user_id:actor}];
+    else if(p.endsWith('/rpc/masterwork_promotions'))data=[{day:day(2),impressions:90123,clicks:61,fees_minor:102,attributed_minor:1010,sales:2}];
     else if(p.endsWith('/rpc/herald_workspace')){
      const {p_key:k,p_revision:rev,p_document:body}=req.postDataJSON();
      if(body){
@@ -44,7 +45,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
   await page.goto('https://fixture.test/admin/herald/');await page.locator('.admin-access-gate').waitFor();assert(!await page.locator('#herald h1').count());
   authorized=true;
   await page.evaluate(()=>localStorage.setItem('apparition.admin.supabase-session.v1',JSON.stringify({access_token:'fixture-token',refresh_token:'fixture-refresh',expires_at:Math.floor(Date.now()/1000)+3600})));
-  await page.reload();await txt('eBay advertising').waitFor();await fit();assert.equal(await page.locator('a[data-workspace="herald"][aria-current="page"]').count(),1);
+  await page.reload();await txt('eBay advertising').waitFor();await txt('90,123').waitFor();await fit();assert.equal(await page.locator('a[data-workspace="herald"][aria-current="page"]').count(),1);
   await page.screenshot({path:'review/herald-'+width+'.jpg',quality:88});
   const file=page.waitForEvent('download');await btn('Export report').click();const report=fs.readFileSync(await (await file).path(),'utf8');assert(!/PRIVATE-ID|HIDDEN-REF/.test(report));assert.equal(JSON.parse(report).current.n,14);
   await btn('Traffic & search').click();await txt('Fixture traffic').waitFor();await fit();

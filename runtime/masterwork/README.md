@@ -1,0 +1,20 @@
+# ARTIFICER MASTERWORK
+
+Use COMMAND → ARTIFICER → Order & harness, a paid order's Workshop QC action or the Quartermaster order link. Use Measurement Bench for capacitance or resistance and Precision Matching for compatible pairs and quads. The prepared set is confirmed separately. A bag link is permanent evidence, never an instruction to pick, deduct, charge, notify or dispatch. Continue normal stock and packing operations in Quartermaster. Matching suggestions cover the current register view. Check a bag ID against the physical part before linking.
+
+An open paid order permits evidence against the matching order line, with a position per Les Paul harness. Closed paid orders show history. Refunded, unpaid, test and archived orders are excluded. Standalone harnesses use a serial. To test a previously recorded serial, load history first. For standalone work later sold on an order, load the existing serial in the order and complete a new inspection. An operator must verify any unmapped options. Only the supported two-humbucker Les Paul circuit and listed bleed types are covered. Do not approximate unsupported builds. The diagram projects the existing wiring graph and assumes a complete circuit with pickup leads identified by function.
+
+The printed pack is a selection of recorded evidence, not proof of complete picking. Review it against the pick list. A failed inspection holds the combined paperwork. Previous results remain available to the operator. Only the latest passing inspection can issue the harness certificate. A4 portrait, default scale, browser headers off. Cut out the labels below the QC card. No customer details, acquisition costs, inspector IDs or internal notes are printed.
+
+## Release
+
+The guarded masterwork.yml workflow derives a 729-file package from the pinned HERALD artifact. It checks and publishes Pages only. Approval also covers the separate private SQL activation below. The generated version is tied to the scripts. No production service key or campaign data goes in this repository.
+
+1. Confirm successful protected publish, readback and privacy verification for this exact revision. Check the prior deployment and active source. Recheck the admin-only actor, dependency tables and absence of a conflicting masterwork schema or public RPCs.
+2. Apply this revision's storage.sql once through Supabase migrations. Do not apply fixture.sql or check.sql to production. Verify RLS, absence of direct API table privileges, definer path and anonymous RPC denial. Use a read-only authorized lookup for acceptance. No live test orders, bags or serials.
+3. Import the approved daily GBP totals for 22 November through 19 December 2026 from Windsor eBay privately. Supply exactly date and promoted_listings_ fields currency, impressions, clicks, sales, ad_fees, sale_amount as a JSON array on stdin to node runtime/masterwork/import.mjs 2026-11-22 2026-12-19. Inspect the output before applying the insert privately. It fills missing days only. Compare day count, boundaries and totals. Never commit source data or generated SQL. Attribution may change. There is no unattended refresh. Existing Cloudflare traffic stays separate. Search Console still requires its own data source.
+4. In an incident, restore the immediately preceding verified Pages deployment if this version is still current. Revoke the two new RPCs from authenticated if required. Preserve workshop evidence. Leave commercial automations alone.
+
+## Verification
+
+Extract the pinned parent static.zip into static, and copy FILES.sha256 to baseline.sha. Run node runtime/masterwork/build.mjs (use --record only when updating the expected manifest), node runtime/masterwork/test.mjs and python3 runtime/masterwork/audit.py. Run journey.cjs with Playwright and CHROME. The browser test intercepts network requests and uses synthetic records. Run fixture, storage and check SQL in that order on a disposable PostgreSQL database. The schema tests cover stale and mismatched orders, denied access, over-linking, invalid or conflicting bags, invalid configurations, failure, retest, history and replay.

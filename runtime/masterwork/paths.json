@@ -1,0 +1,14 @@
+{
+  "admin/artificer/diagram-only.mjs": "ddb994ef62c5c5f03ab34a45352e15a2ffc03b22a11efe4b3bdf3190ac064eeb",
+  "admin/artificer/station.mjs": "a30309c8193d6365545799de8f3b1b0699934abbec73b7b4a774c754f81dcc77",
+  "admin/artificer/paper.mjs": "e9decf70f2879014e0cc16bcb2f8cb79c4a618132e63bb244e137259a37bddf2",
+  "admin/artificer/paper.css": "6d8902872c3c995b84b87f4df46233f330d59c90e11cdc6791ca94049e6534bf",
+  "admin/artificer/index.html": "bd993b43af6140171d94f23a9e15d51da54e5196c79bab5a19cc018f3c999f8a",
+  "admin/artificer/matching.mjs": "aa697cea2fd7d98c4e5a6b0fa30e10e1f3d88fde49a7adc8c3a588ce38661f97",
+  "admin/artificer/bench.mjs": "20e73b3d2447255253cd643840fb06ba0dcb0186459365a7ac32c9e460921f0f",
+  "admin/quartermaster/workshop.mjs": "b806e9c2c3a409c54c7ad1c580576a57a91a7b3dbdcf43d096882c5dcb692cee",
+  "admin/orders/app.mjs": "2b853c5e3ebd18686ec4d7741b745269174e8088d95b4d127c31eb159a0acd9c",
+  "admin/herald/entry.mjs": "072da47169f18921caaf4649c38406543c14bdb258f87e744153621ae5aa12e7",
+  "admin/herald/repository.mjs": "3767dc384490df33adfa5b71d600a66dccf5be19ddebf4b43b1edf0830c1d154",
+  "admin/herald/index.html": "d7bb3340f6b11710e1ef85c2103bf07174d3f9f7b7cc93103788bc07337f3c61"
+}
