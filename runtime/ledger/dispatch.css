@@ -1,0 +1,11 @@
+.market-layout .dispatch-review{border:1px solid #655439;background:#151619;border-radius:12px;padding:clamp(12px,2vw,24px);margin:12px 0;min-width:0;overflow-wrap:anywhere}
+.market-layout .dispatch-review .market-toolbar{justify-content:space-between;align-items:center}
+.market-layout .dispatch-review h3{margin:.5em 0}
+.market-layout .dispatch-review strong{color:#efce95;font-size:1.2rem}
+.market-layout .dispatch-review .warn{color:#ffc18a}
+.market-layout .dispatch-review :is(p,li){line-height:1.55;color:#d5d4ce;max-width:76ch}
+.market-layout .dispatch-review li{margin:.35rem 0}
+.market-layout .dispatch-review summary{cursor:pointer;padding:.8rem 0;color:#eac880}
+.market-layout .dispatch-review details{border-block:1px solid #494234;margin:1rem 0}
+.market-layout .dispatch-review :is(a,button){min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:550px){.market-layout .dispatch-review ol{padding-inline-start:1.3rem}}
