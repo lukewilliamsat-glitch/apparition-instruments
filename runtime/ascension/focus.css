@@ -1,0 +1,24 @@
+/* Keep keyboard focus clear on both parchment and dark surfaces. */
+html body :is(a,button,summary,input,select,textarea,[tabindex]):focus-visible {
+  outline: 3px solid #fff !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 7px #17140f !important;
+  scroll-margin-block: 7rem 4rem;
+}
+html body a.skip:focus {
+  position:fixed !important;
+  inset:12px auto auto 12px !important;
+  z-index:2147483646 !important;
+  transform:none !important;
+  color:#fff !important;
+  background:#151412 !important;
+  padding:14px 18px !important;
+  border-radius:3px;
+}
+@media (forced-colors:active){
+  html body :is(a,button,summary,input,select,textarea,[tabindex]):focus-visible {outline-color:Highlight !important}
+}
+@media (prefers-reduced-motion:reduce) {
+  html:root,html body * {scroll-behavior:auto !important}
+  html body :is(.art-parallax,.u-jumps a,.brand-logo img,.component-card,.product-image) {transition:none !important;animation:none !important}
+}

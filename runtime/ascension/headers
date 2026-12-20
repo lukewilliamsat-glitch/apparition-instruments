@@ -1,0 +1,35 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), geolocation=()
+  Content-Security-Policy: base-uri 'self'; object-src 'none'
+
+/visual/ascension/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/admin/*
+  Cache-Control: private, no-store
+  X-Robots-Tag: noindex, nofollow
+  X-Frame-Options: SAMEORIGIN
+
+/account/*
+  Cache-Control: private, no-store
+  X-Robots-Tag: noindex, nofollow
+  X-Frame-Options: SAMEORIGIN
+
+/checkout/*
+  Cache-Control: private, no-store
+  X-Robots-Tag: noindex, nofollow
+  X-Frame-Options: SAMEORIGIN
+
+/basket/*
+  Cache-Control: private, no-store
+  X-Robots-Tag: noindex, nofollow
+
+/invoice/*
+  Cache-Control: private, no-store
+  X-Robots-Tag: noindex, nofollow
+  X-Frame-Options: SAMEORIGIN
+
+/products/sbe-600/*
+  X-Robots-Tag: noindex, follow
