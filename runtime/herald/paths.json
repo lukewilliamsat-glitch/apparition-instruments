@@ -1,0 +1,9 @@
+{
+  "admin/application.mjs": "b35a5fe433597b3a32d26604f93d26f0a407008ee5b6490e65628f6ce8ee0776",
+  "admin/herald/herald.css": "fb9c75b50977ec70008108372a0f72c30e7a174b182e32bcca98f36b4d45dd0a",
+  "admin/herald/entry.mjs": "a51cc28cb38bd125c8602f2acdc6e4492cd117d744fe89fbd535b65de4fbc825",
+  "admin/herald/repository.mjs": "16f6889b48db2cd0e2b7fd02190792a216cab560b38e253c520759a931556b0e",
+  "admin/herald/model.mjs": "8b0f06e9cf411e36eb38c95df7a2ee8e709add6c1cf064fffdff2d5b4e4bdee5",
+  "admin/herald/desk.mjs": "0addc70ded59f2d6c58284c593e516ce87ae0d5010358307a7f817ddcf010c36",
+  "admin/herald/index.html": "e4a8d37d42537b1082ba5ceb8a6e78cb6317beb3f7a8782cc531769f5e0bbbef"
+}

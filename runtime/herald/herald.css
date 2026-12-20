@@ -1,0 +1,63 @@
+[data-admin-app] .herald{background:#0c0d0d;color:#f1ede4;min-height:90vh}
+#herald{--line:#373735;--soft:#bdbbb4;--accent:#ecbf77;--plate:#161718;margin:auto;max-width:1540px;min-width:0;font:15px/1.52 system-ui,sans-serif;color:#f1ede4}
+#herald *{box-sizing:border-box;min-width:0;overflow-wrap:anywhere}
+#herald :is(h1,h2,p){margin:0}
+#herald h1{font:600 clamp(31px,4vw,54px)/1.12 Georgia,serif;letter-spacing:.06em;color:#f6efdf;margin-top:6px}
+#herald h2{font-size:19px;letter-spacing:-.025em;font-weight:600;color:#f1ede4;line-height:1.24}
+#herald p{font-size:14px;color:var(--soft);line-height:1.58}
+#herald small,#herald .field span{display:block;font:600 11px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.085em;color:var(--accent)}
+#herald .line,#herald .tools,#herald .switch{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+#herald .line{justify-content:space-between}
+#herald .tools{align-items:flex-end}
+#herald .switch{border-block:1px solid var(--line);margin:24px 0 14px;gap:8px}
+#herald button,#herald input,#herald select,#herald textarea{font:600 14px/1.35 system-ui;max-width:100%;color:#eee8dd;background:#232426;min-height:44px;border:1px solid #545451;border-radius:6px;padding:10px 14px;cursor:pointer;box-shadow:none;letter-spacing:normal;text-transform:none}
+#herald button.gold{color:#1b1711;background:#e6bb72;border-color:var(--accent)}
+#herald .switch button{background:none;border:0;border-bottom:3px solid transparent;color:var(--soft);border-radius:0;padding:14px 12px}
+#herald .switch button[aria-current]{color:var(--accent);border-color:var(--accent)}
+#herald button:not(:disabled):hover{border-color:var(--accent);color:var(--accent);background:#302a20}
+#herald button:disabled{opacity:.6;cursor:default}
+#herald :focus-visible{outline:2px solid #fbce8b;outline-offset:3px}
+#herald .actions{margin:22px 0 10px}
+#herald .body,#herald .grid,#herald .metrics,#herald .card,#herald form,#herald .cards{display:grid;gap:16px;align-content:start}
+#herald .body,#herald .card,#herald form{grid-template-columns:minmax(0,1fr)}
+#herald .grid,#herald .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+#herald .metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+#herald .card,#herald .metric{padding:clamp(16px,1.7vw,28px);border:1px solid var(--line);background:var(--plate);border-radius:12px}
+#herald .metric{background:linear-gradient(120deg,#211f1b,#171818)}
+#herald .metric strong{display:block;font-size:clamp(23px,2.3vw,39px);font-weight:550;letter-spacing:-.045em;font-variant-numeric:tabular-nums;margin:9px 0 3px}
+#herald .metric p{font-size:13px}
+#herald .bars{height:188px;display:flex;gap:clamp(1px,.23vw,5px);background:repeating-linear-gradient(to bottom,#343534 0 1px,transparent 1px 25%);border-bottom:1px solid #555}
+#herald .column{flex:1;display:flex;align-items:end}
+#herald .column div{width:100%;border-radius:3px 3px 0 0;background:#dfb977}
+#herald .column .negative{background:#dd8872}
+#herald a,#herald summary{color:var(--accent);font-weight:600;cursor:pointer;text-decoration:none}
+#herald a:hover{text-decoration:underline}
+#herald :is(.advice,details){padding-top:12px;border-top:1px solid var(--line)}
+#herald .advice p,#herald details[open]>:last-child{margin-top:8px}
+#herald .scroll{max-width:100%;max-height:450px;overflow:auto}
+#herald table{width:100%;border-collapse:collapse;white-space:normal;min-width:350px;font-size:14px;text-align:left;font-variant-numeric:tabular-nums}
+#herald th,#herald td{border-bottom:1px solid var(--line);color:#ebe6da;padding:11px 10px;text-align:left;vertical-align:top;background:transparent;min-width:80px;white-space:normal}
+#herald th{background:#222325;position:sticky;top:0;color:var(--soft);font:600 12px system-ui}
+#herald .evidence{min-width:220px}
+#herald .field{display:grid;gap:6px;flex:1;align-content:start}
+#herald .field :is(input,select,textarea){width:100%;font-weight:400;cursor:auto;background:#111213}
+#herald textarea{min-height:130px;resize:vertical}
+#herald .brief{white-space:pre-wrap}
+#herald .editor{scroll-margin-top:92px;border-color:#927b55}
+#herald code{font:13px/1.5 ui-monospace,monospace;color:#e4ceb0;display:block;padding:12px;background:#0f1011;border-radius:5px}
+@media(max-width:1240px){#herald .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){#herald .grid,#herald .cards{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){
+ [data-admin-app] main.herald.admin-main{padding:20px 12px 64px}
+ #herald .switch,#herald .tools{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ #herald .tools .field{grid-column:1/-1}
+ #herald .switch button{font-size:13px;padding:10px 4px}
+ #herald .metrics{gap:8px}
+ #herald .metric{padding:12px}
+ #herald .metric strong{font-size:21px}
+ #herald .metric small{font-size:10px}
+ #herald .line>.field{flex-basis:100%}
+ #herald .card{padding:15px}
+ #herald .card .scroll{margin-right:0}
+ #herald table{font-size:13px}
+}
