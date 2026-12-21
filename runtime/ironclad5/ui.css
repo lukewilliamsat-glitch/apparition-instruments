@@ -1,0 +1,29 @@
+.armoury .v-bin{display:inline-grid;place-items:center;width:44px;height:44px;color:#ff9a87;border-color:#85463a;background:#321e19}
+.armoury .v-bin:hover{background:#542b22}
+.v-bin svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.armoury :is(.v-health,.v-history,.receipt-lines){min-width:0;overflow-wrap:anywhere}
+.armoury :is(.v-health details,.v-history,.receipt-lines~details){padding:.75rem 0;border-top:1px solid var(--line);margin-top:.6rem}
+.armoury :is(.v-health,.v-history,.receipt-lines~details) summary{cursor:pointer;color:var(--gold);font-weight:600;padding:.4rem 0}
+.armoury .v-health article{padding:.7rem 0;border-bottom:1px solid var(--line)}
+.armoury .v-health .actions>*{max-width:100%;overflow-wrap:anywhere}
+.armoury .v-health .metrics{margin:1em 0}
+.armoury .receipt-lines :is(th,td):not(:first-child){text-align:right;vertical-align:middle;width:13%;font-variant-numeric:tabular-nums}
+.armoury .receipt-lines small{display:block;color:var(--muted)}
+.armoury .receipt-lines input{text-align:right;max-width:8rem;font-size:1rem}
+.armoury .v-history label:has(input[type=checkbox]){display:flex;align-items:center;gap:.6rem}
+.armoury .v-history input[type=checkbox]{width:18px;height:18px;min-height:0;flex:none}
+.armoury dialog{max-width:min(36rem,94vw);max-height:88dvh;overflow:auto;overflow-wrap:anywhere}
+@media(max-width:700px){
+ .armoury .receipt-lines table,.armoury .receipt-lines tbody{display:block;min-width:0}
+ .armoury .receipt-lines thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .armoury .receipt-lines tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem 0;padding:.8rem 0;border-bottom:1px solid var(--line)}
+ .armoury .receipt-lines tr td:nth-child(n){display:block;text-align:left;width:auto;border:none;padding:0}
+ .armoury .receipt-lines td:first-child{grid-column:1/-1}
+ .armoury .receipt-lines td:not(:first-child)::before{content:attr(data-title);display:block;color:var(--muted);font-size:.79rem}
+ .armoury .receipt-lines tr td:last-child{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}
+}
+
+@media(max-width:650px){
+ .armoury .v-health .metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem}
+ .armoury .v-health .metrics>div{padding:.5rem;font-size:.8rem;align-content:space-between}
+}
