@@ -1,4 +1,4 @@
-name: COMMAND | Catalogue refinement and IRONCLAD VI
+name: COMMAND | Catalogue refinement, IRONCLAD VI and preview units
 on:
   push:
     branches: [engineering/phoenix66-preview]
@@ -33,7 +33,7 @@ jobs:
           set -euo pipefail
           gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production" | jq -e '.name=="phoenix66-production" and .can_admins_bypass==false and .deployment_branch_policy.custom_branch_policies==true and any(.protection_rules[]; .type=="required_reviewers" and any(.reviewers[]; .type=="User" and .reviewer.login=="lukewilliamsat-glitch"))' >/dev/null
           gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production/deployment-branch-policies" | jq -e 'any(.branch_policies[]; .type=="branch" and .name=="engineering/phoenix66-preview")' >/dev/null
-          echo 'Review COMMAND Catalogue and IRONCLAD VI. Component editor, model assignment and protected deletion review. No stock, pricing or order data changes upon publication. Activate the additive administration function separately after approval.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Review COMMAND Catalogue and IRONCLAD VI including capacitance units in the editor preview. No changes to commercial records upon publication. Activate the separate administration function only after approval if it is still pending.' >> "$GITHUB_STEP_SUMMARY"
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17426340526/zip" > parent.zip
           echo '3a372469883cef33bd5a651ac3009880d5dfb929d141870bf8843ac013858ea5  parent.zip' | sha256sum -c
           unzip -q parent.zip -d parent
@@ -189,7 +189,7 @@ jobs:
           sha256sum runtime/catalogue/* >> "$GITHUB_STEP_SUMMARY"
           mkdir seal
           (cd static && find . -type f -print0 | sort -z | xargs -0 sha256sum) > seal/FILES.sha256
-          echo '634c8b3047f18857c1aaec418057ea8bf057dd78d6de6e2868490862488dcf5d  seal/FILES.sha256' | sha256sum -c
+          echo 'ceb701c3e8ec587ea68dc2d012104183f0b66ec876846c2a355add34057e0598  seal/FILES.sha256' | sha256sum -c
           (cd static && zip -qr ../seal/static.zip .)
           echo "$GITHUB_SHA" > seal/SOURCE
           (cd seal && sha256sum static.zip FILES.sha256 SOURCE > SHA256SUMS)
@@ -310,7 +310,7 @@ jobs:
           set -euo pipefail
           test "$APPROVED_TARGET" = 'apparition-instruments:production:43845328622'
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" | jq -e 'any(.[]; .state=="approved" and .user.login=="lukewilliamsat-glitch" and any(.environments[]; .name=="phoenix66-production"))' >/dev/null
-          echo 'Review COMMAND Catalogue and IRONCLAD VI. Component editor, model assignment and protected deletion review. No stock, pricing or order data changes upon publication. Activate the additive administration function separately after approval.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Review COMMAND Catalogue and IRONCLAD VI including capacitance units in the editor preview. No changes to commercial records upon publication. Activate the separate administration function only after approval if it is still pending.' >> "$GITHUB_STEP_SUMMARY"
   publish:
     needs: production_gate
     environment: phoenix66-preview
@@ -366,7 +366,7 @@ jobs:
           PROBE
           "$RUNNER_TEMP/cloudflare-uploader/node_modules/.bin/wrangler" pages deploy "$work/static" \
             --project-name=apparition-instruments --branch=production --commit-hash="$candidate" \
-            --commit-dirty=true --commit-message="COMMAND Catalogue and IRONCLAD VI"
+            --commit-dirty=true --commit-message="COMMAND Catalogue and IRONCLAD VI with editor preview units"
           project | jq -e --arg old "$prior" --arg source "$candidate" \
             'select(.success) | .result.canonical_deployment | select(.id!=$old and .environment=="production" and .latest_stage.status=="success" and .deployment_trigger.metadata.commit_hash==$source) | {id,environment,source:.deployment_trigger.metadata.commit_hash}' | tee -a "$GITHUB_STEP_SUMMARY"
           readback() {
@@ -487,8 +487,9 @@ jobs:
           for file in entry.mjs model.mjs repository.mjs desk.mjs herald.css; do
             readback "/admin/herald/$file?v=$hv" "admin/herald/$file"
           done
-          readback "/admin/admin.mjs?build=refine1" "admin/admin.mjs"
-          for path in admin/{admin-gate,editor,model,list,review}.mjs admin/catalogue.css backend/component-data.mjs; do
+          readback "/admin/admin.mjs?build=refine2" "admin/admin.mjs"
+          readback "/admin/editor.mjs?v=refine2" "admin/editor.mjs"
+          for path in admin/{admin-gate,model,list,review}.mjs admin/catalogue.css backend/component-data.mjs; do
             readback "/$path?v=refine1" "$path"
           done
           readback "/admin/ironclad/" "admin/ironclad/index.html"

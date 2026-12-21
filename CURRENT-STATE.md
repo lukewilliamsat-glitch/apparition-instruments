@@ -1,5 +1,15 @@
 # CURRENT STATE — Apparition Instruments
 
+## COMMAND · Editor preview units · 21 December 2026
+
+**Engineering follow-up.** [Catalogue refinement and IRONCLAD VI](https://github.com/lukewilliamsat-glitch/apparition-instruments/commit/0795f540a9e96e03d8f09d3f8135ac8a8f9555cc) passed all four preflight suites. Its [protected publisher](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/50839803543) recorded production approval but was still queued when this follow-up was prepared. Artifact 17455252262 matched the source revision, all 774 files and the local manifest. The review function was not yet activated.
+
+The editor now displays the selected pF, nF or µF unit in the automatic specification summary for capacitors and treble bleeds. Custom specification rows retain their own values. The only changes to the previous build are the editor and two versioned entry points. The corrected manifest has SHA-256 `ceb701c3e8ec587ea68dc2d012104183f0b66ec876846c2a355add34057e0598`.
+
+The catalogue tests passed locally at widths of 320, 390, 768, 1280 and 1440 px. Separate isolated checks exercised create, edit, visibility, stock, associations and guarded deletion for all seven categories at 390 and 1440 px. Model assignment and removal were also tested with offline component metadata. No live business records were edited by the tests.
+
+This branch does not publish. Before promotion, recheck GitHub approvals, the canonical Pages deployment and the database migration register. If the previous release has gone live, pin the new recovery deployment and source in the protected workflow. Keep both owner approvals and the normal verification process. Apply the reviewed function once only, after approval, if still outstanding.
+
 ## COMMAND · Catalogue refinement and IRONCLAD VI · 21 December 2026
 
 **Verified production baseline.** Cloudflare Pages deployment `c2fa597f-bd9b-41ae-9742-ac393b963b36` runs [GRAND CONVERGENCE](https://github.com/lukewilliamsat-glitch/apparition-instruments/commit/c5f31cfcf757c5d2a1661d236d89b2f83999606a). All seven [release jobs](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/50831232549) passed. The publisher logged 328 byte comparisons. Artifact 17449594744 verified against its archive digest and complete 769-file manifest.

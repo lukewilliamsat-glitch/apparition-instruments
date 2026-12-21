@@ -70,7 +70,8 @@ export function createEditor(form){
    const summary=[];
    for(const key of ['Series','Value','Capacitor','Resistor','Voltage','Resistance','Tolerance','Type','Construction','Switch type','Jack type','Specification']){
     if(!p.specs[key])continue;
-    const unit=p.specs[key+'Unit']||(key==='Voltage'?' V':key==='Resistor'||key==='Resistance'&&p.category==='potentiometers'?' kΩ':'');
+    const capUnit=(key==='Value'||key==='Capacitor')?form.querySelector('[data-spec="'+key+'Unit"]')?.value:null;
+    const unit=capUnit?' '+capUnit:key==='Voltage'?' V':key==='Resistor'||key==='Resistance'&&p.category==='potentiometers'?' kΩ':'';
     summary.push(p.specs[key]+unit);
    }
    if(summary.length)sales.append(node('p',summary.join(' · ')));

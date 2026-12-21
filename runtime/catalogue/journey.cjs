@@ -77,6 +77,7 @@ async function run(browser,width){
   await $('#category-filter').selectOption('capacitors');assert.equal(await $('[aria-label="Direction 1"]').inputValue(),'-1');assert.equal(await $('[aria-label="Field 2"]').inputValue(),'cap');assert(await $('[aria-label="Group by manufacturer"]').isChecked());
   await click('.cc-sort summary');await p.getByText('Restore defaults',{exact:true}).click();await click('.cc-sort summary');
   await $('#category-filter').selectOption('');await open('test-0');await fit();await shot('general');
+  assert.match(await $('.cc-sales-specs').textContent(),/225P · 1 nF · 100 V/);
   const choice=$('#cc-page-5 select'),find=$('#cc-page-5 input[type=search]');
   await tab('Digital assets');await choice.waitFor();await p.waitForFunction(()=>document.querySelector('#cc-page-5 select').value==='SV-0');
   await find.fill('unmatched');assert.equal(await choice.inputValue(),'SV-0');await fit();await shot('vault');
@@ -84,6 +85,9 @@ async function run(browser,width){
   await open('test-0');await tab('Digital assets');await choice.selectOption('');await save();
   assert.deepEqual(writes,['specimen115b_write']);assert.equal(associations.length,0);
   await open('test-0');await tab('Digital assets');await choice.selectOption('SV-0');await tab('Storefront');await $('#component-form [name=productTitle]').fill('New title');await tab('Specifications');
+  await $('[data-spec=ValueUnit]').selectOption('pF');
+  assert.match(await $('.cc-sales-specs').textContent(),/1 pF · 100 V/);
+  await $('[data-spec=ValueUnit]').selectOption('nF');
   await $('[data-spec=Series]').fill('715P');await tab('General');await $('#component-form [name=name]').fill('New label');await tab('Stock & pricing');
   assert(await $('#component-form [name=stock]').isEditable()===false);await $('#component-form [name=salePrice]').fill('4.50');await tab('Media');await fit();
   await tab('Storefront');assert.equal(await $('#component-form [name=productTitle]').inputValue(),'New title');await shot('content');
@@ -116,6 +120,7 @@ async function run(browser,width){
    for(let n=1;n<=6;n++){
     const id='test-'+(n+11);await open(id);await tab('Digital assets');await choice.selectOption('SV-'+n);
     await tab('General');await $('#component-form [name=description]').fill('Category '+n);
+    if(n===2)assert.match(await $('.cc-sales-specs').textContent(),/1 nF · 150 kΩ/);
     if(n===1){await tab('Specifications');await $('[data-dimension=bodyDepthMm]').fill('15.5');await $('[data-spec=Resistance]').fill('250')}
     await save();assert.equal(components[n+11].description,'Category '+n);
     if(n===1){assert.equal(components[12].product_content.physicalSpecs.potentiometer.bodyDepthMm,15.5);assert.equal(components[12].product_content.technicalSpecs.potentiometer.resistanceKohms,250)}
@@ -123,7 +128,7 @@ async function run(browser,width){
     await choice.selectOption('');await save();
    }
    await click('#add-component');await $('#component-form [name=sku]').fill('NEW-1');await $('#component-form [name=name]').fill('Created');await $('#component-form [name=category]').selectOption('capacitors');await $('#component-form [name=manufacturerChoice]').selectOption('maker');
-   await tab('Specifications');await $('[data-spec=Value]').fill('0.022');await tab('Digital assets');await choice.selectOption('SV-0');await save();assert.equal(components.filter(x=>x.id==='NEW-1').length,1);
+   await tab('Specifications');await $('[data-spec=Value]').fill('0.022');assert.match(await $('.cc-sales-specs').textContent(),/0\.022 µF/);await tab('Digital assets');await choice.selectOption('SV-0');await save();assert.equal(components.filter(x=>x.id==='NEW-1').length,1);
    await open('NEW-1');await tab('Digital assets');await choice.selectOption('');await save();
    const deletion=async()=>{await click(row('NEW-1')+' .admin-action-menu summary');await click(row('NEW-1')+' .admin-action-options button:last-child');p.once('dialog',d=>d.accept());await click('.cc-review .destructive')};
    block=true;await deletion();await p.getByText(/Stock, identity or references changed/).waitFor();await click('.cc-review .cc-actions button');block=false;await deletion();await $(row('NEW-1')).waitFor({state:'detached'});

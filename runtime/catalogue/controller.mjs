@@ -1,5 +1,5 @@
 import {createList,stockURL,link,button} from './list.mjs?v=refine1';
-import {createEditor} from './editor.mjs?v=refine1';
+import {createEditor} from './editor.mjs?v=refine2';
 import {reviewDeletion} from './review.mjs?v=refine1';
 import {currentAdminOptionRepository} from '../backend/catalogue-options.mjs?build=completion-1';
 import {normaliseComponentInput} from './data.mjs?v=115d';
