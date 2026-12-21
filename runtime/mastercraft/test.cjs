@@ -152,6 +152,7 @@ async function flow(b){
  try{
   const host=p.locator('.im-interlude svg');
   const pos=()=>p.locator('.im-interlude path').nth(9).evaluate(el=>getComputedStyle(el).strokeDashoffset);
+  await p.locator('main').dispatchEvent('pointermove');
   await p.waitForSelector('.sp-pause:visible',{timeout:45000});
   await host.evaluate(e=>e.scrollIntoView({behavior:'instant',block:'center'}));
   await p.waitForFunction(()=>document.querySelector('.im-interlude path').getAnimations().some(a=>a.playState==='running'));

@@ -110,7 +110,7 @@ const local=(href,file)=>url(href,file).pathname.slice(1);
 function css(file,fonts){
  let body=read(file);
  body=body.replace(/url\(\s*(['"]?)([^'")]+)\1\s*\)/g,(all,q,ref)=>{
-  if(/^(?:#|\/|https?:|data:)/.test(ref))return all;
+  if(/^(?:%23|#|\/|https?:|data:)/.test(ref))return all;
   const u=url(ref,file);return 'url("'+u.pathname+u.search+u.hash+'")';
  });
  return body.replace(/@import\s+(?:url\()?['"]([^'"]+)['"]\)?\s*;/g,(all,ref)=>{
@@ -160,9 +160,9 @@ for(const route of ['','components/','les-paul-kits/','interactive-tools/','circ
  }
  if(route==='circuit-forge/'){
   body=body.replace('<h3>Inspection</h3>','<h3 class="velocity-sr">Inspection</h3>').replace('const minimum=reduced?0:800','const minimum=0').replace('document.fonts.ready,new Promise','new Promise');
-  for(const [,ref] of read('circuit-forge/app.mjs').matchAll(/from ['"]([^'"]+\.mjs[^'"]*)['"]/g)){
-   const u=url(ref,'circuit-forge/app.mjs');preload.push(u.pathname.slice(1)+u.search);
-  }
+  // Prioritise the entry and let the browser schedule its imports.
+  body=body.replace('/circuit-forge/app.mjs?v=architect-830ca0e6a1bc7aa7','/circuit-forge/app.mjs?v=architect-830ca0e6a1bc7aa7-'+rev);
+  preload.push('circuit-forge/app.mjs?v=architect-830ca0e6a1bc7aa7-'+rev);
  }
  const links=[...new Set(preload)].map(p=>'<link rel="modulepreload" href="/'+p+'">').join('');
  write(file,body.replace('</head>',links+'</head>'));
@@ -200,4 +200,14 @@ patch('collection/design.mjs',[
   const key=p.preview.split('/').pop().slice(0,8);
   host.dataset.surface=({ '71a778dd':'clear','4ee87f86':'slate','ab767621':'slate' })[key]||'ivory';
  }else frame(host,img);`]
+]);
+
+// Keep the loading surface in place until the panel, circuit and shell are
+// mounted. Yield between these phases without changing the calculation path.
+patch('circuit-forge/app.mjs',[
+ ['instrumentPanel=mountInstrumentPanel(', 'if(globalThis.scheduler?.yield)await scheduler.yield();\ninstrumentPanel=mountInstrumentPanel('],
+ ['if(render())window.__forgeEntry?.ready();else window.__forgeEntry?.fail();',`if(globalThis.scheduler?.yield)await scheduler.yield();
+const circuitReady=render();
+if(globalThis.scheduler?.yield)await scheduler.yield();`],
+ ["if(initialMode==='signal')setWorkspaceMode('signal');","if(initialMode==='signal')setWorkspaceMode('signal');\nif(circuitReady)window.__forgeEntry?.ready();else window.__forgeEntry?.fail();"]
 ]);

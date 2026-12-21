@@ -386,6 +386,12 @@ jobs:
           readback "/storefront/entry.mjs?build=$ver" "storefront/entry.mjs"
           ar=$(grep -oE 'architect-[0-9a-f]{16}' static/circuit-forge/index.html | sort -u)
           [[ "$ar" =~ ^architect-[0-9a-f]{16}$ ]]
+          vr=$(grep -oE 'velocity-[0-9a-f]{16}' static/circuit-forge/index.html | sort -u)
+          [[ "$vr" =~ ^velocity-[0-9a-f]{16}$ ]]
+          readback "/circuit-forge/app.mjs?v=$ar-$vr" "circuit-forge/app.mjs"
+          readback "/visual/immersion/workshop.mjs?v=$vr" "visual/immersion/workshop.mjs"
+          readback "/assets/bleed115d/home.mjs?v=$vr" "assets/bleed115d/home.mjs"
+          readback "/wiring-kits/builder-entry.mjs?build=$vr" "wiring-kits/builder-entry.mjs"
           readback "/circuit-forge/app.mjs?v=$ar" "circuit-forge/app.mjs"
           for file in static/circuit-forge/"$ar"/*; do
             path="${file#static/}"
