@@ -104,6 +104,8 @@ const ok=[];
    },mode);
    const shot=async(name,fullPage=false)=>p.screenshot({path:'review/'+name+'.jpg',quality:90,fullPage,scale:"css"});
    await p.goto(url);
+   // Exercise the same gallery and lost-context assertions after first exploration.
+   if(mode!=='no-script')await p.locator('main').dispatchEvent('pointermove');
    await p.evaluate(async()=>{await document.fonts.ready;
     await Promise.all([...document.querySelectorAll('main img')].map(i=>{i.loading='eager';return i.decode()}))});
    const layout=await p.evaluate(()=>{

@@ -27,7 +27,10 @@ async function visit(b,w,path,fn,mode='calm',root='static'){
 }
 async function home(b,w){
  await visit(b,w,'/',async p=>{
+  await p.waitForSelector('#ph-home .v-poster');
+  await p.focus('#ph-stage');
   await p.waitForSelector('#ph-home[data-state=ready]');
+  await p.waitForFunction(()=>Number(document.querySelector('#ph-world').dataset.frame)>0);
   const links=await p.locator('.u-exits a').evaluateAll(items=>items.map(a=>[a.pathname,a.getBoundingClientRect().bottom<=innerHeight+1]));
   assert.deepEqual(links,[['/wiring-kits/',true],['/components/',true]]);
   await snap(p,'home');

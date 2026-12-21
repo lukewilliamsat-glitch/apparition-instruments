@@ -1,0 +1,20 @@
+.armoury nav>.actions{width:100%;margin:.15rem 0;gap:.45rem}
+.armoury nav>.actions button{background:transparent;border-color:transparent;font-size:.87rem;padding:.42rem .6rem}
+.armoury nav>.actions [aria-current]{color:var(--gold);border-bottom-color:currentColor}
+.armoury .f-work{max-width:960px}
+.armoury .f-work :is(label,input,select,.form-grid,.actions,details){min-width:0;max-width:100%}
+.armoury .f-work [hidden]{display:none!important}
+.armoury .f-work details{margin-top:1.2rem;overflow-wrap:anywhere}
+.armoury .f-work summary{cursor:pointer;padding:.55rem 0}
+.armoury .f-work .f-recipe{border-left:3px solid var(--gold);padding:1rem;margin:1.4rem 0;background:#171612}
+.armoury .f-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr));gap:1rem;margin:1.5rem 0}
+.armoury .f-cards button{text-align:left;padding:1.25rem}
+.armoury .f-cards strong{display:block;font-size:2rem;color:var(--gold)}
+.armoury .f-work :is(form,section){min-width:0}
+.armoury .f-work p{line-height:1.5}
+@media(max-width:650px){.armoury .f-work .form-grid{grid-template-columns:100%}.armoury .f-work button{white-space:normal}}
+.armoury .f-move{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:.8rem;margin:.4rem 0;padding:.72rem 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.armoury .f-move>div{overflow-wrap:anywhere}
+.armoury .f-move b{color:var(--gold)}
+.armoury .f-move small{display:block;color:var(--muted)}
+.armoury td summary{cursor:pointer;color:var(--gold);padding:.5rem 0}
