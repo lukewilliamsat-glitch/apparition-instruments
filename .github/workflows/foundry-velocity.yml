@@ -1,4 +1,4 @@
-name: IRONCLAD III | Procurement corrections and VAT
+name: IRONCLAD IV | SIMPLICITY · Separate VAT and delivery
 on:
   push:
     branches: [engineering/phoenix66-preview]
@@ -33,7 +33,7 @@ jobs:
           set -euo pipefail
           gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production" | jq -e '.name=="phoenix66-production" and .can_admins_bypass==false and .deployment_branch_policy.custom_branch_policies==true and any(.protection_rules[]; .type=="required_reviewers" and any(.reviewers[]; .type=="User" and .reviewer.login=="lukewilliamsat-glitch"))' >/dev/null
           gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production/deployment-branch-policies" | jq -e 'any(.branch_policies[]; .type=="branch" and .name=="engineering/phoenix66-preview")' >/dev/null
-          echo 'Review IRONCLAD III. This workflow publishes Pages only. Procurement correction requires separate reviewed SQL activation after publication. No live stock changes.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Review IRONCLAD IV. This workflow publishes Pages only. Uses the existing reviewed correction function. No live stock changes.' >> "$GITHUB_STEP_SUMMARY"
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17426340526/zip" > parent.zip
           echo '3a372469883cef33bd5a651ac3009880d5dfb929d141870bf8843ac013858ea5  parent.zip' | sha256sum -c
           unzip -q parent.zip -d parent
@@ -137,6 +137,12 @@ jobs:
           node runtime/ironclad3/journey.cjs
           node runtime/foundry/journey.cjs
           node runtime/ledger/journey.test.cjs
+          python3 runtime/ironclad4/build.py
+          sha256sum -c runtime/ironclad4/files.sha256
+          node runtime/ironclad4/test.mjs
+          node runtime/ironclad4/journey.cjs
+          node runtime/ledger/journey.test.cjs
+          node runtime/ironclad4/foundry.cjs
           mkdir seal
           (cd static && find . -type f -print0 | sort -z | xargs -0 sha256sum) > seal/FILES.sha256
           (cd static && zip -qr ../seal/static.zip .)
@@ -259,7 +265,7 @@ jobs:
           set -euo pipefail
           test "$APPROVED_TARGET" = 'apparition-instruments:production:43845328622'
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" | jq -e 'any(.[]; .state=="approved" and .user.login=="lukewilliamsat-glitch" and any(.environments[]; .name=="phoenix66-production"))' >/dev/null
-          echo 'Review IRONCLAD III. This workflow publishes Pages only. Procurement correction requires separate reviewed SQL activation after publication. No live stock changes.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Review IRONCLAD IV. This workflow publishes Pages only. Uses the existing reviewed correction function. No live stock changes.' >> "$GITHUB_STEP_SUMMARY"
   publish:
     needs: production_gate
     environment: phoenix66-preview
@@ -291,9 +297,9 @@ jobs:
           set -euo pipefail
           work="$RUNNER_TEMP/foundry-velocity"
           endpoint="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/apparition-instruments"
-          prior='488722d0-5bb2-4708-bf11-8927bbff6277'
+          prior='baeb809e-44d6-4675-bb03-dca6514443e3'
           echo "Recovery deployment $prior"
-          prior_source='a372db4869353ad6abf2ce215b75ffac8135e8f5'
+          prior_source='ebad189b913c065d6a4ce7ffb3ff4f8529aff451'
           candidate="$GITHUB_SHA"
           project() { curl -fsS --max-time 12 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint"; }
           project | jq -e --arg id "$prior" --arg source "$prior_source" \
@@ -315,7 +321,7 @@ jobs:
           PROBE
           "$RUNNER_TEMP/cloudflare-uploader/node_modules/.bin/wrangler" pages deploy "$work/static" \
             --project-name=apparition-instruments --branch=production --commit-hash="$candidate" \
-            --commit-dirty=true --commit-message="IRONCLAD III"
+            --commit-dirty=true --commit-message="IRONCLAD IV"
           project | jq -e --arg old "$prior" --arg source "$candidate" \
             'select(.success) | .result.canonical_deployment | select(.id!=$old and .environment=="production" and .latest_stage.status=="success" and .deployment_trigger.metadata.commit_hash==$source) | {id,environment,source:.deployment_trigger.metadata.commit_hash}' | tee -a "$GITHUB_STEP_SUMMARY"
           readback() {

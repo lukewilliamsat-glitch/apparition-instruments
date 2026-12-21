@@ -1,0 +1,19 @@
+.armoury .procure :is(label,fieldset,.part-picker,.form-grid,.actions){min-width:0}
+.armoury .procure input[type=checkbox]{width:1.1rem;height:1.1rem;min-height:0;padding:0;margin:0;accent-color:var(--gold)}
+.armoury .procure label:has(input[type=checkbox]){display:flex;align-items:center;gap:.6rem;min-height:2.75rem}
+.armoury .procure label input[type=checkbox]{order:-1;flex:none}
+.armoury .procure .line-grid{grid-template-columns:minmax(0,3fr) minmax(9rem,1fr) minmax(8rem,1fr)}
+.armoury .procure .part-results{max-height:14rem;overflow:auto;border:1px solid var(--line);border-radius:.4rem;background:#12110f;margin-top:.2rem}
+.armoury .procure [role=option]{font-size:.9rem;padding:.65rem;overflow-wrap:anywhere;cursor:pointer}
+.armoury .procure [role=option]:is(:hover,[aria-selected=true]){background:#49351f;color:#fff}
+.armoury .procure .cost-summary{display:grid;gap:.35rem;padding:1rem;border-radius:.5rem}
+.armoury .procure .cost-summary span{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.4rem;font-weight:400;font-variant-numeric:tabular-nums}
+.armoury .procure .cost-summary span:last-child{border-top:1px solid var(--line);padding-top:.4rem;color:var(--gold);font-weight:650}
+.armoury .procure .purchase-lines fieldset{border:1px solid var(--line);border-radius:.55rem;padding:1rem}
+.armoury .procure .purchase-lines legend{color:var(--gold)}
+.armoury .procure details{margin:.6rem 0}
+.armoury .procure summary{cursor:pointer;color:var(--gold)}
+.armoury .procure .advanced-correction summary{color:var(--alert)}
+.armoury .procure .actions button{white-space:normal}
+@media(max-width:760px){.armoury .procure .line-grid{grid-template-columns:1fr 1fr}.armoury .procure .part-picker{grid-column:1/-1}}
+@media(max-width:440px){.armoury .procure .line-grid{grid-template-columns:100%}.armoury .procure .purchase-lines fieldset{padding:.65rem;margin-inline:0}}
