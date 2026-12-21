@@ -1,4 +1,4 @@
-name: IRONCLAD III | Reviewed procurement corrections
+name: IRONCLAD III | Procurement corrections and VAT
 on:
   push:
     branches: [engineering/phoenix66-preview]
@@ -291,9 +291,9 @@ jobs:
           set -euo pipefail
           work="$RUNNER_TEMP/foundry-velocity"
           endpoint="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/apparition-instruments"
-          prior='fbef786c-5b30-4198-8bbf-cadeb8e4acb4'
+          prior='488722d0-5bb2-4708-bf11-8927bbff6277'
           echo "Recovery deployment $prior"
-          prior_source='0f2d047785c0caa13d97e4d0f37b352e9833f4ad'
+          prior_source='a372db4869353ad6abf2ce215b75ffac8135e8f5'
           candidate="$GITHUB_SHA"
           project() { curl -fsS --max-time 12 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint"; }
           project | jq -e --arg id "$prior" --arg source "$prior_source" \
