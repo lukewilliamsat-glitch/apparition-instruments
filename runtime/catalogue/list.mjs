@@ -149,8 +149,10 @@ export function createList({edit,stock,review,toggle,photo}){
    const summary=menu.element.querySelector('summary');summary.setAttribute('aria-label','More actions for '+p.name);
    menu.element.ontoggle=()=>{if(!menu.element.open)return;for(const other of body.querySelectorAll('.admin-action-menu[open]'))if(other!==menu.element)other.open=false;
     menu.element.classList.toggle('cc-up',summary.getBoundingClientRect().bottom>innerHeight-185)};
-   menu.body.append(button('Digital assets',()=>edit(p.id,5)),link('Bundles & packs ↗','/admin/bundles/?component='+encodeURIComponent(p.id)),button('Review deletion',()=>review(p)));
-   actionRow.append(button('Edit',()=>edit(p.id),'Edit '+p.name),button('Stock',()=>stock(p.id),'Stock for '+p.name),menu.element);
+   menu.body.append(button('Digital assets',()=>edit(p.id,5)),link('Bundles & packs ↗','/admin/bundles/?component='+encodeURIComponent(p.id)));
+   const remove=button('Delete',()=>review(p),'Delete '+p.name);
+   remove.className='cc-delete';
+   actionRow.append(button('Edit',()=>edit(p.id),'Edit '+p.name),button('Stock',()=>stock(p.id),'Stock for '+p.name),menu.element,remove);
    actions.append(actionRow);
    tr.append(identity,manufacturer,qty,node('td',gbp(p.salePrice)),node('td',gbp(p.kitPrice,true)),status,actions);
    [...tr.cells].forEach((c,i)=>{c.dataset.label=head.cells[i].textContent});

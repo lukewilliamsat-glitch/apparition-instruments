@@ -1,4 +1,4 @@
-import {node,button,link,artwork,stockURL,gbp} from './list.mjs?v=refine1';
+import {node,button,link,artwork,stockURL,gbp} from './list.mjs?v=delete1';
 import {advice} from './model.mjs?v=refine1';
 import {illustration} from '../collection/physical.mjs';
 import {imageSource} from './images.mjs?build=sentinel77a-c1';

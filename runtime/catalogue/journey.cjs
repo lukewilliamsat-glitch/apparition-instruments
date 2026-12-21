@@ -35,11 +35,16 @@ async function run(browser,width){
   }
   if(t==='command_catalogue_review'){
    const id=body.p_component_id,c=components.find(x=>x.id===id),stock=inventory.find(x=>x.component_id===id),linked=associations.find(x=>x.component_id===id);
+   const tracked=id==='test-2',protectedItem=id==='test-3';
+   const links=linked?[{kind:'vault',key:linked.specimen_id,label:'SV-0 · Geometry'}]:[];
+   if(tracked)links.push(...['inventory','batches','movements','movements'].map(kind=>({kind,key:id,label:'History'})));
+   const blockers=protectedItem?[{kind:'order',key:'order',label:'Historical sale'}]:[];
    if(body.p_confirm){
-    if(stock.quantity||linked||block)return send({code:'40001'},409);
+    if(stock.quantity||protectedItem||block||body.p_confirm.version!=='v1')return send({code:'40001'},409);
+    if(linked)associations.splice(associations.indexOf(linked),1);
     writes.push('delete');components.splice(components.indexOf(c),1);return send({deleted:true,componentId:id});
    }
-   return send({record:{id,sku:c.sku,name:c.name,quantity:stock.quantity,stock_unit:'item'},links:linked?[{kind:'vault',key:linked.specimen_id,label:'SV-0 · Geometry'}]:[]});
+   return send({record:{id,sku:c.sku,name:c.name,quantity:stock.quantity,stock_unit:'item',version:'v1'},links:[...links,...blockers],blockers,cleanup:{specimen:linked?.specimen_id||null,tracked}});
   }
   if(t==='components'&&loadError)return send({},503);
   if(!db[t])return send([]);
@@ -96,9 +101,22 @@ async function run(browser,width){
   await p.reload();await open('test-0');await tab('Digital assets');await p.waitForFunction(()=>document.querySelector('#cc-page-5 select').value==='SV-0');
   await choice.selectOption('');refuse=true;await click('#component-form [type=submit]');await $('#editor-error').waitFor();assert(await $('#component-dialog').isVisible());refuse=false;
   p.once('dialog',d=>d.accept());await p.keyboard.press('Escape');await $('#component-dialog').waitFor({state:'hidden'});
-  await click(row('test-0')+' .admin-action-menu summary');await click(row('test-0')+' .admin-action-options button:last-child');
-  await $('.cc-review li').waitFor();assert.match(await $('.cc-review').innerText(),/Physical stock · 9 items/);assert(!await $('.cc-review .destructive').isVisible());await fit();await shot('delete');
-  await click('.cc-review .cc-actions button');await $('.cc-review').waitFor({state:'hidden'});
+  const requestDelete=id=>click(row(id)+' .cc-delete');
+  const cancelDelete=async()=>{await click('.cc-review .cc-actions button');await $('.cc-review').waitFor({state:'hidden'})};
+  await requestDelete('test-0');await p.getByText(/9 items on hand/).waitFor();
+  assert(!await $('.cc-review .destructive').isVisible());await fit();await shot('stock-block');await cancelDelete();
+  inventory[3].quantity=0;await requestDelete('test-3');await p.getByText(/linked to Orders/).waitFor();
+  assert(!await $('.cc-review .destructive').isVisible());await click('.cc-review summary');await $('.cc-review li').waitFor();await cancelDelete();
+  associations.push({component_id:'test-2',specimen_id:'SV-0',revision:3,exact:false});
+  await requestDelete('test-2');await $('.cc-review .destructive').waitFor();await fit();await shot('delete');
+  assert((await $('.cc-review').boundingBox()).height<610);
+  assert.match(await $('.cc-review').innerText(),/audit log/);assert.match(await $('.cc-review').innerText(),/model stays/);
+  await cancelDelete();assert(!writes.includes('delete'));assert(associations.some(a=>a.component_id==='test-2'));
+  await requestDelete('test-2');await click('.cc-review .destructive');await $(row('test-2')).waitFor({state:'detached'});
+  assert.equal(writes.filter(w=>w==='delete').length,1);assert(specimens.some(s=>s.id==='SV-0'));
+  assert(!associations.some(a=>a.component_id==='test-2'));assert(associations.some(a=>a.component_id==='test-0'));
+  await p.reload();await $('.cc-item').first().waitFor();assert.equal(await $('.cc-item').count(),27);
+  assert.equal(await $(row('test-2')).count(),0);
   if(width===1440){
    const active=row('test-0')+' .cc-on';p.once('dialog',d=>d.accept());await click(active);await $(row('test-0')+' .cc-off').waitFor();
    assert.equal(components[0].active,false);assert.equal(inventory[0].quantity,9);
@@ -122,16 +140,16 @@ async function run(browser,width){
     await tab('General');await $('#component-form [name=description]').fill('Category '+n);
     if(n===2)assert.match(await $('.cc-sales-specs').textContent(),/1 nF · 150 kΩ/);
     if(n===1){await tab('Specifications');await $('[data-dimension=bodyDepthMm]').fill('15.5');await $('[data-spec=Resistance]').fill('250')}
-    await save();assert.equal(components[n+11].description,'Category '+n);
-    if(n===1){assert.equal(components[12].product_content.physicalSpecs.potentiometer.bodyDepthMm,15.5);assert.equal(components[12].product_content.technicalSpecs.potentiometer.resistanceKohms,250)}
+    await save();assert.equal(components.find(x=>x.id===id).description,'Category '+n);
+    if(n===1){assert.equal(components.find(x=>x.id===id).product_content.physicalSpecs.potentiometer.bodyDepthMm,15.5);assert.equal(components.find(x=>x.id===id).product_content.technicalSpecs.potentiometer.resistanceKohms,250)}
     await open(id);await tab('Digital assets');await p.waitForFunction(v=>document.querySelector('#cc-page-5 select').value===v,'SV-'+n);
     await choice.selectOption('');await save();
    }
    await click('#add-component');await $('#component-form [name=sku]').fill('NEW-1');await $('#component-form [name=name]').fill('Created');await $('#component-form [name=category]').selectOption('capacitors');await $('#component-form [name=manufacturerChoice]').selectOption('maker');
    await tab('Specifications');await $('[data-spec=Value]').fill('0.022');assert.match(await $('.cc-sales-specs').textContent(),/0\.022 µF/);await tab('Digital assets');await choice.selectOption('SV-0');await save();assert.equal(components.filter(x=>x.id==='NEW-1').length,1);
    await open('NEW-1');await tab('Digital assets');await choice.selectOption('');await save();
-   const deletion=async()=>{await click(row('NEW-1')+' .admin-action-menu summary');await click(row('NEW-1')+' .admin-action-options button:last-child');p.once('dialog',d=>d.accept());await click('.cc-review .destructive')};
-   block=true;await deletion();await p.getByText(/Stock, identity or references changed/).waitFor();await click('.cc-review .cc-actions button');block=false;await deletion();await $(row('NEW-1')).waitFor({state:'detached'});
+   const deletion=async()=>{await requestDelete('NEW-1');await click('.cc-review .destructive')};
+   block=true;await deletion();await p.getByText(/This component changed/).waitFor();await click('.cc-review .cc-actions button');block=false;await deletion();await $(row('NEW-1')).waitFor({state:'detached'});
    await click(row('test-0')+' button[aria-label^="Stock"]');await $('#stock-form [name=quantity]').fill('5');inventory[0].quantity=7;await click('#stock-form [type=submit]');await $('#stock-error').waitFor();assert.equal(inventory[0].quantity,7);
    await p.keyboard.press('Escape');loadError=true;await p.reload();await p.getByText('Retry loading',{exact:true}).waitFor();loadError=false;await p.getByText('Retry loading',{exact:true}).click();await $('.cc-item').first().waitFor();
    await p.goto(url.replace('inventory','assemblies'));await $('#table-head').getByText('Assembly',{exact:true}).waitFor();assert.equal(await $('.cc-tools').count(),0);

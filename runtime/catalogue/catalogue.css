@@ -49,7 +49,7 @@ body[data-admin-app] #main.cc .cc-bar button{background:none;color:var(--brass);
 #main.cc #inventory-table thead th:nth-child(4){width:68px}
 #main.cc #inventory-table thead th:nth-child(5){width:86px}
 #main.cc #inventory-table thead th:nth-child(6){width:90px}
-#main.cc #inventory-table thead th:last-child{width:190px;border-top-right-radius:7px}
+#main.cc #inventory-table thead th:last-child{width:226px;border-top-right-radius:7px}
 #main.cc #inventory-table .cc-group th{padding:5px 12px;background:#201e1a;color:#dcbc8c;text-transform:none;font-size:12px;letter-spacing:0}
 #main.cc .cc-group span{color:var(--dim);font-weight:450}
 #main.cc #inventory-table .cc-item:hover{background:#1c1d1f}
@@ -66,7 +66,7 @@ body[data-admin-app] #main.cc .cc-bar button{background:none;color:var(--brass);
 #main.cc #inventory-table td.cc-good,#component-dialog .cc-good{color:#a4d1b1}
 #main.cc #inventory-table td.cc-warn,#component-dialog .cc-warn{color:#ebbc80}
 #main.cc .cc-actions,.cc-review .cc-actions{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
-body[data-admin-app] #main.cc #inventory-table :is(button,.admin-action-menu summary){padding:5px 9px;font-size:12px;min-height:31px;display:inline-flex;align-items:center;justify-content:center}
+body[data-admin-app] #main.cc #inventory-table :is(button,.admin-action-menu summary){padding:5px 8px;font-size:12px;min-height:31px;display:inline-flex;align-items:center;justify-content:center}
 body[data-admin-app] #main.cc #inventory-table button.cc-on{color:#acd8b8;background:#1a2b20;border-color:#37533f}
 body[data-admin-app] #main.cc #inventory-table button.cc-off{color:#c7c6be;background:#222225;border-color:#434446}
 #main.cc .admin-action-menu{position:relative;display:inline-block;margin:0;padding:0;border:0}
@@ -79,7 +79,7 @@ body[data-admin-app] #main.cc #inventory-table button.cc-off{color:#c7c6be;backg
 #main.cc .cc-facts dt{color:var(--dim);margin-bottom:4px}
 body[data-admin-app] #component-dialog,body[data-admin-app] .cc-review{padding:0;background:#101113;border:1px solid #45443f;border-radius:9px;width:min(1600px,97vw);max-width:97vw;height:93dvh;max-height:96dvh;margin:auto;overflow:hidden}
 body[data-admin-app] :is(#component-dialog,.cc-review)::backdrop{background:#040505db}
-body[data-admin-app] .cc-review{width:min(600px,94vw);height:auto;padding:24px;overflow-y:auto;overflow-wrap:anywhere}
+body[data-admin-app] .cc-review{height:fit-content;min-height:0;overflow-y:auto;overflow-wrap:anywhere}
 .cc-review .cc-actions{margin-top:18px;gap:9px}
 .cc-review ul{padding-left:18px}
 .cc-review li{margin-block:8px}
@@ -130,7 +130,7 @@ body[data-admin-app] #component-dialog [role=tab][aria-selected=true]{color:#edd
  #main.cc #inventory-table .cc-item td:nth-child(n+3):nth-child(-n+6):before{display:block;content:attr(data-label);font-size:11px;color:var(--dim);margin-bottom:4px}
  #main.cc #inventory-table .cc-facts,#main.cc #inventory-table .cc-facts td{display:block;width:100%}
  #main.cc #inventory-table .cc-item .cc-actions{gap:8px}
- body[data-admin-app] #main.cc #inventory-table .cc-actions :is(button,summary){min-height:37px;padding:7px 13px}
+ body[data-admin-app] #main.cc #inventory-table .cc-actions :is(button,summary){min-height:37px;padding:7px 10px}
  #main.cc #inventory-table .cc-actions .admin-action-options{right:0}
 }
 @container (max-width:640px){
@@ -176,4 +176,22 @@ body[data-admin-app] #component-dialog [role=tab][aria-selected=true]{color:#edd
 }
 @container(max-width:370px){
  body[data-admin-app] #main.cc #inventory-table td button:is(.cc-on,.cc-off){font-size:11px;padding:4px}
+}
+
+body[data-admin-app] #main.cc #inventory-table button.cc-delete{color:#f3aca3;border-color:#653e3a;background:#291b1b}
+body[data-admin-app] #main.cc #inventory-table button.cc-delete:hover{color:#ffe4df;background:#542521;border-color:#bf665c}
+body[data-admin-app] dialog.cc-review{width:min(460px,94vw);max-height:90dvh;padding:clamp(16px,4vw,24px);font:14px/1.5 system-ui;color:#eae6df}
+body[data-admin-app] dialog.cc-review h2{font:600 21px/1.25 system-ui;letter-spacing:-.02em;margin:0 0 16px}
+.cc-review .cc-target{display:grid;padding:11px 14px;background:#1c1d1f;border-radius:5px;border-left:2px solid #be9d69;gap:3px}
+.cc-review .cc-target code{color:#bcb8b1;font:12px/1.4 monospace}
+.cc-review p{margin:12px 0;color:#ccc9c1}
+.cc-review details{margin:12px 0}
+.cc-review summary{color:#ddbb84;cursor:pointer}
+.cc-review .cc-actions{justify-content:flex-end;padding-top:15px;border-top:1px solid #343538}
+body[data-admin-app] dialog#cc-delete.cc-review button.destructive{background:#b63c33;border-color:#db6d62;color:white;font-weight:600}
+body[data-admin-app] dialog#cc-delete.cc-review button.destructive:hover{background:#cc493e}
+body[data-admin-app] dialog.cc-review button[hidden]{display:none!important}
+@container(max-width:370px){
+ body[data-admin-app] #main.cc #inventory-table .cc-actions :is(button,summary){padding:7px 8px}
+ #main.cc #inventory-table .cc-item .cc-actions{gap:5px}
 }

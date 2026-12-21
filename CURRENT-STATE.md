@@ -1,5 +1,11 @@
 # CURRENT STATE — Apparition Instruments
 
+## COMMAND · Direct component deletion · 21 December 2026
+
+The previous [release](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/50844356175) published source `b23cf941dba727c13c3cfd1badd643f5f72a9f5a` and activated the original admin review function. Recovery deployment is `4e2e6102-26c2-4984-a8dd-83bd295d6ba5`.
+
+This candidate adds a row-level Delete action and one confirmation for zero-stock components. The private journal keeps routine stock history and the Vault retains any associated model. Protected references and stock still prevent removal. The protected workflow tests both versions in a disposable database. After approval, activate `runtime/catalogue/delete.sql` once as `command_catalogue_direct_delete` and verify a read-only review. See `runtime/catalogue/README.md` for recovery. Installation deletes no records.
+
 ## COMMAND · Editor preview units · 21 December 2026
 
 **Engineering follow-up.** [Catalogue refinement and IRONCLAD VI](https://github.com/lukewilliamsat-glitch/apparition-instruments/commit/0795f540a9e96e03d8f09d3f8135ac8a8f9555cc) passed all four preflight suites. Its [protected publisher](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/50839803543) recorded production approval but was still queued when this follow-up was prepared. Artifact 17455252262 matched the source revision, all 774 files and the local manifest. The review function was not yet activated.

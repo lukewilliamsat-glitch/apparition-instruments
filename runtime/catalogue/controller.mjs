@@ -1,6 +1,6 @@
-import {createList,stockURL,link,button} from './list.mjs?v=refine1';
-import {createEditor} from './editor.mjs?v=refine2';
-import {reviewDeletion} from './review.mjs?v=refine1';
+import {createList,stockURL,link,button} from './list.mjs?v=delete1';
+import {createEditor} from './editor.mjs?v=delete1';
+import {reviewDeletion} from './review.mjs?v=delete1';
 import {currentAdminOptionRepository} from '../backend/catalogue-options.mjs?build=completion-1';
 import {normaliseComponentInput} from './data.mjs?v=115d';
 import {createAdminAuth} from './admin-auth.mjs?build=sentinel77a-c1';
@@ -48,7 +48,7 @@ const renderList=catalogue?createList({
  review:p=>reviewDeletion(p,(id,tab)=>run(()=>openEditor(id,tab)),id=>run(async()=>{
   await loadComponents();render();
   if(records.some(r=>r.id===id))throw Error('Component still listed. Reload to check.');
-  message('Unused component deleted.');
+  message('Component deleted.');
  }))
 }):null;
 const retry=button('Retry loading',()=>start());

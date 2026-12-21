@@ -17,8 +17,8 @@ def local(name):
     return (src/name).read_text()
 for f in ['list.mjs','model.mjs','editor.mjs','review.mjs','catalogue.css']:
     save('admin/'+f,local(f))
-page=read('admin/index.html').replace('admin-gate.mjs?v=115d','admin-gate.mjs?v=refine1').replace('admin.mjs?build=omni1','admin.mjs?build=refine2')
-save('admin/index.html',patch(page,'</head>','<link rel="stylesheet" href="./catalogue.css?v=refine1"></head>'))
+page=read('admin/index.html').replace('admin-gate.mjs?v=115d','admin-gate.mjs?v=refine1').replace('admin.mjs?build=omni1','admin.mjs?build=delete1')
+save('admin/index.html',patch(page,'</head>','<link rel="stylesheet" href="./catalogue.css?v=delete1"></head>'))
 save('admin/admin-gate.mjs',patch(read('admin/admin-gate.mjs'),'component-data.mjs?v=115d','component-data.mjs?v=refine1'))
 repo=read('backend/component-data.mjs')
 # Opt in to metadata-only saves. Existing users of the repository retain their contracts.
