@@ -1,0 +1,18 @@
+.cp-board .gc-stack{display:grid;gap:14px;align-content:start}
+.cp-board>.cp-box{align-self:start}
+.cp-board .gc-checks{margin-top:12px}
+.cp-board .gc-stack button{margin-top:10px}
+.cp-board .cp-box button{color:#ebcb95;border-radius:6px;cursor:pointer}
+.cp-board .cp-box button:disabled{opacity:.65;cursor:wait}
+.cp-board .gc-checks>div:not(:empty)+div{margin-top:8px}
+.cp-board .gc-checks .cp-link{font-size:13px;padding:9px 10px}
+.cp-board .gc-checks svg{width:18px;height:18px}
+.cp-board a.cp-card{text-decoration:none}
+.cp-board details{margin:10px 0;overflow-wrap:anywhere}
+.cp-board summary{font-weight:600;color:var(--gold);cursor:pointer;padding:9px 0}
+.cp-board details small{margin-bottom:8px}
+.cp-board .cp-box .cp-row h3{margin:0}
+.cp-board .cp-box small+.cp-link{margin-top:12px}
+.cp-board .cp-link{overflow-wrap:anywhere}
+.cp-board .cp-range input{width:min(100%,150px)}
+@media(max-width:850px){.cp-board .gc-stack{grid-row:5}.cp-board .cp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cp-board a.cp-card{display:block;padding:10px}.cp-board .cp-card svg{margin-bottom:5px}}
