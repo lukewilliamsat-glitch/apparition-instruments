@@ -1,4 +1,4 @@
-name: FOUNDRY + VELOCITY | Manufacturing, kit readiness and storefront delivery
+name: IRONCLAD III | Reviewed procurement corrections
 on:
   push:
     branches: [engineering/phoenix66-preview]
@@ -33,7 +33,7 @@ jobs:
           set -euo pipefail
           gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production" | jq -e '.name=="phoenix66-production" and .can_admins_bypass==false and .deployment_branch_policy.custom_branch_policies==true and any(.protection_rules[]; .type=="required_reviewers" and any(.reviewers[]; .type=="User" and .reviewer.login=="lukewilliamsat-glitch"))' >/dev/null
           gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production/deployment-branch-policies" | jq -e 'any(.branch_policies[]; .type=="branch" and .name=="engineering/phoenix66-preview")' >/dev/null
-          echo 'Review FOUNDRY and VELOCITY. This workflow publishes Pages only. Manufacturing requires separate reviewed SQL activation after publication. No live stock changes.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Review IRONCLAD III. This workflow publishes Pages only. Procurement correction requires separate reviewed SQL activation after publication. No live stock changes.' >> "$GITHUB_STEP_SUMMARY"
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17426340526/zip" > parent.zip
           echo '3a372469883cef33bd5a651ac3009880d5dfb929d141870bf8843ac013858ea5  parent.zip' | sha256sum -c
           unzip -q parent.zip -d parent
@@ -90,6 +90,9 @@ jobs:
           bash runtime/ascension/rehearse.sh
           sudo -u postgres createdb herald
           cat runtime/herald/{fixture,storage,check}.sql | sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d herald
+          sudo -u postgres createdb correction
+          cat runtime/foundry/{fixture,storage}.sql runtime/ironclad3/{fixture,base,rollback,storage,check,rollback}.sql | sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d correction
+          sha256sum runtime/ironclad3/{storage.sql,rollback.sql,build.mjs} >> "$GITHUB_STEP_SUMMARY"
           sudo -u postgres createdb foundry
           cat runtime/foundry/{fixture,storage,rollback,storage,check,rollback}.sql | sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d foundry
           sha256sum runtime/foundry/{storage.sql,rollback.sql,build.mjs,ui.mjs} runtime/velocity/{build.mjs,paths.json} >> "$GITHUB_STEP_SUMMARY"
@@ -128,6 +131,12 @@ jobs:
           CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules" node runtime/foundry/journey.cjs
           CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules" node runtime/velocity/journey.cjs
           python3 runtime/velocity/audit.py
+          node runtime/ironclad3/build.mjs
+          sha256sum -c runtime/ironclad3/files.sha256
+          export CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules"
+          node runtime/ironclad3/journey.cjs
+          node runtime/foundry/journey.cjs
+          node runtime/ledger/journey.test.cjs
           mkdir seal
           (cd static && find . -type f -print0 | sort -z | xargs -0 sha256sum) > seal/FILES.sha256
           (cd static && zip -qr ../seal/static.zip .)
@@ -250,7 +259,7 @@ jobs:
           set -euo pipefail
           test "$APPROVED_TARGET" = 'apparition-instruments:production:43845328622'
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" | jq -e 'any(.[]; .state=="approved" and .user.login=="lukewilliamsat-glitch" and any(.environments[]; .name=="phoenix66-production"))' >/dev/null
-          echo 'Review FOUNDRY and VELOCITY. This workflow publishes Pages only. Manufacturing requires separate reviewed SQL activation after publication. No live stock changes.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Review IRONCLAD III. This workflow publishes Pages only. Procurement correction requires separate reviewed SQL activation after publication. No live stock changes.' >> "$GITHUB_STEP_SUMMARY"
   publish:
     needs: production_gate
     environment: phoenix66-preview
@@ -306,7 +315,7 @@ jobs:
           PROBE
           "$RUNNER_TEMP/cloudflare-uploader/node_modules/.bin/wrangler" pages deploy "$work/static" \
             --project-name=apparition-instruments --branch=production --commit-hash="$candidate" \
-            --commit-dirty=true --commit-message="FOUNDRY and VELOCITY"
+            --commit-dirty=true --commit-message="IRONCLAD III"
           project | jq -e --arg old "$prior" --arg source "$candidate" \
             'select(.success) | .result.canonical_deployment | select(.id!=$old and .environment=="production" and .latest_stage.status=="success" and .deployment_trigger.metadata.commit_hash==$source) | {id,environment,source:.deployment_trigger.metadata.commit_hash}' | tee -a "$GITHUB_STEP_SUMMARY"
           readback() {
