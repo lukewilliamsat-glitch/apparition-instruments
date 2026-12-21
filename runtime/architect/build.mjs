@@ -1,0 +1,27 @@
+import fs from 'node:fs';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+const src='runtime/architect/',base='static/circuit-forge/',read=p=>fs.readFileSync(p,'utf8'),hash=s=>createHash('sha256').update(s).digest('hex');
+const files=['analysis.mjs','parts.mjs','paper.mjs','graph.mjs','studio.mjs','studio.css'];
+const rev='architect-'+hash([...files,'entry.mjs','build.mjs'].map(f=>read(src+f)).join('\n')).slice(0,16);
+const out={};
+function put(path,s){fs.writeFileSync(base+path,s);out['circuit-forge/'+path]=hash(s);}
+const edit=(s,k,v)=>{assert.equal(s.split(k).length,2,k);return s.replace(k,()=>v)};
+let html=read(base+'index.html'),app=read(base+'app.mjs');
+assert(!app.includes('data-architect-open'));
+fs.mkdirSync(base+rev,{recursive:true});
+for(const f of files)put(rev+'/'+f,read(src+f));
+html=edit(html,'/circuit-forge/app.mjs?v=118','/circuit-forge/app.mjs?v='+rev);
+html=edit(html,'</head>','<link rel="stylesheet" href="/circuit-forge/'+rev+'/studio.css"></head>');
+app=edit(app,"'Response unavailable for this circuit state'","extendedStudy()?'Compare this circuit in Engineering':'Response unavailable for this circuit state'");
+app=edit(app,"context.textContent=circuit.state.wiring===","context.textContent=extendedStudy()?'ENGINEERING · A/B':circuit.state.wiring===");
+app=edit(app,"setText($('#forge-response-summary'),report.reason)","setText($('#forge-response-summary'),extendedStudy()?'Open Compare circuits & tolerances to model the selected wiring and pickup loading.':report.reason)");
+app=edit(app,"signalReport?.supported?'supported':'unavailable'","signalReport?.supported?'supported':extendedStudy()?'open Engineering':'unavailable'");
+app=edit(app,"!signalReport?.supported?signalReport?.reason","!signalReport?.supported&&!extendedStudy()?signalReport?.reason");
+app=edit(app,"capability.wiringReason||capability.reason","capability.wiringReason||(extendedStudy()?'':capability.reason)");
+app=edit(app,"circuitStateSummary(circuit,signalReport)","circuitStateSummary(circuit,extendedStudy()?{supported:false,reason:'Response available in Engineering'}:signalReport)");
+put('index.html',html);
+put('app.mjs',app+'\n'+read(src+'entry.mjs').replaceAll('ARCHITECT_VERSION',rev));
+if(process.argv.includes('--record'))fs.writeFileSync(src+'paths.json',JSON.stringify(out,null,2)+'\n');
+else assert.deepEqual(out,JSON.parse(read(src+'paths.json')));
+console.log(rev);
