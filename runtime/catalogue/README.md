@@ -1,0 +1,19 @@
+# COMMAND · Catalogue refinement and IRONCLAD VI
+
+The release workflow extends the confirmed GRAND CONVERGENCE manifest. The catalogue is served from the original /admin/ workspace. Assembly management, exports, private sign-in and the COMMAND navigation remain available. The dashboard, scheduled jobs, public shop, API contracts of existing readers and acquisition rules have no new dependencies.
+
+## Behaviour
+
+- All rows are filtered and sorted before rendering. In the mixed view manufacturer and category are always the first keys. Pick a category in Configure sorting to edit just its levels. Per-category rules and grouping use browser storage only. Readiness flags missing maker, channels, price, copy and specifications. They never publish or suppress records.
+- A single form holds all six tabs. Product and photo persistence uses the existing catalogue repository. Existing records use an optional metadata-only path, with a fresh comparison before the write. The current stock quantity, stock unit and legacy internal cost are omitted from those writes. Initial quantity uses the existing creation flow. Use Stock for an explicit physical count or adjustment. Use IRONCLAD for receipts, cost evidence and reconciliation.
+- Specimen selection is independent of the search term. The selected option stays visible. Vault revisions, compatibility, verified exact-match rules and permissions remain authoritative. Unavailable reads cannot silently clear a link. When details and model are both changed, the two existing services commit separately. The editor checks the readback of each operation and stays open on partial failure. Retry a rejected link after resolving its cause. Reopen on a stale revision. The unchanged component is not created a second time. The preview is indicative. Artwork follows the shared illustration resolver.
+- Review deletion reads the data again. A nonzero physical count or a protected reference prevents deletion from this interface. Existing kits, model associations, bundles, manufacturing, order history, procurement, supplier parts, stock tracking, measurements, picking and marketplace references are included. Historical records should be kept. Deactivate an obsolete part instead of removing evidence or altering a genuine stock count. Links open the specific record or its relevant workspace. Confirmation checks identity, stock and links again within the database and delegates to the established delete function. The previous RPC remains unchanged.
+
+## Approval, activation and recovery
+
+1. Check the protected workflow, including its isolated PostgreSQL test. Both environments retain their existing approval requirements. Publishing Pages does not alter the database.
+2. After approval, apply review.sql once through the Supabase migration channel as command_catalogue_review. This is one additive function with an empty search path, authenticated-only execute and an explicit membership check. No new persistent tables, service credentials, grants to anonymous callers or updates to business rows. A missing check disables the final deletion action. The preview omits p_confirm or supplies null. Never send confirmation as a probe.
+3. Verify the production deployment hash, changed assets, anonymous denial and signed-in read-only review. Inspect the shared catalogue on desktop and mobile. Use the intercepted journeys for writes.
+4. For recovery, roll Pages back to c2fa597f-bd9b-41ae-9742-ac393b963b36 and remove the new function with rollback.sql if needed. Preserve any genuine edits and stock changes made by the operator.
+
+Reproduce locally from the verified 769-file static directory with python3 runtime/catalogue/build.py, sha256sum -c runtime/catalogue/files.sha256, node runtime/catalogue/test.mjs and CHROME set to Chromium for node runtime/catalogue/journey.cjs. The fixture and check SQL files are for disposable CI databases only.
