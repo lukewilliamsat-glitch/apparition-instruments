@@ -530,8 +530,8 @@ begin
   detail:=detail||jsonb_build_array(jsonb_build_object('feeId',fee->>'id','status',coalesce(reason,'linked-amount'),'linkedMinor',case when reason is null then amount end));
  end loop;
  if exists(select from jsonb_array_elements(p_document->'fees') f where f->>'category'='advertising' and f->>'actualMinor'='0' and f->>'state'='confirmed') and exists(
-  select from marketplace116.financial_evidence e join marketplace116.connection c on c.env=e.env and c.subject=e.subject
-  where e.env='production' and c.expires_at>now() and e.source->>'ref'=o.external_reference and marketplace116.d4_is_ad(e.source)
+  select from marketplace116.financial_evidence vanguard_evidence join marketplace116.connection c on c.env=vanguard_evidence.env and c.subject=vanguard_evidence.subject
+  where vanguard_evidence.env='production' and c.expires_at>now() and vanguard_evidence.source->>'ref'=o.external_reference and marketplace116.d4_is_ad(vanguard_evidence.source)
  ) then reasons:=array_append(reasons,'source-conflict');end if;
  if credit_count>0 then reasons:=array_append(reasons,'credit-relationship-and-completeness-unverified');end if;
  return jsonb_build_object('status',case when cardinality(reasons)>0 then 'review' when n=0 then 'not-applicable' when checked=n then 'linked-amount' else 'review' end,
