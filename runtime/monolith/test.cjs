@@ -1,0 +1,179 @@
+// Exercise the candidate built from the sealed parent. Intercept every request,
+// even during the actual Signal Lab navigation. No live API or customer writes.
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const fs = require('node:fs');
+const root = path.resolve('static');
+const origin = 'https://monolith.test';
+
+function localFile(url) {
+  const route = decodeURIComponent(url.pathname);
+  const file = path.resolve(root, '.' + route + (route.endsWith('/') ? 'index.html' : ''));
+  return file.startsWith(root + path.sep) && fs.statSync(file, {throwIfNoEntry:false})?.isFile() ? file : null;
+}
+
+async function fits(page) {
+  const { content, viewport } = await page.evaluate(async () => {
+    await document.fonts.ready;
+    return {content:document.documentElement.scrollWidth, viewport:innerWidth};
+  });
+  assert(content <= viewport + 1, 'Content width ' + content + ' exceeds viewport ' + viewport);
+}
+
+async function navigation(page, mobile) {
+  if (mobile) {
+    const menu = page.locator('.menu-button');
+    await menu.click();
+    await page.locator('#mobile-nav a[href="/wiring-kits/"]').waitFor();
+    await page.keyboard.press('Escape');
+    await page.locator('#mobile-nav').waitFor({state:'hidden'});
+    assert.equal(await menu.getAttribute('aria-expanded'), 'false');
+  } else {
+    const menu = page.locator('.site-header .nav-components');
+    await menu.locator('summary').press('ArrowDown');
+    await menu.locator('a[href="/components/"]').waitFor();
+    await page.keyboard.press('Escape');
+    assert(!await menu.evaluate(el => el.open), 'Components disclosure should close');
+  }
+}
+
+async function models(page) {
+  const hero = page.locator('#ph-home');
+  await page.waitForFunction(() => {
+    const canvas = document.querySelector('#mn-canvas');
+    return canvas.width && canvas.height && Number(getComputedStyle(canvas).opacity) > 0;
+  });
+  const current = hero.locator('[data-name]');
+  const title = await current.innerText();
+  await hero.locator('[data-next]').click();
+  await page.waitForFunction(initial => document.querySelector('#ph-home [data-name]').innerText !== initial, title);
+  await hero.locator('[data-prev]').click();
+  await page.waitForFunction(initial => document.querySelector('#ph-home [data-name]').innerText === initial, title);
+  await page.locator('#mn-canvas').focus();
+  await page.keyboard.press('ArrowRight');
+  await hero.locator('[data-reset]').waitFor();
+  await hero.locator('[data-reset]').click();
+  await hero.locator('[data-reset]').waitFor({state:'hidden'});
+  await page.locator('#ph-motion').click();
+  await page.locator('#ph-home[data-state="paused"]').waitFor();
+  await page.locator('#ph-motion').click();
+  await page.locator('#ph-home[data-state="ready"]').waitFor({timeout:25000});
+}
+
+async function response(page, navigate) {
+  await page.locator('#signal-forge').evaluate(el => el.scrollIntoView({block:'center',behavior:'instant'}));
+  await page.locator('[data-plot] svg').waitFor();
+  await fits(page);
+  const input = page.locator('[data-tone]');
+  await input.press('End');
+  await page.waitForFunction(() => Number(document.querySelector('[data-level]').textContent) === 10);
+  const traces = await page.locator('[data-plot] svg path').evaluateAll(paths => paths.map(el => el.getAttribute('d')));
+  assert(traces.length >= 2 && traces[0] && traces[0] === traces[1], 'Tone 10 should match the reference');
+  await page.locator('[data-reset-tone]').click();
+  await page.waitForFunction(() => Number(document.querySelector('[data-level]').textContent) === 6);
+  if (!navigate) return;
+  await input.fill('3.5');
+  await page.waitForFunction(() => Number(document.querySelector('[data-level]').textContent) === 3.5);
+  const lab = page.locator('[data-lab]');
+  const url = new URL(await lab.getAttribute('href'), origin);
+  assert.equal(url.pathname, '/circuit-forge/');
+  assert.equal(url.searchParams.get('mode'), 'signal');
+  const state = JSON.parse(url.searchParams.get('sf'));
+  assert.equal(state.configuration.position,'neck');
+  assert.equal(state.configuration.wiring,'modern');
+  assert.equal(state.controlPositions.neck.tone,3.5);
+  await lab.click();
+  await page.waitForURL(u => u.pathname === '/circuit-forge/');
+  await page.waitForFunction(() => document.querySelector('#forge-response-tone')?.valueAsNumber === 3.5
+    && document.querySelector('#forge-response-volume')?.valueAsNumber === 10);
+}
+
+async function verify(browser, mode, width, height) {
+  const mobile = width < 700;
+  const context = await browser.newContext({
+    viewport:{width,height}, isMobile:mobile, hasTouch:mobile, deviceScaleFactor:1, locale:'en-GB',
+    reducedMotion:mode === 'reduced' ? 'reduce' : 'no-preference',
+    javaScriptEnabled:mode !== 'noscript', serviceWorkers:'block'
+  });
+  const failures = new Set(), requested = new Set();
+  try {
+    await context.route('**/*', route => {
+      const req = route.request(), url = new URL(req.url());
+      if (url.origin !== origin || req.method() !== 'GET') return route.abort('blockedbyclient');
+      requested.add(url.pathname);
+      const file = localFile(url);
+      if (!file) {
+        failures.add('Missing local file ' + url.pathname);
+        return route.fulfill({status:404,body:''});
+      }
+      return route.fulfill({path:file,contentType:file.endsWith('.mjs') ? 'text/javascript' : undefined});
+    });
+    if (mode === 'fallback') await context.addInitScript(() => {
+      const get = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (type, ...args) {
+        return type === 'webgl2' ? null : get.call(this, type, ...args);
+      };
+    });
+    const page = await context.newPage();
+    page.setDefaultTimeout(12000);
+    page.on('pageerror', error => failures.add(error.message));
+    await page.goto(origin + '/');
+    await fits(page);
+    assert.equal(await page.locator('h1').count(),1);
+    await page.locator('.site-header a[href="/basket/"]').waitFor({state:'attached'});
+    for (const href of ['/wiring-kits/','/components/']) {
+      await page.locator('#ph-void a[href="' + href + '"]').waitFor();
+    }
+    if (mode === 'noscript') {
+      const destinations = await page.locator('main a[href]').evaluateAll(links => links.map(el => el.href));
+      for (const route of ['/components/','/wiring-kits/','/les-paul-kits/','/interactive-tools/','/grimoire/','/initiation/']) {
+        assert(destinations.some(href => new URL(href).pathname === route), 'Missing destination ' + route);
+      }
+      for (const href of destinations) {
+        const url = new URL(href);
+        assert(url.origin === origin && localFile(url), 'Unreachable destination ' + url.pathname);
+        if (url.hash && url.pathname === '/') assert.equal(await page.locator(url.hash).count(),1, 'Missing section '+url.hash);
+      }
+    } else {
+      await page.mouse.move(Math.round(width * .66),Math.round(height * .45));
+      if (mobile) await navigation(page,true);
+      const expected = mode === 'reduced' ? 'paused' : mode;
+      await page.locator('#ph-home[data-state="' + expected + '"]').waitFor({timeout:25000});
+      if (mode === 'ready') {
+        await models(page);
+        await navigation(page,false);
+        await response(page,true);
+      } else {
+        await page.locator('#mn-poster').waitFor();
+        assert(await page.locator('#mn-poster').evaluate(async el => {
+          await el.decode();
+          return el.naturalWidth > 0 && Number(getComputedStyle(el).opacity) > 0;
+        }), 'The static model should be visible');
+        await response(page,false);
+        if (mode === 'reduced') {
+          assert(![...requested].some(p => p === '/monolith/stage.mjs' || p.endsWith('.glb')), 'Unexpected 3D download in reduced motion');
+        }
+      }
+    }
+    assert.deepEqual([...failures],[]);
+    console.log('PASS MONOLITH', mode, width, height);
+  } finally {
+    await context.close();
+  }
+}
+
+(async () => {
+  const browser = await chromium.launch({
+    executablePath:process.env.CHROME || '/usr/bin/chromium',
+    args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']
+  });
+  try {
+    await verify(browser,'ready',1440,900);
+    await verify(browser,'reduced',360,780);
+    await verify(browser,'fallback',390,844);
+    await verify(browser,'noscript',1280,800);
+  } finally {
+    await browser.close();
+  }
+})().catch(error => { console.error(error); process.exitCode=1; });
