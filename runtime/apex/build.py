@@ -62,3 +62,16 @@ p.write_text(s)
 
 patch('admin/orders/finance-ui.mjs','reportReader?.dispose();saved.clear();loadSaved.disabled=false;}records=value;paint();','reportReader?.dispose();reportReader=null;saved.clear();loadSaved.disabled=false;help.textContent="Order scope changed. Load saved finance for matching orders.";}records=value;paint();')
 patch('admin/orders/finance-ui.mjs', "unavailable(){body.replaceChildren(text('p','Order refresh is unavailable. No current financial totals have been assumed.'));}", "unavailable(){epoch++;reportReader?.dispose();reportReader=null;saved.clear();scope='';records=[];loadSaved.disabled=true;help.textContent='Refresh Orders successfully before loading saved finance.';body.replaceChildren(text('p','Order refresh is unavailable. No current financial totals have been assumed.'));}")
+# Existing order snapshots and labels are independent of today's catalogue. Extract
+# the original pure functions/constants verbatim (retain the old public exports).
+p=root/'les-paul-kits/config.mjs';s=p.read_text()
+a=s.index('export const specLabels=Object.freeze(');b=s.index('\n',a)
+(root/'les-paul-kits/spec-labels.mjs').write_text(s[a:b]+'\n')
+p.write_text(s[:a]+"import {specLabels} from './spec-labels.mjs?build=apex1';\nexport {specLabels};"+s[b:])
+p=root/'les-paul-kits/snapshot.mjs';s=p.read_text()
+a=s.index('export function validateKitSnapshot(record){')
+assert s[a:].strip().endswith('}')
+(root/'les-paul-kits/snapshot-validation.mjs').write_text(s[a:])
+p.write_text(s[:a]+"export {validateKitSnapshot} from './snapshot-validation.mjs?build=apex1';\n")
+patch('admin/orders/model.mjs',"../../les-paul-kits/snapshot.mjs?build=sentinel77a-c1","../../les-paul-kits/snapshot-validation.mjs?build=apex1")
+patch('admin/orders/view.mjs',"../../les-paul-kits/config.mjs?build=sentinel77a-c1","../../les-paul-kits/spec-labels.mjs?build=apex1")

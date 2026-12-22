@@ -4,6 +4,7 @@ Extends the exact ASCENDANCY static seal. The previously approved
 Cloudflare production deployment remains the recovery target until
 both existing owner approvals and successful publication.
 
+- Orders no longer load the current wiring-kit catalogue solely to read historical snapshots and static labels. The original pure validation and label exports are reused without catalogue I/O.
 - Scope private Orders reads to their destination. Lists request the
   fields they display and page by a stable identity, including exact refund
   review evidence and pending/claimed notification eligibility. Detail and

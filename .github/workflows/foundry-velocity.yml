@@ -52,7 +52,7 @@ jobs:
           node runtime/apex/journey.cjs
           mkdir seal
           (cd static && find . -type f -print0 | sort -z | xargs -0 sha256sum) > seal/FILES.sha256
-          echo '819299e44d3ba1168713d25498c9c88826c6e320cf25d69d1856b73b03cdd6a3  seal/FILES.sha256' | sha256sum -c
+          echo '40605f49596f2e3faa10ff7a82ef9c8e85519f348130db5c0742f9f9314d872f  seal/FILES.sha256' | sha256sum -c
           (cd static && zip -qr ../seal/static.zip .)
           echo "$GITHUB_SHA" > seal/SOURCE
           (cd seal && sha256sum static.zip FILES.sha256 SOURCE > SHA256SUMS)
@@ -361,7 +361,7 @@ jobs:
           for path in admin/delivery/{delivery.mjs,delivery.css} admin/orders-admin-gate.mjs admin/orders/{app,view}.mjs backend/order-data.mjs; do
             readback "/$path?build=ascendancy1" "$path"
           done
-          for path in admin/orders-admin-gate.mjs admin/orders/{app,finance-ui,history,refresh}.mjs admin/orders/invoice/app.mjs backend/order-data.mjs; do
+          for path in admin/orders-admin-gate.mjs admin/orders/{app,finance-ui,history,refresh,model,view}.mjs admin/orders/invoice/app.mjs backend/order-data.mjs les-paul-kits/{spec-labels,snapshot-validation,config,snapshot}.mjs; do
             readback "/$path?build=apex1" "$path"
           done
           readback "/admin/orders/invoice/" "admin/orders/invoice/index.html"

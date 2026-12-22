@@ -50,7 +50,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
   await page.evaluate(()=>localStorage.setItem('apparition.admin.supabase-session.v1',JSON.stringify({access_token:'fixture.'+btoa(JSON.stringify({iss:'https://acdxpxvksvdwfajntzfx.supabase.co/auth/v1'}))+'.fixture',refresh_token:'fixture-refresh',expires_at:Math.floor(Date.now()/1000)+3600})));
   await go('?id='+id);
   await page.getByRole('tab',{name:'Overview',exact:true}).waitFor();assert.equal(await page.locator('#detail-title').textContent(),raw.reference);
-  assert.equal(reads('orders').length,1);assert.equal(new URLSearchParams(reads('orders')[0].query).get('id'),'eq.'+id);
+  assert.equal(reads('orders').length,1);assert.equal(new URLSearchParams(reads('orders')[0].query).get('id'),'eq.'+id);assert.equal(reads('components').length,0);assert.equal(reads('kit_definitions').length,0);
   assert.equal(new URLSearchParams(reads('order_email_deliveries')[0].query).get('order_id'),'eq.'+id);
   await page.getByRole('tab',{name:'Fulfilment',exact:true}).click();const carrier=page.locator('.dispatch-details input[name=carrier]');await carrier.fill('Unsaved fixture carrier');
   await wait(1350);await focus();await wait(300);assert.equal(reads('orders').length,1);assert.equal(await carrier.inputValue(),'Unsaved fixture carrier');

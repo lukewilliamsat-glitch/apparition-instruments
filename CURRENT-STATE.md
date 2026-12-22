@@ -2,7 +2,7 @@
 
 ## APEX — COMMAND and NEXUS · 22 December 2026
 
-Candidate extends verified ASCENDANCY production source `56b08651012c47681a7cd280071b158377e1116f`, deployment `f996a0c4-ea0b-4cb4-bae9-d607ec1815d6`, artifact 17530812999. Targeted current order and invoice reads, paginated list projection, isolated aftercare and external sale creation, coalesced draft-safe refresh, and complete bounded historical finance loading for selected filters. No commercial writer, migration or activation required. Candidate static manifest `819299e44d3ba1168713d25498c9c88826c6e320cf25d69d1856b73b03cdd6a3`. Preserve both owner approvals. Current backend assurance found healthy automation, with historical gaps distinct from current processing defects. See [scope and recovery](runtime/apex/README.md).
+Candidate extends verified ASCENDANCY production source `56b08651012c47681a7cd280071b158377e1116f`, deployment `f996a0c4-ea0b-4cb4-bae9-d607ec1815d6`, artifact 17530812999. Eliminate the current wiring-kit catalogue dependency from historical order rendering while preserving the original snapshot validation and labels; targeted current order and invoice reads, paginated list projection, isolated aftercare and external sale creation, coalesced draft-safe refresh, and complete bounded historical finance loading for selected filters. No commercial writer, migration or activation required. Candidate static manifest `40605f49596f2e3faa10ff7a82ef9c8e85519f348130db5c0742f9f9314d872f`. Preserve both owner approvals. Current backend assurance found healthy automation, with historical gaps distinct from current processing defects. See [scope and recovery](runtime/apex/README.md).
 
 ## ASCENDANCY — COMMAND and NEXUS · 22 December 2026
 
