@@ -1,5 +1,9 @@
 # CURRENT STATE — Apparition Instruments
 
+## APEX — COMMAND and NEXUS · 22 December 2026
+
+Candidate extends verified ASCENDANCY production source `56b08651012c47681a7cd280071b158377e1116f`, deployment `f996a0c4-ea0b-4cb4-bae9-d607ec1815d6`, artifact 17530812999. Targeted current order and invoice reads, paginated list projection, isolated aftercare and external sale creation, coalesced draft-safe refresh, and complete bounded historical finance loading for selected filters. No commercial writer, migration or activation required. Candidate static manifest `819299e44d3ba1168713d25498c9c88826c6e320cf25d69d1856b73b03cdd6a3`. Preserve both owner approvals. Current backend assurance found healthy automation, with historical gaps distinct from current processing defects. See [scope and recovery](runtime/apex/README.md).
+
 ## ASCENDANCY — COMMAND and NEXUS · 22 December 2026
 
 The verified recovery source is `4efaceeca6f5bddd7f1d7ef040c7094853c234c3`, deployment `27b372f6-f598-4246-93e0-d549160b441d`, artifact 17457689558. Direct component deletion was activated and verified. This candidate extends that exact static release with multiple standard services, independent ordering, retained right-hand preview, immutable selected delivery evidence and readable gold action links. The NEXUS audit found working current processing and existing evidence gaps, not a reason to rebuild verified systems. See [activation and recovery](runtime/ascendancy/README.md). Candidate manifest SHA-256 `f1193549b803adf28e351fc057e02d083d443f2686129daf5a7b540db8fef23a`. Keep both owner approvals; activate the reviewed Edge and SQL package only after protected publication succeeds.
