@@ -48,7 +48,6 @@ jobs:
           if [[ ! -f runtime/monolith/story.html ]]; then node runtime/monolith/stills.cjs; fi
           if [[ -f runtime/monolith/story.html ]]; then
             python3 runtime/monolith/release.py build
-            SHOTS_ONLY=1 node runtime/monolith/review.cjs
             if [[ -f runtime/monolith/test.cjs ]]; then SHOTS_ONLY=1 node runtime/monolith/test.cjs; fi
           fi
       - name: Save the render review
