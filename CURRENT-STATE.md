@@ -1,5 +1,9 @@
 # CURRENT STATE — Apparition Instruments
 
+## ASCENDANCY — COMMAND and NEXUS · 22 December 2026
+
+The verified recovery source is `4efaceeca6f5bddd7f1d7ef040c7094853c234c3`, deployment `27b372f6-f598-4246-93e0-d549160b441d`, artifact 17457689558. Direct component deletion was activated and verified. This candidate extends that exact static release with multiple standard services, independent ordering, retained right-hand preview, immutable selected delivery evidence and readable gold action links. The NEXUS audit found working current processing and existing evidence gaps, not a reason to rebuild verified systems. See [activation and recovery](runtime/ascendancy/README.md). Candidate manifest SHA-256 `f1193549b803adf28e351fc057e02d083d443f2686129daf5a7b540db8fef23a`. Keep both owner approvals; activate the reviewed Edge and SQL package only after protected publication succeeds.
+
 ## COMMAND · Direct component deletion · 21 December 2026
 
 The previous [release](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/50844356175) published source `b23cf941dba727c13c3cfd1badd643f5f72a9f5a` and activated the original admin review function. Recovery deployment is `4e2e6102-26c2-4984-a8dd-83bd295d6ba5`.

@@ -1,0 +1,18 @@
+# ASCENDANCY — COMMAND delivery refinement and NEXUS assurance
+
+## Baseline
+Production source `4efaceeca6f5bddd7f1d7ef040c7094853c234c3`, Pages recovery deployment `27b372f6-f598-4246-93e0-d549160b441d`. The candidate extends the verified release-10 static manifest exactly. The existing direct-delete migration remains installed. Production inspection used the existing SENTINEL and RELAY assurance queries, the provider worker's recorded receipts and operational ledger. No fabricated or test commercial records or provider mutations were made.
+
+All six existing five-minute jobs were enabled with successful recent runs. Current shared pool and physical balances, listing confirmations, import uniqueness, provider fee references, recent advertising fees, refund receipts, financial basis and dispatch intent checks were consistent. Historical missing/incomplete acquisition, packaging, provider references and advertising evidence remain unknown or provisional, including the protected local/provider discount discrepancy. No new genuine dispatch evidence was available in the inspection window. Pending privacy events remain separately managed. Existing verified engineering and automation gates are retained.
+
+## Delivery and order evidence
+- Optional `standardIds` is an ordered prefix of the existing `methods` array. Missing property preserves the original single-standard behavior, quote shape, amounts, stable method IDs and order. Maximum five services remains.
+- Independent standard/additional ordering, editable description, prices and existing free threshold and product/promo rules. Both standards qualify for free delivery when the rule applies. Additional service pricing remains independent. Do not automatically add a new carrier or invent its charge. Operator configures the actual locker service and instructions.
+- Right-hand preview retained; independent ordering, readback of revisioned drafts and activation. Existing saved rates are untouched and controls cannot save until the migration advertises support.
+- Website orders freeze the selected quoted rate in nullable `orders.delivery_service` separately from address/contact. Historical orders are not backfilled. The checkout Edge function uses the verified frozen label in Stripe shipping. Order Overview and Fulfilment display the saved service. No locker booking/locator or live carrier rates are introduced.
+- The gold Workshop QC and Review workshop packing links use dark text, including hover and visited states.
+
+## Protected activation
+Only activate after both unchanged GitHub environment gates and successful publisher/readback. Before activation, re-check canonical source and migration/function/Edge baseline against `prior/` and inspect actual current configuration. Never use the live DB for test orders. Deploy the exact four-file `checkout/` Edge package first using the existing create-checkout entrypoint and JWT setting; it accepts pre-migration receipts. Verify all deployed files. Then apply `migration.sql` once as `command_delivery_ascendancy`. CREATE OR REPLACE preserves function grants; nullable evidence adds no historical values. Re-read functions, configuration, order/financial/pool integrity, worker health and read-only quote options. No new delivery options are activated by installing the release.
+
+Recovery: restore the previous Pages deployment and exact `prior/checkout/` sources only with owner authorisation. `recovery.sql` refuses to downgrade a config with an explicit standard list. Convert to an approved compatible configuration first; never drop the new order evidence column or rewrite historical orders. 

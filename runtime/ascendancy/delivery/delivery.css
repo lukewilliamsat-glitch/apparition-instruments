@@ -1,0 +1,72 @@
+#delivery-workbench{max-width:78rem;margin:clamp(.8rem,2vw,2rem) auto;padding:0 clamp(.6rem,1.6vw,1.3rem);color:#f3ede1}
+#delivery-workbench *{box-sizing:border-box}
+#delivery-workbench [hidden]{display:none!important}
+#delivery-workbench .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#delivery-workbench .delivery-header{border-bottom:1px solid #665435;padding:0 0 .9rem}
+#delivery-workbench h2{font-family:Georgia,serif;font-size:clamp(1.8rem,3.1vw,2.7rem);line-height:1.1;margin:.35rem 0 .5rem;font-weight:500}
+#delivery-workbench h3{font-family:Georgia,serif;font-weight:500;font-size:1.35rem;margin:0 0 .4rem}
+#delivery-workbench p{margin:.35rem 0;color:#bfb8ab}
+#delivery-status{min-height:1.5em;margin:.7rem 0!important;color:#d1c7b7}
+#delivery-status[data-error=true]{color:#ffb69e!important}
+.delivery-stats,.cost-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem}
+.delivery-panel{border:1px solid #514735;background:#1e1d1a;border-radius:8px;padding:clamp(.8rem,1.7vw,1.25rem);min-width:0}
+.delivery-stats span,.cost-grid span{display:block;color:#c6b89e;font-size:.82rem}
+.delivery-stats strong,.cost-grid strong{display:block;font-family:Georgia,serif;font-size:clamp(1.55rem,2.8vw,2.05rem);font-weight:500;color:#f3ddad;margin:.35rem 0}
+.delivery-stats small,.cost-grid small{display:block;color:#bfb8ab;font-size:.78rem;line-height:1.35}
+.delivery-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1rem;margin:1rem 0}
+#delivery-controls{margin:0}
+.delivery-entry{display:grid;grid-template-columns:minmax(0,1fr) minmax(5.2rem,8rem) auto;gap:.55rem;align-items:end;border-bottom:1px solid #3c3931;padding:1rem 0}
+.delivery-entry label{font-size:.8rem}
+.delivery-entry .method-kind{grid-column:1/-1;color:#dbc08c;font-size:.75rem;letter-spacing:.04em}
+#delivery-controls label,.checkout-preview label{display:grid;gap:.35rem;margin:0;min-width:0}
+#delivery-workbench input:not([type=checkbox]):not([type=radio]){width:100%;min-width:0;min-height:42px;background:#121316;color:inherit;border:1px solid #625d54;border-radius:5px;padding:.55rem;font:inherit;color-scheme:dark}
+#delivery-workbench button{min-height:42px;border-radius:5px;padding:.55rem .75rem}
+#delivery-add{margin-top:.9rem;border-color:#947b4e;color:#efcf94;background:transparent}
+.free-section{margin-top:1.3rem;padding-top:1rem;border-top:1px solid #514735}
+.free-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(6rem,12rem);gap:.8rem;align-items:end;margin:.7rem 0}
+#delivery-controls .toggle{display:flex;align-items:center;gap:.65rem;min-height:42px}
+#delivery-controls input[type=checkbox]{width:1.2rem;height:1.2rem;accent-color:#e2c182;margin:0;flex:none}
+#delivery-summary{display:block;color:#e4c284;overflow-wrap:anywhere;font-size:.86rem}
+.checkout-preview{background:#f2e9d8;color:#2a251d;border:1px solid #d0bd96;border-radius:8px;padding:clamp(.9rem,2vw,1.45rem);min-width:0}
+#delivery-workbench .checkout-preview p{color:#625746;font-size:.85rem}
+#delivery-workbench .checkout-preview h3{color:#302619}
+.checkout-preview label{font-size:.8rem;margin-top:1.15rem}
+#delivery-workbench .checkout-preview input:not([type=radio]){background:#fffaf0;color:#302619;border-color:#b8a785;color-scheme:light;margin-top:.35rem}
+.preview-heading{font-weight:600;margin:1.1rem 0 .4rem}
+.preview-option{display:flex!important;align-items:center;gap:.55rem!important;background:#fffaf0;border:1px solid #d4c3a4;border-radius:5px;padding:.75rem;margin:.45rem 0!important;color:#302619}
+.preview-option:has(input:checked){border-color:#92703d;background:#f8ecd4}
+.preview-option input{accent-color:#947347;flex:none}
+.preview-option strong{margin-left:auto;white-space:nowrap}
+.preview-option span{overflow-wrap:anywhere}
+#preview-note{min-height:2em;padding:.5rem 0}
+.preview-totals{border-top:1px solid #b7a789;padding-top:.8rem;display:flex;align-items:center;justify-content:space-between}
+#preview-total{font-family:Georgia,serif;font-size:1.6rem;color:#302619}
+.cost-heading,.save-row{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+.cost-heading>span{font-size:.8rem;color:#bfb8ab}
+.cost-grid{margin-top:.85rem}
+.cost-grid>div+div{border-left:1px solid #514735;padding-left:1rem}
+.save-row{margin:1rem 0;color:#bfb8ab;font-size:.85rem}
+#delivery-save{background:#e2c182;color:#201a10;border:0;font-weight:700;min-width:10rem}
+#delivery-workbench button:disabled{opacity:.55}
+@media(max-width:880px){.delivery-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.delivery-stats{gap:.4rem}.delivery-stats .delivery-panel{padding:.65rem .45rem}.delivery-stats span{font-size:.73rem}.delivery-stats small{font-size:.67rem}.delivery-stats strong{font-size:1.25rem}.delivery-entry{grid-template-columns:minmax(0,1fr) auto;gap:.55rem}.delivery-entry label:first-of-type{grid-column:1/-1}.free-row{grid-template-columns:1fr}.cost-grid{grid-template-columns:1fr}.cost-grid>div+div{border-left:0;border-top:1px solid #514735;padding:1rem 0 0}#delivery-save{width:100%}}
+/* Native radio inputs must not inherit COMMAND's full-width text-input styling. */
+#delivery-workbench .preview-option input[type=radio]{width:1.1rem;height:1.1rem;min-width:1.1rem;padding:0;margin:0;flex:0 0 1.1rem;accent-color:#947347}
+#delivery-workbench .preview-option span{min-width:0;flex:1}
+#delivery-workbench .delivery-stats>*{overflow-wrap:anywhere}
+@media(max-width:520px){.delivery-stats{grid-template-columns:1fr}.delivery-stats .delivery-panel{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:.65rem;align-items:center;padding:.7rem .85rem}.delivery-stats strong{grid-row:1/3;grid-column:2;margin:0}.delivery-stats small{grid-column:1}.delivery-entry{grid-template-columns:minmax(0,1fr) auto}.delivery-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* INTEGRITY — scope ink to the light checkout preview, never the dark COMMAND editor. */
+#delivery-workbench .checkout-preview,#delivery-workbench .checkout-preview :is(label,span,strong,p,small,h3,input:not([type=radio])){color:#302619!important}
+
+/* Keep the existing checkout preview and service grid. Separate ordering within each group. */
+#delivery-workbench .delivery-group{margin:1rem 0}
+#delivery-workbench .delivery-group h4{font-size:.95rem;color:#e5ca9a;font-weight:600;margin:.7rem 0 .3rem}
+#delivery-workbench .delivery-group p{font-size:.78rem}
+#delivery-workbench .delivery-entry{grid-template-columns:minmax(0,1fr) minmax(5.2rem,7rem);gap:.55rem;padding:.85rem 0}
+#delivery-workbench .method-description,#delivery-workbench .method-actions{grid-column:1/-1}
+#delivery-workbench .method-actions{display:flex;flex-wrap:wrap;gap:.35rem;justify-content:flex-end}
+#delivery-workbench .method-actions button{min-height:34px;padding:.35rem .55rem;font-size:.78rem}
+#delivery-workbench #delivery-add-standard{margin-top:.9rem;border-color:#947b4e;color:#efcf94;background:transparent}
+#delivery-workbench .checkout-preview{align-self:start;position:sticky;top:1rem}
+@media(max-width:880px){#delivery-workbench .checkout-preview{position:static}}

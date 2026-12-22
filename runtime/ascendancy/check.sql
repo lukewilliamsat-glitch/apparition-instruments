@@ -1,0 +1,66 @@
+-- Runs only against disposable fixture.
+do $$
+declare c jsonb; orig jsonb; q jsonb; r jsonb; a jsonb; before_order uuid; order_key uuid; req jsonb;
+ items jsonb:='[{"productId":"cap","quantity":1}]';
+ locker jsonb:='{"id":"locker","name":"Locker delivery","description":"Enter the accepted locker address","price":299,"dispatchDays":1,"deliveryDays":2,"minOrder":0,"minUnits":0}';
+ fast2 jsonb:='{"id":"express","name":"Express","description":"Express","price":699,"dispatchDays":1,"deliveryDays":1,"minOrder":0,"minUnits":0}';
+ nowtime timestamptz:=now();
+begin
+ orig:=(select active from overseer_delivery.settings);
+ assert not exists(select from fixture_quote_before f where f.q is distinct from overseer_delivery.quote(orig,f.n,'[{"productId":"cap","quantity":1}]',now()));
+ assert (select to_jsonb(o)-'delivery_service' from public.orders o where id='00000000-0000-4000-8000-000000000009')=(select original_record from fixture_order_before);
+ assert (select delivery_service is null from public.orders where id='00000000-0000-4000-8000-000000000009');
+ perform overseer_delivery.validate(overseer_delivery.legacy());
+ assert not has_function_privilege('anon','public.overseer_delivery_admin_read()','execute');
+ assert not has_function_privilege('authenticated','public.coronation122b_checkout(jsonb,text,bigint)','execute');
+ assert has_function_privilege('service_role','public.coronation122b_checkout(jsonb,text,bigint)','execute');
+ perform set_config('test.user_id','00000000-0000-4000-8000-000000000002',true);
+ begin
+  perform public.overseer_delivery_admin_read();raise exception 'Non-admin allowed';
+ exception when insufficient_privilege then null;end;
+ perform set_config('test.user_id','00000000-0000-4000-8000-000000000001',true);
+ assert (public.overseer_delivery_admin_read()->>'multipleStandard')::boolean;
+ assert overseer_delivery.quote(orig,4999,items,nowtime)#>>'{0,price}'='399';
+ assert overseer_delivery.quote(orig,5000,items,nowtime)#>>'{0,price}'='0';
+ assert overseer_delivery.quote(orig,5000,items,nowtime)#>>'{1,price}'='499';
+ c:=orig||jsonb_build_object('standardIds','["locker","standard"]'::jsonb,'methods',jsonb_build_array(locker,orig#>'{methods,0}',fast2,orig#>'{methods,1}'));
+ q:=public.overseer_delivery_admin_preview(c,4999,items);
+ assert q#>>'{0,id}'='locker' and q#>>'{0,price}'='299' and q#>>'{1,price}'='399' and q#>>'{2,id}'='express';
+ q:=public.overseer_delivery_admin_preview(c,5000,items);
+ assert q#>>'{0,price}'='0' and q#>>'{1,price}'='0' and q#>>'{2,price}'='699' and q#>>'{3,price}'='499';
+ assert overseer_delivery.quote(jsonb_set(c,'{freeEnabled}','false'),6000,items,nowtime)#>>'{0,price}'='299';
+ a:=c||jsonb_build_object('overrides','[{"productId":"cap","minUnits":1,"price":450}]'::jsonb);
+ assert public.overseer_delivery_admin_preview(a,5000,items)#>>'{0,price}'='450';
+ assert public.overseer_delivery_admin_preview(a,5000,items)#>>'{2,price}'='699';
+ a:=jsonb_set(jsonb_set(c,'{freeEnabled}','false'),'{promo}',jsonb_build_object('start',to_char((nowtime-interval '1 day') at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS"Z"'),'end',to_char((nowtime+interval '1 day') at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS"Z"')));
+ perform overseer_delivery.validate(a);
+ assert overseer_delivery.quote(a,100,items,nowtime)#>>'{1,price}'='0';
+ begin perform overseer_delivery.validate(jsonb_set(c,'{standardIds}','["locker","express"]'));raise exception 'Invalid ordering accepted';exception when invalid_parameter_value then null;end;
+ begin perform overseer_delivery.validate(jsonb_set(c,'{standardIds}','[]'));raise exception 'No standard accepted';exception when invalid_parameter_value then null;end;
+ begin perform overseer_delivery.validate(jsonb_set(c,'{methods,1,minUnits}','2'));raise exception 'Gated standard accepted';exception when invalid_parameter_value then null;end;
+ assert public.overseer_delivery_admin_write(0,'draft',c)->'active'=orig;
+ assert public.overseer_delivery_options(100,items)#>>'{0,id}'='standard';
+ assert public.overseer_delivery_admin_write(1,'activate',null)->'active'=c;
+ begin perform public.overseer_delivery_admin_write(1,'draft',orig);raise exception 'Stale revision accepted';exception when serialization_failure then null;end;
+ q:=coronation122b.quote(items,null);
+ req:=jsonb_build_object('requestId',gen_random_uuid(),'items',items,'quoteId',coronation122b.fingerprint(q),'deliveryMethod','locker','expectedDeliveryPence',299);
+ r:=public.coronation122b_checkout(req,'guest:checkout',1);
+ order_key:=(r->>'id')::uuid;
+ assert r->>'totalPence'='399' and r#>>'{deliveryService,id}'='locker';
+ assert (select delivery_service from orders where orders.id=order_key)=r->'deliveryService';
+ assert (select delivery_pence from orders where orders.id=order_key)=299;
+ assert (select delivery from orders where orders.id=order_key)='{"country":"GB"}'::jsonb;
+ -- Contact updates must not replace the frozen method.
+ update orders set stripe_checkout_session_id='cs_live_fixture123' where orders.id=order_key;
+ assert public.save_stripe_order_contact(order_key,'AI-12345','cs_live_fixture123','pi_fixture123','{"name":"Fixture","email":"fixture@example.invalid"}','{"recipient":"Fixture","line1":"Fixture","city":"Fixture","postcode":"TEST","country":"GB"}')='saved';
+ assert (select delivery_service->>'id' from orders where orders.id=order_key)='locker';
+ assert public.overseer_delivery_admin_write(2,'draft',jsonb_set(c,'{methods,0,price}','329'))->>'revision'='3';
+ perform public.overseer_delivery_admin_write(3,'activate',null);
+ assert public.coronation122b_checkout(req,'guest:checkout',1)=r;
+ begin perform public.coronation122b_checkout(jsonb_set(req,'{requestId}',to_jsonb(gen_random_uuid())),'guest:checkout',1);raise exception 'Stale quote accepted';exception when raise_exception then if sqlerrm='Stale quote accepted' then raise;end if;end;
+ req:=jsonb_build_object('requestId',gen_random_uuid(),'items',jsonb_build_array(jsonb_build_object('product','component','sku','CAP','quantity',1)),'checkoutMode','stripe','deliveryMethod','standard');
+ r:=public.create_guest_kit_order(req);
+ assert r#>>'{deliveryService,id}'='standard' and r->>'totalPence'='499';
+ assert public.create_guest_kit_order(req)=r;
+ assert (select count(*) from orders)=3;
+end$$;

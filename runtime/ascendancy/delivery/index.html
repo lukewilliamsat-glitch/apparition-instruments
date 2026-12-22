@@ -1,0 +1,43 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Delivery &amp; Postage | Apparition Admin</title><link rel="stylesheet" href="/style.css?build=sentinel77a-c1"><link rel="stylesheet" href="/brand.css?build=sentinel77a-c1"><link rel="stylesheet" href="/admin/admin.css?build=sentinel77a-c1"><link rel="stylesheet" href="/admin/site-operations/operations.css?build=sentinel77a-c1"><link rel="stylesheet" href="./delivery.css?build=ascendancy1"><script type="module" src="/admin/admin-gate.mjs?build=fidelity-1" data-admin-entry="./delivery.mjs?build=ascendancy1"></script><link rel="stylesheet" href="/admin/overseer-typography.css?build=sentinel77a-c1"></head><body class="admin-page overseer-delivery"><main class="admin-main"><section class="ops-workbench delivery-workbench" id="delivery-workbench">
+<header class="delivery-header"><p class="ops-kicker">COMMAND / FULFILMENT</p><h2>Delivery &amp; Postage</h2><p>Manage the services, rates and free-delivery rules used at checkout.</p></header>
+<p id="delivery-status" role="status" aria-live="polite">Loading delivery options…</p>
+<form id="delivery-form" hidden>
+<div class="delivery-stats">
+<div class="delivery-panel"><span>Delivery services</span><strong id="service-count">—</strong><small>Configured options</small></div>
+<div class="delivery-panel"><span>Standard delivery</span><strong id="standard-cost">—</strong><small>First standard postage charge</small></div>
+<div class="delivery-panel"><span>Free standard delivery</span><strong id="free-cost">—</strong><small>Order subtotal threshold</small></div>
+</div>
+<div class="delivery-grid">
+<fieldset id="delivery-controls" class="delivery-panel"><legend class="sr-only">Delivery settings</legend><h3>Delivery services</h3><p>Set the delivery options and prices available to customers.</p>
+<section class="delivery-group" aria-labelledby="standard-heading">
+ <h4 id="standard-heading">Standard delivery options</h4>
+ <p>Home delivery and locker delivery can have separate rates. Customers see these first.</p>
+ <div id="delivery-standard-methods"></div>
+ <button id="delivery-add-standard" type="button">+ Add standard option</button>
+</section>
+<section class="delivery-group" aria-labelledby="additional-heading">
+ <h4 id="additional-heading">Additional services</h4>
+ <div id="delivery-methods"></div>
+ <button id="delivery-add" type="button">+ Add additional service</button>
+</section>
+<div class="free-section"><h3>Free delivery</h3><div class="free-row">
+<label class="toggle"><input type="checkbox" name="free"><span>Free standard delivery</span></label>
+<label id="limit">Minimum order value (£)<input name="threshold" type="number" required min="0.01" max="10000" step="0.01"></label>
+</div><output id="delivery-summary"></output></div>
+</fieldset>
+<section class="checkout-preview"><h3>Checkout preview</h3><p>See how delivery appears to customers.</p>
+<label for="preview-subtotal">Test basket subtotal (£)</label><input id="preview-subtotal" type="number" min="0" max="10000" step="0.01" value="35.00">
+<div class="preview-heading">Delivery method</div><div id="preview-options" aria-live="polite"></div>
+<p id="preview-note" role="status"></p>
+<div class="preview-totals"><span>Order total</span><strong id="preview-total">—</strong></div>
+</section>
+</div>
+<section class="delivery-panel cost-panel"><div class="cost-heading"><h3>Cost intelligence</h3><span>Last 30 days · all sales channels</span></div><div class="cost-grid">
+<div><span>Postage collected</span><strong id="collected">—</strong><small id="collected-note">Gross recorded delivery charges</small></div>
+<div><span>Actual postage costs</span><strong id="shipping">—</strong><small id="shipping-note">Awaiting evidence</small></div>
+<div><span>Delivery contribution</span><strong id="contribution">—</strong><small id="contribution-note">Postage less shipping and packaging</small></div>
+</div></section>
+<div class="save-row"><span id="unsaved" role="status">No unsaved changes</span><button id="delivery-save" type="submit" disabled>Save settings</button></div>
+</form>
+<button type="button" id="retry" hidden>Reload settings</button>
+</section></main></body></html>
