@@ -18,6 +18,10 @@ let index = 0, chapter = 0, yaw = 0, pitch = 0, drag;
 let paused = preference.matches || Boolean(navigator.connection?.saveData);
 let state = 'idle', posterKey = 'hero', lastPose = '';
 
+function labelModel() {
+  canvas.setAttribute('aria-label',labels[index] + '. Drag or use the arrow keys to rotate. Home resets the view.');
+}
+labelModel();
 function setState(value) {
   state = home.dataset.state = value;
   motion.hidden = value === 'fallback';
@@ -130,6 +134,7 @@ function resetView() {
 function select(value) {
   index = (value + parts.length) % parts.length;
   get('[data-name]').textContent = labels[index];
+  labelModel();
   get('[data-index]').textContent = '0' + (index+1) + ' / 03';
   get('#ph-part-note').textContent = notes[index];
   parts.forEach((el,i) => el.setAttribute('aria-pressed',String(i === index)));

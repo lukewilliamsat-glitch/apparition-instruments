@@ -68,19 +68,20 @@ async function review(browser, name, width, height) {
     });
     assert(travel > 0,'The hero should have a scroll path');
     await snap('01-hero',0);
-    if (mode) {
+    {
       await page.locator('[data-next]').click();
       await snap('09-pot',0);
       await page.locator('[data-next]').click();
       await snap('10-cap',0);
       await page.locator('[data-next]').click();
     }
+    await page.mouse.move(1,1);
     if (!mode) {
       // Sample actual browser frames at known scroll distances. Playback is
       // normalised to a six-second study, so this is not an FPS benchmark.
       const frames = fs.mkdtempSync(path.join(os.tmpdir(),'monolith-'));
       try {
-        const count = 96;
+        const count = 144;
         for (let n=0;n<count;n++) {
           const u = n/(count-1);
           const y = travel * (1 - Math.cos(Math.PI * u)) * 0.5;
@@ -88,7 +89,7 @@ async function review(browser, name, width, height) {
           await page.screenshot({path:path.join(frames,String(n).padStart(3,'0')+'.jpg'),type:'jpeg',quality:89});
         }
         execFileSync(process.env.FFMPEG || 'ffmpeg',['-nostdin','-y','-loglevel','error',
-          '-framerate','16','-i',path.join(frames,'%03d.jpg'),'-an','-vcodec','libx264',
+          '-framerate','24','-i',path.join(frames,'%03d.jpg'),'-an','-vcodec','libx264',
           '-pix_fmt','yuv420p','-preset','veryfast','-crf','18','-movflags','+faststart',
           path.join(folder,name+'.mp4')],{timeout:60000});
       } finally {

@@ -25,7 +25,7 @@ body.monolith-page main#monolith{
 #monolith :is(h1,h2,h3,p),#monolith #ph-home p:not(.kicker){margin:0;padding:0;color:var(--ink);max-width:none;text-align:left}
 #monolith :is(h1,h2,h3),#monolith #ph-home :is(h1,h2){font:400 clamp(60px,6.25vw,116px)/.94 var(--display);letter-spacing:-.042em;text-wrap:balance}
 #monolith :is(h1,h2) em,#monolith #ph-home em{font:inherit;font-style:italic;color:var(--gold)}
-#monolith #ph-home h1{font-size:clamp(72px,8.25vw,153px);line-height:.87;letter-spacing:-.05em}
+#monolith #ph-home h1{font-size:min(7.62vw,139px);white-space:nowrap;line-height:.87;letter-spacing:-.05em}
 #monolith #ph-home br{display:block}
 #monolith p,#monolith #ph-home p:not(.kicker){max-width:44ch;margin-top:1.6em;color:var(--soft);font:400 clamp(16px,1.19vw,20px)/1.65 var(--sans);letter-spacing:-.012em;text-wrap:pretty}
 #monolith #ph-home p:not(.kicker){max-width:39ch}
@@ -53,7 +53,7 @@ body.monolith-page main#monolith{
  display:flex;justify-content:center;align-items:center
 }
 #monolith .mn-view:before{content:"";position:absolute;inset:0 0 0 -45%;z-index:-2;background:radial-gradient(ellipse 52% 64% at 66% 47%,#42392e 0%,#24211e 37%,#171615 60%,transparent 100%)}
-#monolith .mn-frame{position:relative;width:min(108%,calc((var(--room) - 120px)*1.5));min-width:65%;flex:none;aspect-ratio:1.5;translate:-4% -3%}
+#monolith .mn-frame{position:relative;width:min(106%,calc((var(--room) - 120px)*1.5));min-width:0;flex:none;aspect-ratio:1.5;translate:-4% -3%}
 #monolith .mn-frame:before{content:"";position:absolute;inset:85% 8% -3% 16%;background:radial-gradient(ellipse,#030303ed,transparent 69%);z-index:-1;transform:rotate(-6deg)}
 #monolith .mn-frame :is(canvas,img){display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none}
 #monolith .mn-frame img{object-fit:contain}
@@ -94,8 +94,8 @@ body.monolith-page main#monolith{
 #monolith .mn-pair{display:grid;grid-template-columns:45% 49%;align-items:center;gap:6%}
 #monolith .mn-pair :is(p+.mn-link,p+.mn-action,.mn-list+.mn-link){margin-top:30px}
 #monolith #ethos{background:radial-gradient(ellipse 40% 78% at 21% 53%,#433829,#191816 63%,#10100f)}
-#monolith .mn-study{position:relative;isolation:isolate}
-#monolith .mn-study img{display:block;width:137%;margin-left:-21%;max-width:none;filter:drop-shadow(2px 30px 18px #0008)}
+#monolith .mn-study{position:relative;isolation:isolate;overflow:clip;mask-image:linear-gradient(to bottom,transparent,black 10% 90%,transparent)}
+#monolith .mn-study img{display:block;width:130%;margin-left:-16%;max-width:none;filter:drop-shadow(2px 30px 18px #0008)}
 #monolith #signal-forge{border-top:1px solid var(--rule);background:#10100f}
 #monolith #signal-forge .mn-wrap{padding-bottom:calc(var(--space)*.55)}
 #monolith .mn-meter{--curve:#edc382;--baseline:#a5a4a2;border-block:1px solid var(--rule);padding:18px 0 26px;min-width:0;font:400 13px/1.6 var(--sans)}
@@ -136,7 +136,7 @@ html:has(body.monolith-page){scroll-padding-top:0}
  #monolith .mn-flag:before{width:24px}
  #monolith .mn-links{gap:12px 18px}
  #monolith .mn-action{padding-inline:15px;gap:10px}
- #monolith #ph-home h1{font-size:8.5vw}
+ #monolith #ph-home h1{font-size:8.12vw}
  #monolith .mn-pair{grid-template-columns:44% 51%;gap:5%}
  #monolith .mn-tools{gap:10px 18px}
 }
@@ -157,11 +157,11 @@ html:has(body.monolith-page){scroll-padding-top:0}
  #monolith .mn-grid{display:block}
  #monolith .mn-view{height:var(--viewer);background:#0b0b0b;z-index:2;box-shadow:0 9px 9px #0b0b0b}
  #monolith .mn-view:before{inset:0;background:radial-gradient(ellipse 65% 60% at 50% 45%,#393229,#1d1c19 60%,transparent)}
- #monolith .mn-frame{width:min(104%,calc((var(--viewer) - 62px)*1.5));min-width:0;translate:0 -5%}
+ #monolith .mn-frame{width:min(100%,calc((var(--viewer) - 62px)*1.5));min-width:0;translate:0 -5%}
  #monolith .mn-dial{width:64%}
  #monolith .mn-viewbar,#monolith .mn-options{right:var(--pad);left:var(--pad);bottom:0;gap:8px;justify-content:flex-end}
  #monolith .mn-options{bottom:auto;top:0;pointer-events:none;justify-content:space-between}
- #monolith #ph-home .mn-options button{font-size:9px;pointer-events:auto;min-height:34px}
+ #monolith #ph-home .mn-options button{font-size:11px;pointer-events:auto;min-height:40px}
  #monolith #ph-motion{margin-left:auto}
  #monolith #ph-home .mn-viewbar button{height:40px;width:40px;min-height:40px}
  #monolith .mn-legend{margin-right:auto}
@@ -189,7 +189,7 @@ html:has(body.monolith-page){scroll-padding-top:0}
  #monolith .mn-specimens span{display:none}
  #monolith #range .mn-row{flex-wrap:wrap}
  #monolith #range .mn-link{min-height:36px;font-size:12px;gap:8px}
- #monolith .mn-study img{width:108%;margin:-5% auto 0 -4%}
+ #monolith .mn-study img{width:104%;margin:0 0 0 -2%}
  #monolith #ethos{background:radial-gradient(ellipse 73% 42% at 50% 27%,#433829,#191816 63%,#10100f)}
  #monolith .mn-tools{display:flex;flex-direction:column;gap:0}
  #monolith .mn-tools a+a{border-top:1px solid var(--rule)}
@@ -228,7 +228,7 @@ html:has(body.monolith-page){scroll-padding-top:0}
 }
 @media (max-height:540px) and (max-width:760px){
  #monolith .mn-view{position:relative;height:80svh;min-height:240px}
- #monolith .mn-frame{width:min(98%,calc((80svh - 72px)*1.5))}
+ #monolith .mn-frame{width:min(98%,max(238px,calc((80svh - 72px)*1.5)))}
  #monolith .mn-page{scroll-margin-top:0}
  #monolith .mn-parts{display:none}
 }
@@ -237,21 +237,24 @@ html:has(body.monolith-page){scroll-padding-top:0}
  #monolith .mn-specimens a:hover img{transform:none}
 }
 
-#monolith #ph-home h1{font-size:min(7.62vw,139px);white-space:nowrap}
-#monolith .mn-frame{width:min(106%,calc((var(--room) - 120px)*1.5))}
-#monolith .mn-study img{width:130%;margin-left:-16%}
-#monolith .mn-study{overflow:clip;border-radius:3px;mask-image:linear-gradient(to bottom,transparent,black 10% 90%,transparent)}
-@media (max-width:1180px){
- #monolith #ph-home h1{font-size:8.12vw}
-}
-@media (max-width:760px){
- #monolith #ph-home h1{font-size:clamp(52px,min(17vw,8.6svh),96px)}
- #monolith .mn-frame{width:min(100%,calc((var(--viewer) - 62px)*1.5))}
- #monolith .mn-study img{width:104%;margin-left:-2%}
-}
-
 #monolith .latest-news .news-card h2{font:400 clamp(28px,2.4vw,45px)/1.13 var(--display);letter-spacing:-.025em;margin:18px 0 0}
 #monolith .latest-news .news-card p{max-width:65ch}
 #monolith .latest-news .eyebrow{color:var(--gold);font:500 11px/1.55 var(--mono);margin-top:0}
 #monolith .latest-news .text-link{display:inline-flex;color:var(--gold);font-size:14px;margin-top:22px}
 #monolith .latest-news a:hover{text-decoration:underline}
+
+#monolith .mn-drag{display:none}
+#monolith [data-state=ready] .mn-options:has([data-reset][hidden]) .mn-drag{
+ display:inline-flex;align-items:center;gap:8px;color:#c7bfb1;font:400 11px/1.3 var(--mono)
+}
+#monolith .mn-options{gap:26px}
+#monolith .mn-drag svg{color:var(--gold)}
+@media (max-width:760px){
+ #monolith .mn-scroll{font-size:10px}
+ #monolith #signal-forge .mn-wrap{padding-top:44px}
+ #monolith #signal-forge .mn-pair{gap:28px}
+ #monolith #signal-forge h2 br{display:none}
+ #monolith #signal-forge h2{font-size:10.9vw}
+ #monolith #signal-forge .mn-pair p{margin-top:18px}
+ #monolith #signal-forge .mn-action{min-height:46px;margin-top:18px}
+}

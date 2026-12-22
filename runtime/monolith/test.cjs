@@ -89,6 +89,29 @@ async function response(page, navigate) {
     && document.querySelector('#forge-response-volume')?.valueAsNumber === 10);
 }
 
+async function checkLayouts(page) {
+  for (const [width,height] of [[320,568],[375,667],[412,915],[667,375],[844,390],[768,1024],[1024,768],[1180,780],[1280,720],[1920,1080]]) {
+    await page.setViewportSize({width,height});
+    await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
+    await fits(page);
+    const geometry = await page.evaluate(async ()=>{
+      await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));
+      const rect = selector=>document.querySelector(selector).getBoundingClientRect();
+      const bounds = ['#ph-void h1','.mn-viewbar','#ph-motion','.mn-frame','#ph-void .mn-links a','#ph-void .mn-links a:last-child','.site-header .basket-link'].map(sel=>{
+        const b=rect(sel);return [sel,b.left,b.right];
+      });
+      const frame=rect('.mn-frame'),controls=rect('.mn-viewbar');
+      return {outside:bounds.filter(([,l,r])=>l < -2 || r > innerWidth+2),width:innerWidth,
+        overlap:Math.round(frame.bottom-controls.top),height:frame.height,view:rect('.mn-view').height};
+    });
+    console.log('Viewport',width,height,JSON.stringify(geometry));
+    assert.equal(geometry.width,width);
+    assert.deepEqual(geometry.outside,[]);
+    assert(geometry.height>100 && geometry.height<=geometry.view, 'Frame height '+width);
+    if(process.env.SHOTS_ONLY) await page.screenshot({path:'review/sizes/'+width+'.jpg',type:'jpeg',quality:85});
+  }
+}
+
 async function verify(browser, mode, width, height) {
   const mobile = width < 700;
   const context = await browser.newContext({
@@ -165,6 +188,7 @@ async function verify(browser, mode, width, height) {
         }), 'The static model should be visible');
         await response(page,false);
         if (mode === 'reduced') {
+          await checkLayouts(page);
           assert(![...requested].some(p => p === '/monolith/stage.mjs' || p.endsWith('.glb')), 'Unexpected 3D download in reduced motion');
         }
       }
