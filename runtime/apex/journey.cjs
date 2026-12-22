@@ -7,7 +7,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
   const raw={id,reference:'AI-010100',customer:{name:'Example customer',email:''},delivery:{line1:'Fixture address',city:'Fixture town',country:'GB',postcode:'AA1 1AA'},items:[{productId:'fixture-cap',sku:'CAP',name:'Fixture capacitor',type:'component',quantity:2,unitPrice:359,lineTotal:718,snapshot:{manufacturer:'Fixture'}}],status:'ready_to_dispatch',payment_status:'paid',sales_channel:'EBAY',external_reference:'Fixture only',created_at:at,updated_at:at,paid_at:at,order_date:'2026-11-30',fulfillment_applied_at:at,subtotal_pence:718,delivery_pence:0,total_pence:718,refunded_pence:0,status_history:[],dispatch_details:{}};
   const orders=[raw,{...raw,id:webId,reference:'AI-010101',sales_channel:'WEBSITE',external_reference:null,customer:{name:'Invoice fixture',email:''},stripe_checkout_session_id:'cs_fixture'}];
   let calls=[],errors=[],fail=false,unlocked=false;
-  page.on('pageerror',e=>errors.push(e.message));
+  const diagnostics=[];page.on('pageerror',e=>{errors.push(e.message);diagnostics.push(e.stack)});page.on('console',m=>{if(m.type()==='error')diagnostics.push(m.text());});
   await page.route('**/*',async route=>{
    const req=route.request(),u=new URL(req.url()),p=u.pathname;
    if(u.hostname.endsWith('.supabase.co')){
@@ -38,7 +38,9 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
    if(!file.startsWith(path.resolve('static')+'/')||!fs.existsSync(file)||!fs.statSync(file).isFile())return route.abort();
    return route.fulfill({path:file,contentType:p.endsWith('.mjs')?'application/javascript':undefined});
   });
-  const go=async suffix=>{calls=[];await page.goto('https://fixture.test/admin/orders/'+suffix);await page.locator('body.admin-authorized').waitFor();};
+  const go=async suffix=>{calls=[];if(page.url()==='https://fixture.test/admin/orders/'+suffix)await page.reload();else await page.goto('https://fixture.test/admin/orders/'+suffix);try{await page.locator('body.admin-authorized').waitFor();}catch(e){
+    console.error('Gate diagnostic',suffix,JSON.stringify(calls.map(c=>c.name)),JSON.stringify(diagnostics),await page.locator('.admin-access-gate').textContent(),await page.evaluate(async()=>{try{await import(document.querySelector('script[data-admin-entry]').dataset.adminEntry);return 'Module imported';}catch(e){return e.stack;}}));throw e;
+   }};
   const reads=name=>calls.filter(c=>c.name===name);
   const wait=ms=>page.waitForTimeout(ms);
   const focus=()=>page.evaluate(()=>{document.dispatchEvent(new Event('visibilitychange'));document.dispatchEvent(new Event('visibilitychange'));window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}));});

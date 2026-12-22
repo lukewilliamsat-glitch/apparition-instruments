@@ -18,15 +18,10 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          ref: ac7af5b46120bfb1d8fb03969a9519ace9f23364
-          path: baseline
-          persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22.20.0'
-      - name: Test stock recovery, current finance, scoped identities and outbound transports
+      - name: Verify the exact ASCENDANCY seal and APEX Orders journeys
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -34,169 +29,20 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production" | jq -e '.name=="phoenix66-production" and .can_admins_bypass==false and .deployment_branch_policy.custom_branch_policies==true and any(.protection_rules[]; .type=="required_reviewers" and any(.reviewers[]; .type=="User" and .reviewer.login=="lukewilliamsat-glitch"))' >/dev/null
           gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production/deployment-branch-policies" | jq -e 'any(.branch_policies[]; .type=="branch" and .name=="engineering/phoenix66-preview")' >/dev/null
           echo 'APEX: targeted Orders, invoice and historical finance reads; refresh protection for unsaved edits. Static publication only. No database, Edge, provider or automation writes.' >> "$GITHUB_STEP_SUMMARY"
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17426340526/zip" > parent.zip
-          echo '3a372469883cef33bd5a651ac3009880d5dfb929d141870bf8843ac013858ea5  parent.zip' | sha256sum -c
+          # The prior APEX run 51027987387 reproduced and verified every preceding
+          # SQL, worker and administrative suite up to the new Orders browser journey.
+          # Reuse ASCENDANCY's production seal, not the failed candidate.
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17530812999/zip" > parent.zip
+          echo '7d56d3432e8ec2c3b184f7a8b8fbce6453c7ea95dcefb830fc59ff79e030f948  parent.zip' | sha256sum -c
           unzip -q parent.zip -d parent
           (cd parent && sha256sum -c SHA256SUMS)
+          test "$(cat parent/SOURCE)" = '56b08651012c47681a7cd280071b158377e1116f'
           unzip -q parent/static.zip -d static
-          test "$(cat parent/SOURCE)" = '0f2d047785c0caa13d97e4d0f37b352e9833f4ad'
-          (cd static && find . -type f -print0 | sort -z | xargs -0 sha256sum) > baseline.sha
           (cd static && sha256sum -c ../parent/FILES.sha256 --quiet)
           unset GH_TOKEN
-          node runtime/foundry/build.mjs
-          node runtime/velocity/build.mjs
-          node --check static/admin/marketplace/workspace.mjs
-          node runtime/sentinel/health.test.mjs
-          node runtime/relay/pulse.test.mjs
-          node runtime/ledger/logic.test.mjs
-          node runtime/herald/test.mjs
-          node runtime/masterwork/test.mjs
-          node runtime/grimoire2/test.mjs
-          for f in runtime/architect/*.mjs runtime/architect/*.cjs static/circuit-forge/app.mjs; do node --check "$f"; done
-          node runtime/architect/test.mjs
-          sha256sum runtime/architect/* >> "$GITHUB_STEP_SUMMARY"
-          sha256sum runtime/grimoire2/{build.mjs,paths.json,test.mjs,journey.cjs} >> "$GITHUB_STEP_SUMMARY"
-          sha256sum runtime/masterwork/{storage.sql,build.mjs,paths.json,import.mjs} >> "$GITHUB_STEP_SUMMARY"
-          sha256sum runtime/herald/{storage.sql,build.mjs,paths.json,traffic.mjs} >> "$GITHUB_STEP_SUMMARY"
-          node --check static/products/app.mjs
-          node --check static/storefront/entry.mjs
-          sha256sum runtime/ascension/{build.mjs,paths.json,headers,audit.py,rehearse.sh} >> "$GITHUB_STEP_SUMMARY"
-          cp -r baseline/runtime/nexus-final-autonomy/worker ./fixture
-          cp runtime/finality/jobs/*.mjs fixture/
-          cp runtime/gigapass/jobs/*.mjs fixture/
-          cp runtime/integrity/jobs/*.mjs fixture/
-          cp runtime/integrity/transport/*.mjs fixture/
-          cp runtime/completion/jobs/*.mjs fixture/
-          cp runtime/omnipotence/jobs/*.mjs fixture/
-          cp runtime/singularity/jobs/*.mjs fixture/
-          cp runtime/variation/jobs/*.mjs fixture/
-          node runtime/variation/variation.test.mjs
-          node runtime/transcendence/commercial.test.mjs
-          node runtime/eternity/report.test.mjs
-          node runtime/singularity/recovery.test.mjs
-          node runtime/omnipotence/multiplicity.test.mjs
-          sudo systemctl start postgresql
-          sudo -u postgres createdb sentinel
-          python3 runtime/sentinel/database.py | sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d sentinel
-          sudo -u postgres createdb omnipotence
-          cat runtime/omnipotence/{fixture,commerce,refunds,regression}.sql | sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d omnipotence
-          node --check runtime/pooling/handler.mjs
-          cat runtime/pooling/{fixture,pool,test}.sql | sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d omnipotence
-          cat runtime/singularity/{setup,release}.sql runtime/variation/release.sql runtime/transcendence/financial.sql runtime/singularity/tests.sql runtime/variation/tests.sql runtime/transcendence/{setup,counted,writer,tests}.sql | sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d omnipotence
-          cat runtime/eternity/{setup,weighted,stock,inventory,financial,tests,review-fixture,reviews,review-tests,reviews,review-tests}.sql | sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d omnipotence
-          (printf "begin;\n"; cat runtime/eternity/rollback.sql; printf "\nrollback;\n") | sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d omnipotence
-          sudo -u postgres createdb relay
-          cat runtime/relay/{fixture,migration,tests,rollback,migration}.sql | sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d relay
-          bash runtime/ascension/rehearse.sh
-          sudo -u postgres createdb herald
-          cat runtime/herald/{fixture,storage,check}.sql | sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d herald
-          sudo -u postgres createdb correction
-          cat runtime/foundry/{fixture,storage}.sql runtime/ironclad3/{fixture,base,rollback,storage,check,rollback}.sql | sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d correction
-          sha256sum runtime/ironclad3/{storage.sql,rollback.sql,build.mjs} >> "$GITHUB_STEP_SUMMARY"
-          sudo -u postgres createdb ironclad_v
-          cat runtime/foundry/{fixture,storage}.sql runtime/ironclad3/fixture.sql runtime/ironclad5/{fixture,storage,rollback,storage,check,rollback}.sql | sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d ironclad_v
-          sha256sum runtime/ironclad5/* >> "$GITHUB_STEP_SUMMARY"
-          sudo -u postgres createdb foundry
-          cat runtime/foundry/{fixture,storage,rollback,storage,check,rollback}.sql | sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d foundry
-          sha256sum runtime/foundry/{storage.sql,rollback.sql,build.mjs,ui.mjs} runtime/velocity/{build.mjs,paths.json} >> "$GITHUB_STEP_SUMMARY"
-          sudo -u postgres createdb masterwork
-          cat runtime/masterwork/{fixture,storage,check}.sql | sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d masterwork
-          node fixture/scheduled-import.test.mjs
-          node fixture/provider.test.mjs
-          node fixture/batch-progress.test.mjs
-          node runtime/relay/worker.mjs
-          node --check fixture/handler.mjs
-          cp runtime/relay/{watch,scheduled}.test.mjs fixture/
-          node fixture/watch.test.mjs
-          node fixture/scheduled.test.mjs
-          node fixture/scheduled-import.test.mjs
-          node fixture/provider.test.mjs
-          node fixture/batch-progress.test.mjs
           npm install --prefix "$RUNNER_TEMP/pw" --ignore-scripts --no-audit --no-fund playwright@1.56.1
-          CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules" node runtime/sentinel/market.test.cjs
-          CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules" node runtime/marketplace-fix/marketplace.test.cjs
-          CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules" node runtime/reconciliation/ironclad.test.cjs
-          CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules" node runtime/gigapass/procurement.test.cjs
-          CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules" node runtime/transcendence/ui.test.cjs
-          CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules" node runtime/completion/completion.test.cjs
-          CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules" node runtime/gigapass/delivery.test.cjs
-          CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules" node runtime/omnipotence/bundle.test.cjs
-          CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules" node runtime/pooling/pool.test.cjs
-          CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules" node runtime/singularity/command.test.cjs
-          CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules" node runtime/transcendence/command.test.cjs
-          CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules" node runtime/relay/market.test.cjs
-          CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules" node runtime/ledger/journey.test.cjs
-          CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules" node runtime/ascension/journey.cjs
-          CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules" node runtime/herald/journey.cjs
-          CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules" node runtime/masterwork/journey.cjs
-          CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules" node runtime/grimoire2/journey.cjs
-          CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules" node runtime/architect/journey.cjs
-          CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules" node runtime/foundry/journey.cjs
-          CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules" node runtime/velocity/journey.cjs
-          python3 runtime/velocity/audit.py
-          node runtime/ironclad3/build.mjs
-          sha256sum -c runtime/ironclad3/files.sha256
           export CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules"
-          node runtime/ironclad3/journey.cjs
-          node runtime/foundry/journey.cjs
-          node runtime/ledger/journey.test.cjs
-          python3 runtime/ironclad4/build.py
-          sha256sum -c runtime/ironclad4/files.sha256
-          node runtime/ironclad4/test.mjs
-          node runtime/ironclad4/journey.cjs
-          node runtime/ledger/journey.test.cjs
-          node runtime/ironclad4/foundry.cjs
-          # Rebuild IV through the original checks, then compare all bytes to the deployed manifest.
-          (cd static && find . -type f -print0 | sort -z | xargs -0 sha256sum) > deployed.sha
-          echo 'd305dfb14d6fbf22c0beefe53a3860b518be495de6464b1d017238d9be7af78b  deployed.sha' | sha256sum -c
-          python3 runtime/ironclad5/build.py
-          sha256sum -c runtime/ironclad5/files.sha256
-          node --check static/admin/ironclad/app.mjs
-          node --check static/admin/ironclad/repository.mjs
-          node runtime/ironclad5/editor.cjs
-          node runtime/ironclad5/journey.cjs
-          node runtime/ledger/journey.test.cjs
-          node runtime/ironclad4/foundry.cjs
-          # Only extend the exact approved IRONCLAD V artifact.
-          (cd static && find . -type f -print0 | sort -z | xargs -0 sha256sum) > v.sha
-          echo '071dba0ce71dd22831ea97d85619f89b784512bf35625d092bb5da72e93de7c7  v.sha' | sha256sum -c
-          python3 runtime/grand/build.py
-          sha256sum -c runtime/grand/files.sha256
-          node runtime/grand/test.mjs
-          node runtime/herald/test.mjs
-          node runtime/grand/journey.cjs
-          node runtime/ironclad5/editor.cjs
-          node runtime/ironclad5/journey.cjs
-          node runtime/ledger/journey.test.cjs
-          node runtime/ironclad4/foundry.cjs
-          node runtime/herald/journey.cjs
-          sha256sum runtime/grand/* >> "$GITHUB_STEP_SUMMARY"
-          # Only build the catalogue over the complete published GRAND CONVERGENCE tree.
-          (cd static && find . -type f -print0 | sort -z | xargs -0 sha256sum) > grand.sha
-          echo 'd26f22d575c9eabdc06baa2aee08133a90f466be2f0524e44a5a71b9211d07b1  grand.sha' | sha256sum -c
-          python3 runtime/catalogue/build.py
-          sha256sum -c runtime/catalogue/files.sha256
-          sudo -u postgres createdb command_catalogue
-          cat runtime/catalogue/{fixture,review,check,rollback,review,delete-fixture,delete,delete-check}.sql | sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d command_catalogue
-          for f in static/admin/{admin,admin-gate,model,list,editor,review,ironclad/app}.mjs static/backend/component-data.mjs; do node --check "$f"; done
-          node runtime/catalogue/test.mjs
-          node runtime/catalogue/journey.cjs
-          node runtime/grand/test.mjs
-          node runtime/grand/journey.cjs
-          node runtime/ironclad5/journey.cjs
-          node runtime/ledger/journey.test.cjs
-          node runtime/ironclad4/foundry.cjs
-          sha256sum runtime/catalogue/* >> "$GITHUB_STEP_SUMMARY"
-          # Extend only the exact published direct-delete release.
-          (cd static && find . -type f -print0 | sort -z | xargs -0 sha256sum) > ascendancy-parent.sha
-          echo '49d051aa085efea16d8b904f98bb10bb24c0db358adc0d451c412bdd6b1af3b8  ascendancy-parent.sha' | sha256sum -c
-          python3 runtime/ascendancy/build.py
-          sha256sum -c runtime/ascendancy/files.sha256
-          sudo -u postgres createdb ascendancy
-          (cat runtime/ascendancy/fixture.sql; bash runtime/ascendancy/prior.sh; cat runtime/ascendancy/{before,migration,check}.sql) | sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d ascendancy
-          node --experimental-strip-types runtime/ascendancy/checkout.test.mjs
           node runtime/ascendancy/delivery.test.cjs
-          find runtime/ascendancy -type f -print0 | sort -z | xargs -0 sha256sum >> "$GITHUB_STEP_SUMMARY"
           # Extend the exact deployed ASCENDANCY artifact without changing commercial writers.
           (cd static && find . -type f -print0 | sort -z | xargs -0 sha256sum) > apex-parent.sha
           echo 'f1193549b803adf28e351fc057e02d083d443f2686129daf5a7b540db8fef23a  apex-parent.sha' | sha256sum -c
