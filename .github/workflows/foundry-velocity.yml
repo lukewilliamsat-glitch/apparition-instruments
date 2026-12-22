@@ -1,4 +1,4 @@
-name: NEXUS | VANGUARD bounded reconciliation
+name: ARTIFICER and INITIATION | MASTERCRAFT
 on:
   push:
     branches: [engineering/phoenix66-preview]
@@ -13,7 +13,7 @@ jobs:
   verify:
     if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22.20.0'
-      - name: Verify live VANGUARD seal and bounded reconciliation
+      - name: Verify VANGUARD and test workshop through installation
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -39,27 +39,38 @@ jobs:
           (cd static && find . -type f -print0 | sort -z | xargs -0 sha256sum) > verified.sha
           echo 'bc448554ddbf6e18e94226ee46dbe74e17cff35a819b74a170e99f6a2cd8858a  verified.sha' | sha256sum -c
           unset GH_TOKEN
+          (cd runtime/mastercraft2 && sha256sum -c SHA256SUMS)
+          python3 runtime/mastercraft2/build.py
+          node runtime/mastercraft2/test.mjs
           node runtime/apex/read.test.mjs
           node runtime/sentinel/health.test.mjs
           node runtime/relay/pulse.test.mjs
-          (cd runtime/vanguard && sha256sum -c SHA256SUMS)
-          (cd runtime/vanguard-batch && sha256sum -c SHA256SUMS)
           node runtime/vanguard/test.mjs
-          sudo systemctl start postgresql
-          sudo -u postgres createdb vanguard_prior
-          cat runtime/vanguard/{fixture,prior,auto-ad-prior,migration,check}.sql | sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d vanguard_prior
-          sudo -u postgres createdb vanguard_batch
-          cat runtime/vanguard/{fixture,prior,auto-ad-prior,migration}.sql runtime/vanguard-batch/{seed-fixture,migration,check}.sql | sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d vanguard_batch
-          echo 'PASS: original VANGUARD evidence, successive bounded batches, revalidation, ordinary debit, later signed evidence and idempotency.'
-          echo 'VANGUARD bounded reconciliation: database-only follow-up. Existing website unchanged. No timeout, lease, stock, provider, or schedule changes. Both protected reviews required before migration.' >> "$GITHUB_STEP_SUMMARY"
-          sha256sum runtime/vanguard-batch/{migration,rollback}.sql >> "$GITHUB_STEP_SUMMARY"
+          npm install --prefix "$RUNNER_TEMP/pw" --ignore-scripts --no-audit --no-fund playwright@1.56.1 jsqr@1.4.0 pngjs@7.0.0
+          export CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules"
+          node runtime/mastercraft2/ui.cjs
+          node runtime/vanguard/ui.cjs
+          node runtime/apex/journey.cjs
+          mkdir seal
+          (cd static && find . -type f -print0 | sort -z | xargs -0 sha256sum) > seal/FILES.sha256
+          echo 'a22f126f5ca62a4b47b7ffebd97e1c1243dd3cbb50a42d6c505923f87e0fd24c  seal/FILES.sha256' | sha256sum -c
+          (cd static && zip -qr ../seal/static.zip .)
+          echo "$GITHUB_SHA" > seal/SOURCE
+          cp runtime/mastercraft2/changed.txt seal/CHANGED
+          (cd seal && sha256sum static.zip FILES.sha256 SOURCE CHANGED > SHA256SUMS)
+          echo 'MASTERCRAFT workshop and installation changes verified against VANGUARD. Static only. Both existing owner reviews required.' >> "$GITHUB_STEP_SUMMARY"
+          sha256sum seal/FILES.sha256 >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: foundry-velocity-static
+          path: seal/
   production_gate:
     needs: verify
     environment: phoenix66-production
     runs-on: ubuntu-24.04
     timeout-minutes: 3
     steps:
-      - name: Confirm protected owner approval and exact approved target
+      - name: Confirm protected target and exact owner approval
         env:
           APPROVED_TARGET: ${{ vars.PHOENIX66_APPROVED_TARGET }}
           GH_TOKEN: ${{ github.token }}
@@ -67,17 +78,31 @@ jobs:
           set -euo pipefail
           test "$APPROVED_TARGET" = 'apparition-instruments:production:43845328622'
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" | jq -e 'any(.[]; .state=="approved" and .user.login=="lukewilliamsat-glitch" and any(.environments[]; .name=="phoenix66-production"))' >/dev/null
-          echo 'VANGUARD protected production approval: bounded financial reconciliation only; no stock or provider changes.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'MASTERCRAFT first owner review confirmed. The workshop and installation candidate still requires the second protected review.' >> "$GITHUB_STEP_SUMMARY"
   publish:
     needs: production_gate
     environment: phoenix66-preview
     runs-on: ubuntu-24.04
-    timeout-minutes: 4
+    timeout-minutes: 12
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          persist-credentials: false
-      - name: Confirm second owner approval, unchanged live Pages identity, and migration digest
+          name: foundry-velocity-static
+          path: ${{ runner.temp }}/foundry-velocity
+      - name: Verify built manifest
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/foundry-velocity"
+          sha256sum -c SHA256SUMS
+          test "$(cat SOURCE)" = "$GITHUB_SHA"
+          unzip -q static.zip -d static
+          (cd static && sha256sum -c ../FILES.sha256 --quiet)
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.20.0'
+      - name: Prepare the approved Pages uploader
+        run: npm install --prefix "$RUNNER_TEMP/cloudflare-uploader" --ignore-scripts --no-audit --no-fund --package-lock=false --save=false wrangler@4.162.0
+      - name: Verify rollback, publish once and compare the served bytes
         env:
           GH_TOKEN: ${{ github.token }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
@@ -85,8 +110,56 @@ jobs:
         run: |
           set -euo pipefail
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" | jq -e 'any(.[]; .state=="approved" and .user.login=="lukewilliamsat-glitch" and any(.environments[]; .name=="phoenix66-production")) and any(.[]; .state=="approved" and .user.login=="lukewilliamsat-glitch" and any(.environments[]; .name=="phoenix66-preview"))' >/dev/null
+          work="$RUNNER_TEMP/foundry-velocity"
           endpoint="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/apparition-instruments"
-          curl -fsS --max-time 15 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint" | jq -e '.success and (.result.domains|index("apparitioninstruments.co.uk")!=null) and .result.production_branch=="production" and .result.canonical_deployment.id=="87cf6b8a-c59c-450e-b1d0-dc622e31575e" and .result.canonical_deployment.environment=="production" and .result.canonical_deployment.latest_stage.status=="success" and .result.canonical_deployment.deployment_trigger.metadata.commit_hash=="94ff482ae7d28ee049cf9dffe984861c3c729342"' >/dev/null
-          (cd runtime/vanguard-batch && sha256sum -c SHA256SUMS)
-          echo "VANGUARD batch approved source $GITHUB_SHA — exact VANGUARD Pages remains unchanged. Activate only the reviewed migration after this successful run." >> "$GITHUB_STEP_SUMMARY"
-          sha256sum runtime/vanguard-batch/{migration,rollback}.sql >> "$GITHUB_STEP_SUMMARY"
+          prior='87cf6b8a-c59c-450e-b1d0-dc622e31575e'
+          echo "Recovery deployment $prior"
+          prior_source='94ff482ae7d28ee049cf9dffe984861c3c729342'
+          candidate="$GITHUB_SHA"
+          project() { curl -fsS --max-time 12 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint"; }
+          project | jq -e --arg id "$prior" --arg source "$prior_source" \
+            '.success and (.result.domains|index("apparitioninstruments.co.uk")!=null) and .result.production_branch=="production" and .result.canonical_deployment.id==$id and .result.canonical_deployment.environment=="production" and .result.canonical_deployment.latest_stage.status=="success" and .result.canonical_deployment.deployment_trigger.metadata.commit_hash==$source' >/dev/null
+          curl -fsS --max-time 12 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint/deployments/$prior" |
+            jq -e --arg id "$prior" '.success and .result.id==$id and .result.environment=="production" and .result.latest_stage.status=="success"' >/dev/null
+          cd "$work"
+          node --input-type=module <<'PROBE'
+          import assert from 'node:assert/strict';
+          import {pathToFileURL} from 'node:url';
+          const {publicBackendConfig:config}=await import(pathToFileURL(process.cwd()+'/static/backend/public-config.mjs').href);
+          assert.equal(new URL(config.url).hostname,'acdxpxvksvdwfajntzfx.supabase.co');
+          const headers={apikey:config.publishableKey,'Content-Type':'application/json'};
+          for(const [name,body] of [['masterwork_bench',{p_action:'used',p_data:{units:[]}}],['command63_financial_nexus',{p_order_ids:[]}],['watchtower_b_test_orders',{p_action:'list'}],['nexus_resolution_coverage',{p_actor:'00000000-0000-4000-8000-000000000001',p_subject:'fixture-denied',p_action:'inventory',p_keys:[]}],['omniscience92_scope',{p_from:'2026-12-01',p_to:'2026-12-15'}]]){
+            const res=await fetch(config.url+'/rest/v1/rpc/'+name,{method:'POST',headers,body:JSON.stringify(body),signal:AbortSignal.timeout(12000)});
+            assert([401,403].includes(res.status),'Protected RPC must exist and deny anonymous access: '+name+' '+res.status);
+          }
+          console.log('Financial Core and protected administrative RPCs deny anonymous access; no provider requests performed.');
+          PROBE
+          "$RUNNER_TEMP/cloudflare-uploader/node_modules/.bin/wrangler" pages deploy "$work/static" \
+            --project-name=apparition-instruments --branch=production --commit-hash="$candidate" \
+            --commit-dirty=true --commit-message="MASTERCRAFT workshop and installation"
+          project | jq -e --arg old "$prior" --arg source "$candidate" \
+            'select(.success) | .result.canonical_deployment | select(.id!=$old and .environment=="production" and .latest_stage.status=="success" and .deployment_trigger.metadata.commit_hash==$source) | {id,environment,source:.deployment_trigger.metadata.commit_hash}' | tee -a "$GITHUB_STEP_SUMMARY"
+          readback() {
+            local route="$1" expected="$2" attempt status
+            for attempt in {1..6}; do
+              status=$(curl --silent --show-error --max-time 14 --max-filesize 3000000 --output served --write-out '%{http_code}' "https://apparitioninstruments.co.uk$route") || true
+              if [[ "$status" = "200" ]] && cmp -s "$work/static/$expected" served; then
+                printf 'MATCH %s\n' "$route"
+                return
+              fi
+              if [[ "$attempt" != 6 ]]; then sleep 6; fi
+            done
+            printf 'Readback differs for %s (HTTP %s)\n' "$route" "$status" >&2
+            return 1
+          }
+          while IFS= read -r path; do
+            if [[ "$path" == *index.html ]]; then
+              readback "/${path%index.html}" "$path"
+            else
+              readback "/$path?build=mastercraft2-1" "$path"
+            fi
+          done < "$work/CHANGED"
+          readback "/" "index.html"
+          readback "/components/" "components/index.html"
+          readback "/checkout/" "checkout/index.html"
+          echo 'MASTERCRAFT published and verified. No database migration or worker activation required.' >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,57 @@
+<div class="hub-wrap" id="mc-guide">
+ <p class="hub-kicker">APPARITION &nbsp; / &nbsp; INITIATION</p>
+ <h1>Installation guide</h1>
+ <p id="installation-summary" role="status">Checking the wiring configuration…</p>
+ <p id="mc-kit"></p>
+ <section id="mc-install" hidden aria-label="Interactive installation guide">
+  <header class="mc-top"><h2>Les Paul <span> / V1</span></h2>
+   <div class="mc-tools"><button type="button" id="mc-zoom" aria-pressed="false">Enlarge diagram</button>
+    <button type="button" id="mc-toggle" aria-pressed="false">Inspect in 3D</button></div>
+  </header>
+  <p id="mc-view-note" role="status"></p>
+  <div class="mc-layout">
+   <div class="mc-figure">
+    <div id="mc-drawing" tabindex="0" aria-label="Wiring diagram"></div>
+    <div id="mc-model" hidden>
+     <div class="mc-window"><canvas tabindex="0" aria-label="Harness model. Drag or use arrows to rotate, plus and minus to zoom, Home to reset."></canvas></div>
+     <div class="mc-tools">
+      <select id="mc-mode" aria-label="3D view"><option value="harness">Harness</option><option value="installed">Installed</option><option value="xray">X-ray</option></select>
+      <button id="mc-reset" type="button">Reset view</button>
+     </div>
+     <p>Drag to rotate or use the arrow keys. Shapes and cavity fit are illustrative. Use the diagram for the switch, jack and pickup connections.</p>
+    </div>
+   </div>
+   <div class="mc-panel">
+    <p class="mc-index">WIRING SIDE &nbsp; / &nbsp; CONNECTIONS</p>
+    <label for="mc-chapters">Jump to a section</label><select id="mc-chapters"></select>
+    <progress id="mc-progress" aria-label="Guide position"></progress>
+    <div aria-live="polite" aria-atomic="true">
+     <p id="mc-count"></p>
+     <div class="mc-node"><span>FROM</span><strong id="mc-from"></strong></div>
+     <div class="mc-node"><span>TO</span><strong id="mc-to"></strong></div>
+     <p id="mc-method"></p>
+    </div>
+    <div class="mc-tools"><button type="button" id="mc-prev">Previous</button><button type="button" id="mc-next">Next connection</button></div>
+    <a id="mc-note"></a>
+   </div>
+  </div>
+  <div class="mc-notes">
+   <div><h3>Before fitting</h3><p>Unplug the guitar. Photograph the old wiring, check cavity clearance and confirm lug orientation. Identify each pickup lead by function using the maker’s diagram. This guide assumes two four-conductor humbuckers wired in series internally.</p></div>
+   <div><h3>Before plugging in</h3><p>Inspect the existing harness connections first. Check ground continuity, insulation and unintended shorts. Test each selector position and sweep both sets of controls at low volume.</p></div>
+  </div>
+  <details id="mc-all"><summary>All connections</summary><div id="mc-list"></div></details>
+ </section>
+ <nav class="guide-actions" aria-label="Technical references">
+  <a id="installation-article">Read installation article</a><a id="installation-diagram">Open Wiring Generator</a>
+  <a href="/grimoire/">Explore Grimoire</a><a href="/les-paul-kits/">Kit builder</a>
+ </nav>
+ <section id="mc-share">
+  <h2>Keep this reference</h2>
+  <p>The link shares the wiring configuration only. Keep your QC card for the measured values and build record.</p>
+  <div class="mc-tools"><button id="installation-qr" type="button" disabled>Show installation QR code</button>
+   <button id="installation-print" type="button" disabled>Print this reference</button></div>
+  <div class="guide-qr" id="installation-code" aria-live="polite"></div>
+  <p id="installation-link"></p>
+ </section>
+ <script type="module" src="/initiation/v1/guide.mjs"></script>
+</div>

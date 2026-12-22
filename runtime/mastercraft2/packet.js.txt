@@ -1,0 +1,50 @@
+ function packet(order,box,out){
+  let plan;
+  try{plan=coverage(order)}catch(error){box.append(info(error.message));return}
+  const board=block(heading('Pick & inspection'),info(plan.summary));
+  box.append(board);
+  const instructions=info('Match each physical bag to the ID below. Only linked readings appear on QC cards. Confirm quantities and packing in Quartermaster.');
+  board.append(instructions);
+  for(const row of plan.list){
+   const {item,slot:position,count,test}=row;
+   const name='Line '+item.line+(position?' / Harness '+position:' × '+item.quantity)+' · '+item.name;
+   const detail=position?(test?test.serial+' · '+(passing(test)?'8 of 8 passed':'Retest required'):'Awaiting inspection'):
+    count+' of '+item.quantity+' linked';
+   const parts=row.links.flatMap(r=>r.proof.members.map(x=>tag(x.unit)+' · '+x.entered+' '+x.symbol));
+   const entry=node('div','',{className:'mc-item'});
+   const caption=node('div');caption.append(node('strong',name),info(detail));
+   if(position)caption.append(info([item.wiring,item.neck,item.bridge,item.bleed,'Selector '+item.selector,'Jack '+item.jack].filter(Boolean).join(' / ')));
+   if(parts.length)caption.append(info('Bags  /  '+parts.join('  •  ')));
+   entry.append(caption);
+   if(order.status==='pending'){
+    const open=button(position?'Inspect harness':'Link readings',async()=>{
+     line=item.line;slot=position||1;target='';await draw(active);
+    });
+    entry.append(open);
+   }
+   board.append(entry);
+  }
+  if(!plan.available){
+   board.append(info(plan.retest||plan.missing?'Parcel paperwork held until every harness has passed.':'Link approved readings to prepare paperwork.'));
+   return;
+  }
+  const verify=async()=>{
+   const current=await request('order',{order:order.id});
+   if(['id','reference','version','status','lines','records','packing'].some(k=>JSON.stringify(current[k])!==JSON.stringify(order[k])))
+    throw Error('Order, packing or inspection records changed. Reopen the order.');
+  };
+  async function preview(labelsOnly){
+   out.replaceChildren();const pages=[];
+   if(!labelsOnly){
+    for(const r of plan.links.slice().reverse())pages.push(qcCard(r.proof,r));
+    for(const row of plan.list)if(row.test){
+     const r=row.test;
+     pages.push(harnessCard(r,row.links),...buildSheets(r.circuit,await diagram(r.circuit),r.serial));
+    }
+   }
+   pages.push(...packLabels(plan));
+   await verify();
+   if(out.isConnected)present(out,pages,verify);
+  }
+  board.append(group(button('Preview parcel paperwork',async()=>preview(false)),button('Print QR inserts',async()=>preview(true))));
+ }

@@ -1,5 +1,9 @@
 # CURRENT STATE — Apparition Instruments
 
+## MASTERCRAFT · 22 December 2026
+
+Protected candidate on the verified VANGUARD Pages seal. Bounded reconciliation is active and successive scheduled revisions have saved successfully. MASTERCRAFT connects ARTIFICER measurement, matching and harness inspection to QUARTERMASTER paperwork and a versioned INITIATION guide. Printed codes carry only public circuit options or existing article paths. No new order, stock, payment, dispatch or provider writer. No database migration. See `runtime/mastercraft2/README.md` for scope and operation. Both owner reviews and successful Pages readback are required.
+
 ## VANGUARD bounded follow-up · 22 December 2026
 
 VANGUARD Pages live and verified: source `94ff482ae7d28ee049cf9dffe984861c3c729342`, deployment `87cf6b8a-c59c-450e-b1d0-dc622e31575e`, sealed artifact 17541167241. The private evidence migration and reviewed jobs v43 are active; stock, order counts and packaging movement history were unchanged. Initial financial reconciliation timed out with no committed revisions. This database-only candidate bounds special reconciliation to one actionable record per cycle, preserving the standard lease, authoriser, timeout and canonical save; ordinary batches are bounded to two. Both owner approvals are required before activation. See `runtime/vanguard-batch/README.md`.

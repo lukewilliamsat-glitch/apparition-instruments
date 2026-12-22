@@ -1,0 +1,21 @@
+#artificer .mc-item{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:14px 0;border-top:1px solid #524837}
+#artificer .mc-item div{min-width:0;flex:1 1 220px}
+#artificer .mc-item p{margin-top:5px}
+#artificer .mc-ticket{display:flex;align-items:center;gap:14px;break-inside:avoid;border:1px dashed #957c4f;padding:10px;margin-top:16px}
+#artificer .mc-scan{flex:none;display:block;max-width:36%;width:114px;line-height:0;padding:0;border:0;background:white}
+#artificer .mc-scan svg{width:100%;height:auto;display:block}
+#artificer .mc-caption{min-width:0;display:grid;gap:4px}
+#artificer .mc-caption small{font-size:.82em;overflow-wrap:anywhere}
+#artificer .mc-caption small:last-child{font-family:monospace;font-size:.73em}
+@media print{
+ #artificer .mc-ticket{padding:2mm;margin-top:3mm}
+ #artificer .mc-scan{width:30mm}
+ #artificer .mc-cut .mc-ticket{margin-top:6mm}
+ #artificer .mw-sheet .mw-map{max-height:133mm}
+ #artificer .mw-sheet .mw-row{padding:4px 0}
+ #artificer .mw-sheet .mw-labels{margin-top:3mm}
+ #artificer .mw-sheet .mw-sticker{padding:7px}
+}
+@media print{
+ #artificer :not(.mc-verified)>.mw-sheet{display:none!important}
+}
