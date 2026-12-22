@@ -43,7 +43,8 @@ begin
  return new;
 end $body$;
 revoke all on function ironclad69.terminus_after_stock() from public,anon,authenticated,service_role;
-create trigger ironclad69_terminus_after after insert or update of stock_unit on public.inventory
+-- Lexically follows ironclad69_track, preserving the original unit-conversion guard.
+create trigger ironclad69_track_terminus_after after insert or update of stock_unit on public.inventory
  for each row execute function ironclad69.terminus_after_stock();
 
 -- Reactivation with a pre-existing positive count also creates a new opening

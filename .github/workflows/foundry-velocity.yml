@@ -45,6 +45,7 @@ jobs:
           (cd runtime/terminus && sha256sum -c SHA256SUMS)
           sudo systemctl start postgresql
           sudo -u postgres createdb terminus
+          # Rehearse trigger ordering for a previously untracked non-item conversion.
           cat runtime/terminus/{fixture,prior,before,migration,check,rollback,rollback-check}.sql | sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d terminus
           echo 'PASS: positive item enrolment, original stock ledger, previous and new counts, unknown cost, authorisation, and history-preserving rollback.'
           echo 'TERMINUS: database-only release; APEX remains the exact static production source. No Pages upload or provider writes. Both protected reviews approve migration.sql only after passing fixtures.' >> "$GITHUB_STEP_SUMMARY"

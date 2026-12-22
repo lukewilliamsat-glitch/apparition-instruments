@@ -44,6 +44,13 @@ begin
  assert not exists(select from ironclad69.tracking where component_id='hidden');
  assert (select cost_minor=500 and remaining=4 from ironclad69.batches where component_id='tracked');
  assert (select count(*)=1 from ironclad69.batches where cost_minor is not null);
+ begin
+  update public.inventory set stock_unit='metre' where component_id='wire';
+  raise exception 'Tracked stock unit change was improperly allowed';
+ exception when raise_exception then
+  if sqlerrm<>'Tracked inventory must retain its stock unit' then raise;end if;
+ end;
+ assert (select stock_unit='item' from public.inventory where component_id='wire');
  assert md5(pg_get_functiondef('ironclad69.enrol(text)'::regprocedure))='06d42b4f1c959c05f0889aa2e6f9de0e';
  assert md5(pg_get_functiondef('ironclad69.track_inventory()'::regprocedure))='cc24756fc7bf6406fd3d676f486ab02a';
 end $check$;
