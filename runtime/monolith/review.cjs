@@ -68,6 +68,13 @@ async function review(browser, name, width, height) {
     });
     assert(travel > 0,'The hero should have a scroll path');
     await snap('01-hero',0);
+    if (mode) {
+      await page.locator('[data-next]').click();
+      await snap('09-pot',0);
+      await page.locator('[data-next]').click();
+      await snap('10-cap',0);
+      await page.locator('[data-next]').click();
+    }
     if (!mode) {
       // Sample actual browser frames at known scroll distances. Playback is
       // normalised to a six-second study, so this is not an FPS benchmark.
@@ -96,6 +103,10 @@ async function review(browser, name, width, height) {
         const header = document.querySelector('.site-header')?.getBoundingClientRect().height || 0;
         return scrollY + bounds.top - Math.max(header,(innerHeight - bounds.height + header) / 2);
       });
+      if (id==='signal-forge') {
+        await scrollFrame(page,target);
+        await page.locator('[data-plot] svg').waitFor({timeout:12000});
+      }
       await snap(String(i+4).padStart(2,'0')+'-'+id,target);
     }
     assert.deepEqual([...errors],[]);

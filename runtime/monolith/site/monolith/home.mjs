@@ -79,7 +79,9 @@ function render() {
       width = w; ratio = scale;
       stage.resize(w,w*2/3,scale);
     }
-    stage.draw({part:parts[index].dataset.part, spread, advance, yaw, pitch});
+    // Pull back as the visitor turns an object, keeping the long leads in frame.
+    const zoom = 1 - (index ? .2 : .28) * clamp(Math.hypot(yaw,pitch)*1.45);
+    stage.draw({part:parts[index].dataset.part, spread, advance, yaw, pitch, zoom});
     lastPose = pose;
     if (state !== 'ready') setState('ready');
   } catch { fallback(); }
@@ -189,3 +191,25 @@ if ('IntersectionObserver' in window) {
   },{rootMargin:'640px'});
   observer.observe(lab);
 } else connect();
+
+// The shared presentation contains archive entries as well as current news.
+// Reuse the same request and renderer without re-advertising expired closures.
+async function news() {
+  const section = document.querySelector('[data-latest-news-home]');
+  const [{readOperationsPresentation}, {newsCards}] = await Promise.all([
+    import('../backend/site-operations.mjs?build=sentinel77a-c1'),
+    import('../operations/news-render.mjs?build=sentinel77a-c1')
+  ]);
+  const {news:posts = []} = await readOperationsPresentation();
+  function paint() {
+    const now = Date.now();
+    const current = posts.filter(p => Date.parse(p.publication_at) <= now &&
+      (!p.expires_at || now < Date.parse(p.expires_at))).slice(0,3);
+    section.querySelector('[data-news-cards]').innerHTML = newsCards(current);
+    section.hidden = current.length === 0;
+    const times = posts.flatMap(p=>[p.publication_at,p.expires_at]).map(Date.parse).filter(t=>t>now);
+    if (times.length) setTimeout(paint,Math.min(2147483647,Math.min(...times)-now+50));
+  }
+  paint();
+}
+news().catch(()=>{ /* The archive is always available in the footer. */ });

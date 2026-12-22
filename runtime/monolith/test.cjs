@@ -107,6 +107,16 @@ async function verify(browser, mode, width, height) {
         failures.add('Missing local file ' + url.pathname);
         return route.fulfill({status:404,body:''});
       }
+      // The destination app imports commerce at startup. For that page only,
+      // inject the site's built-in local catalogue adapters in this test context.
+      // The homepage must work with every external request blocked.
+      if (new URL(req.frame().url()).pathname === '/circuit-forge/') {
+        const adapter = {
+          '/admin/component-repository.mjs':'setComponentRepository(createLocalComponentRepository(sessionStorage));',
+          '/admin/assembly-repository.mjs':'setAssemblyRepository(createLocalAssemblyRepository(sessionStorage));'
+        }[url.pathname];
+        if (adapter) return route.fulfill({contentType:'text/javascript',body:fs.readFileSync(file,'utf8')+'\n'+adapter});
+      }
       return route.fulfill({path:file,contentType:file.endsWith('.mjs') ? 'text/javascript' : undefined});
     });
     if (mode === 'fallback') await context.addInitScript(() => {
@@ -126,6 +136,7 @@ async function verify(browser, mode, width, height) {
     for (const href of ['/wiring-kits/','/components/']) {
       await page.locator('#ph-void a[href="' + href + '"]').waitFor();
     }
+    assert.equal(await page.evaluate(()=>innerWidth),width,'Viewport should not shrink');
     if (mode === 'noscript') {
       const destinations = await page.locator('main a[href]').evaluateAll(links => links.map(el => el.href));
       for (const route of ['/components/','/wiring-kits/','/les-paul-kits/','/interactive-tools/','/grimoire/','/initiation/']) {
@@ -139,6 +150,7 @@ async function verify(browser, mode, width, height) {
     } else {
       await page.mouse.move(Math.round(width * .66),Math.round(height * .45));
       if (mobile) await navigation(page,true);
+      await page.locator('.latest-news').waitFor({state:'hidden'});
       const expected = mode === 'reduced' ? 'paused' : mode;
       await page.locator('#ph-home[data-state="' + expected + '"]').waitFor({timeout:25000});
       if (mode === 'ready') {

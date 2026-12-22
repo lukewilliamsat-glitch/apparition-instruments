@@ -1,3 +1,15 @@
+import {frequencyResponse} from '../electronics/response/engine.mjs?build=sentinel77a-c1';
+import {fractionFromFrequency,inspectResponse} from '../electronics/response/analysis.mjs?build=sentinel77a-c1';
+
+export function sample(preset,tone) {
+  return frequencyResponse({...preset.parameters,tonePosition:tone},241);
+}
+export function labPath(preset,tone) {
+  const state = structuredClone(preset.configuration);
+  state.controlPositions.neck.tone = tone;
+  return '/circuit-forge/?' + new URLSearchParams({sf:JSON.stringify(state),mode:'signal'});
+}
+
 // Keep the chart, the readout and the Signal Lab handoff on the same circuit.
 const probeHz = 3000;
 const curve = 'var(--curve, #dfb977)', reference = 'var(--baseline, #9fa5ab)';
@@ -78,22 +90,8 @@ export async function init(section) {
     section.dataset.response = 'unavailable';
   }
   try {
-    const [
-      {makeCircuit}, {applyCircuitAnalysis,captureCircuitState,circuitStateURL},
-      {forgeResponse}, {fractionFromFrequency, inspectResponse}
-    ] = await Promise.all([
-      import('../wiring-generator/model.mjs?build=sentinel77a-c1'),
-      import('../electronics/state/circuit-state.mjs?build=afbac1358e782b588d222960eebb03f170a026bb'),
-      import('../circuit-forge/response.mjs?v=118'),
-      import('../electronics/response/analysis.mjs?build=afbac1358e782b588d222960eebb03f170a026bb')
-    ]);
-    const circuit = makeCircuit({guitar:'les-paul',wiring:'modern',position:'neck',neckCap:'0.022',bleed:'none'});
-    function evaluate(tone) {
-      applyCircuitAnalysis(circuit, {controlPositions:{neck:{volume:10,tone}}});
-      const report = forgeResponse(circuit,241);
-      if (!report.supported) throw Error('Unsupported circuit');
-      return report.points;
-    }
+    const {default:preset} = await import('./les-paul.mjs');
+    const evaluate = tone => sample(preset,tone);
     const comparison = evaluate(10);
     host.hidden = false;
     const draw = createPlot(host, fractionFromFrequency);
@@ -108,7 +106,7 @@ export async function init(section) {
         level.textContent = String(tone);
         input.setAttribute('aria-valuetext', tone + ' out of 10');
         if (delta) delta.textContent = db(probe.delta);
-        lab.href = circuitStateURL('/circuit-forge/', captureCircuitState(circuit), {mode:'signal'});
+        lab.href = labPath(preset,tone);
         if (note) note.hidden = true;
         input.disabled = false;
         if (reset) reset.disabled = false;

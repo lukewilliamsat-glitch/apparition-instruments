@@ -2,6 +2,7 @@
 from pathlib import Path
 from hashlib import sha256
 import re
+import subprocess
 
 src = Path(__file__).resolve().parent
 index = Path("static/index.html")
@@ -13,7 +14,9 @@ original, footer = body.split('</main>')
 news = re.search(r'<section class="latest-news".*?</section>', original).group()
 story = (src / "story.html").read_text()
 assert story.count('<!-- news -->') == 1
-story = story.replace('<!-- news -->', news)
+# Keep the announcement and availability service running unchanged. On this
+# page, render news from its cached presentation only within the publishing window.
+story = story.replace('<!-- news -->', news.replace('data-latest-news', 'data-latest-news-home'))
 for controller in ('forge-reveal.mjs', '/assets/bleed115d/home.mjs'):
     head, n = re.subn('<script type="module" src="' + re.escape(controller) + r'\?[^"]+"></script>', '', head)
     assert n == 1
@@ -34,3 +37,4 @@ assert 'data-latest-news' in page and 'data-basket-count' in page
 assert all(name in page for name in ('site.mjs','/specimen-vault/nav.mjs','/visual/unity/', 'application/ld+json'))
 assert 'style=' not in story
 index.write_text(page)
+subprocess.run(['node', str(src / 'preset.mjs')], check=True)
