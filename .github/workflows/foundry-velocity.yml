@@ -1,4 +1,4 @@
-name: COMMAND and NEXUS | APEX
+name: NEXUS | TERMINUS
 on:
   push:
     branches: [engineering/phoenix66-preview]
@@ -13,7 +13,7 @@ jobs:
   verify:
     if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -21,151 +21,41 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22.20.0'
-      - name: Verify the exact ASCENDANCY seal and APEX Orders journeys
+      - name: Verify current seal, owner policy and exact stock entry points
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production" | jq -e '.name=="phoenix66-production" and .can_admins_bypass==false and .deployment_branch_policy.custom_branch_policies==true and any(.protection_rules[]; .type=="required_reviewers" and any(.reviewers[]; .type=="User" and .reviewer.login=="lukewilliamsat-glitch"))' >/dev/null
           gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production/deployment-branch-policies" | jq -e 'any(.branch_policies[]; .type=="branch" and .name=="engineering/phoenix66-preview")' >/dev/null
-          echo 'APEX: targeted Orders, invoice and historical finance reads; refresh protection for unsaved edits. Static publication only. No database, Edge, provider or automation writes.' >> "$GITHUB_STEP_SUMMARY"
-          # The prior APEX run 51027987387 reproduced and verified every preceding
-          # SQL, worker and administrative suite up to the new Orders browser journey.
-          # Reuse ASCENDANCY's production seal, not the failed candidate.
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17530812999/zip" > parent.zip
-          echo '7d56d3432e8ec2c3b184f7a8b8fbce6453c7ea95dcefb830fc59ff79e030f948  parent.zip' | sha256sum -c
+          gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-preview" | jq -e '.name=="phoenix66-preview" and any(.protection_rules[]; .type=="required_reviewers" and any(.reviewers[]; .type=="User" and .reviewer.login=="lukewilliamsat-glitch"))' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17535160997/zip" > parent.zip
+          echo '74185adc070a13b9019309a2de271445e8e4170d6c65f4db142977f2a1ad1e68  parent.zip' | sha256sum -c
           unzip -q parent.zip -d parent
           (cd parent && sha256sum -c SHA256SUMS)
-          test "$(cat parent/SOURCE)" = '56b08651012c47681a7cd280071b158377e1116f'
+          test "$(cat parent/SOURCE)" = 'eb593a18589c9f0a809cfbb73a93d8f1e59c3327'
           unzip -q parent/static.zip -d static
           (cd static && sha256sum -c ../parent/FILES.sha256 --quiet)
+          (cd static && find . -type f -print0 | sort -z | xargs -0 sha256sum) > verified.sha
+          echo '40605f49596f2e3faa10ff7a82ef9c8e85519f348130db5c0742f9f9314d872f  verified.sha' | sha256sum -c
           unset GH_TOKEN
-          npm install --prefix "$RUNNER_TEMP/pw" --ignore-scripts --no-audit --no-fund playwright@1.56.1
-          export CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules"
-          node runtime/ascendancy/delivery.test.cjs
-          # Extend the exact deployed ASCENDANCY artifact without changing commercial writers.
-          (cd static && find . -type f -print0 | sort -z | xargs -0 sha256sum) > apex-parent.sha
-          echo 'f1193549b803adf28e351fc057e02d083d443f2686129daf5a7b540db8fef23a  apex-parent.sha' | sha256sum -c
-          python3 runtime/apex/build.py
-          sha256sum -c runtime/apex/files.sha256
           node runtime/apex/read.test.mjs
-          node runtime/apex/journey.cjs
-          mkdir seal
-          (cd static && find . -type f -print0 | sort -z | xargs -0 sha256sum) > seal/FILES.sha256
-          echo '40605f49596f2e3faa10ff7a82ef9c8e85519f348130db5c0742f9f9314d872f  seal/FILES.sha256' | sha256sum -c
-          (cd static && zip -qr ../seal/static.zip .)
-          echo "$GITHUB_SHA" > seal/SOURCE
-          (cd seal && sha256sum static.zip FILES.sha256 SOURCE > SHA256SUMS)
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: foundry-velocity-static
-          path: seal/
-  storefront:
-    if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
-    runs-on: ubuntu-24.04
-    timeout-minutes: 16
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: '22.20.0'
-      - name: Verify storefront journeys against the sealed parent
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17426340526/zip" > parent.zip
-          echo '3a372469883cef33bd5a651ac3009880d5dfb929d141870bf8843ac013858ea5  parent.zip' | sha256sum -c
-          unzip -q parent.zip -d parent
-          (cd parent && sha256sum -c SHA256SUMS)
-          unzip -q parent/static.zip -d static
-          test "$(cat parent/SOURCE)" = '0f2d047785c0caa13d97e4d0f37b352e9833f4ad'
-          (cd static && find . -type f -print0 | sort -z | xargs -0 sha256sum) > baseline.sha
-          (cd static && sha256sum -c ../parent/FILES.sha256 --quiet)
-          cp -r static before
-          node runtime/foundry/build.mjs
-          node runtime/velocity/build.mjs
-          unset GH_TOKEN
-          npm install --prefix "$RUNNER_TEMP/pw" --ignore-scripts --no-audit --no-fund playwright@1.56.1
-          export CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules"
-          npm ci --prefix runtime/spectre --ignore-scripts --no-audit --no-fund
-          node runtime/convergence/test.cjs
-          node runtime/unity/test.cjs
-  instruments:
-    if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
-    runs-on: ubuntu-24.04
-    timeout-minutes: 16
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: '22.20.0'
-      - name: Verify instruments journeys against the sealed parent
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17426340526/zip" > parent.zip
-          echo '3a372469883cef33bd5a651ac3009880d5dfb929d141870bf8843ac013858ea5  parent.zip' | sha256sum -c
-          unzip -q parent.zip -d parent
-          (cd parent && sha256sum -c SHA256SUMS)
-          unzip -q parent/static.zip -d static
-          test "$(cat parent/SOURCE)" = '0f2d047785c0caa13d97e4d0f37b352e9833f4ad'
-          (cd static && find . -type f -print0 | sort -z | xargs -0 sha256sum) > baseline.sha
-          (cd static && sha256sum -c ../parent/FILES.sha256 --quiet)
-          cp -r static before
-          node runtime/foundry/build.mjs
-          node runtime/velocity/build.mjs
-          unset GH_TOKEN
-          npm install --prefix "$RUNNER_TEMP/pw" --ignore-scripts --no-audit --no-fund playwright@1.56.1
-          export CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules"
-          npm ci --prefix runtime/spectre --ignore-scripts --no-audit --no-fund
-          node runtime/mastercraft/test.cjs
-          node runtime/mastercraft/verify-harness.cjs
-  workshop:
-    if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
-    runs-on: ubuntu-24.04
-    timeout-minutes: 16
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: '22.20.0'
-      - name: Verify workshop journeys against the sealed parent
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17426340526/zip" > parent.zip
-          echo '3a372469883cef33bd5a651ac3009880d5dfb929d141870bf8843ac013858ea5  parent.zip' | sha256sum -c
-          unzip -q parent.zip -d parent
-          (cd parent && sha256sum -c SHA256SUMS)
-          unzip -q parent/static.zip -d static
-          test "$(cat parent/SOURCE)" = '0f2d047785c0caa13d97e4d0f37b352e9833f4ad'
-          (cd static && find . -type f -print0 | sort -z | xargs -0 sha256sum) > baseline.sha
-          (cd static && sha256sum -c ../parent/FILES.sha256 --quiet)
-          cp -r static before
-          node runtime/foundry/build.mjs
-          node runtime/velocity/build.mjs
-          unset GH_TOKEN
-          npm install --prefix "$RUNNER_TEMP/pw" --ignore-scripts --no-audit --no-fund playwright@1.56.1
-          export CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules"
-          npm ci --prefix runtime/spectre --ignore-scripts --no-audit --no-fund
-          node runtime/immersion/test.cjs
-          node runtime/vault/test.cjs
+          node runtime/sentinel/health.test.mjs
+          node runtime/relay/pulse.test.mjs
+          (cd runtime/terminus && sha256sum -c SHA256SUMS)
+          sudo systemctl start postgresql
+          sudo -u postgres createdb terminus
+          cat runtime/terminus/{fixture,prior,before,migration,check,rollback,rollback-check}.sql | sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d terminus
+          echo 'PASS: positive item enrolment, original stock ledger, previous and new counts, unknown cost, authorisation, and history-preserving rollback.'
+          echo 'TERMINUS: database-only release; APEX remains the exact static production source. No Pages upload or provider writes. Both protected reviews approve migration.sql only after passing fixtures.' >> "$GITHUB_STEP_SUMMARY"
+          sha256sum runtime/terminus/{migration,rollback}.sql >> "$GITHUB_STEP_SUMMARY"
   production_gate:
-    needs: [verify, storefront, instruments, workshop]
+    needs: verify
     environment: phoenix66-production
     runs-on: ubuntu-24.04
     timeout-minutes: 3
     steps:
-      - name: Confirm protected target and exact owner approval
+      - name: Confirm protected owner approval and exact approved target
         env:
           APPROVED_TARGET: ${{ vars.PHOENIX66_APPROVED_TARGET }}
           GH_TOKEN: ${{ github.token }}
@@ -173,252 +63,26 @@ jobs:
           set -euo pipefail
           test "$APPROVED_TARGET" = 'apparition-instruments:production:43845328622'
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" | jq -e 'any(.[]; .state=="approved" and .user.login=="lukewilliamsat-glitch" and any(.environments[]; .name=="phoenix66-production"))' >/dev/null
-          echo 'APEX: targeted Orders, invoice and historical finance reads; refresh protection for unsaved edits. Static publication only. No database, Edge, provider or automation writes.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'TERMINUS protected production approval: positive active item pool coverage without physical quantity changes.' >> "$GITHUB_STEP_SUMMARY"
   publish:
     needs: production_gate
     environment: phoenix66-preview
-    runs-on: ubuntu-24.04
-    timeout-minutes: 12
-    steps:
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          name: foundry-velocity-static
-          path: ${{ runner.temp }}/foundry-velocity
-      - name: Verify built manifest
-        run: |
-          set -euo pipefail
-          cd "$RUNNER_TEMP/foundry-velocity"
-          sha256sum -c SHA256SUMS
-          test "$(cat SOURCE)" = "$GITHUB_SHA"
-          unzip -q static.zip -d static
-          (cd static && sha256sum -c ../FILES.sha256 --quiet)
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: '22.20.0'
-      - name: Prepare the approved Pages uploader
-        run: npm install --prefix "$RUNNER_TEMP/cloudflare-uploader" --ignore-scripts --no-audit --no-fund --package-lock=false --save=false wrangler@4.162.0
-      - name: Verify rollback, publish once and compare the served bytes
-        env:
-          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.PHOENIX66_PAGES_EDIT_TOKEN }}
-        run: |
-          set -euo pipefail
-          work="$RUNNER_TEMP/foundry-velocity"
-          endpoint="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/apparition-instruments"
-          prior='f996a0c4-ea0b-4cb4-bae9-d607ec1815d6'
-          echo "Recovery deployment $prior"
-          prior_source='56b08651012c47681a7cd280071b158377e1116f'
-          candidate="$GITHUB_SHA"
-          project() { curl -fsS --max-time 12 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint"; }
-          project | jq -e --arg id "$prior" --arg source "$prior_source" \
-            '.success and (.result.domains|index("apparitioninstruments.co.uk")!=null) and .result.production_branch=="production" and .result.canonical_deployment.id==$id and .result.canonical_deployment.environment=="production" and .result.canonical_deployment.latest_stage.status=="success" and .result.canonical_deployment.deployment_trigger.metadata.commit_hash==$source' >/dev/null
-          curl -fsS --max-time 12 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint/deployments/$prior" |
-            jq -e --arg id "$prior" '.success and .result.id==$id and .result.environment=="production" and .result.latest_stage.status=="success"' >/dev/null
-          cd "$work"
-          node --input-type=module <<'PROBE'
-          import assert from 'node:assert/strict';
-          import {pathToFileURL} from 'node:url';
-          const {publicBackendConfig:config}=await import(pathToFileURL(process.cwd()+'/static/backend/public-config.mjs').href);
-          assert.equal(new URL(config.url).hostname,'acdxpxvksvdwfajntzfx.supabase.co');
-          const headers={apikey:config.publishableKey,'Content-Type':'application/json'};
-          for(const [name,body] of [['command63_financial_nexus',{p_order_ids:[]}],['watchtower_b_test_orders',{p_action:'list'}],['nexus_resolution_coverage',{p_actor:'00000000-0000-4000-8000-000000000001',p_subject:'fixture-denied',p_action:'inventory',p_keys:[]}],['omniscience92_scope',{p_from:'2026-12-01',p_to:'2026-12-15'}]]){
-            const res=await fetch(config.url+'/rest/v1/rpc/'+name,{method:'POST',headers,body:JSON.stringify(body),signal:AbortSignal.timeout(12000)});
-            assert([401,403].includes(res.status),'Protected RPC must exist and deny anonymous access: '+name+' '+res.status);
-          }
-          console.log('Financial Core and protected administrative RPCs deny anonymous access; no provider requests performed.');
-          PROBE
-          "$RUNNER_TEMP/cloudflare-uploader/node_modules/.bin/wrangler" pages deploy "$work/static" \
-            --project-name=apparition-instruments --branch=production --commit-hash="$candidate" \
-            --commit-dirty=true --commit-message="COMMAND and NEXUS APEX"
-          project | jq -e --arg old "$prior" --arg source "$candidate" \
-            'select(.success) | .result.canonical_deployment | select(.id!=$old and .environment=="production" and .latest_stage.status=="success" and .deployment_trigger.metadata.commit_hash==$source) | {id,environment,source:.deployment_trigger.metadata.commit_hash}' | tee -a "$GITHUB_STEP_SUMMARY"
-          readback() {
-            local route="$1" expected="$2" attempt status
-            for attempt in {1..6}; do
-              status=$(curl --silent --show-error --max-time 14 --max-filesize 3000000 --output served --write-out '%{http_code}' "https://apparitioninstruments.co.uk$route") || true
-              if [[ "$status" = "200" ]] && cmp -s "$work/static/$expected" served; then
-                printf 'MATCH %s\n' "$route"
-                return
-              fi
-              if [[ "$attempt" != 6 ]]; then sleep 6; fi
-            done
-            printf 'Readback differs for %s (HTTP %s)\n' "$route" "$status" >&2
-            return 1
-          }
-          rev=$(grep -oE 'ledger-[0-9a-f]{16}' static/admin/marketplace/index.html | sort -u)
-          [[ "$rev" =~ ^ledger-[0-9a-f]{16}$ ]]
-          readback "/admin/marketplace/" "admin/marketplace/index.html"
-          readback "/admin/marketplace/workspace.mjs?build=$rev" "admin/marketplace/workspace.mjs"
-          readback "/admin/marketplace/market.css?v=$rev" "admin/marketplace/market.css"
-          for path in admin/overview.mjs admin/quartermaster/{entry,history-entry,hq,manage,production,workshop}.mjs admin/application.mjs admin/bundles/bundle.mjs admin/bundles/bundle.css basket/basket.mjs commercial/packs.mjs admin/component-repository.mjs backend/catalogue-options.mjs admin/assembly-ui.mjs admin/catalogue-settings/settings.mjs admin/delivery/delivery.css admin/delivery/delivery.mjs backend/operations-admin.mjs admin/admin-gate.mjs backend/providers.mjs admin/admin.mjs components/catalogue.mjs components/cards.mjs products/compare.mjs storefront/entry.mjs collection/design.mjs collection/design.css components/components.mjs products/app.mjs backend/providers.mjs admin/orders/app.mjs admin/orders/nexus.mjs admin/orders/financial-record.mjs admin/orders/financial-inputs.mjs admin/orders/financial-order.mjs admin/orders/profitability.mjs admin/orders/summary-loader.mjs admin/orders/order-retention.mjs admin/orders/watchtower-b-test-orders.mjs admin/omniscience/entry.mjs admin/omniscience/watchtower-repository.mjs admin/omniscience/commercial-summary.mjs commercial/checkout-quote.mjs admin/ironclad/return-review.mjs admin/orders/cost-review.mjs admin/orders/reconciliation-review.mjs admin/orders/reconciliation-worklist.mjs admin/orders/reconciliation.css; do
-            readback "/$path?build=singularity1" "$path"
-          done
-          iron=$(grep -oE 'ledger-[0-9a-f]{16}' static/admin/ironclad/index.html | sort -u)
-          [[ "$iron" =~ ^ledger-[0-9a-f]{16}$ ]]
-          readback "/admin/ironclad/entry.mjs?build=$iron" "admin/ironclad/entry.mjs"
-          readback "/admin/ironclad/app.mjs?build=$iron" "admin/ironclad/app.mjs"
-          readback "/admin/ironclad/armoury.css?v=$iron" "admin/ironclad/armoury.css"
-          readback "/admin/ironclad/repository.mjs?build=$iron" "admin/ironclad/repository.mjs"
-          for path in admin/{overview,operations,queue}.mjs admin/ironclad/{stock-read,trace}.mjs admin/omniscience/{entry,scope,financial,watchtower-repository,commercial-summary}.mjs; do
-            readback "/$path?build=grand1" "$path"
-          done
-          readback "/admin/panels.css?v=grand1" "admin/panels.css"
-          readback "/admin/omniscience/workspace.css?v=grand1" "admin/omniscience/workspace.css"
-          for file in static/visual/velocity/*; do
-            path="${file#static/}"
-            readback "/$path" "$path"
-          done
-          for path in wiring-kits/{builder-entry,builder-shell,family-repository}.mjs backend/{component-data,public-read}.mjs les-paul-kits/{kits,fields,choice-details}.mjs assets/bleed115d/home.mjs; do
-            readback "/$path" "$path"
-          done
-          declare -A checked=()
-          for route in /specimen-vault/ /admin/specimen-vault/ /admin/overview/ /admin/orders/ /admin/delivery/ /components/ / /checkout/ /basket/ /admin/quartermaster/ /admin/bundles/ /admin/ /admin/catalogue-settings/ /admin/site-operations/ /admin/omniscience/ /admin/ironclad/ /wiring-kits/ /wiring-kits/help-me-choose/ /les-paul-kits/ /interactive-tools/ /circuit-forge/ /circuit-forge/projects/ /wiring-generator/ /treble-bleed-designer/ /luthier-hub/; do
-            readback "$route" "${route#/}index.html"
-            checked["$route"]=1
-          done
-          while IFS= read -r file; do
-            path="${file#static/}"
-            route="/${path%index.html}"
-            if [[ "$route" != /privacy/ && ! ${checked[$route]+present} ]]; then readback "$route" "$path"; fi
-          done < <(grep -rl --include=index.html 'data-cv=' static | sort)
-          for path in admin/orders/app.mjs admin/orders/profitability.mjs circuit-forge/application-shell.mjs electronics/presentation/component-artwork.mjs visual/assembly.svg visual/collection.css visual/orders.css visual/orders.mjs visual/studio.css visual/workbench.css wiring-kits/landing.mjs admin/delivery/delivery.mjs admin/orders/financial-order.mjs wiring-generator/model.mjs wiring-generator/render.mjs circuit-forge/app.mjs les-paul-kits/kits.mjs; do
-            readback "/$path" "$path"
-          done
-          readback "/electronics/presentation/component-artwork.mjs?build=sentinel77a-c1" "electronics/presentation/component-artwork.mjs"
-          readback "/admin/orders/profitability.mjs?build=nexus-autonomy" "admin/orders/profitability.mjs"
-          readback "/circuit-forge/application-shell.mjs?build=afbac1358e782b588d222960eebb03f170a026bb" "circuit-forge/application-shell.mjs"
-          readback "/specimen-vault/app.mjs?v=sv6" "specimen-vault/app.mjs"
-          for file in static/products/index.html static/products/*/index.html static/components/*/index.html; do
-            path="${file#static/}"
-            readback "/${path%index.html}" "$path"
-          done
-          for asset in static/visual/convergence/*/* static/visual/unity/*/* static/visual/mastercraft/* static/visual/mastercraft/sv-017-*/* static/assets/specimens/* static/visual/spectre/* static/visual/immersion/*; do
-            if [[ -d "$asset" ]]; then continue; fi
-            path="${asset#static/}"
-            readback "/$path" "$path"
-          done
-          for path in assets/phantasm-home109/sv-00{1,2}.glb assets/bleed115d/sv-004.glb assets/bleed115d/scene.bundle.mjs; do
-            readback "/$path" "$path"
-          done
-          for file in bench.webp kit.webp bleed.webp gallery.mjs workshop.mjs; do
-            readback "/visual/immersion/$file?v=sv6" "visual/immersion/$file"
-          done
-          readback "/visual/reforged/landing.css?v=rf1" "visual/reforged/landing.css"
-          for file in static/visual/ascension/*/* static/sitemap.xml static/robots.txt; do
-            path="${file#static/}"
-            readback "/$path" "$path"
-          done
-          ver=$(grep -oE 'asc-[0-9a-f]{14}' static/products/bleed-cap/index.html | sort -u)
-          [[ "$ver" =~ ^asc-[0-9a-f]{14}$ ]]
-          readback "/products/app.mjs?build=$ver" "products/app.mjs"
-          readback "/storefront/entry.mjs?build=$ver" "storefront/entry.mjs"
-          ar=$(grep -oE 'architect-[0-9a-f]{16}' static/circuit-forge/index.html | sort -u)
-          [[ "$ar" =~ ^architect-[0-9a-f]{16}$ ]]
-          vr=$(grep -oE 'velocity-[0-9a-f]{16}' static/circuit-forge/index.html | sort -u)
-          [[ "$vr" =~ ^velocity-[0-9a-f]{16}$ ]]
-          readback "/circuit-forge/app.mjs?v=$ar-$vr" "circuit-forge/app.mjs"
-          readback "/visual/immersion/workshop.mjs?v=$vr" "visual/immersion/workshop.mjs"
-          readback "/assets/bleed115d/home.mjs?v=$vr" "assets/bleed115d/home.mjs"
-          readback "/wiring-kits/builder-entry.mjs?build=$vr" "wiring-kits/builder-entry.mjs"
-          readback "/circuit-forge/app.mjs?v=$ar" "circuit-forge/app.mjs"
-          for file in static/circuit-forge/"$ar"/*; do
-            path="${file#static/}"
-            readback "/$path" "$path"
-          done
-          gv=$(grep -oE 'grimoire-[0-9a-f]{16}' static/grimoire/index.html | sort -u)
-          [[ "$gv" =~ ^grimoire-[0-9a-f]{16}$ ]]
-          for file in field.css trails.mjs trials.mjs numbers.mjs plot.mjs library.mjs; do
-            readback "/grimoire/$file?v=$gv" "grimoire/$file"
-          done
-          for file in sitemap.xml luthier-hub/knowledge.json luthier-hub/discovery.json; do
-            readback "/$file" "$file"
-          done
-          readback "/admin/artificer/" "admin/artificer/index.html"
-          mw=$(grep -oE 'masterwork-[0-9a-f]{16}' static/admin/artificer/index.html | sort -u)
-          [[ "$mw" =~ ^masterwork-[0-9a-f]{16}$ ]]
-          for file in station.mjs paper.mjs paper.css diagram-only.mjs; do
-            readback "/admin/artificer/$file?v=$mw" "admin/artificer/$file"
-          done
-          for file in bench.mjs matching.mjs; do
-            readback "/admin/artificer/$file?build=$mw" "admin/artificer/$file"
-          done
-          readback "/admin/orders/app.mjs?v=$mw" "admin/orders/app.mjs"
-          readback "/admin/quartermaster/workshop.mjs?v=$mw" "admin/quartermaster/workshop.mjs"
-          readback "/admin/herald/" "admin/herald/index.html"
-          hv=$(grep -oE 'herald-[0-9a-f]{16}' static/admin/herald/index.html | sort -u)
-          [[ "$hv" =~ ^herald-[0-9a-f]{16}$ ]]
-          for file in entry.mjs model.mjs repository.mjs desk.mjs herald.css; do
-            readback "/admin/herald/$file?v=$hv" "admin/herald/$file"
-          done
-          readback "/admin/admin.mjs?build=delete1" "admin/admin.mjs"
-          for path in admin/{editor,list,review}.mjs admin/catalogue.css; do
-            readback "/$path?v=delete1" "$path"
-          done
-          for path in admin/{admin-gate,model}.mjs backend/component-data.mjs; do
-            readback "/$path?v=refine1" "$path"
-          done
-          readback "/admin/ironclad/" "admin/ironclad/index.html"
-          for path in admin/delivery/{delivery.mjs,delivery.css} admin/orders-admin-gate.mjs admin/orders/{app,view}.mjs backend/order-data.mjs; do
-            readback "/$path?build=ascendancy1" "$path"
-          done
-          for path in admin/orders-admin-gate.mjs admin/orders/{app,finance-ui,history,refresh,model,view}.mjs admin/orders/invoice/app.mjs backend/order-data.mjs les-paul-kits/{spec-labels,snapshot-validation,config,snapshot}.mjs; do
-            readback "/$path?build=apex1" "$path"
-          done
-          readback "/admin/orders/invoice/" "admin/orders/invoice/index.html"
-          for path in visual/orders.{mjs,css}; do
-            readback "/$path?v=ascendancy1" "$path"
-          done
-          readback "/admin/application.mjs?build=marketplace116a" "admin/application.mjs"
-          for section in admin admin/herald admin/artificer account basket checkout; do
-            curl -fsS --max-time 20 --retry 2 -D headers -o /dev/null "https://apparitioninstruments.co.uk/$section/"
-            grep -Eiq '^x-robots-tag:.*noindex' headers
-            grep -Eiq '^cache-control:.*no-store' headers
-            grep -Eiq '^x-content-type-options:.*nosniff' headers
-          done
-          echo 'FOUNDRY, VELOCITY, ARCHITECT, GRIMOIRE II, MASTERWORK, HERALD assets, commercial modules and public routes match the sealed candidate. Verify the transformed privacy page independently.' >> "$GITHUB_STEP_SUMMARY"
-
-  verify_privacy:
-    needs: publish
     runs-on: ubuntu-24.04
     timeout-minutes: 4
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          name: foundry-velocity-static
-          path: approved
-      - name: Independently verify the rendered privacy page and contact link
+      - name: Confirm second owner approval, unchanged live Pages identity, and migration digest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.PHOENIX66_PAGES_EDIT_TOKEN }}
         run: |
           set -euo pipefail
-          (cd approved && sha256sum -c SHA256SUMS)
-          test "$(cat approved/SOURCE)" = "$GITHUB_SHA"
-          unzip -q approved/static.zip -d static
-          (cd static && sha256sum -c ../approved/FILES.sha256 --quiet)
-          work="$PWD"
-          npm install --prefix "$RUNNER_TEMP/pw" --ignore-scripts --no-audit --no-fund playwright@1.56.1
-          export CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules"
-          failed=0
-          readback() {
-            local route="$1" expected="$2" attempt status
-            for attempt in {1..6}; do
-              status=$(curl --silent --show-error --max-time 14 --max-filesize 3000000 --output served --write-out '%{http_code}' "https://apparitioninstruments.co.uk$route") || true
-              if [[ "$status" = "200" ]] && cmp -s "$work/static/$expected" served; then
-                printf 'MATCH %s\n' "$route"
-                return
-              fi
-              if [[ "$route" = /privacy/ && "$status" = 200 ]] && grep -q '/cloudflare-static/email-decode.min.js' served; then
-                if node runtime/convergence/verify-privacy.cjs; then
-                  echo 'RENDER MATCH /privacy/'
-                  return
-                fi
-                break
-              fi
-              if [[ "$attempt" != 6 ]]; then sleep 6; fi
-            done
-            printf 'Readback differs for %s (HTTP %s)\n' "$route" "$status" >&2
-            failed=1
-          }
-          readback /privacy/ privacy/index.html
-          test "$failed" = 0
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" | jq -e 'any(.[]; .state=="approved" and .user.login=="lukewilliamsat-glitch" and any(.environments[]; .name=="phoenix66-production")) and any(.[]; .state=="approved" and .user.login=="lukewilliamsat-glitch" and any(.environments[]; .name=="phoenix66-preview"))' >/dev/null
+          endpoint="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/apparition-instruments"
+          curl -fsS --max-time 15 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint" | jq -e '.success and (.result.domains|index("apparitioninstruments.co.uk")!=null) and .result.production_branch=="production" and .result.canonical_deployment.id=="08bc97ec-915f-48d0-9025-89c2f26619cb" and .result.canonical_deployment.environment=="production" and .result.canonical_deployment.latest_stage.status=="success" and .result.canonical_deployment.deployment_trigger.metadata.commit_hash=="eb593a18589c9f0a809cfbb73a93d8f1e59c3327"' >/dev/null
+          (cd runtime/terminus && sha256sum -c SHA256SUMS)
+          echo "TERMINUS approved source $GITHUB_SHA — APEX Pages remains unchanged. Activate only the reviewed migration after this successful run." >> "$GITHUB_STEP_SUMMARY"
+          sha256sum runtime/terminus/{migration,rollback}.sql >> "$GITHUB_STEP_SUMMARY"
