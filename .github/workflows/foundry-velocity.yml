@@ -1,19 +1,18 @@
-name: NEXUS | SENTINEL Marketplace reconciliation
+name: MONOLITH | Isolated render review
 on:
   push:
-    branches: [engineering/phoenix66-preview]
-    paths: [.github/workflows/foundry-velocity.yml]
+    branches: [engineering/monolith-review]
 permissions:
   contents: read
   actions: read
 concurrency:
-  group: phoenix66-pages-publisher
+  group: monolith-render-review
   cancel-in-progress: false
 jobs:
   verify:
-    if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
+    if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/monolith-review' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -21,7 +20,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22.20.0'
-      - name: Verify MASTERCRAFT seal, journeys and SENTINEL warning and receipt lifecycle
+      - name: Verify MASTERCRAFT baseline and both protection rules
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -39,87 +38,23 @@ jobs:
           (cd static && find . -type f -print0 | sort -z | xargs -0 sha256sum) > verified.sha
           echo 'a22f126f5ca62a4b47b7ffebd97e1c1243dd3cbb50a42d6c505923f87e0fd24c  verified.sha' | sha256sum -c
           unset GH_TOKEN
-          (cd runtime/mastercraft2 && sha256sum -c SHA256SUMS)
-          node runtime/mastercraft2/test.mjs
-          (cd runtime/horizon && sha256sum -c SHA256SUMS)
-          (cd runtime/horizon-labels && sha256sum -c SHA256SUMS)
-          (cd runtime/horizon-refunds && sha256sum -c SHA256SUMS)
-          node runtime/apex/read.test.mjs
-          node runtime/sentinel/health.test.mjs
-          node runtime/relay/pulse.test.mjs
-          (cd runtime/vanguard && sha256sum -c SHA256SUMS)
-          (cd runtime/vanguard-batch && sha256sum -c SHA256SUMS)
-          node runtime/vanguard/test.mjs
-          npm install --prefix "$RUNNER_TEMP/pw" --ignore-scripts --no-audit --no-fund playwright@1.56.1 jsqr@1.4.0 pngjs@7.0.0
+
+      - name: Render MONOLITH in an isolated Chromium fixture
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/pw" --ignore-scripts --no-audit --no-fund playwright@1.56.1 pngjs@7.0.0
           export CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules"
-          node runtime/mastercraft2/ui.cjs
-          node runtime/vanguard/ui.cjs
-          node runtime/apex/journey.cjs
-          sudo systemctl start postgresql
-          sudo -u postgres createdb vanguard_prior
-          cat runtime/vanguard/{fixture,prior,auto-ad-prior,migration,check}.sql | sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d vanguard_prior
-          sudo -u postgres createdb vanguard_batch
-          cat runtime/vanguard/{fixture,prior,auto-ad-prior,migration}.sql runtime/vanguard-batch/{seed-fixture,migration,check}.sql | sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d vanguard_batch
-          echo 'PASS: original VANGUARD evidence, successive bounded batches, revalidation, ordinary debit, later signed evidence and idempotency.'
-          sudo -u postgres createdb horizon_ci
-          sql=(sudo -u postgres psql -X -q -v ON_ERROR_STOP=1 -d horizon_ci)
-          cat runtime/vanguard/{fixture,prior,auto-ad-prior,migration}.sql runtime/vanguard-batch/migration.sql runtime/horizon/{fixture,prior,dependencies}.sql | "${sql[@]}"
-          for phase in migration rollback migration; do
-            "${sql[@]}" --single-transaction -f - < "runtime/horizon/$phase.sql"
-          done
-          "${sql[@]}" < runtime/horizon-labels/fulfilment-fixture.sql
-          for phase in migration rollback migration; do
-            "${sql[@]}" --single-transaction -f - < "runtime/horizon-labels/$phase.sql"
-          done
-          "${sql[@]}" < runtime/horizon/check.sql
-          "${sql[@]}" < runtime/horizon-labels/check.sql
-          cat runtime/horizon-refunds/{prior-plan,fixture}.sql | "${sql[@]}"
-          for phase in migration rollback migration; do
-            "${sql[@]}" --single-transaction -f - < "runtime/horizon-refunds/$phase.sql"
-          done
-          "${sql[@]}" < runtime/horizon-refunds/check.sql
-          (cd runtime/sentinel-queue && sha256sum -c SHA256SUMS)
-          cat runtime/sentinel-queue/{fixture,prior}.sql | "${sql[@]}"
-          for phase in migration rollback migration; do
-            "${sql[@]}" --single-transaction -f - < "runtime/sentinel-queue/$phase.sql"
-          done
-          "${sql[@]}" < runtime/sentinel-queue/check.sql
-          echo 'SENTINEL verifies Marketplace warnings after completed sync and successful financial jobs. One sealed local pricing correction with the discount already included. No provider write, stock change or schedule change.' >> "$GITHUB_STEP_SUMMARY"
-          sha256sum runtime/sentinel-queue/{migration,rollback}.sql >> "$GITHUB_STEP_SUMMARY"
-  production_gate:
-    needs: verify
-    environment: phoenix66-production
-    runs-on: ubuntu-24.04
-    timeout-minutes: 3
-    steps:
-      - name: Confirm protected owner approval and exact approved target
-        env:
-          APPROVED_TARGET: ${{ vars.PHOENIX66_APPROVED_TARGET }}
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          test "$APPROVED_TARGET" = 'apparition-instruments:production:43845328622'
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" | jq -e 'any(.[]; .state=="approved" and .user.login=="lukewilliamsat-glitch" and any(.environments[]; .name=="phoenix66-production"))' >/dev/null
-          echo 'SENTINEL production review confirmed for Marketplace warnings and the sealed historical pricing correction.' >> "$GITHUB_STEP_SUMMARY"
-  publish:
-    needs: production_gate
-    environment: phoenix66-preview
-    runs-on: ubuntu-24.04
-    timeout-minutes: 4
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+          mkdir -p preview
+          node runtime/monolith/stills.cjs
+          if [[ -f runtime/monolith/story.html ]]; then
+            python3 runtime/monolith/release.py build
+            node runtime/monolith/preview.cjs
+          fi
+      - name: Save the render review
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          persist-credentials: false
-      - name: Confirm second owner approval, unchanged live Pages identity, and migration digest
-        env:
-          GH_TOKEN: ${{ github.token }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.PHOENIX66_PAGES_EDIT_TOKEN }}
-        run: |
-          set -euo pipefail
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" | jq -e 'any(.[]; .state=="approved" and .user.login=="lukewilliamsat-glitch" and any(.environments[]; .name=="phoenix66-production")) and any(.[]; .state=="approved" and .user.login=="lukewilliamsat-glitch" and any(.environments[]; .name=="phoenix66-preview"))' >/dev/null
-          endpoint="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/apparition-instruments"
-          curl -fsS --max-time 15 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint" | jq -e '.success and (.result.domains|index("apparitioninstruments.co.uk")!=null) and .result.production_branch=="production" and .result.canonical_deployment.id=="10bb84ff-36ea-4e3a-ba02-c1b2e59352c1" and .result.canonical_deployment.environment=="production" and .result.canonical_deployment.latest_stage.status=="success" and .result.canonical_deployment.deployment_trigger.metadata.commit_hash=="3c020e26162e4c509a92b43f3c103f65e3c436ac"' >/dev/null
-          (cd runtime/sentinel-queue && sha256sum -c SHA256SUMS)
-          echo "SENTINEL approved source $GITHUB_SHA. MASTERCRAFT Pages remains unchanged. Apply only the reviewed migration after this successful run." >> "$GITHUB_STEP_SUMMARY"
-          sha256sum runtime/sentinel-queue/{migration,rollback}.sql >> "$GITHUB_STEP_SUMMARY"
+          name: monolith-render-review
+          path: preview/
+          if-no-files-found: error
+          retention-days: 7
