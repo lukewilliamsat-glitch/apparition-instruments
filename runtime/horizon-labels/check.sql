@@ -19,7 +19,7 @@ begin
  loop
   begin
    update marketplace116.financial_evidence set source=source||patch where transaction_id='LABEL-demo';
-   perform expect(marketplace116a.horizon_label_cost(now(),o,'fixture','synthetic-3',prior)=prior,'invalid label '||patch);
+   perform expect(marketplace116a.horizon_label_cost(now(),o,'fixture','synthetic-3',prior)=prior,'invalid label '||patch::text);
    raise exception 'restore' using errcode='P9801';
   exception when sqlstate 'P9801' then null;end;
  end loop;
