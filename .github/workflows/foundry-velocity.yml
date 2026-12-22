@@ -1,4 +1,4 @@
-name: NEXUS | HORIZON financial reconciliation
+name: NEXUS | HORIZON signed postage
 on:
   push:
     branches: [engineering/phoenix66-preview]
@@ -42,6 +42,7 @@ jobs:
           (cd runtime/mastercraft2 && sha256sum -c SHA256SUMS)
           node runtime/mastercraft2/test.mjs
           (cd runtime/horizon && sha256sum -c SHA256SUMS)
+          (cd runtime/horizon-labels && sha256sum -c SHA256SUMS)
           node runtime/apex/read.test.mjs
           node runtime/sentinel/health.test.mjs
           node runtime/relay/pulse.test.mjs
@@ -65,9 +66,14 @@ jobs:
           for phase in migration rollback migration; do
             "${sql[@]}" --single-transaction -f - < "runtime/horizon/$phase.sql"
           done
+          "${sql[@]}" < runtime/horizon-labels/fulfilment-fixture.sql
+          for phase in migration rollback migration; do
+            "${sql[@]}" --single-transaction -f - < "runtime/horizon-labels/$phase.sql"
+          done
           "${sql[@]}" < runtime/horizon/check.sql
-          echo 'HORIZON verifies privacy coverage, late response recovery and genuine safety stops. Database only. The financial job stays paused until separate authorised reactivation.' >> "$GITHUB_STEP_SUMMARY"
-          sha256sum runtime/horizon/{migration,rollback}.sql >> "$GITHUB_STEP_SUMMARY"
+          "${sql[@]}" < runtime/horizon-labels/check.sql
+          echo 'HORIZON signed postage extends the installed receipt checks. One fresh signed label against missing postage. No label purchase, physical action or job reactivation.' >> "$GITHUB_STEP_SUMMARY"
+          sha256sum runtime/horizon-labels/{migration,rollback}.sql >> "$GITHUB_STEP_SUMMARY"
   production_gate:
     needs: verify
     environment: phoenix66-production
@@ -82,7 +88,7 @@ jobs:
           set -euo pipefail
           test "$APPROVED_TARGET" = 'apparition-instruments:production:43845328622'
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" | jq -e 'any(.[]; .state=="approved" and .user.login=="lukewilliamsat-glitch" and any(.environments[]; .name=="phoenix66-production"))' >/dev/null
-          echo 'HORIZON production review confirmed for privacy indexing and financial receipt verification only.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'HORIZON production review confirmed for signed label cost and matched-order indexing only.' >> "$GITHUB_STEP_SUMMARY"
   publish:
     needs: production_gate
     environment: phoenix66-preview
@@ -102,6 +108,6 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" | jq -e 'any(.[]; .state=="approved" and .user.login=="lukewilliamsat-glitch" and any(.environments[]; .name=="phoenix66-production")) and any(.[]; .state=="approved" and .user.login=="lukewilliamsat-glitch" and any(.environments[]; .name=="phoenix66-preview"))' >/dev/null
           endpoint="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/apparition-instruments"
           curl -fsS --max-time 15 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint" | jq -e '.success and (.result.domains|index("apparitioninstruments.co.uk")!=null) and .result.production_branch=="production" and .result.canonical_deployment.id=="10bb84ff-36ea-4e3a-ba02-c1b2e59352c1" and .result.canonical_deployment.environment=="production" and .result.canonical_deployment.latest_stage.status=="success" and .result.canonical_deployment.deployment_trigger.metadata.commit_hash=="3c020e26162e4c509a92b43f3c103f65e3c436ac"' >/dev/null
-          (cd runtime/horizon && sha256sum -c SHA256SUMS)
-          echo "HORIZON approved source $GITHUB_SHA. MASTERCRAFT Pages remains unchanged. Apply only the reviewed migration after this successful run." >> "$GITHUB_STEP_SUMMARY"
-          sha256sum runtime/horizon/{migration,rollback}.sql >> "$GITHUB_STEP_SUMMARY"
+          (cd runtime/horizon-labels && sha256sum -c SHA256SUMS)
+          echo "HORIZON signed postage approved source $GITHUB_SHA. MASTERCRAFT Pages remains unchanged. Apply only the reviewed migration after this successful run." >> "$GITHUB_STEP_SUMMARY"
+          sha256sum runtime/horizon-labels/{migration,rollback}.sql >> "$GITHUB_STEP_SUMMARY"

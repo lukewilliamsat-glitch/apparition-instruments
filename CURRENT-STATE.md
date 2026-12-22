@@ -1,5 +1,11 @@
 # CURRENT STATE — Apparition Instruments
 
+## HORIZON signed postage · 22 December 2026
+
+The base HORIZON migration was installed after both reviews and successful run 51162864576 at `698f387c172dd0ee274b5a91701094f3761a288c`. Scope passed in 1.2 ms. The production read-only plan found signed transaction and advertising charges in 1.83 seconds. Installation left order, revision, packaging movement and inventory record counts unchanged. Financial reconciliation remains safety-paused.
+
+This follow-up covers one missing case found during verification. A signed eBay label can arrive after import while the local postage field remains empty. Apply only `runtime/horizon-labels/migration.sql` after both new owner reviews and successful readback. Keep settings and any restart separate. No new website build or provider writes. See `runtime/horizon-labels/README.md`.
+
 ## HORIZON · 22 December 2026
 
 Protected database candidate on MASTERCRAFT source `3c020e26162e4c509a92b43f3c103f65e3c436ac`, deployment `10bb84ff-36ea-4e3a-ba02-c1b2e59352c1`, artifact 17543584101. The VANGUARD evidence corrections have committed. Three subsequent financial jobs saved six distinct revisions but exceeded the worker response deadline. The existing safety stop paused financial reconciliation. The other five jobs remained active at review.
