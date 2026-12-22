@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22.20.0'
-      - name: Verify exact parent, protected policy and evidence corrections
+      - name: Verify protected parent and financial evidence fixtures
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

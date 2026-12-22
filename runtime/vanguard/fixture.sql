@@ -27,7 +27,7 @@ create function marketplace116a.privacy_order_clear(uuid) returns boolean langua
 create function public.command63_finance_basis(orders) returns text language sql immutable as $$select 'fixture'::text$$;
 create function marketplace116.d4_is_ad(jsonb) returns boolean language sql immutable as $$select coalesce($1->>'type'='Ad fee',false)$$;
 create function marketplace116a.autonomy_claimed(text) returns boolean language sql stable as $$select false$$;
-create function marketplace116a.autonomy_fee_plan(timestamptz) returns table(order_id uuid,revision bigint,basis text,document jsonb) language sql stable as $$select id,1::bigint,'fixture','{}'::jsonb from orders where false$$;
+create function marketplace116a.autonomy_fee_plan(timestamptz) returns table(order_id uuid,revision bigint,basis text,document jsonb) language sql stable as $$select id,1::bigint,'fixture','{}'::jsonb from public.orders where false$$;
 create function public.command63_financial_evidence(p_order uuid) returns jsonb language sql stable as $$
  select jsonb_build_object('orderBasisHash','fixture','fulfilmentIssues','[]'::jsonb,'packaging',
  jsonb_build_object('minor',h.packaging_minor,'state',h.cost_state,'source','QUARTERMASTER historical packaging '||h.order_id),
