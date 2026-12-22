@@ -1,0 +1,12 @@
+# HORIZON | Full refund reconciliation
+
+The eBay order can be explicitly FULLY_REFUNDED even when a line-level refund has no usable refund ID. The seller debit can be smaller than the buyer refund because eBay returns eligible fees. The current order sync already nets these credits. The previous automatic planner correctly declines the incomplete line record but can leave the order paid after the net fee is recorded.
+
+This extension recognises a narrow completed full refund through the existing five-minute financial writer. It records an existing refund locally. It cannot pay anyone, change physical stock, return goods, dispatch, notify a customer or change the scheduler.
+
+- Use the original proof first. For an already-netted fee, require a recent gap-free, completed seller sync with the matching admin, request, current revision, unchanged basis, exact order, single line and prices. Require explicit full refund status plus one fresh signed refund debit, matching original sale and shipping label, and an independently recorded organic sale. Conflicting, partial, stale, duplicated, unlinked or ambiguous financial evidence stays in review.
+- Match the exact variable and regulatory fee components to the original line and the retained fixed fee. Require the seller debit plus verified credits to equal the entire customer payment. The ledger uses the signed transaction identifier as its own adjustment key. No provider refund ID is invented. Additional credit is zero because the saved net fee already includes the credit.
+- Preserve unknown taxes, reported advertising, postage, fulfilment and stock. Carry over an existing QUARTERMASTER historical packaging estimate only into a blank packaging slot. Require the existing actor, lease, locks, privacy, revision, canonical save, receipt and audit checks. Contention with sync defers to review.
+- CI runs prior workflows, both directions of this migration and disposable end-to-end job tests using synthetic orders and an isolated financial storage boundary. Test fixtures are never for deployment.
+
+Both original GitHub owner approvals and the exact Pages readback are required. Apply only this directory's migration.sql as a transaction. Check the plan and next normal scheduled receipt. Rollback restores the prior writer and removes the helper without rewriting any financial records. No direct edits to commercial tables on installation.

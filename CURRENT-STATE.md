@@ -1,5 +1,11 @@
 # CURRENT STATE — Apparition Instruments
 
+## HORIZON confirmed full refunds · 22 December 2026
+
+Signed postage and receipt verification are live after both reviews and successful run 51164685589. Financial reconciliation resumed at five minutes through COMMAND with the owner's permission. Three consecutive scheduled runs succeeded. The newest verified fee, advertising and label entries were saved once. A separate completed eBay full refund was still marked paid after the seller fee was netted. The missing refund event ID prevents the ordinary proof path.
+
+This protected candidate adds local recognition only when a full order status, signed debit, individual fee reversals, current order receipt and existing net fee agree. No new customer payment or physical action. Both owner reviews and successful readback precede the database migration in `runtime/horizon-refunds`. The existing scheduler and Pages deployment remain in place.
+
 ## HORIZON signed postage · 22 December 2026
 
 The base HORIZON migration was installed after both reviews and successful run 51162864576 at `698f387c172dd0ee274b5a91701094f3761a288c`. Scope passed in 1.2 ms. The production read-only plan found signed transaction and advertising charges in 1.83 seconds. Installation left order, revision, packaging movement and inventory record counts unchanged. Financial reconciliation remains safety-paused.

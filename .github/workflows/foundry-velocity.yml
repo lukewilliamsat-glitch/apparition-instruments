@@ -1,4 +1,4 @@
-name: NEXUS | HORIZON signed postage
+name: NEXUS | HORIZON confirmed full refunds
 on:
   push:
     branches: [engineering/phoenix66-preview]
@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22.20.0'
-      - name: Verify MASTERCRAFT seal, journeys, reconciliation and signed postage
+      - name: Verify MASTERCRAFT seal, journeys, signed postage and full refunds
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -43,6 +43,7 @@ jobs:
           node runtime/mastercraft2/test.mjs
           (cd runtime/horizon && sha256sum -c SHA256SUMS)
           (cd runtime/horizon-labels && sha256sum -c SHA256SUMS)
+          (cd runtime/horizon-refunds && sha256sum -c SHA256SUMS)
           node runtime/apex/read.test.mjs
           node runtime/sentinel/health.test.mjs
           node runtime/relay/pulse.test.mjs
@@ -72,8 +73,13 @@ jobs:
           done
           "${sql[@]}" < runtime/horizon/check.sql
           "${sql[@]}" < runtime/horizon-labels/check.sql
-          echo 'HORIZON signed postage extends the installed receipt checks. One fresh signed label against missing postage. No label purchase, physical action or job reactivation.' >> "$GITHUB_STEP_SUMMARY"
-          sha256sum runtime/horizon-labels/{migration,rollback}.sql >> "$GITHUB_STEP_SUMMARY"
+          cat runtime/horizon-refunds/{prior-plan,fixture}.sql | "${sql[@]}"
+          for phase in migration rollback migration; do
+            "${sql[@]}" --single-transaction -f - < "runtime/horizon-refunds/$phase.sql"
+          done
+          "${sql[@]}" < runtime/horizon-refunds/check.sql
+          echo 'Recognise already completed full eBay refunds with a signed seller debit and an already credited fee. Local financial reconciliation only. No payment, dispatch or physical action.' >> "$GITHUB_STEP_SUMMARY"
+          sha256sum runtime/horizon-refunds/{migration,rollback}.sql >> "$GITHUB_STEP_SUMMARY"
   production_gate:
     needs: verify
     environment: phoenix66-production
@@ -88,7 +94,7 @@ jobs:
           set -euo pipefail
           test "$APPROVED_TARGET" = 'apparition-instruments:production:43845328622'
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" | jq -e 'any(.[]; .state=="approved" and .user.login=="lukewilliamsat-glitch" and any(.environments[]; .name=="phoenix66-production"))' >/dev/null
-          echo 'HORIZON production review confirmed for signed label cost and matched-order indexing only.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'HORIZON production review confirmed for local recognition of completed eBay refunds only.' >> "$GITHUB_STEP_SUMMARY"
   publish:
     needs: production_gate
     environment: phoenix66-preview
@@ -108,6 +114,6 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" | jq -e 'any(.[]; .state=="approved" and .user.login=="lukewilliamsat-glitch" and any(.environments[]; .name=="phoenix66-production")) and any(.[]; .state=="approved" and .user.login=="lukewilliamsat-glitch" and any(.environments[]; .name=="phoenix66-preview"))' >/dev/null
           endpoint="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/apparition-instruments"
           curl -fsS --max-time 15 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint" | jq -e '.success and (.result.domains|index("apparitioninstruments.co.uk")!=null) and .result.production_branch=="production" and .result.canonical_deployment.id=="10bb84ff-36ea-4e3a-ba02-c1b2e59352c1" and .result.canonical_deployment.environment=="production" and .result.canonical_deployment.latest_stage.status=="success" and .result.canonical_deployment.deployment_trigger.metadata.commit_hash=="3c020e26162e4c509a92b43f3c103f65e3c436ac"' >/dev/null
-          (cd runtime/horizon-labels && sha256sum -c SHA256SUMS)
-          echo "HORIZON signed postage approved source $GITHUB_SHA. MASTERCRAFT Pages remains unchanged. Apply only the reviewed migration after this successful run." >> "$GITHUB_STEP_SUMMARY"
-          sha256sum runtime/horizon-labels/{migration,rollback}.sql >> "$GITHUB_STEP_SUMMARY"
+          (cd runtime/horizon-refunds && sha256sum -c SHA256SUMS)
+          echo "HORIZON confirmed full refunds approved source $GITHUB_SHA. MASTERCRAFT Pages remains unchanged. Apply only the reviewed migration after this successful run." >> "$GITHUB_STEP_SUMMARY"
+          sha256sum runtime/horizon-refunds/{migration,rollback}.sql >> "$GITHUB_STEP_SUMMARY"
