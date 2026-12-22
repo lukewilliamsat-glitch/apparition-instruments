@@ -1,4 +1,4 @@
-name: NEXUS | HORIZON confirmed full refunds
+name: NEXUS | SENTINEL Marketplace reconciliation
 on:
   push:
     branches: [engineering/phoenix66-preview]
@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22.20.0'
-      - name: Verify MASTERCRAFT seal, journeys and full refund reconciliation
+      - name: Verify MASTERCRAFT seal, journeys and SENTINEL warning lifecycle
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -78,8 +78,14 @@ jobs:
             "${sql[@]}" --single-transaction -f - < "runtime/horizon-refunds/$phase.sql"
           done
           "${sql[@]}" < runtime/horizon-refunds/check.sql
-          echo 'Recognise already completed full eBay refunds with a signed seller debit and an already credited fee. Local financial reconciliation only. No payment, dispatch or physical action.' >> "$GITHUB_STEP_SUMMARY"
-          sha256sum runtime/horizon-refunds/{migration,rollback}.sql >> "$GITHUB_STEP_SUMMARY"
+          (cd runtime/sentinel-queue && sha256sum -c SHA256SUMS)
+          cat runtime/sentinel-queue/{fixture,prior}.sql | "${sql[@]}"
+          for phase in migration rollback migration; do
+            "${sql[@]}" --single-transaction -f - < "runtime/sentinel-queue/$phase.sql"
+          done
+          "${sql[@]}" < runtime/sentinel-queue/check.sql
+          echo 'SENTINEL verifies Marketplace warnings after completed sync and successful financial jobs. One sealed local pricing correction with the discount already included. No provider write, stock change or schedule change.' >> "$GITHUB_STEP_SUMMARY"
+          sha256sum runtime/sentinel-queue/{migration,rollback}.sql >> "$GITHUB_STEP_SUMMARY"
   production_gate:
     needs: verify
     environment: phoenix66-production
@@ -94,7 +100,7 @@ jobs:
           set -euo pipefail
           test "$APPROVED_TARGET" = 'apparition-instruments:production:43845328622'
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" | jq -e 'any(.[]; .state=="approved" and .user.login=="lukewilliamsat-glitch" and any(.environments[]; .name=="phoenix66-production"))' >/dev/null
-          echo 'HORIZON production review confirmed for local recognition of completed eBay refunds only.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'SENTINEL production review confirmed for Marketplace warnings and the sealed historical pricing correction.' >> "$GITHUB_STEP_SUMMARY"
   publish:
     needs: production_gate
     environment: phoenix66-preview
@@ -114,6 +120,6 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" | jq -e 'any(.[]; .state=="approved" and .user.login=="lukewilliamsat-glitch" and any(.environments[]; .name=="phoenix66-production")) and any(.[]; .state=="approved" and .user.login=="lukewilliamsat-glitch" and any(.environments[]; .name=="phoenix66-preview"))' >/dev/null
           endpoint="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/apparition-instruments"
           curl -fsS --max-time 15 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint" | jq -e '.success and (.result.domains|index("apparitioninstruments.co.uk")!=null) and .result.production_branch=="production" and .result.canonical_deployment.id=="10bb84ff-36ea-4e3a-ba02-c1b2e59352c1" and .result.canonical_deployment.environment=="production" and .result.canonical_deployment.latest_stage.status=="success" and .result.canonical_deployment.deployment_trigger.metadata.commit_hash=="3c020e26162e4c509a92b43f3c103f65e3c436ac"' >/dev/null
-          (cd runtime/horizon-refunds && sha256sum -c SHA256SUMS)
-          echo "HORIZON confirmed full refunds approved source $GITHUB_SHA. MASTERCRAFT Pages remains unchanged. Apply only the reviewed migration after this successful run." >> "$GITHUB_STEP_SUMMARY"
-          sha256sum runtime/horizon-refunds/{migration,rollback}.sql >> "$GITHUB_STEP_SUMMARY"
+          (cd runtime/sentinel-queue && sha256sum -c SHA256SUMS)
+          echo "SENTINEL approved source $GITHUB_SHA. MASTERCRAFT Pages remains unchanged. Apply only the reviewed migration after this successful run." >> "$GITHUB_STEP_SUMMARY"
+          sha256sum runtime/sentinel-queue/{migration,rollback}.sql >> "$GITHUB_STEP_SUMMARY"

@@ -1,5 +1,11 @@
 # CURRENT STATE — Apparition Instruments
 
+## SENTINEL Marketplace reconciliation · 22 December 2026
+
+HORIZON full refunds passed both reviews in run 51170215958. The scheduled writer recorded the completed refund once and the next cycle made no further change. All six jobs remain enabled. Read-only review found six stale advertising warnings, two lookup alerts on one archived order, one reconciled refund and one protected pricing discrepancy.
+
+This protected database candidate rechecks current warnings after successful financial reconciliation and completed manual sync. The owner approved one audited pricing correction for a sale already recorded at its net price. The proposal is pinned to the existing seller, order, prior revision and evidence. The deployment itself does not edit commercial records. Both owner reviews and successful live Pages readback are required before applying only `runtime/sentinel-queue/migration.sql`. Verify the next two normal scheduled runs. See `runtime/sentinel-queue/README.md`.
+
 ## HORIZON confirmed full refunds · 22 December 2026
 
 Signed postage and receipt verification are live after both reviews and successful run 51164685589. Financial reconciliation resumed at five minutes through COMMAND with the owner's permission. Three consecutive scheduled runs succeeded. The newest verified fee, advertising and label entries were saved once. A separate completed eBay full refund was still marked paid after the seller fee was netted. The missing refund event ID prevents the ordinary proof path.
