@@ -1,5 +1,9 @@
 # CURRENT STATE — Apparition Instruments
 
+## VANGUARD — COMMAND consolidation and financial evidence · 22 December 2026
+
+**Protected candidate; not yet live.** Extends the exact APEX release, with TERMINUS stock coverage retained. Consolidates Overview, OMNISCIENCE and DOMINION; groups Sales, Stock & purchasing and Catalogue in that order; merges communications views. Separates pending checks from financial review. Adds bounded report-backed organic fee reconciliation, explicit provider promotion proof, audited packaging correction and verified-zero guards, preserving unknown costs and historical records. See `runtime/vanguard/README.md`. Both protected owner approvals remain necessary. The exact private evidence seed is not in the repository; activate the reviewed migration and jobs worker only after successful protected publication.
+
 ## TERMINUS — NEXUS closure · 22 December 2026
 
 **Candidate awaiting protected testing and both owner approvals.** APEX remains the verified Pages source; no duplicate static upload is required. Enrol currently active positive item counts and future eligible stock changes through the existing authority, preserving physical quantities and unknown acquisition evidence. This database-only correction reuses the verified stock ledger and keeps existing provider job and checkout paths unchanged. See `runtime/terminus/README.md` for scope and history-preserving rollback. Activate only the protected, reviewed migration after the successful approval run. Historical evidence gaps, current provider verification and operational exceptions remain separately identified.
