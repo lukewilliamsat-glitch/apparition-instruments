@@ -113,12 +113,12 @@ export async function init(section) {
         input.disabled = false;
         if (reset) reset.disabled = false;
         section.dataset.response = 'ready';
-      } catch { unavailable(); }
+      } catch (err) { console.warn("Signal Lab unavailable",err.message); unavailable(); }
     }
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
     input.addEventListener('input',schedule);
     input.addEventListener('change',schedule);
     reset?.addEventListener('click', () => { input.value = input.defaultValue; schedule(); });
     update();
-  } catch { unavailable(); }
+  } catch (err) { console.warn("Signal Lab unavailable",err.message); unavailable(); }
 }

@@ -117,6 +117,7 @@ async function verify(browser, mode, width, height) {
     });
     const page = await context.newPage();
     page.setDefaultTimeout(12000);
+    page.on('console',m=>{if (m.type()==='warning' && /[Ss]ignal|response/.test(m.text())) console.log('studio',m.text())});
     page.on('pageerror', error => failures.add(error.message));
     await page.goto(origin + '/');
     await fits(page);

@@ -39,6 +39,7 @@ async function review(browser, name, width, height) {
     return route.fulfill({path:file,contentType:type});
   });
   const page = await context.newPage();
+  page.on('console',m=>{if (m.type()==='warning' && /[Ss]ignal|response/.test(m.text())) console.log('studio',m.text())});
   page.on('pageerror', error => errors.add(error.message));
   const snap = async (id, y) => {
     await scrollFrame(page, y);
@@ -52,7 +53,7 @@ async function review(browser, name, width, height) {
       await document.fonts.ready;
     });
     await page.screenshot({path:path.join(dir,id+'.jpg'),type:'jpeg',quality:92});
-    console.log(name, id, await page.evaluate(() => ({y:scrollY,width:document.documentElement.scrollWidth})));
+    console.log(name, id, await page.evaluate(() => ({y:scrollY,width:document.documentElement.scrollWidth,inner:innerWidth,lab:document.querySelector('#signal-forge').dataset.response})));
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Unexpected horizontal overflow at '+id);
   };
   try {
@@ -63,8 +64,7 @@ async function review(browser, name, width, height) {
       null,{timeout:25000});
     assert.equal(await hero.getAttribute('data-state'),'ready',name+' render unavailable');
     const travel = await hero.evaluate(element => {
-      const stage = element.querySelector('.ph-viewport');
-      return Math.max(0,element.offsetHeight - (stage?.offsetHeight || innerHeight));
+      return element.querySelector('#ph-revelation').offsetTop - element.querySelector('#ph-void').offsetTop;
     });
     assert(travel > 0,'The hero should have a scroll path');
     await snap('01-hero',0);
@@ -88,8 +88,8 @@ async function review(browser, name, width, height) {
         fs.rmSync(frames,{recursive:true,force:true});
       }
     }
-    await snap('02-inspection',travel*0.5);
-    await snap('03-assembly',travel*0.94);
+    await snap('02-inspection',await hero.evaluate(el=>el.querySelector('#ph-anatomy').offsetTop - el.querySelector('#ph-void').offsetTop));
+    await snap('03-assembly',travel);
     for (const [i,id] of shots.entries()) {
       const target = await page.locator('#'+id).evaluate(element => {
         const bounds = element.getBoundingClientRect();

@@ -57,8 +57,10 @@ function render() {
   if (document.hidden) return;
   const rect = home.getBoundingClientRect();
   if (rect.bottom < 0 || rect.top > innerHeight) return;
-  const room = pages[0].offsetHeight;
-  const p = clamp(-rect.top / room, 0, 2);
+  const middle = pages[1].offsetTop - pages[0].offsetTop;
+  const end = pages[2].offsetTop - pages[0].offsetTop;
+  const y = -rect.top;
+  const p = y <= middle ? clamp(y / middle) : 1 + clamp((y - middle) / (end - middle));
   const next = Math.round(p);
   if (next !== chapter) {
     chapter = next;
@@ -179,7 +181,7 @@ request();
 const lab = document.querySelector('#signal-forge');
 async function connect() {
   try { await (await import('./response.mjs')).init(lab); }
-  catch { lab.dataset.response = 'unavailable'; }
+  catch (err) { console.warn("Could not load response",err.message); lab.dataset.response = 'unavailable'; }
 }
 if ('IntersectionObserver' in window) {
   const observer = new IntersectionObserver(entries => {

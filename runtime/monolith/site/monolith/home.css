@@ -236,3 +236,16 @@ html:has(body.monolith-page){scroll-padding-top:0}
  #monolith *,#monolith *:before,#monolith *:after{transition:none!important;animation:none!important}
  #monolith .mn-specimens a:hover img{transform:none}
 }
+
+#monolith #ph-home h1{font-size:min(7.62vw,139px);white-space:nowrap}
+#monolith .mn-frame{width:min(106%,calc((var(--room) - 120px)*1.5))}
+#monolith .mn-study img{width:130%;margin-left:-16%}
+#monolith .mn-study{overflow:clip;border-radius:3px;mask-image:linear-gradient(to bottom,transparent,black 10% 90%,transparent)}
+@media (max-width:1180px){
+ #monolith #ph-home h1{font-size:8.12vw}
+}
+@media (max-width:760px){
+ #monolith #ph-home h1{font-size:clamp(52px,min(17vw,8.6svh),96px)}
+ #monolith .mn-frame{width:min(100%,calc((var(--viewer) - 62px)*1.5))}
+ #monolith .mn-study img{width:104%;margin-left:-2%}
+}
