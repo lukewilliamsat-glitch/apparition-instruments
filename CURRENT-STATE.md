@@ -1,5 +1,13 @@
 # CURRENT STATE — Apparition Instruments
 
+## MONOLITH homepage · 22 December 2026
+
+SENTINEL completed both owner reviews and published its database migration in run [51186882601](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/51186882601). The prior Pages deployment is MASTERCRAFT at `3c020e26162e4c509a92b43f3c103f65e3c436ac` (807 paths). Its Cloudflare deployment `10bb84ff-36ea-4e3a-ba02-c1b2e59352c1` is the recovery point.
+
+This candidate replaces only the root homepage and adds its assets under `/monolith/`. The original harness, deployed parts, shared navigation, live store notices, Signal Lab maths, wiring tools, kit builder and shopping routes are reused. Expired workshop posts stay in the archive. No migrations, inventory changes or automation changes. Build from the verified parent artifact as specified in `.github/workflows/foundry-velocity.yml`. The reviewed tree must match `627ef1fb1a9c86d50c967881b5e3b1720061d26d04b0ce43fc23e552f2820e7c`. See the MONOLITH review artifact for desktop and phone captures.
+
+Publication requires the existing owner reviews in sequence, first `phoenix66-production` and then `phoenix66-preview`. Confirm the publish job and byte comparisons before treating this candidate as live. Use the new sealed Pages artifact from that successful run as the next baseline.
+
 ## SENTINEL Marketplace reconciliation · 22 December 2026
 
 HORIZON full refunds passed both reviews in run 51170215958. The scheduled writer recorded the completed refund once and the next cycle made no further change. All six jobs remain enabled. Read-only review found six stale advertising warnings, two lookup alerts on one archived order, one reconciled refund and one protected pricing discrepancy.

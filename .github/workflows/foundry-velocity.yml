@@ -1,4 +1,4 @@
-name: NEXUS | SENTINEL Marketplace reconciliation
+name: MONOLITH | Apparition Instruments
 on:
   push:
     branches: [engineering/phoenix66-preview]
@@ -13,7 +13,10 @@ jobs:
   verify:
     if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 28
+    outputs:
+      files: ${{ steps.seal.outputs.files }}
+      receipts: ${{ steps.seal.outputs.receipts }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -21,7 +24,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22.20.0'
-      - name: Verify MASTERCRAFT seal, journeys and SENTINEL warning and receipt lifecycle
+      - name: Verify MASTERCRAFT baseline and both protection rules
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -39,6 +42,17 @@ jobs:
           (cd static && find . -type f -print0 | sort -z | xargs -0 sha256sum) > verified.sha
           echo 'a22f126f5ca62a4b47b7ffebd97e1c1243dd3cbb50a42d6c505923f87e0fd24c  verified.sha' | sha256sum -c
           unset GH_TOKEN
+
+      - name: Build only the homepage on the verified static tree
+        run: |
+          set -euo pipefail
+          python3 runtime/monolith/release.py build
+          test -f runtime/monolith/expected.sha256
+          (cd static && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > candidate.sha
+          echo "$(cat runtime/monolith/expected.sha256)  candidate.sha" | sha256sum -c
+      - name: Check the storefront, workshop, stock and financial regressions
+        run: |
+          set -euo pipefail
           (cd runtime/mastercraft2 && sha256sum -c SHA256SUMS)
           node runtime/mastercraft2/test.mjs
           (cd runtime/horizon && sha256sum -c SHA256SUMS)
@@ -84,15 +98,65 @@ jobs:
             "${sql[@]}" --single-transaction -f - < "runtime/sentinel-queue/$phase.sql"
           done
           "${sql[@]}" < runtime/sentinel-queue/check.sql
-          echo 'SENTINEL verifies Marketplace warnings after completed sync and successful financial jobs. One sealed local pricing correction with the discount already included. No provider write, stock change or schedule change.' >> "$GITHUB_STEP_SUMMARY"
-          sha256sum runtime/sentinel-queue/{migration,rollback}.sql >> "$GITHUB_STEP_SUMMARY"
+      - name: Exercise MONOLITH and capture desktop and mobile journeys
+        run: |
+          set -euo pipefail
+          export CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules"
+          if ! command -v ffmpeg > /dev/null; then
+            python3 -m pip install --disable-pip-version-check --only-binary=:all: --no-deps --target "$RUNNER_TEMP/encoder" imageio-ffmpeg==0.6.0
+            export FFMPEG="$(PYTHONPATH="$RUNNER_TEMP/encoder" python3 -c 'import imageio_ffmpeg as io;print(io.get_ffmpeg_exe())')"
+            test -x "$FFMPEG"
+          fi
+          node runtime/monolith/test.cjs
+          node runtime/monolith/review.cjs
+          for size in desktop mobile; do
+            test -s "review/$size.mp4"
+            test -s "review/$size/01-hero.jpg"
+          done
+      - name: Save the homepage review
+        id: review
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: monolith-homepage-review
+          path: review/
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+      - name: Seal the exact reviewed tree
+        id: seal
+        env:
+          REVIEW_URL: ${{ steps.review.outputs.artifact-url }}
+        run: |
+          set -euo pipefail
+          python3 runtime/monolith/release.py seal
+          cmp candidate.sha seal/FILES.sha256
+          echo "files=$(sha256sum seal/FILES.sha256 | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo "receipts=$(sha256sum seal/SHA256SUMS | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          {
+            echo '## MONOLITH'
+            echo 'Homepage and page-local assets only. Both existing owner reviews required.'
+            echo
+            echo "[Desktop and mobile screenshots and six-second scroll studies]($REVIEW_URL)"
+            echo
+            echo "Source $GITHUB_SHA"
+            echo '~~~'
+            sha256sum seal/FILES.sha256
+            cat seal/CHANGED
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: foundry-velocity-static
+          path: seal/
+          if-no-files-found: error
+          compression-level: 0
   production_gate:
     needs: verify
     environment: phoenix66-production
     runs-on: ubuntu-24.04
     timeout-minutes: 3
     steps:
-      - name: Confirm protected owner approval and exact approved target
+      - name: Confirm protected target and exact owner approval
         env:
           APPROVED_TARGET: ${{ vars.PHOENIX66_APPROVED_TARGET }}
           GH_TOKEN: ${{ github.token }}
@@ -100,17 +164,40 @@ jobs:
           set -euo pipefail
           test "$APPROVED_TARGET" = 'apparition-instruments:production:43845328622'
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" | jq -e 'any(.[]; .state=="approved" and .user.login=="lukewilliamsat-glitch" and any(.environments[]; .name=="phoenix66-production"))' >/dev/null
-          echo 'SENTINEL production review confirmed for Marketplace warnings and the sealed historical pricing correction.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'MONOLITH production review confirmed. Publication requires the second owner review.' >> "$GITHUB_STEP_SUMMARY"
   publish:
-    needs: production_gate
+    needs: [verify, production_gate]
     environment: phoenix66-preview
     runs-on: ubuntu-24.04
-    timeout-minutes: 4
+    timeout-minutes: 12
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          persist-credentials: false
-      - name: Confirm second owner approval, unchanged live Pages identity, and migration digest
+          name: foundry-velocity-static
+          path: ${{ runner.temp }}/foundry-velocity
+      - name: Verify the same reviewed source, manifest and publication scope
+        env:
+          APPROVED_FILES: ${{ needs.verify.outputs.files }}
+          APPROVED_RECEIPTS: ${{ needs.verify.outputs.receipts }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/foundry-velocity"
+          echo "$APPROVED_RECEIPTS  SHA256SUMS" | sha256sum -c
+          sha256sum -c SHA256SUMS
+          echo "$APPROVED_FILES  FILES.sha256" | sha256sum -c
+          test "$(cat SOURCE)" = "$GITHUB_SHA"
+          unzip -q static.zip -d static
+          (cd static && sha256sum -c ../FILES.sha256 --quiet)
+          (cd static && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > published.sha
+          cmp FILES.sha256 published.sha
+          test "$(head -n1 CHANGED)" = index.html
+          if grep -Ev '^(index[.]html|monolith/[a-zA-Z0-9_./-]+)$' CHANGED; then exit 1; fi
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.20.0'
+      - name: Prepare the approved Pages uploader
+        run: npm install --prefix "$RUNNER_TEMP/cloudflare-uploader" --ignore-scripts --no-audit --no-fund --package-lock=false --save=false wrangler@4.162.0
+      - name: Verify rollback, publish once and compare the served bytes
         env:
           GH_TOKEN: ${{ github.token }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
@@ -118,8 +205,58 @@ jobs:
         run: |
           set -euo pipefail
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" | jq -e 'any(.[]; .state=="approved" and .user.login=="lukewilliamsat-glitch" and any(.environments[]; .name=="phoenix66-production")) and any(.[]; .state=="approved" and .user.login=="lukewilliamsat-glitch" and any(.environments[]; .name=="phoenix66-preview"))' >/dev/null
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$GITHUB_REF_NAME" --jq .object.sha)" = "$GITHUB_SHA"
+          work="$RUNNER_TEMP/foundry-velocity"
+
           endpoint="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/apparition-instruments"
-          curl -fsS --max-time 15 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint" | jq -e '.success and (.result.domains|index("apparitioninstruments.co.uk")!=null) and .result.production_branch=="production" and .result.canonical_deployment.id=="10bb84ff-36ea-4e3a-ba02-c1b2e59352c1" and .result.canonical_deployment.environment=="production" and .result.canonical_deployment.latest_stage.status=="success" and .result.canonical_deployment.deployment_trigger.metadata.commit_hash=="3c020e26162e4c509a92b43f3c103f65e3c436ac"' >/dev/null
-          (cd runtime/sentinel-queue && sha256sum -c SHA256SUMS)
-          echo "SENTINEL approved source $GITHUB_SHA. MASTERCRAFT Pages remains unchanged. Apply only the reviewed migration after this successful run." >> "$GITHUB_STEP_SUMMARY"
-          sha256sum runtime/sentinel-queue/{migration,rollback}.sql >> "$GITHUB_STEP_SUMMARY"
+          prior='10bb84ff-36ea-4e3a-ba02-c1b2e59352c1'
+          echo "Recovery deployment $prior"
+          prior_source='3c020e26162e4c509a92b43f3c103f65e3c436ac'
+          candidate="$GITHUB_SHA"
+          project() { curl -fsS --max-time 12 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint"; }
+          project | jq -e --arg id "$prior" --arg source "$prior_source" \
+            '.success and (.result.domains|index("apparitioninstruments.co.uk")!=null) and .result.production_branch=="production" and .result.canonical_deployment.id==$id and .result.canonical_deployment.environment=="production" and .result.canonical_deployment.latest_stage.status=="success" and .result.canonical_deployment.deployment_trigger.metadata.commit_hash==$source' >/dev/null
+          curl -fsS --max-time 12 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint/deployments/$prior" |
+            jq -e --arg id "$prior" '.success and .result.id==$id and .result.environment=="production" and .result.latest_stage.status=="success"' >/dev/null
+          cd "$work"
+          node --input-type=module <<'PROBE'
+          import assert from 'node:assert/strict';
+          import {pathToFileURL} from 'node:url';
+          const {publicBackendConfig:config}=await import(pathToFileURL(process.cwd()+'/static/backend/public-config.mjs').href);
+          assert.equal(new URL(config.url).hostname,'acdxpxvksvdwfajntzfx.supabase.co');
+          const headers={apikey:config.publishableKey,'Content-Type':'application/json'};
+          for(const [name,body] of [['masterwork_bench',{p_action:'used',p_data:{units:[]}}],['command63_financial_nexus',{p_order_ids:[]}],['watchtower_b_test_orders',{p_action:'list'}],['nexus_resolution_coverage',{p_actor:'00000000-0000-4000-8000-000000000001',p_subject:'fixture-denied',p_action:'inventory',p_keys:[]}],['omniscience92_scope',{p_from:'2026-12-01',p_to:'2026-12-15'}]]){
+            const res=await fetch(config.url+'/rest/v1/rpc/'+name,{method:'POST',headers,body:JSON.stringify(body),signal:AbortSignal.timeout(12000)});
+            assert([401,403].includes(res.status),'Protected RPC must exist and deny anonymous access: '+name+' '+res.status);
+          }
+          console.log('Financial Core and protected administrative RPCs deny anonymous access; no provider requests performed.');
+          PROBE
+          "$RUNNER_TEMP/cloudflare-uploader/node_modules/.bin/wrangler" pages deploy "$work/static" \
+            --project-name=apparition-instruments --branch=production --commit-hash="$candidate" \
+            --commit-dirty=true --commit-message="MONOLITH homepage"
+          project | jq -e --arg old "$prior" --arg source "$candidate" \
+            'select(.success) | .result.canonical_deployment | select(.id!=$old and .environment=="production" and .latest_stage.status=="success" and .deployment_trigger.metadata.commit_hash==$source) | {id,environment,source:.deployment_trigger.metadata.commit_hash}' | tee -a "$GITHUB_STEP_SUMMARY"
+          readback() {
+            local route="$1" expected="$2" attempt status
+            for attempt in {1..6}; do
+              status=$(curl --silent --show-error --max-time 14 --max-filesize 26214400 --output served --write-out '%{http_code}' "https://apparitioninstruments.co.uk$route") || true
+              if [[ "$status" = "200" ]] && cmp -s "$work/static/$expected" served; then
+                printf 'MATCH %s\n' "$route"
+                return
+              fi
+              if [[ "$attempt" != 6 ]]; then sleep 6; fi
+            done
+            printf 'Readback differs for %s (HTTP %s)\n' "$route" "$status" >&2
+            return 1
+          }
+          while IFS= read -r path; do
+            if [[ "$path" == *index.html ]]; then
+              readback "/${path%index.html}" "$path"
+            else
+              readback "/$path?build=monolith-$candidate" "$path"
+            fi
+          done < "$work/CHANGED"
+          readback "/wiring-kits/" "wiring-kits/index.html"
+          readback "/components/" "components/index.html"
+          readback "/checkout/" "checkout/index.html"
+          echo 'MONOLITH published. Homepage, assets and existing shop routes verified against the approved release.' >> "$GITHUB_STEP_SUMMARY"
