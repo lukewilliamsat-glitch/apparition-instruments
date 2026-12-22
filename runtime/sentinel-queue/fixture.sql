@@ -35,7 +35,13 @@ begin
   reported:=jsonb_build_object('id','vanguard-organic-zero','category','advertising','state','confirmed',
    'method','fixed','direction','charge','actualMinor',0,'source','Admin verified zero fee against: eBay orders and transaction exports 2026-12-01 / '||ref);
   if x.reference='DEMO-5' then
-   doc:=jsonb_set(jsonb_set(x.document,'{fees,0}',reported),'{discount}','{"kind":"included","minor":0}');
+   -- The previous synthetic sale keeps the marketplace fee first. Locate
+   -- advertising by category so a change of ordering cannot drop the net fee.
+   select jsonb_set(jsonb_set(x.document,'{fees}',jsonb_agg(
+      case when fee->>'category'='advertising' then reported else fee end order by ordinal)),
+    '{discount}','{"kind":"included","minor":0}') into doc
+   from jsonb_array_elements(x.document->'fees') with ordinality charges(fee,ordinal);
+   perform expect(doc->'fees' @> '[{"category":"marketplace","actualMinor":30}]','net fee preserved in synthetic receipt');
    perform public.command63_financial_save(x.id,x.revision,'fixture',gen_random_uuid(),doc);
    continue;
   end if;

@@ -16,6 +16,8 @@ begin
    and not has_function_privilege('authenticated','marketplace116a.sentinel_refresh(uuid,text,text,uuid)','EXECUTE')
    and not has_function_privilege('service_role','marketplace116a.sentinel_discount(timestamptz,uuid)','EXECUTE'),'private functions');
  perform expect(not exists(select from marketplace116a.sentinel_discount(now(),null)),'production seal rejects synthetic record');
+ raise notice 'Initial review counts by reason %',(select jsonb_object_agg(k,n) from
+  (select coalesce(reason,'open') k,count(*) n from marketplace116a.sentinel_plan('fixture') group by 1) counts);
  perform expect((select count(*)=5 and count(reason)=4 and count(*) filter(where reason='confirmed organic sale')=1
   and count(*) filter(where reason='full refund reconciled')=1 and count(*) filter(where reason='archived unmatched order')=2
   from marketplace116a.sentinel_plan('fixture')),'first preview leaves the discount open');
