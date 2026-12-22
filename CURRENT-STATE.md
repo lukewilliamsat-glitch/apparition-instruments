@@ -1,5 +1,11 @@
 # CURRENT STATE — Apparition Instruments
 
+## HORIZON · 22 December 2026
+
+Protected database candidate on MASTERCRAFT source `3c020e26162e4c509a92b43f3c103f65e3c436ac`, deployment `10bb84ff-36ea-4e3a-ba02-c1b2e59352c1`, artifact 17543584101. The VANGUARD evidence corrections have committed. Three subsequent financial jobs saved six distinct revisions but exceeded the worker response deadline. The existing safety stop paused financial reconciliation. The other five jobs remained active at review.
+
+This candidate indexes the existing privacy and financial lookups and verifies late receipts against committed saves. It leaves the Pages site, worker, settings, timeouts, attribution rules and commercial data unchanged on installation. The release requires both existing owner approvals and successful readback before applying the reviewed migration. Keep financial reactivation separate and owner-authorised. See `runtime/horizon/README.md`.
+
 ## MASTERCRAFT · 22 December 2026
 
 Protected candidate on the verified VANGUARD Pages seal. Bounded reconciliation is active and successive scheduled revisions have saved successfully. MASTERCRAFT connects ARTIFICER measurement, matching and harness inspection to QUARTERMASTER paperwork and a versioned INITIATION guide. Printed codes carry only public circuit options or existing article paths. No new order, stock, payment, dispatch or provider writer. No database migration. See `runtime/mastercraft2/README.md` for scope and operation. Both owner reviews and successful Pages readback are required.
