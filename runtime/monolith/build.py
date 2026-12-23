@@ -1,40 +1,29 @@
-"""Recompose the homepage within the original navigation and operations shell."""
+"""Reinstate the earlier harness in the exact approved MONOLITH homepage."""
 from pathlib import Path
 from hashlib import sha256
-import re
-import subprocess
 
 src = Path(__file__).resolve().parent
-index = Path("static/index.html")
+index = Path('static/index.html')
 old = index.read_text()
-if sha256(old.encode()).hexdigest() != '2caedfe95707ce1b267f9007859818b1e31eb83e659be628da5a8cfb56daa877':
-    raise SystemExit("Unexpected homepage baseline")
-head, body = old.split('<main>')
-original, footer = body.split('</main>')
-news = re.search(r'<section class="latest-news".*?</section>', original).group()
-story = (src / "story.html").read_text()
-assert story.count('<!-- news -->') == 1
-# Keep the announcement and availability service running unchanged. On this
-# page, render news from its cached presentation only within the publishing window.
-story = story.replace('<!-- news -->', news.replace('data-latest-news', 'data-latest-news-home'))
-for controller in ('forge-reveal.mjs', '/assets/bleed115d/home.mjs'):
-    head, n = re.subn('<script type="module" src="' + re.escape(controller) + r'\?[^"]+"></script>', '', head)
-    assert n == 1
-head = head.replace('data-unity="home" class="home-page', 'data-unity="monolith" class="monolith-page')
-head = head.replace('class="skip" href="#range"', 'class="skip" href="#ph-void"')
-head = head.replace('name="theme-color" content="#111111"', 'name="theme-color" content="#0b0b0b"')
-head = head.replace('<link rel="stylesheet" href="/visual/velocity/', '''<link rel="preload" as="font" href="/monolith/Regular.woff2" type="font/woff2" crossorigin>
-<link rel="preload" as="font" href="/monolith/Regular_Italic.woff2" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/visual/velocity/''')
-head = head.replace('</head>', '''
-<link rel="stylesheet" href="/monolith/home.css">
-<script type="module" src="/monolith/home.mjs"></script>
-</head>''')
-head = head.replace('href="/basket/">Basket <span data-basket-count>', '''href="/basket/"><svg width="18" height="20" viewBox="0 0 20 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35"><path d="M2.5 6.5h15L19 20H1z"/><path d="M6 9V6a4 4 0 0 1 8 0v3"/></svg>Basket <span data-basket-count>''')
-page = head + '<main id="monolith">\n' + story + '</main>' + footer
-assert page.count('<h1') == 1
-assert 'data-latest-news' in page and 'data-basket-count' in page
-assert all(name in page for name in ('site.mjs','/specimen-vault/nav.mjs','/visual/unity/', 'application/ld+json'))
-assert 'style=' not in story
-index.write_text(page)
-subprocess.run(['node', str(src / 'preset.mjs')], check=True)
+if sha256(old.encode()).hexdigest() != '9917fa5441450bc6fd8be39319d9752e08ffbe44574a7434261f718f2809732a':
+    raise SystemExit('Unexpected MONOLITH homepage baseline')
+scene = Path('static/assets/bleed115d/scene.bundle.mjs')
+if sha256(scene.read_bytes()).hexdigest() != '2ecc77938ab910cd5a15c20038ee119071f0e7825fe48752159b5011882e753c':
+    raise SystemExit('Original harness renderer does not match the previous deployment')
+for asset in ('sv-001.glb', 'sv-002.glb'):
+    if not (Path('static/assets/phantasm-home109') / asset).is_file():
+        raise SystemExit('Missing PHANTASM specimen ' + asset)
+
+start = '<section id="ph-home"'
+stop = '<section class="mn-paper" id="range">'
+story = (src / 'story.html').read_text()
+hero = story[story.index(start):story.index(stop)]
+if hero.count('<h1') != 1 or hero.count('<canvas') != 1 or 'style=' in hero:
+    raise SystemExit('Invalid harness markup')
+head = old[:old.index(start)]
+for asset in ('home.css', 'home.mjs'):
+    path = '/monolith/' + asset
+    assert head.count(path) == 1
+    key = sha256(Path('static' + path).read_bytes()).hexdigest()[:12]
+    head = head.replace(path, path + '?v=' + key)
+index.write_text(head + hero + old[old.index(stop):])

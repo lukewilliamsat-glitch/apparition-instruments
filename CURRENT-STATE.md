@@ -1,5 +1,13 @@
 # CURRENT STATE — Apparition Instruments
 
+## PHANTASM harness animation restoration
+
+MONOLITH passed both reviews and all 19 served-file checks in [run 51200529306](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/51200529306). The approved parent is `e072263b244750a4534577c54c8e6a5a5bed409f`, artifact `17609255157`. The recovery deployment is `07202498-98f2-4762-86eb-3a6dae350058`.
+
+This follow-up reconnects the unchanged pre-MONOLITH `/assets/bleed115d/scene.bundle.mjs?v=118` and its SV-001 and SV-002 specimens. It restores the original scroll timing, camera, lead formation, wiring and close-up views in the MONOLITH layout. The published changes are limited to the homepage markup and `/monolith/home.css` and `/monolith/home.mjs`. No data migrations or changes to the shop, order systems or automation.
+
+The candidate manifest is `20310524542c25c985859bf68f6803a0145eb92a831e4436a02f480c9b77b4ba`. Verify the original renderer in the desktop and mobile captures and confirm both owner approvals and a successful Pages readback before calling this live. Use the resulting sealed artifact as the next baseline after publication.
+
 ## MONOLITH homepage · 22 December 2026
 
 SENTINEL completed both owner reviews and published its database migration in run [51186882601](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/51186882601). The prior Pages deployment is MASTERCRAFT at `3c020e26162e4c509a92b43f3c103f65e3c436ac` (807 paths). Its Cloudflare deployment `10bb84ff-36ea-4e3a-ba02-c1b2e59352c1` is the recovery point.
