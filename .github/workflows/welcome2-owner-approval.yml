@@ -1,0 +1,103 @@
+name: WELCOME II owner approval
+on:
+  push:
+    branches: [engineering/phoenix66-preview]
+    paths: [.github/release-intents/welcome2.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: welcome2-owner-approval
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: Validate exact dormant release intent and immutable candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/.github/release-intents/welcome2.json?ref=$GITHUB_SHA" > "$RUNNER_TEMP/intent.json"
+          jq -e '.source=="44848e4c5e2319039ee4d4eca93e54f17b6ab777" and .artifact==17681822586 and .acceptance_run==51378044922 and .artifact_sha256=="236e4b4112d8f9fed654bd3d04bc7535faf928c0991a026bf6472f1351964f41" and .baseline_source=="e5a2b61555b3283706cec05f4f0477d4fb9c6e29" and .baseline_artifact==17649738074 and .production_project=="acdxpxvksvdwfajntzfx" and .baseline_checkout_edge_version==41 and .campaign_activation==false and .static_publication==false' "$RUNNER_TEMP/intent.json" >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/51378044922" |
+            jq -e '.conclusion=="success" and .head_sha=="44848e4c5e2319039ee4d4eca93e54f17b6ab777" and .head_branch=="engineering/welcome-first-order-draft"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/51378044922/artifacts" |
+            jq -e 'any(.artifacts[]; .id==17681822586 and .name=="welcome2-review-candidate" and .expired==false and .digest=="sha256:236e4b4112d8f9fed654bd3d04bc7535faf928c0991a026bf6472f1351964f41")' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17681822586/zip" > "$RUNNER_TEMP/welcome.zip"
+          echo "236e4b4112d8f9fed654bd3d04bc7535faf928c0991a026bf6472f1351964f41  $RUNNER_TEMP/welcome.zip" | sha256sum -c
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17649738074/zip" > "$RUNNER_TEMP/baseline.zip"
+          echo "5927e446c1066faaa03557d8e222c0867c93291df930785b4f79e27d86f8cd87  $RUNNER_TEMP/baseline.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/welcome.zip" -d "$RUNNER_TEMP/welcome"
+          unzip -q "$RUNNER_TEMP/baseline.zip" -d "$RUNNER_TEMP/baseline"
+          (cd "$RUNNER_TEMP/welcome"; sha256sum -c SHA256SUMS)
+          test "$(cat "$RUNNER_TEMP/welcome/SOURCE")" = '44848e4c5e2319039ee4d4eca93e54f17b6ab777'
+          test "$(cat "$RUNNER_TEMP/baseline/SOURCE")" = 'e5a2b61555b3283706cec05f4f0477d4fb9c6e29'
+          echo "29ca24a1345b37df834c163681ba0009b06c6cd59edb6016d5853ead252acbb9  $RUNNER_TEMP/welcome/migration.sql" | sha256sum -c
+          python3 - "$RUNNER_TEMP" <<'PY'
+          import hashlib,json,sys,zipfile
+          from pathlib import Path
+          root=Path(sys.argv[1])
+          intent=json.loads((root/'intent.json').read_text())
+          def hashes(path):
+              return {line.split(maxsplit=1)[1].removeprefix('./'):line.split(maxsplit=1)[0] for line in path.read_text().splitlines()}
+          old=hashes(root/'baseline/FILES.sha256')
+          new=hashes(root/'welcome/FILES.sha256')
+          changed=sorted(k for k in old.keys()|new.keys() if old.get(k)!=new.get(k))
+          assert changed==sorted(intent['static_changed_paths']) and old.keys()<=new.keys(),changed
+          def zip_hashes(path):
+              with zipfile.ZipFile(path) as z:
+                  return {i.filename.removeprefix('./'):hashlib.sha256(z.read(i)).hexdigest() for i in z.infolist() if not i.is_dir()}
+          assert zip_hashes(root/'welcome/static.zip')==new
+          assert zip_hashes(root/'welcome/checkout-edge.zip')==intent['edge_sha256']
+          print('Verified all static and Edge files; exactly 15 expected static paths changed.')
+          PY
+          {
+            echo '### WELCOME II | Dormant installation only'
+            echo 'Verified immutable candidate 44848e4c5e2319039ee4d4eca93e54f17b6ab777 / artifact 17681822586.'
+            echo 'Owner review authorises the subsequent connector migration and Edge deployment only.'
+            echo 'APPARITION10 remains unconfigured. No orders, inventory, payments or static website changes.'
+            echo 'Staging DB connection unavailable; tests used isolated DB and simulated auth/payment transports.'
+            echo 'Static publication requires a separate protected review.'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Require a configured production owner reviewer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production" |
+            jq -e '.name == "phoenix66-production" and .can_admins_bypass == false
+              and .deployment_branch_policy.custom_branch_policies == true
+              and any(.protection_rules[]; .type == "required_reviewers"
+                and any(.reviewers[]; .type == "User" and .reviewer.login == "lukewilliamsat-glitch"))' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production/deployment-branch-policies" |
+            jq -e 'any(.branch_policies[]; .type == "branch" and .name == "engineering/phoenix66-preview")' >/dev/null
+  production_gate:
+    needs: verify
+    environment: phoenix66-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Verify the protected production target
+        env:
+          APPROVED_TARGET: ${{ vars.PHOENIX66_APPROVED_TARGET }}
+        run: test "$APPROVED_TARGET" = 'apparition-instruments:production:43845328622'
+      - name: Require a recorded GitHub owner approval
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for attempt in {1..6}; do
+            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" |
+              jq -e 'any(.[]; .state == "approved" and .user.login == "lukewilliamsat-glitch"
+                and any(.environments[]; .name == "phoenix66-production"))' >/dev/null; then
+              echo "GitHub recorded the owner approval for this sealed release." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo 'No recorded owner approval for phoenix66-production.' >&2
+          exit 1
