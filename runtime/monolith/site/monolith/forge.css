@@ -1,0 +1,156 @@
+/* The interactive study is independent of the pinned 3D scene. */
+#monolith #signal-forge{
+ --sf-glint:#ffd597;--sf-muted:#c6bfae;--sf-floor:#11110f;
+ color-scheme:dark;background:radial-gradient(ellipse 38% 56% at 70% 43%,#392d1b55,transparent),var(--sf-floor)
+}
+#monolith #signal-forge .mn-wrap{padding-block:clamp(52px,5.7vw,108px) clamp(32px,3vw,62px)}
+#monolith #signal-forge .sf-study{
+ display:grid;grid-template-columns:minmax(350px,39fr) minmax(0,57fr);
+ grid-template-rows:1fr auto auto 1fr;column-gap:6%;align-items:start
+}
+#monolith #signal-forge .sf-intro{grid-area:2/1;min-width:0}
+#monolith #signal-forge .sf-panel{grid-area:3/1;min-width:0}
+#monolith #signal-forge .sf-stage{grid-area:1/2/5/3;position:relative;align-self:center;min-width:0}
+#monolith #signal-forge .mn-flag{margin-bottom:20px}
+#monolith #signal-forge h2{font-size:clamp(66px,6.2vw,106px);line-height:.92}
+#monolith #signal-forge [data-story]{font-size:clamp(15px,1.12vw,19px);margin-top:20px;line-height:1.5;min-height:4.5em;max-width:44ch}
+#monolith #signal-forge button{
+ appearance:none;display:inline-flex;align-items:center;justify-content:center;width:auto;min-height:44px;
+ border:0;border-radius:0;background:transparent;padding:0;margin:0;box-shadow:none;color:var(--sf-muted);
+ text-transform:none;letter-spacing:0;font:500 14px/1.4 var(--sans)
+}
+#monolith #signal-forge button:hover{color:var(--sf-glint)}
+#monolith #signal-forge .sf-modes{
+ display:flex;flex-wrap:wrap;gap:4px clamp(20px,2.2vw,42px);margin:16px 0 0;border-bottom:1px solid var(--rule)
+}
+#monolith #signal-forge .sf-modes button{position:relative;gap:8px;align-items:baseline;padding:12px 0;font-size:clamp(14px,1.08vw,18px)}
+#monolith #signal-forge .sf-modes small{font:400 11px/1 var(--mono)}
+#monolith #signal-forge .sf-modes [aria-pressed=true]{color:var(--gold)}
+#monolith #signal-forge .sf-modes [aria-pressed=true]:after{content:"";position:absolute;inset:auto 0 -1px;height:2px;background:var(--gold)}
+#monolith #signal-forge [data-parts]{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+#monolith #signal-forge [data-parts] button{font-size:13px;padding:5px 11px;min-height:39px;border:1px solid #ffffff40;border-radius:2px}
+#monolith #signal-forge [data-parts] [aria-pressed=true]{color:var(--gold);border-color:var(--gold);background:#e4c38b12}
+#monolith #signal-forge .sf-controls{display:grid;grid-template-columns:1fr 1fr;gap:2px clamp(14px,2vw,32px);margin-top:22px}
+#monolith #signal-forge .sf-controls>div{min-width:0}
+#monolith #signal-forge .sf-bleed{grid-column:1/-1}
+#monolith #signal-forge :is(.sf-row,label){display:flex;align-items:center;justify-content:space-between;gap:6px}
+#monolith #signal-forge label{color:var(--ink);font:400 14px/1.35 var(--sans);margin:0;padding:0;text-transform:none;letter-spacing:0}
+#monolith #signal-forge output{font:400 15px/1.4 var(--mono);color:var(--gold);margin:0}
+#monolith #signal-forge input[type=range]{
+ display:block;width:100%;height:40px;min-height:40px;cursor:pointer;appearance:none;
+ background:none;padding:0;border:0;margin:0;accent-color:var(--gold);box-shadow:none
+}
+#monolith #signal-forge input::-webkit-slider-runnable-track{
+ height:3px;background:linear-gradient(90deg,var(--gold) var(--filled),#55524c var(--filled));border-radius:2px
+}
+#monolith #signal-forge input::-webkit-slider-thumb{
+ appearance:none;width:16px;height:16px;margin-top:-6.5px;background:var(--sf-glint);
+ border:0;border-radius:50%;box-shadow:0 0 0 5px #eed0990c
+}
+#monolith #signal-forge input::-moz-range-track{height:3px;background:#55524c}
+#monolith #signal-forge input::-moz-range-progress{height:3px;background:var(--gold)}
+#monolith #signal-forge input::-moz-range-thumb{width:16px;height:16px;background:var(--sf-glint);border:0;border-radius:50%}
+#monolith #signal-forge [data-reset-tone]{font-size:13px;text-decoration:underline;text-underline-offset:4px}
+#monolith #signal-forge select{
+ appearance:auto;display:block;margin:0;width:100%;color:var(--ink);background:#191917;
+ border-radius:3px;border:1px solid #ffffff40;font:400 14px/1.4 var(--sans);min-height:46px;padding:10px 12px
+}
+#monolith #signal-forge select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#monolith #signal-forge .sf-actions{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap;margin-top:22px}
+#monolith #signal-forge button.mn-action{color:#17130d;background:var(--gold);padding:14px 20px;gap:18px;min-height:50px;border-radius:3px;font-size:14px}
+#monolith #signal-forge button.mn-action:hover{background:#fce2b4}
+#monolith #signal-forge button.mn-action:after{content:"→";font-size:20px;line-height:1}
+#monolith #signal-forge .sf-caption,#monolith #signal-forge .sf-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--rule)}
+#monolith #signal-forge .sf-caption{padding:16px 0 13px;font:400 clamp(11px,.9vw,15px)/1.4 var(--mono);color:#d1c6b1}
+#monolith #signal-forge .sf-caption span:first-child{letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+#monolith #signal-forge .sf-plane{
+ position:relative;isolation:isolate;display:grid;place-items:center;min-height:clamp(495px,42vw,760px)
+}
+#monolith #signal-forge .sf-plane:before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:linear-gradient(transparent 97%,#fff1 100%) 0 0/36px 36px,linear-gradient(90deg,transparent 97%,#fff1 100%) 0 0/36px 36px;
+ mask-image:radial-gradient(ellipse,#000a,transparent 75%)
+}
+#monolith #signal-forge .sf-still{width:100%;height:auto;object-fit:contain}
+#monolith #signal-forge .sf-foot{padding-top:10px;min-height:56px}
+#monolith #signal-forge [data-caption]{font-size:13px;line-height:1.45;max-width:58ch;margin:0;color:var(--sf-muted)}
+#monolith #signal-forge [data-motion]{font-size:13px;color:var(--gold);white-space:nowrap}
+#monolith #signal-forge [data-motion]:before{content:"";width:7px;height:10px;border-inline:2px solid currentColor;margin-right:9px}
+#monolith #signal-forge [data-motion][aria-pressed=true]:before{width:0;height:0;border:5px solid transparent;border-left:8px solid currentColor;margin-right:6px}
+#monolith #signal-forge .mn-tools{border-top:1px solid var(--rule);margin-top:clamp(36px,5vw,90px);padding-top:8px}
+
+/* Leave the original diagram geometry and crossing bridges in place. */
+#monolith #signal-forge [data-diagram]{position:absolute;inset:0;display:grid;place-items:center;container-type:size}
+@supports (width:1cqh){
+ #monolith #signal-forge .sf-plane [data-diagram] svg{
+  width:min(100cqw,calc(100cqh * var(--sf-aspect,1.10924)));height:auto
+ }
+}
+#monolith #signal-forge [data-diagram] svg{
+ display:block;width:100%;height:100%;overflow:hidden;
+ --ui-bg:#161510;--ui-ink:#e5dccb;--ui-muted:#bab3a3
+}
+#monolith #signal-forge [data-diagram] svg>:is(text,.diagram-paper){display:none}
+#monolith #signal-forge [data-diagram] :is(.component,.wire,.terminal){cursor:default}
+#monolith #signal-forge [data-diagram] [data-inspect]{cursor:pointer}
+#monolith #signal-forge [data-diagram] [data-inspect]:hover{filter:brightness(1.3)}
+#monolith #signal-forge [data-diagram] .wire-line{fill:none;stroke-width:3.4px}
+#monolith #signal-forge [data-diagram] .hot .wire-line,#monolith #signal-forge [data-diagram] .hot.forge-crossing path{stroke:#eec179;stroke-width:5px}
+#monolith #signal-forge [data-diagram] .hot .sf-travel{
+ fill:none;stroke:#fff6c1;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:14 84;
+ animation:sf-course 1.8s linear infinite;pointer-events:none;filter:drop-shadow(0 0 4px #f3a651)
+}
+@keyframes sf-course{to{stroke-dashoffset:-98}}
+#monolith #signal-forge [data-diagram] .pot-setting{stroke:#683a12}
+#monolith #signal-forge [data-diagram] .sf-focus{fill:#ffc15a26;stroke:var(--sf-glint);stroke-width:1.3px;pointer-events:none}
+#monolith #signal-forge [data-diagram] :is([data-component^=bridge],[data-wire^=bridge]){opacity:.54}
+#monolith #signal-forge[data-view=trace] [data-diagram] :is(.micro,.sheet-caption,.terminal-label,.coil-label){display:none}
+#monolith #signal-forge[data-view=trace] [data-diagram] :is(.part-title,.part-value){font-size:19px}
+#monolith #signal-forge[data-view=compare] .sf-plane:before{display:none}
+#monolith #signal-forge[data-playing=false] .sf-travel{display:none}
+@media(prefers-reduced-motion:reduce){#monolith #signal-forge .sf-travel{display:none}}
+#monolith #signal-forge [data-graph]{width:100%;padding-block:20px}
+#monolith #signal-forge .sf-metric{font:400 11px/1.6 var(--mono);text-transform:uppercase;letter-spacing:.12em;color:#d2c6b1}
+#monolith #signal-forge [data-delta]{display:block;margin-top:8px;color:var(--gold);font:400 clamp(54px,5.4vw,94px)/1 var(--display);letter-spacing:-.045em}
+#monolith #signal-forge [data-comparison]{margin:8px 0 0;font-size:14px;line-height:1.45}
+#monolith #signal-forge [data-plot]{margin:18px 0;aspect-ratio:auto}
+#monolith #signal-forge [data-plot] svg{width:100%;display:block;height:auto;overflow:visible}
+#monolith #signal-forge .sf-keys{display:flex;gap:8px 26px;flex-wrap:wrap;font-size:13px;color:#ded6c6}
+#monolith #signal-forge .sf-keys span:before{display:inline-block;vertical-align:middle;margin-right:9px;width:26px;border-top:2px solid var(--gold);content:""}
+#monolith #signal-forge .sf-keys span+span:before{border-top:2px dashed #b4b7bd}
+#monolith #signal-forge:not([data-response=ready]) :is(.sf-controls,.sf-modes,[data-forge-next],[data-parts],[data-motion],[data-diagram],[data-graph]),
+#monolith #signal-forge[data-response=ready] .sf-still{display:none}
+@media(max-width:990px){
+ #monolith #signal-forge .sf-study{max-width:620px;margin:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:16px}
+ #monolith #signal-forge .sf-intro{grid-area:1/1}
+ #monolith #signal-forge .sf-stage{grid-area:2/1}
+ #monolith #signal-forge .sf-panel{grid-area:3/1}
+ #monolith #signal-forge .sf-plane{min-height:min(81vw,553px)}
+ #monolith #signal-forge .sf-modes{margin-top:10px;border-bottom:0}
+ #monolith #signal-forge .sf-controls{margin-top:0}
+ #monolith #signal-forge [data-story]{min-height:0;margin-top:14px;max-width:56ch}
+ #monolith #signal-forge h2 br{display:none}
+ #monolith #signal-forge h2{font-size:clamp(37px,10.8vw,75px)}
+ #monolith #signal-forge .mn-flag{margin-bottom:14px}
+ #monolith #signal-forge .sf-actions{margin-top:18px}
+ #monolith #signal-forge .sf-caption{padding-block:10px}
+}
+@media(max-width:560px){
+ #monolith #signal-forge .sf-study{gap:8px}
+ #monolith #signal-forge .sf-caption{flex-wrap:wrap;gap:4px 10px;font-size:10.5px}
+ #monolith #signal-forge .sf-caption span:first-child{letter-spacing:.035em}
+ #monolith #signal-forge .sf-modes{justify-content:space-between;gap:8px}
+ #monolith #signal-forge .sf-foot{gap:7px}
+ #monolith #signal-forge [data-caption]{font-size:12px}
+ #monolith #signal-forge .sf-actions{gap:8px 14px}
+ #monolith #signal-forge button.mn-action{font-size:13px;gap:10px;min-height:46px;padding:12px 14px}
+ #monolith #signal-forge .mn-link{font-size:13px}
+ #monolith #signal-forge [data-parts] button{padding-inline:8px;font-size:12px}
+ #monolith #signal-forge [data-parts]{gap:6px;margin-top:8px}
+ #monolith #signal-forge .sf-controls{margin-top:10px}
+ #monolith #signal-forge .sf-controls label{font-size:13px}
+ #monolith #signal-forge [data-comparison]{font-size:13px}
+ #monolith #signal-forge [data-graph]{padding:8px 0 18px}
+ #monolith #signal-forge [data-motion]{font-size:12px}
+ #monolith #signal-forge[data-view=trace] [data-diagram] .part-value{display:none}
+}

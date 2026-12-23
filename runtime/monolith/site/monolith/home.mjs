@@ -232,7 +232,7 @@ if (location.hash) followHash();
 
 const lab = document.querySelector('#signal-forge');
 async function connect() {
-  try { await (await import('./response.mjs')).init(lab); }
+  try { await (await import('./forge.mjs')).init(lab); }
   catch (err) { console.warn("Could not load response",err.message); lab.dataset.response = 'unavailable'; }
 }
 if ('IntersectionObserver' in window) {

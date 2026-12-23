@@ -1,4 +1,4 @@
-name: MONOLITH | Harness animation restoration
+name: MONOLITH | The anatomy of tone
 on:
   push:
     branches: [engineering/phoenix66-preview]
@@ -32,15 +32,15 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production" | jq -e '.name=="phoenix66-production" and .can_admins_bypass==false and .deployment_branch_policy.custom_branch_policies==true and any(.protection_rules[]; .type=="required_reviewers" and any(.reviewers[]; .type=="User" and .reviewer.login=="lukewilliamsat-glitch"))' >/dev/null
           gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production/deployment-branch-policies" | jq -e 'any(.branch_policies[]; .type=="branch" and .name=="engineering/phoenix66-preview")' >/dev/null
           gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-preview" | jq -e '.name=="phoenix66-preview" and any(.protection_rules[]; .type=="required_reviewers" and any(.reviewers[]; .type=="User" and .reviewer.login=="lukewilliamsat-glitch"))' >/dev/null
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17609255157/zip" > parent.zip
-          echo 'e0ccb08d4d9f0b9521048bda26c7030b279b001bb40754c9166e3ad14c13f79a  parent.zip' | sha256sum -c
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17613293089/zip" > parent.zip
+          echo '47b50241c7121b02fc9e6ad094766b940b6da9f2c0256703d919159146e89fe7  parent.zip' | sha256sum -c
           unzip -q parent.zip -d parent
           (cd parent && sha256sum -c SHA256SUMS)
-          test "$(cat parent/SOURCE)" = 'e072263b244750a4534577c54c8e6a5a5bed409f'
+          test "$(cat parent/SOURCE)" = 'f325f7935425a941837a61308ec52ebfd1c93513'
           unzip -q parent/static.zip -d static
           (cd static && sha256sum -c ../parent/FILES.sha256 --quiet)
           (cd static && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > verified.sha
-          echo '627ef1fb1a9c86d50c967881b5e3b1720061d26d04b0ce43fc23e552f2820e7c  verified.sha' | sha256sum -c
+          echo '20310524542c25c985859bf68f6803a0145eb92a831e4436a02f480c9b77b4ba  verified.sha' | sha256sum -c
           unset GH_TOKEN
 
       - name: Build only the homepage on the verified static tree
@@ -102,16 +102,19 @@ jobs:
         run: |
           set -euo pipefail
           export CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules"
-          if ! command -v ffmpeg > /dev/null; then
-            python3 -m pip install --disable-pip-version-check --only-binary=:all: --no-deps --target "$RUNNER_TEMP/encoder" imageio-ffmpeg==0.6.0
-            export FFMPEG="$(PYTHONPATH="$RUNNER_TEMP/encoder" python3 -c 'import imageio_ffmpeg as io;print(io.get_ffmpeg_exe())')"
-            test -x "$FFMPEG"
-          fi
           node runtime/monolith/test.cjs
           node runtime/monolith/review.cjs
           for size in desktop mobile; do
-            test -s "review/$size.mp4"
-            test -s "review/$size/01-hero.jpg"
+            for view in 01-hero 02-inspection 03-assembly 04-range 05-ethos 06-signal-forge 07-luthier-hub \
+              08-build 09-pot 10-cap 11-harness 12-inspect 13-compare 14-violinist; do
+              test -s "review/$size/$view.jpg"
+            done
+          done
+          for stage in 06-signal-forge 12-inspect 13-compare; do
+            test -s "review/mobile/$stage-detail.jpg"
+          done
+          for pose in opening forming installed; do
+            test -s "review/desktop/gl-$pose.jpg"
           done
       - name: Save the homepage review
         id: review
@@ -133,10 +136,10 @@ jobs:
           echo "files=$(sha256sum seal/FILES.sha256 | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
           echo "receipts=$(sha256sum seal/SHA256SUMS | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
           {
-            echo '## MONOLITH'
-            echo 'Homepage harness animation only. Both existing owner reviews required.'
+            echo '## MONOLITH | The anatomy of tone'
+            echo 'Homepage cutaway, Signal Forge and original violinist colour. Both existing owner reviews required.'
             echo
-            echo "[Desktop and mobile screenshots and six-second scroll studies]($REVIEW_URL)"
+            echo "[Desktop and mobile screenshots, circuit comparisons and WebGL captures]($REVIEW_URL)"
             echo
             echo "Source $GITHUB_SHA"
             echo '~~~'
@@ -190,8 +193,10 @@ jobs:
           (cd static && sha256sum -c ../FILES.sha256 --quiet)
           (cd static && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > published.sha
           cmp FILES.sha256 published.sha
-          test "$(head -n1 CHANGED)" = index.html
-          if grep -Ev '^(index[.]html|monolith/(home[.](css|mjs)|stage[.]mjs))$' CHANGED; then exit 1; fi
+          # Only these eight reviewed files may change, in the sealed manifest order.
+          printf '%s\n' index.html monolith/home.css monolith/home.mjs \
+            monolith/forge.css monolith/forge.mjs monolith/forge-scenes.json \
+            monolith/cutaway.webp monolith/cutaway-small.webp | cmp - CHANGED
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22.20.0'
@@ -209,9 +214,9 @@ jobs:
           work="$RUNNER_TEMP/foundry-velocity"
 
           endpoint="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/apparition-instruments"
-          prior='07202498-98f2-4762-86eb-3a6dae350058'
+          prior='23aac5f6-cf5b-4c1e-b5b1-b4b893ab4898'
           echo "Recovery deployment $prior"
-          prior_source='e072263b244750a4534577c54c8e6a5a5bed409f'
+          prior_source='f325f7935425a941837a61308ec52ebfd1c93513'
           candidate="$GITHUB_SHA"
           project() { curl -fsS --max-time 12 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint"; }
           project | jq -e --arg id "$prior" --arg source "$prior_source" \
@@ -233,7 +238,7 @@ jobs:
           PROBE
           "$RUNNER_TEMP/cloudflare-uploader/node_modules/.bin/wrangler" pages deploy "$work/static" \
             --project-name=apparition-instruments --branch=production --commit-hash="$candidate" \
-            --commit-dirty=true --commit-message="MONOLITH harness animation restoration"
+            --commit-dirty=true --commit-message="MONOLITH | The anatomy of tone"
           project | jq -e --arg old "$prior" --arg source "$candidate" \
             'select(.success) | .result.canonical_deployment | select(.id!=$old and .environment=="production" and .latest_stage.status=="success" and .deployment_trigger.metadata.commit_hash==$source) | {id,environment,source:.deployment_trigger.metadata.commit_hash}' | tee -a "$GITHUB_STEP_SUMMARY"
           readback() {

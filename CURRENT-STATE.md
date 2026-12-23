@@ -1,5 +1,13 @@
 # CURRENT STATE — Apparition Instruments
 
+## MONOLITH homepage cutaway and Signal Forge · 23 December 2026
+
+The PHANTASM restoration passed both owner reviews and the publication checks in [run 51205879497](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/51205879497). The baseline is `f325f7935425a941837a61308ec52ebfd1c93513`, artifact `17613293089`. Keep Cloudflare deployment `23aac5f6-cf5b-4c1e-b5b1-b4b893ab4898` available for recovery.
+
+The [isolated review](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/51301098971) passed on `2f6392e044464741ce41ce7f75f3e64a4a797363`. This candidate adds the guitar cutaway, restores the violinist’s original colour and adds Trace, Inspect and Compare to Signal Forge. It keeps the original PHANTASM scene and timing. Only the homepage and seven files under `/monolith/` change in the published site. No changes to commerce, data or scheduled jobs.
+
+The expected manifest is `7130995cc55c26f4312bd9e7a753a13122a95a9d9f271a3e91a60339cc5b684d` for 827 paths. The release requires both owner approvals, first `phoenix66-production` and then `phoenix66-preview`. Confirm successful publication and all eleven file comparisons before treating it as live. Use the sealed artifact from that successful release as the next baseline.
+
 ## PHANTASM harness animation restoration
 
 MONOLITH passed both reviews and all 19 served-file checks in [run 51200529306](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/51200529306). The approved parent is `e072263b244750a4534577c54c8e6a5a5bed409f`, artifact `17609255157`. The recovery deployment is `07202498-98f2-4762-86eb-3a6dae350058`.

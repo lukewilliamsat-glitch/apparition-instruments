@@ -1,7 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" class="mn-icons">
   <symbol id="mn-arrow" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.45"/></symbol>
 </svg>
-<section id="ph-home" aria-label="Inside a Les Paul harness">
+<section id="mn-intro" tabindex="-1" aria-labelledby="mn-title">
+  <img class="mn-cutaway" width="1748" height="1464" fetchpriority="high" src="/monolith/cutaway.webp" srcset="/monolith/cutaway-small.webp 900w, /monolith/cutaway.webp 1748w" sizes="(max-width: 760px) 100vw, (max-width: 1920px) 63vw, 1210px" alt="Cutaway of a flame maple guitar top with four amber knobs. Underneath, an Orange Drop capacitor connects the volume and tone pots.">
+  <div class="mn-title-block">
+    <div class="mn-flag">Nottingham, England</div>
+    <h1 id="mn-title">The anatomy<br><em>of tone.</em></h1>
+    <p>Handwired guitar harnesses and individually tested components for your next build.</p>
+    <div class="mn-links">
+      <a class="mn-action" href="/wiring-kits/">Explore wiring kits <svg aria-hidden="true"><use href="#mn-arrow"/></svg></a>
+      <a class="mn-link" href="/components/">Shop components</a>
+    </div>
+  </div>
+  <div class="mn-tours">
+    <a href="#ph-home">Explore the harness<svg aria-hidden="true"><use href="#mn-arrow"/></svg></a>
+    <a href="#signal-forge">Follow the signal<svg aria-hidden="true"><use href="#mn-arrow"/></svg></a>
+  </div>
+</section>
+<section id="ph-home" tabindex="-1" aria-label="Inside a Les Paul harness">
   <div class="mn-grid">
     <div class="ph-stage">
       <canvas id="mn-canvas" aria-label="Les Paul harness. Drag or use the left and right arrow keys to rotate. Home resets the view." role="img"></canvas>
@@ -10,7 +26,7 @@
     <div class="mn-view">
       <div class="mn-frame">
         <div class="mn-dial" aria-hidden="true"></div>
-        <img id="mn-poster" fetchpriority="high" src="/monolith/hero.webp" srcset="/monolith/small.webp 960w, /monolith/hero.webp 2016w" sizes="(max-width: 760px) 100vw, 58vw" width="2016" height="1344" alt="Four CTS controls wired to two Orange Drop capacitors in a Les Paul harness">
+        <img id="mn-poster" src="/monolith/hero.webp" srcset="/monolith/small.webp 960w, /monolith/hero.webp 2016w" sizes="(max-width: 760px) 100vw, 58vw" width="2016" height="1344" alt="Four CTS controls wired to two Orange Drop capacitors in a Les Paul harness">
       </div>
       <div class="mn-viewbar" hidden>
         <div class="mn-legend" aria-live="polite" aria-atomic="true"><span data-index>01 / 03</span><span data-name>Les Paul harness</span></div>
@@ -25,9 +41,9 @@
     </div>
     <div class="mn-pages">
       <div id="ph-void" tabindex="-1" class="mn-page">
-        <div class="mn-flag">Guitar electronics <i></i> Nottingham, UK</div>
-        <h1>The anatomy<br><em>of tone.</em></h1>
-        <p>Handwired guitar harnesses and individually tested components for your next build.</p>
+        <div class="mn-flag">Les Paul <i></i> Modern wiring</div>
+        <h2>Four pots.<br><em>Two caps.</em></h2>
+        <p>Each pickup has its own volume and tone controls. Scroll to see how the parts fit together.</p>
         <div class="mn-links">
           <a class="mn-action" href="/wiring-kits/">Explore wiring kits <svg aria-hidden="true"><use href="#mn-arrow"/></svg></a>
           <a class="mn-link" href="/components/">Shop components</a>
@@ -54,11 +70,12 @@
           <a class="mn-action" href="/les-paul-kits/">Configure your kit <svg aria-hidden="true"><use href="#mn-arrow"/></svg></a>
           <a class="mn-link" href="/wiring-kits/help-me-choose/">Help me choose</a>
         </div>
-        <a class="mn-scroll" href="#range"><svg aria-hidden="true"><use href="#mn-arrow"/></svg>Shop individual parts</a>
+        <a class="mn-scroll" href="#signal-forge"><svg aria-hidden="true"><use href="#mn-arrow"/></svg>Follow the signal</a>
       </div>
     </div>
   </div>
 </section>
+<!-- SIGNAL FORGE -->
 <section class="mn-paper" id="range">
   <div class="mn-wrap">
     <div class="mn-flag">The component collection</div>
@@ -87,33 +104,6 @@
       <h2>Beyond<br><em>the stamp.</em></h2>
       <p>Two pots marked 500 kΩ can measure differently. We check each one individually. When you choose a matched pair, it’s the readings that bring them together.</p>
       <a class="mn-link" href="/luthier-hub/matching-guitar-pots-and-capacitors/">How we match components <svg aria-hidden="true"><use href="#mn-arrow"/></svg></a>
-    </div>
-  </div>
-</section>
-<section id="signal-forge">
-  <div class="mn-wrap">
-    <div class="mn-pair">
-      <div>
-        <div class="mn-flag">Signal Forge <i></i> Signal Lab</div>
-        <h2>Turn down <br><em>the tone.</em></h2>
-        <p>Move the neck tone control and watch the treble response change. Compare it with the same circuit at ten, then take your setting into Signal Lab.</p>
-        <a class="mn-action" data-lab href="/circuit-forge/?mode=signal">Open Signal Lab <svg aria-hidden="true"><use href="#mn-arrow"/></svg></a>
-      </div>
-      <div class="mn-meter">
-        <div class="mn-row"><strong>Les Paul · Modern</strong><span>500 kΩ / 0.022 µF</span></div>
-        <div data-plot hidden></div>
-        <p data-plot-note>Open Signal Lab to explore the circuit response.</p>
-        <div class="mn-legend-line"><span>Your setting</span><span>Tone 10</span><span>3 kHz <b data-delta>—</b></span></div>
-        <div class="mn-row"><label for="m-tone">Neck tone <output data-level for="m-tone">6</output></label><button type="button" data-reset-tone disabled>Reset</button></div>
-        <input aria-describedby="mn-model" type="range" id="m-tone" data-tone min="0" max="10" step="0.1" value="6" disabled>
-        <small id="mn-model">Modelled response · Neck humbucker · Volume 10</small>
-      </div>
-    </div>
-    <div class="mn-tools">
-      <a href="/circuit-forge/">Signal Forge</a>
-      <a href="/wiring-generator/">Wiring Generator</a>
-      <a href="/treble-bleed-designer/">Treble Bleed Designer</a>
-      <a href="/interactive-tools/">All interactive tools</a>
     </div>
   </div>
 </section>

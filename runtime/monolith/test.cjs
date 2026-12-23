@@ -7,7 +7,7 @@ const fs = require('node:fs');
 const root = path.resolve('static');
 const origin = 'https://monolith.test';
 const scene = '/assets/bleed115d/scene.bundle.mjs';
-const webGL = {timeout:50000}; // SwiftShader may need several seconds per draw.
+const webGL = {timeout:90000}; // SwiftShader may need several seconds per draw.
 
 function localFile(url) {
   const route = decodeURIComponent(url.pathname);
@@ -21,6 +21,42 @@ async function fits(page) {
     return {content:document.documentElement.scrollWidth, viewport:innerWidth};
   });
   assert(content <= viewport + 1, 'Content width ' + content + ' exceeds viewport ' + viewport);
+}
+
+const shots = path.resolve('review','desktop');
+fs.mkdirSync(shots,{recursive:true});
+
+async function intro(page) {
+  const opening = page.locator('#mn-intro');
+  assert.equal(await page.locator('h1').count(),1);
+  await opening.locator('h1').waitFor();
+  await opening.locator('img.mn-cutaway').waitFor();
+  await opening.locator('img.mn-cutaway').evaluate(image => image.decode());
+  await page.waitForFunction(()=>Number(getComputedStyle(document.querySelector('#mn-intro img.mn-cutaway')).opacity)>0);
+  assert(await opening.locator('img.mn-cutaway').evaluate(image => {
+    const box = image.getBoundingClientRect();
+    return image.naturalWidth > 0 && box.height > 0 && box.width > 0
+      && box.top < innerHeight && box.bottom > 0 && Number(getComputedStyle(image).opacity) > 0;
+  }),'Cutaway missing from the opening viewport');
+  for (const href of ['/wiring-kits/','/components/','#ph-home','#signal-forge']) {
+    await opening.locator('a[href="'+href+'"]').first().waitFor();
+  }
+  assert(await opening.evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector('#ph-home')) & Node.DOCUMENT_POSITION_FOLLOWING)));
+}
+
+async function violinist(page) {
+  const artwork=page.locator('#luthier-hub .mn-engraving');
+  await artwork.evaluate(el => el.scrollIntoView({block:'center',behavior:'instant'}));
+  await artwork.waitFor();
+  const actual=await artwork.evaluate(async img => {
+    await img.decode();
+    const style = getComputedStyle(img);
+    return {source:new URL(img.currentSrc).pathname,filter:style.filter,blend:style.mixBlendMode,opacity:style.opacity};
+  });
+  assert(['/visual/ascension/635481eafa5da29d/the-violinist.webp','/assets/the-violinist.png'].includes(actual.source),'Unexpected violinist artwork');
+  assert.equal(actual.filter,'none');
+  assert.equal(actual.blend,'normal');
+  assert.equal(Number(actual.opacity),1);
 }
 
 async function navigation(page, mobile) {
@@ -67,10 +103,18 @@ async function poseAt(page, progress, phase) {
   assert.equal(pose.length, 6);
   assert(pose.every(point => point.length === 3 && point.every(Number.isFinite)));
   console.log('PHANTASM', data.progress, phase, data.frame);
+  // Save actual WebGL frames from this pass only. No second GPU replay.
+  const key = {0:'opening',0.5:'forming',1:'installed'}[progress];
+  if (key && !fs.existsSync(path.join(shots,'gl-'+key+'.jpg')))
+    await page.screenshot({path:path.join(shots,'gl-'+key+'.jpg'),type:'jpeg',quality:92,timeout:webGL.timeout});
   return pose;
 }
 
 async function harness(page, requested) {
+  assert(await page.locator('#ph-home').evaluate(el=>{
+    const viewport=el.querySelector('.mn-grid');
+    return Math.abs(el.offsetHeight-innerHeight*3.35)<2 && getComputedStyle(viewport).position==='sticky';
+  }),'PHANTASM travel or pinning changed');
   const opening = await poseAt(page, 0, 'standalone');
   for (const url of [scene+'?v=118','/assets/phantasm-home109/sv-001.glb','/assets/phantasm-home109/sv-002.glb']) {
     assert(requested.has(url), 'Missing PHANTASM asset ' + url);
@@ -125,35 +169,127 @@ async function models(page) {
   await page.locator('#ph-home[data-state="ready"]').waitFor(webGL);
 }
 
-async function response(page, navigate) {
-  await page.locator('#signal-forge').evaluate(el => el.scrollIntoView({block:'center',behavior:'instant'}));
-  await page.locator('[data-plot] svg').waitFor();
+async function response(page, navigate, reduced) {
+  const studio = page.locator('#signal-forge');
+  const part = key => studio.locator('[data-'+key+']');
+  await studio.evaluate(el => el.scrollIntoView({block:'center',behavior:'instant'}));
+  await page.locator('#signal-forge[data-response=ready][data-view=trace]').waitFor();
+  const svg = part('diagram').locator('svg').first();
+  await svg.waitFor();
+  assert.equal(await svg.getAttribute('data-circuit-state'),'les-paul:modern:neck');
+  for (const wire of ['neckHot','neckOutput','toggleJoin','jackSignal']) {
+    await svg.locator('[data-wire="'+wire+'"].hot .wire-line').waitFor();
+  }
+  assert.equal(await svg.locator('[data-terminal="neckVolume.lug2"]').count(),1);
+  const motion = part('motion');
+  const travel = svg.locator('.sf-travel').first();
+  if (reduced) {
+    assert(!await motion.isVisible(),'Trace should respect reduced motion');
+    assert(!await travel.isVisible(),'Reduced motion must disable flow');
+  } else {
+    await travel.waitFor();
+    assert(await travel.evaluate(el=>getComputedStyle(el).animationName!=='none'),'Signal trace is not animated');
+    await motion.click();
+    assert.equal(await motion.getAttribute('aria-pressed'),'true');
+    await travel.waitFor({state:'hidden'});
+    await motion.click();
+    assert.equal(await motion.getAttribute('aria-pressed'),'false');
+    await travel.waitFor();
+  }
   await fits(page);
-  const input = page.locator('[data-tone]');
-  await input.press('End');
-  await page.waitForFunction(() => Number(document.querySelector('[data-level]').textContent) === 10);
-  const traces = await page.locator('[data-plot] svg path').evaluateAll(paths => paths.map(el => el.getAttribute('d')));
-  assert(traces.length >= 2 && traces[0] && traces[0] === traces[1], 'Tone 10 should match the reference');
-  await page.locator('[data-reset-tone]').click();
-  await page.waitForFunction(() => Number(document.querySelector('[data-level]').textContent) === 6);
+
+  async function view(key) {
+    const control = part('forge-view="'+key+'"');
+    await control.click();
+    await page.locator('#signal-forge[data-view="'+key+'"]').waitFor();
+    assert.equal(await control.getAttribute('aria-pressed'),'true');
+    await fits(page);
+  }
+  async function waitForSettings(volume,tone,bleed) {
+    await page.waitForFunction(([v,t,b])=>{
+      const link=document.querySelector('#signal-forge [data-lab]');
+      const state=JSON.parse(new URL(link.href).searchParams.get('sf'));
+      return state?.configuration?.bleed===b && state?.controlPositions?.neck?.volume===v
+        && state?.controlPositions?.neck?.tone===t;
+    },[volume,tone,bleed]);
+  }
+  async function curves(equal) {
+    await page.waitForFunction(expectEqual=>{
+      const graph=document.querySelector('#signal-forge [data-plot] svg');
+      const path=name=>graph?.querySelector('path.response-'+name)?.getAttribute('d');
+      const a=path('current'),b=path('reference');
+      return a && b && !/NaN|Infinity|undefined/.test(a+b) && (a===b)===expectEqual;
+    },equal);
+  }
+  const volume=part('volume'),tone=part('tone'),bleed=part('bleed');
+  await waitForSettings(7,10,'duncan');
+  await view('inspect');
+  for (const key of ['neckPickup','selector','jack','neckTone','neckVolume']) {
+    const control=part('part-id="'+key+'"');
+    await control.click();
+    assert.equal(await control.getAttribute('aria-pressed'),'true');
+  }
+  // The first inspection shows the entire tone branch, including both
+  // ends of the capacitor and the two pots it connects.
+  await page.waitForFunction(()=>{
+    const svg=document.querySelector('#signal-forge [data-diagram] svg');
+    const b=svg.viewBox.baseVal;
+    if(b.width>800) return false;
+    return ['neckVolume','neckCap','neckTone'].every(id=>{
+      const item=svg.querySelector('[data-component="'+id+'"]');
+      const r=item.getBoundingClientRect(), frame=svg.getBoundingClientRect();
+      return r.width>0 && r.left>=frame.left && r.right<=frame.right && r.top>=frame.top && r.bottom<=frame.bottom;
+    });
+  });
+  await view('compare');
+  await part('plot').locator('svg').waitFor();
+  await curves(false);
+  await volume.press('End');
+  await waitForSettings(10,10,'duncan');
+  await curves(true);
+  await volume.press('Home');
+  await waitForSettings(0,10,'duncan');
+  await page.waitForFunction(()=>/muted/i.test(document.querySelector('#signal-forge [data-delta]').textContent));
+  await volume.fill('6.5');
+  await tone.fill('3.5');
+  for (const [option,network] of [['prs','prs'],['cap','cap'],['premium','duncan'],['none','none']]) {
+    await bleed.selectOption(option);
+    await waitForSettings(6.5,3.5,network);
+    await curves(false);
+  }
+  // Without a bleed the reference is tone ten at the same volume.
+  await tone.press('End');
+  await waitForSettings(6.5,10,'none');
+  await curves(true);
+  await part('reset-tone').click();
+  await waitForSettings(7,10,'duncan');
+  await curves(false);
+  await view('trace');
+  assert.equal(await volume.inputValue(),'7');
+  assert.equal(await tone.inputValue(),'10');
   if (!navigate) return;
-  await input.fill('3.5');
-  await page.waitForFunction(() => Number(document.querySelector('[data-level]').textContent) === 3.5);
-  const lab = page.locator('[data-lab]');
+
+  await tone.fill('3.5');
+  await volume.fill('6.5');
+  await view('compare');
+  await waitForSettings(6.5,3.5,'duncan');
+  const lab = part('lab');
   const url = new URL(await lab.getAttribute('href'), origin);
+  assert.equal(url.origin,origin);
   assert.equal(url.pathname, '/circuit-forge/');
   assert.equal(url.searchParams.get('mode'), 'signal');
   const state = JSON.parse(url.searchParams.get('sf'));
+  assert.equal(state.configuration.guitar,'les-paul');
   assert.equal(state.configuration.position,'neck');
   assert.equal(state.configuration.wiring,'modern');
-  assert.equal(state.controlPositions.neck.tone,3.5);
   await lab.click();
   await page.waitForURL(u => u.pathname === '/circuit-forge/');
   await page.waitForFunction(() => document.querySelector('#forge-response-tone')?.valueAsNumber === 3.5
-    && document.querySelector('#forge-response-volume')?.valueAsNumber === 10);
+    && document.querySelector('#forge-response-volume')?.valueAsNumber === 6.5);
 }
 
 async function checkLayouts(page) {
+  if (process.env.SHOTS_ONLY) fs.mkdirSync('review/sizes',{recursive:true});
   for (const [width,height] of [[320,568],[375,667],[412,915],[667,375],[844,390],[768,1024],[1024,768],[1180,780],[1280,720],[1920,1080]]) {
     await page.setViewportSize({width,height});
     await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
@@ -161,7 +297,7 @@ async function checkLayouts(page) {
     const geometry = await page.evaluate(async ()=>{
       await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));
       const rect = selector=>document.querySelector(selector).getBoundingClientRect();
-      const bounds = ['#ph-void h1','.mn-viewbar','#ph-motion','.mn-frame','#ph-void .mn-links a','#ph-void .mn-links a:last-child','.site-header .basket-link'].map(sel=>{
+      const bounds = ['#mn-intro h1','#mn-intro a[href="/wiring-kits/"]','#mn-intro a[href="/components/"]','#ph-void h2','.mn-viewbar','#ph-motion','.mn-frame','#ph-void .mn-links a','#ph-void .mn-links a:last-child','.site-header .basket-link'].map(sel=>{
         const b=rect(sel);return [sel,b.left,b.right];
       });
       const frame=rect('.mn-frame'),controls=rect('.mn-viewbar');
@@ -213,21 +349,23 @@ async function verify(browser, mode, width, height) {
       };
     });
     const page = await context.newPage();
-    page.setDefaultTimeout(12000);
+    page.setDefaultTimeout(mode === 'ready' ? webGL.timeout : 15000);
     page.on('console',m=>{if (m.type()==='warning' && /[Ss]ignal|response/.test(m.text())) console.log('studio',m.text())});
     page.on('pageerror', error => failures.add(error.message));
     await page.goto(origin + '/');
     await fits(page);
-    assert.equal(await page.locator('h1').count(),1);
+    await intro(page);
     await page.locator('.site-header a[href="/basket/"]').waitFor({state:'attached'});
     for (const href of ['/wiring-kits/','/components/']) {
       await page.locator('#ph-void a[href="' + href + '"]').waitFor();
     }
     assert.equal(await page.evaluate(()=>innerWidth),width,'Viewport should not shrink');
     if (mode === 'noscript') {
+      await page.locator('#ph-home').evaluate(el => el.scrollIntoView({block:'start',behavior:'instant'}));
       await staticModel(page);
+      await violinist(page);
       const destinations = await page.locator('main a[href]').evaluateAll(links => links.map(el => el.href));
-      for (const route of ['/components/','/wiring-kits/','/les-paul-kits/','/interactive-tools/','/grimoire/','/initiation/']) {
+      for (const route of ['/components/','/wiring-kits/','/les-paul-kits/','/interactive-tools/','/circuit-forge/','/wiring-generator/','/treble-bleed-designer/','/grimoire/','/initiation/']) {
         assert(destinations.some(href => new URL(href).pathname === route), 'Missing destination ' + route);
       }
       for (const href of destinations) {
@@ -239,16 +377,27 @@ async function verify(browser, mode, width, height) {
       await page.mouse.move(Math.round(width * .66),Math.round(height * .45));
       if (mobile) await navigation(page,true);
       await page.locator('.latest-news').waitFor({state:'hidden'});
+      // The cutaway comes first. Enter the harness before waiting for its lazy scene.
+      if (mode === 'reduced') {
+        await page.locator('#mn-intro a[href="#ph-home"]').first().press('Enter');
+        await page.waitForFunction(()=>Math.abs(document.querySelector('#ph-home').getBoundingClientRect().top)
+          <= document.querySelector('.site-header').getBoundingClientRect().height+2);
+      } else {
+        await page.locator('#ph-home').evaluate(el => scrollTo({top:scrollY+el.getBoundingClientRect().top
+          - document.querySelector('.site-header').getBoundingClientRect().bottom,behavior:'instant'}));
+      }
       const expected = mode === 'reduced' ? 'paused' : mode;
       await page.locator('#ph-home[data-state="' + expected + '"]').waitFor(webGL);
       if (mode === 'ready') {
         await harness(page, requested);
         await models(page);
         await navigation(page,false);
-        await response(page,true);
+        await violinist(page);
+        await response(page,true,false);
       } else {
         await staticModel(page);
-        await response(page,false);
+        await violinist(page);
+        await response(page,false,mode==='reduced');
         if (mode === 'reduced') await checkLayouts(page);
       }
     }
@@ -270,10 +419,11 @@ async function verify(browser, mode, width, height) {
     args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']
   });
   try {
-    await verify(browser,'ready',1440,900);
+    // Fail quickly on shared interaction or layout issues before starting WebGL.
     await verify(browser,'reduced',360,780);
     await verify(browser,'fallback',390,844);
     await verify(browser,'noscript',1280,800);
+    await verify(browser,'ready',1440,900);
   } finally {
     await browser.close();
   }
