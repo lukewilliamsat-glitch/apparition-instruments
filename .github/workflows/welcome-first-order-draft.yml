@@ -1,0 +1,60 @@
+name: WELCOME | isolated first-order gate
+on:
+  push:
+    branches: [engineering/welcome-first-order-draft]
+    paths: ['runtime/welcome-first-order/**', '.github/workflows/welcome-first-order-draft.yml']
+permissions:
+  contents: read
+jobs:
+  disposable-postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: fixture-only
+          POSTGRES_DB: welcome_fixture
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Test disposable database, no provider credentials
+        env:
+          PGPASSWORD: fixture-only
+        run: psql --host localhost --username postgres --dbname welcome_fixture -f runtime/welcome-first-order/fixture.sql
+  sealed-static-and-transport:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.20.0'
+      - name: Verify sealed release 41 and build only the review candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/17649738074/zip" > "$RUNNER_TEMP/release41.zip"
+          echo "5927e446c1066faaa03557d8e222c0867c93291df930785b4f79e27d86f8cd87  $RUNNER_TEMP/release41.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/release41.zip" -d "$RUNNER_TEMP/sealed"
+          test "$(cat "$RUNNER_TEMP/sealed/SOURCE")" = 'e5a2b61555b3283706cec05f4f0477d4fb9c6e29'
+          unzip -q "$RUNNER_TEMP/sealed/static.zip" -d "$RUNNER_TEMP/static"
+          python3 runtime/welcome-first-order/build.py "$RUNNER_TEMP/static"
+          for f in account/app.mjs account/bootstrap.mjs admin/herald/entry.mjs admin/herald/repository.mjs checkout/checkout.mjs commercial/checkout-quote.mjs commercial/welcome.mjs commercial/welcome-ref.mjs storefront/entry.mjs; do
+            node --check "$RUNNER_TEMP/static/$f"
+          done
+          node runtime/welcome-first-order/welcome.test.mjs
+          node --experimental-strip-types runtime/welcome-first-order/checkout.test.mjs

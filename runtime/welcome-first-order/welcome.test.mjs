@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {mark,marked,clear,qrMarker,verifyMarker,emailLink,matches} from './welcome.mjs';
+const m=new Map(),storage={getItem:k=>m.get(k),setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)};
+assert.equal(matches(' apparition10 '),true);assert.equal(matches('other'),false);
+assert.equal(mark(storage,qrMarker,100),true);assert.equal(marked(storage,qrMarker,200),true);assert.equal(marked(storage,qrMarker,3600101),false);
+await emailLink({signInWithOtp:async x=>{assert.equal(x.email,'test@example.test');assert.equal(x.options.emailRedirectTo,'https://apparitioninstruments.co.uk/account/');assert.equal(x.options.shouldCreateUser,true);return {error:null}}},' test@example.test ',storage);
+assert.equal(marked(storage,verifyMarker),true);clear(storage,verifyMarker);assert.equal(marked(storage,verifyMarker),false);
+await assert.rejects(emailLink({signInWithOtp:async()=>({error:new Error('blocked')})},'test@example.test',storage));assert.equal(marked(storage,verifyMarker),false);
+await assert.rejects(emailLink({},'bad',storage));
+console.log('Welcome QR state and passwordless email-link unit cases passed.');
