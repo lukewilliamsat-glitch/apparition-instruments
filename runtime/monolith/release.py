@@ -1,4 +1,4 @@
-"""Build and seal a homepage-only overlay on the exact MASTERCRAFT Pages tree."""
+"""Build and seal the harness animation on the verified MONOLITH Pages tree."""
 
 from hashlib import sha256
 from pathlib import Path
@@ -11,10 +11,14 @@ import sys
 
 SRC = Path(__file__).resolve().parent
 SITE = Path('static')
-PARENT_MANIFEST = 'a22f126f5ca62a4b47b7ffebd97e1c1243dd3cbb50a42d6c505923f87e0fd24c'
-PARENT_INDEX = '2caedfe95707ce1b267f9007859818b1e31eb83e659be628da5a8cfb56daa877'
+PARENT_MANIFEST = '627ef1fb1a9c86d50c967881b5e3b1720061d26d04b0ce43fc23e552f2820e7c'
+ORIGINALS = {
+    'index.html': '9917fa5441450bc6fd8be39319d9752e08ffbe44574a7434261f718f2809732a',
+    'monolith/home.css': 'b4ff7b002425cbefe3a9ffdfe6120f3a0bec96e901b6aec366e7262a311e3ab3',
+    'monolith/home.mjs': '649aeea7a3ddb326940923e1f936b42b8455def7b2e7aef29f6b81f1adad2a03',
+    'monolith/stage.mjs': '33ef4a36532ebdc9e6c09122d887cb2fa8866c5712bf7bcb20ba3304032cd8ba',
+}
 PIN = SRC / 'expected.sha256'
-SAFE = re.compile(r'monolith/(?:[a-zA-Z0-9][a-zA-Z0-9_-]*/)*[a-zA-Z0-9][a-zA-Z0-9._-]*\.(?:mjs|js|css|svg|png|webp|jpe?g|avif|glb|gltf|bin|woff2|txt|json|mp4|webm)')
 
 
 def require(ok, message):
@@ -47,35 +51,33 @@ def listing(files):
 
 def check_base(files):
     require(sha256(listing(files)).hexdigest() == PARENT_MANIFEST,
-            'MASTERCRAFT baseline mismatch. Reject any change outside the homepage.')
+            'MONOLITH baseline mismatch. Check for changes outside the harness release.')
 
 
 def build():
-    check_base(inventory(SITE))
+    live = inventory(SITE)
+    check_base(live)
     source = SRC / 'site'
-    additions = inventory(source)
-    for name in additions:
-        require(SAFE.fullmatch(name), f'Invalid homepage asset {name}')
-        dest = SITE / name
-        require(not dest.exists(), f'Asset collision {dest}')
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(source / name, dest)
+    for name, value in inventory(source).items():
+        if live.get(name) == value:
+            continue
+        require(name in ORIGINALS and name != 'index.html', f'Unexpected source change {name}')
+        shutil.copyfile(source / name, SITE / name)
     subprocess.run([sys.executable, str(SRC / 'build.py')], check=True)
 
 
 def candidate():
     files = inventory(SITE)
     original = files.copy()
-    require(original.get('index.html') not in (None, PARENT_INDEX), 'Missing new index.html')
-    original['index.html'] = PARENT_INDEX
-    changed = ['index.html']
-    for name in sorted(files):
-        if name.startswith('monolith/'):
-            require(SAFE.fullmatch(name), f'Invalid public asset {name}')
-            require(0 < (SITE / name).stat().st_size <= 25 * 1024**2, f'Asset size {name}')
+    changed = []
+    for name, prior in ORIGINALS.items():
+        require(name in files and 0 < (SITE / name).stat().st_size <= 25 * 1024**2,
+                f'Missing or invalid file {name}')
+        if files[name] != prior:
             changed.append(name)
-            del original[name]
-    require(len(changed) > 1, 'No MONOLITH assets')
+            original[name] = prior
+    require('index.html' in changed, 'Missing new index.html')
+    require(len(changed) > 1, 'No MONOLITH asset change')
     # Reconstruct the original manifest and verify every other path. This
     # includes all route rules, headers, workers, shop, admin and payment files.
     check_base(original)

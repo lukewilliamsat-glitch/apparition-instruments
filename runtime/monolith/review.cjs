@@ -63,25 +63,21 @@ async function review(browser, name, width, height) {
     await page.waitForFunction(() => ['ready','fallback'].includes(document.querySelector('#ph-home')?.dataset.state),
       null,{timeout:25000});
     assert.equal(await hero.getAttribute('data-state'),'ready',name+' render unavailable');
-    const travel = await hero.evaluate(element => {
-      return element.querySelector('#ph-revelation').offsetTop - element.querySelector('#ph-void').offsetTop;
-    });
+    const travel = await hero.evaluate(el=>el.offsetHeight - el.querySelector('.mn-grid').offsetHeight);
     assert(travel > 0,'The hero should have a scroll path');
-    await snap('01-hero',0);
-    {
-      await page.locator('[data-next]').click();
-      await snap('09-pot',0);
-      await page.locator('[data-next]').click();
-      await snap('10-cap',0);
-      await page.locator('[data-next]').click();
-    }
+    const at = async (name,p) => {
+      await scrollFrame(page,travel*p);
+      await page.waitForFunction(p=>Math.abs(Number(document.querySelector('#mn-canvas').dataset.progress)-p)<.012,p,{timeout:50000});
+      await snap(name,travel*p);
+    };
+    await at('01-hero',0);
     await page.mouse.move(1,1);
     if (!mode) {
       // Sample actual browser frames at known scroll distances. Playback is
       // normalised to a six-second study, so this is not an FPS benchmark.
       const frames = fs.mkdtempSync(path.join(os.tmpdir(),'monolith-'));
       try {
-        const count = 144;
+        const count = 84;
         for (let n=0;n<count;n++) {
           const u = n/(count-1);
           const y = travel * (1 - Math.cos(Math.PI * u)) * 0.5;
@@ -89,15 +85,25 @@ async function review(browser, name, width, height) {
           await page.screenshot({path:path.join(frames,String(n).padStart(3,'0')+'.jpg'),type:'jpeg',quality:89});
         }
         execFileSync(process.env.FFMPEG || 'ffmpeg',['-nostdin','-y','-loglevel','error',
-          '-framerate','24','-i',path.join(frames,'%03d.jpg'),'-an','-vcodec','libx264',
+          '-framerate','14','-i',path.join(frames,'%03d.jpg'),'-an','-vcodec','libx264',
           '-pix_fmt','yuv420p','-preset','veryfast','-crf','18','-movflags','+faststart',
           path.join(folder,name+'.mp4')],{timeout:60000});
       } finally {
         fs.rmSync(frames,{recursive:true,force:true});
       }
     }
-    await snap('02-inspection',await hero.evaluate(el=>el.querySelector('#ph-anatomy').offsetTop - el.querySelector('#ph-void').offsetTop));
-    await snap('03-assembly',travel);
+    await at('02-inspection',.28);
+    for (const [part,id] of [['pot','09-pot'],['cap','10-cap'],['full',null]]) {
+      await page.locator('[data-part="' + part + '"]').click({timeout:50000});
+      await page.waitForFunction(key=>{
+        const data=document.querySelector('#mn-canvas').dataset;
+        return data.inspection===key && (key==='full' ? Number(data.inspectionWeight)<.05 : Number(data.inspectionWeight)>.9);
+      },part==='cap'?'715':part,{timeout:50000});
+      if(id) await snap(id,travel*.28);
+    }
+    await at('11-forming',.5);
+    await at('12-wiring',.715);
+    await at('03-assembly',.94);
     for (const [i,id] of shots.entries()) {
       const target = await page.locator('#'+id).evaluate(element => {
         const bounds = element.getBoundingClientRect();

@@ -1,7 +1,7 @@
 // Keep the entire routes-and-copy layer usable while the optional studio loads.
 const home = document.querySelector('#ph-home');
 const get = selector => home.querySelector(selector);
-const frame = get('.mn-frame'), poster = get('#mn-poster'), canvas = get('canvas');
+const viewport = get('.mn-grid'), poster = get('#mn-poster'), canvas = get('canvas');
 const pages = [...home.querySelectorAll('.mn-page')];
 const parts = [...home.querySelectorAll('[data-part]')];
 const motion = get('#ph-motion'), reset = get('[data-reset]');
@@ -13,22 +13,22 @@ const notes = [
   'Orange Drop 715P · 0.022 µF. The capacitor helps set which frequencies roll off as you turn down the tone.'
 ];
 const clamp = (n, lo = 0, hi = 1) => Math.max(lo,Math.min(hi,n));
-let stage, controller, pending = 0, width = 0, ratio = 0;
-let index = 0, chapter = 0, yaw = 0, pitch = 0, drag;
+const header = document.querySelector('.site-header');
+const stops = [0,.28,.94];
+const study = ['full','pot','715'];
 let paused = preference.matches || Boolean(navigator.connection?.saveData);
-let state = 'idle', posterKey = 'hero', lastPose = '';
+let state, scene, loading = false, explored = false, visible = true;
+let pending = 0, index = 0, chapter = -1, angle = 0, dragging = false;
+let progress = 0, posterKey = 'hero';
 
-function labelModel() {
-  canvas.setAttribute('aria-label',labels[index] + '. Drag or use the arrow keys to rotate. Home resets the view.');
-}
-labelModel();
 function setState(value) {
   state = home.dataset.state = value;
-  motion.hidden = value === 'fallback';
+  motion.hidden = state === 'fallback';
   motion.textContent = paused ? 'Enable 3D' : 'Pause motion';
+  motion.setAttribute('aria-pressed',String(paused));
   canvas.tabIndex = state === 'ready' ? 0 : -1;
-  canvas.setAttribute('aria-hidden', String(state !== 'ready'));
-  poster.setAttribute('aria-hidden', String(state === 'ready'));
+  canvas.setAttribute('aria-hidden',String(state !== 'ready'));
+  poster.setAttribute('aria-hidden',String(state === 'ready'));
 }
 
 function still() {
@@ -41,149 +41,170 @@ function still() {
   poster.alt = index ? labels[index] : (chapter === 1 ? 'Exploded view of the four pots and two capacitors' : 'Les Paul harness with CTS controls and Orange Drop capacitors');
 }
 
-function release() {
-  controller?.abort();
-  controller = null;
-  stage?.dispose();
-  stage = null;
-  lastPose = '';
-  width = 0;
-  resetView();
-}
-function fallback() {
-  setState('fallback');
-  release();
-  still();
-}
-
-function render() {
-  pending = 0;
-  if (document.hidden) return;
-  const rect = home.getBoundingClientRect();
-  if (rect.bottom < 0 || rect.top > innerHeight) return;
-  const middle = pages[1].offsetTop - pages[0].offsetTop;
-  const end = pages[2].offsetTop - pages[0].offsetTop;
-  const y = -rect.top;
-  const p = y <= middle ? clamp(y / middle) : 1 + clamp((y - middle) / (end - middle));
-  const next = Math.round(p);
-  if (next !== chapter) {
-    chapter = next;
-    if (index || yaw || pitch) select(0);
-  }
-  if (!stage) { if (state !== 'ready') still(); return; }
-  const w = frame.clientWidth;
-  if (!w) return;
-  const scale = Math.min(2, devicePixelRatio || 1, 2048 / w);
-  const advance = clamp((p - .09) / 1.78);
-  const spread = clamp((1 - Math.abs(p - 1) - .09) / .74);
-  const pose = [index, spread, advance, yaw, pitch, w, scale].join();
-  if (lastPose === pose) return;
-  try {
-    if (width !== w || ratio !== scale) {
-      width = w; ratio = scale;
-      stage.resize(w,w*2/3,scale);
-    }
-    // Pull back as the visitor turns an object, keeping the long leads in frame.
-    const zoom = 1 - (index ? .2 : .28) * clamp(Math.hypot(yaw,pitch)*1.45);
-    stage.draw({part:parts[index].dataset.part, spread, advance, yaw, pitch, zoom});
-    lastPose = pose;
-    if (state !== 'ready') setState('ready');
-  } catch { fallback(); }
-}
-
-function request() {
-  if (!pending) pending = requestAnimationFrame(render);
-}
-
-async function start() {
-  if (paused || state !== 'idle' || document.hidden || home.getBoundingClientRect().bottom < 0) return;
-  setState('loading');
-  const task = controller = new AbortController();
-  const guard = setTimeout(() => { if (controller === task) fallback(); }, 20000);
-  try {
-    const {createStage} = await import('./stage.mjs');
-    task.signal.throwIfAborted();
-    const instance = await createStage(canvas,task.signal);
-    if (task.signal.aborted) { instance.dispose(); return; }
-    stage = instance;
-    request();
-  } catch {
-    if (!task.signal.aborted) fallback();
-  } finally { clearTimeout(guard); }
-}
-
-function setPaused(value) {
-  paused = value;
-  if (state === 'fallback') return;
-  if (paused) {
-    setState('paused');
-    release();
-    still();
-  } else {
-    setState('idle');
-    start();
-  }
-}
-
 function resetView() {
-  drag = null;
-  yaw = pitch = 0;
+  if (angle) scene?.rotate(-angle);
+  angle = 0;
   reset.hidden = true;
-  request();
 }
+
 function select(value) {
   index = (value + parts.length) % parts.length;
   get('[data-name]').textContent = labels[index];
-  labelModel();
-  get('[data-index]').textContent = '0' + (index+1) + ' / 03';
+  get('[data-index]').textContent = '0' + (index + 1) + ' / 03';
   get('#ph-part-note').textContent = notes[index];
+  canvas.setAttribute('aria-label', labels[index] + '. Drag or use the left and right arrow keys to rotate. Home resets the view.');
   parts.forEach((el,i) => el.setAttribute('aria-pressed',String(i === index)));
   resetView();
-  if (!stage) still();
+  update();
 }
 
-function turn(x,y) {
-  yaw += x;
-  pitch = clamp(pitch+y,-Math.PI,Math.PI);
-  reset.hidden = false;
-  request();
+// Match PHANTASM's pinned travel, chapter boundaries and 0..3 scene clock.
+// Only an explicit close-up outside the assembly chapter borrows its camera.
+function update() {
+  if (!scene || paused || state === 'fallback') { still(); return; }
+  scene.setVisible(visible);
+  scene.setProgress(3 * (index ? clamp(progress,.28,.72) : progress));
+  scene.inspect(study[index]);
 }
-canvas.addEventListener('pointerdown',e => {
-  if (!e.isPrimary || e.button !== 0 || state !== 'ready') return;
-  drag = e;
-  canvas.setPointerCapture(e.pointerId);
+
+function measure() {
+  pending = 0;
+  const box = home.getBoundingClientRect();
+  const top = header.getBoundingClientRect().bottom;
+  const travel = Math.max(1,home.offsetHeight - viewport.offsetHeight);
+  progress = clamp((top - box.top) / travel);
+  visible = box.bottom > top && box.top < innerHeight;
+  const next = progress < .2 ? 0 : progress < .8 ? 1 : 2;
+  if (next !== chapter) {
+    chapter = next;
+    home.dataset.chapter = String(next);
+    pages.forEach((page,i) => {
+      page.inert = i !== chapter;
+      page.classList.toggle('mn-current',i === chapter);
+      if (i === chapter) page.scrollTop = 0;
+    });
+    if (index) select(0);
+  }
+  update();
+  if (explored && visible && state === 'idle') start();
+}
+function schedule() {
+  if (!pending) pending = requestAnimationFrame(measure);
+}
+function jump(i,instant=false) {
+  const top = scrollY + home.getBoundingClientRect().top - header.getBoundingClientRect().bottom;
+  const travel = home.offsetHeight - viewport.offsetHeight;
+  scrollTo({top:top + stops[i]*travel,behavior:instant || paused ? 'instant' : 'smooth'});
+}
+for (const link of home.querySelectorAll('a[href^="#ph-"]')) {
+  link.addEventListener('click',event => {
+    const i = pages.findIndex(page=>'#' + page.id === link.hash);
+    if (i < 0) return;
+    event.preventDefault();
+    jump(i,event.detail === 0);
+    if (event.detail === 0) {
+      measure();
+      pages[i].focus({preventScroll:true});
+    }
+  });
+}
+function followHash() {
+  const i = pages.findIndex(page=>'#' + page.id === location.hash);
+  if (i >= 0) jump(i,true);
+}
+addEventListener('hashchange',followHash);
+
+function fallback() {
+  scene?.setVisible(false);
+  setState('fallback');
+  reset.hidden = true;
+  still();
+}
+function reveal() {
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    if (!paused && state !== 'fallback' && scene) setState('ready');
+  }));
+}
+async function start() {
+  if (paused || scene || loading || state === 'fallback' || document.hidden) return;
+  loading = true;
+  setState('loading');
+  const guard = setTimeout(fallback,30000);
+  try {
+    const {createScene,preloadSpecimen} = await import('/assets/bleed115d/scene.bundle.mjs?v=118');
+    if (paused || state === 'fallback') return;
+    await preloadSpecimen();
+    if (paused || state === 'fallback') return;
+    scene = createScene(canvas,{onReady:reveal,onError:fallback});
+    if (!scene) { fallback(); return; }
+    scene.setPaused(false,preference.matches);
+    measure();
+  } catch { fallback(); }
+  finally { loading = false; clearTimeout(guard); }
+}
+
+function pause(value) {
+  if (state === 'fallback') return;
+  paused = value;
+  scene?.setPaused(value,preference.matches);
+  if (paused) {
+    scene?.setVisible(false);
+    setState('paused');
+    resetView();
+    still();
+  } else if (scene) {
+    update();
+    reveal();
+  } else {
+    setState('idle');
+    explore();
+  }
+}
+
+// The original renderer owns pointer capture, drag, camera easing, pixel
+// density, lighting, resize and context loss. Track only the reset offset.
+canvas.addEventListener('pointerdown',()=>{ dragging = true; });
+canvas.addEventListener('pointerup',()=>{ dragging = false; });
+canvas.addEventListener('pointercancel',()=>{
+  dragging = false;
+  canvas.dispatchEvent(new PointerEvent('pointerup'));
 });
-canvas.addEventListener('pointermove',e => {
-  if (drag?.pointerId !== e.pointerId) return;
-  turn((e.clientX - drag.clientX)*.009,(e.clientY - drag.clientY)*.009);
-  drag = e;
+canvas.addEventListener('pointermove',event=>{
+  if (dragging) {
+    angle += event.movementX * .012;
+    reset.hidden = false;
+  }
 });
-canvas.addEventListener('lostpointercapture',() => { drag = null; });
-canvas.addEventListener('keydown',e => {
-  const step = .14;
-  const movement = {ArrowLeft:[-step,0],ArrowRight:[step,0],ArrowUp:[0,-step],ArrowDown:[0,step]}[e.key];
-  if (e.key === 'Home' || e.key === 'Escape') resetView();
-  else if (movement) turn(...movement);
-  else return;
-  e.preventDefault();
+canvas.addEventListener('keydown',event=>{
+  if (event.key === 'Home' || event.key === 'Escape') resetView();
+  else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    const turn = event.key === 'ArrowLeft' ? -.2 : .2;
+    scene.rotate(turn);
+    angle += turn;
+    reset.hidden = false;
+  } else return;
+  event.preventDefault();
 });
-canvas.addEventListener('webglcontextlost',fallback);
 reset.addEventListener('click',resetView);
-motion.addEventListener('click',() => setPaused(!paused));
-preference.addEventListener('change',e => setPaused(e.matches));
-get('[data-next]').addEventListener('click',() => select(index+1));
-get('[data-prev]').addEventListener('click',() => select(index-1));
-parts.forEach((el,i) => el.addEventListener('click',() => select(i)));
+motion.addEventListener('click',()=>pause(!paused));
+preference.addEventListener('change',e=>pause(e.matches));
+get('[data-next]').addEventListener('click',()=>select(index+1));
+get('[data-prev]').addEventListener('click',()=>select(index-1));
+parts.forEach((el,i)=>el.addEventListener('click',()=>select(i)));
 for (const selector of ['.mn-options','.mn-viewbar','.mn-parts']) get(selector).hidden = false;
 
-// Never attach a render loop or a scroll handler which cancels native scrolling.
+function explore() {
+  explored = true;
+  if (visible) start();
+}
 setState(paused ? 'paused' : 'idle');
-for (const event of ['pointermove','pointerdown','keydown']) window.addEventListener(event,start,{once:true,passive:true});
-window.addEventListener('scroll',() => { if (state === 'idle') start(); request(); },{passive:true});
-window.addEventListener('resize',request);
-document.addEventListener('visibilitychange',request);
-if ('ResizeObserver' in window) new ResizeObserver(request).observe(frame);
-request();
+for (const event of ['pointermove','pointerdown','keydown','focusin']) home.addEventListener(event,explore,{once:true,passive:true});
+window.addEventListener('scroll',()=>{ explored = true; schedule(); },{passive:true});
+window.addEventListener('resize',schedule);
+document.addEventListener('visibilitychange',schedule);
+if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(header);
+measure();
+if (location.hash) followHash();
 
 const lab = document.querySelector('#signal-forge');
 async function connect() {

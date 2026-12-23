@@ -6,6 +6,8 @@ const path = require('node:path');
 const fs = require('node:fs');
 const root = path.resolve('static');
 const origin = 'https://monolith.test';
+const scene = '/assets/bleed115d/scene.bundle.mjs';
+const webGL = {timeout:50000}; // SwiftShader may need several seconds per draw.
 
 function localFile(url) {
   const route = decodeURIComponent(url.pathname);
@@ -38,6 +40,67 @@ async function navigation(page, mobile) {
   }
 }
 
+// Use the actual scroll path. The renderer eases towards the requested pose,
+// so sample the frame it drew rather than the scroll event or a fixed delay.
+async function poseAt(page, progress, phase) {
+  await page.evaluate(p => {
+    const home = document.querySelector('#ph-home');
+    const header = document.querySelector('.site-header').getBoundingClientRect().height;
+    const start = scrollY + home.getBoundingClientRect().top - header;
+    const distance = home.offsetHeight - home.querySelector('.mn-grid').offsetHeight;
+    if (distance <= 0) throw Error('Missing harness scroll path');
+    scrollTo({top:start + p * distance, behavior:'instant'});
+  }, progress);
+  await page.waitForFunction(p => {
+    const data = document.querySelector('#mn-canvas').dataset;
+    return Number(data.frame) > 0 && Math.abs(Number(data.progress) - p) < .02;
+  }, progress, webGL);
+  const data = await page.locator('#mn-canvas').evaluate(el => ({...el.dataset}));
+  assert.equal(data.capacitorPhase, phase);
+  assert.equal(data.renderer, 'three-webgl');
+  assert(Number(data.meshes) > 0, 'No triangles drawn at ' + progress);
+  assert.equal(data.parts, '6');
+  assert.equal(data.ctsStamps, '4');
+  assert.equal(data.leadPairs, 'true');
+  assert.equal(data.capacitorsComplete, 'true');
+  const pose = JSON.parse(data.pose);
+  assert.equal(pose.length, 6);
+  assert(pose.every(point => point.length === 3 && point.every(Number.isFinite)));
+  console.log('PHANTASM', data.progress, phase, data.frame);
+  return pose;
+}
+
+async function harness(page, requested) {
+  const opening = await poseAt(page, 0, 'standalone');
+  for (const url of [scene+'?v=118','/assets/phantasm-home109/sv-001.glb','/assets/phantasm-home109/sv-002.glb']) {
+    assert(requested.has(url), 'Missing PHANTASM asset ' + url);
+  }
+  await poseAt(page, .28, 'standalone');
+  const parts = page.locator('#ph-home[data-chapter="1"] .mn-parts');
+  for (const [part, target] of [['pot','pot'],['cap','715'],['full','full']]) {
+    const button = parts.locator('[data-part="' + part + '"]');
+    await button.click(webGL);
+    assert.equal(await button.getAttribute('aria-pressed'), 'true');
+    await page.waitForFunction(target => {
+      const data = document.querySelector('#mn-canvas').dataset;
+      return data.inspection === target && (target === 'full' ? Number(data.inspectionWeight) < .1 : Number(data.inspectionWeight) > .5);
+    }, target, webGL);
+  }
+  const forming = await poseAt(page, .5, 'forming');
+  const installed = await poseAt(page, 1, 'installed');
+  assert.notDeepEqual(opening, forming, 'Parts did not move into assembly');
+  assert.notDeepEqual(forming, installed, 'Capacitors did not move into place');
+  assert.deepEqual(await poseAt(page, 0, 'standalone'), opening, 'Scrolling back should restore all six parts');
+}
+
+async function staticModel(page) {
+  await page.locator('#mn-poster').waitFor();
+  assert(await page.locator('#mn-poster').evaluate(async el => {
+    await el.decode();
+    return el.naturalWidth > 0 && Number(getComputedStyle(el).opacity) > 0;
+  }), 'The static model should be visible');
+}
+
 async function models(page) {
   const hero = page.locator('#ph-home');
   await page.waitForFunction(() => {
@@ -57,8 +120,9 @@ async function models(page) {
   await hero.locator('[data-reset]').waitFor({state:'hidden'});
   await page.locator('#ph-motion').click();
   await page.locator('#ph-home[data-state="paused"]').waitFor();
+  await staticModel(page);
   await page.locator('#ph-motion').click();
-  await page.locator('#ph-home[data-state="ready"]').waitFor({timeout:25000});
+  await page.locator('#ph-home[data-state="ready"]').waitFor(webGL);
 }
 
 async function response(page, navigate) {
@@ -124,7 +188,7 @@ async function verify(browser, mode, width, height) {
     await context.route('**/*', route => {
       const req = route.request(), url = new URL(req.url());
       if (url.origin !== origin || req.method() !== 'GET') return route.abort('blockedbyclient');
-      requested.add(url.pathname);
+      requested.add(url.pathname + url.search);
       const file = localFile(url);
       if (!file) {
         failures.add('Missing local file ' + url.pathname);
@@ -161,6 +225,7 @@ async function verify(browser, mode, width, height) {
     }
     assert.equal(await page.evaluate(()=>innerWidth),width,'Viewport should not shrink');
     if (mode === 'noscript') {
+      await staticModel(page);
       const destinations = await page.locator('main a[href]').evaluateAll(links => links.map(el => el.href));
       for (const route of ['/components/','/wiring-kits/','/les-paul-kits/','/interactive-tools/','/grimoire/','/initiation/']) {
         assert(destinations.some(href => new URL(href).pathname === route), 'Missing destination ' + route);
@@ -175,23 +240,22 @@ async function verify(browser, mode, width, height) {
       if (mobile) await navigation(page,true);
       await page.locator('.latest-news').waitFor({state:'hidden'});
       const expected = mode === 'reduced' ? 'paused' : mode;
-      await page.locator('#ph-home[data-state="' + expected + '"]').waitFor({timeout:25000});
+      await page.locator('#ph-home[data-state="' + expected + '"]').waitFor(webGL);
       if (mode === 'ready') {
+        await harness(page, requested);
         await models(page);
         await navigation(page,false);
         await response(page,true);
       } else {
-        await page.locator('#mn-poster').waitFor();
-        assert(await page.locator('#mn-poster').evaluate(async el => {
-          await el.decode();
-          return el.naturalWidth > 0 && Number(getComputedStyle(el).opacity) > 0;
-        }), 'The static model should be visible');
+        await staticModel(page);
         await response(page,false);
-        if (mode === 'reduced') {
-          await checkLayouts(page);
-          assert(![...requested].some(p => p === '/monolith/stage.mjs' || p.endsWith('.glb')), 'Unexpected 3D download in reduced motion');
-        }
+        if (mode === 'reduced') await checkLayouts(page);
       }
+    }
+    const paths = [...requested].map(url => url.split('?')[0]);
+    assert(!paths.includes('/monolith/stage.mjs'), 'The replacement stage should never load');
+    if (mode === 'reduced' || mode === 'noscript') {
+      assert(!paths.some(p => p === scene || p.endsWith('.glb')), 'Unexpected 3D download in ' + mode);
     }
     assert.deepEqual([...failures],[]);
     console.log('PASS MONOLITH', mode, width, height);

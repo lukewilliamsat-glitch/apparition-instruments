@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22.20.0'
-      - name: Verify MASTERCRAFT baseline and both protection rules
+      - name: Verify live MONOLITH baseline and both protection rules
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -28,15 +28,15 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production" | jq -e '.name=="phoenix66-production" and .can_admins_bypass==false and .deployment_branch_policy.custom_branch_policies==true and any(.protection_rules[]; .type=="required_reviewers" and any(.reviewers[]; .type=="User" and .reviewer.login=="lukewilliamsat-glitch"))' >/dev/null
           gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production/deployment-branch-policies" | jq -e 'any(.branch_policies[]; .type=="branch" and .name=="engineering/phoenix66-preview")' >/dev/null
           gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-preview" | jq -e '.name=="phoenix66-preview" and any(.protection_rules[]; .type=="required_reviewers" and any(.reviewers[]; .type=="User" and .reviewer.login=="lukewilliamsat-glitch"))' >/dev/null
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17543584101/zip" > parent.zip
-          echo '9503b85e351cb44a3a51e8c37425ec71f4ee8b591d55ed287e9c1a62f9d1a403  parent.zip' | sha256sum -c
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17609255157/zip" > parent.zip
+          echo 'e0ccb08d4d9f0b9521048bda26c7030b279b001bb40754c9166e3ad14c13f79a  parent.zip' | sha256sum -c
           unzip -q parent.zip -d parent
           (cd parent && sha256sum -c SHA256SUMS)
-          test "$(cat parent/SOURCE)" = '3c020e26162e4c509a92b43f3c103f65e3c436ac'
+          test "$(cat parent/SOURCE)" = 'e072263b244750a4534577c54c8e6a5a5bed409f'
           unzip -q parent/static.zip -d static
           (cd static && sha256sum -c ../parent/FILES.sha256 --quiet)
-          (cd static && find . -type f -print0 | sort -z | xargs -0 sha256sum) > verified.sha
-          echo 'a22f126f5ca62a4b47b7ffebd97e1c1243dd3cbb50a42d6c505923f87e0fd24c  verified.sha' | sha256sum -c
+          (cd static && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > verified.sha
+          echo '627ef1fb1a9c86d50c967881b5e3b1720061d26d04b0ce43fc23e552f2820e7c  verified.sha' | sha256sum -c
           unset GH_TOKEN
 
       - name: Render MONOLITH in an isolated Chromium fixture
@@ -44,12 +44,10 @@ jobs:
           set -euo pipefail
           npm install --prefix "$RUNNER_TEMP/pw" --ignore-scripts --no-audit --no-fund playwright@1.56.1 pngjs@7.0.0
           export CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules"
-          mkdir -p preview
-          if [[ ! -f runtime/monolith/story.html ]]; then node runtime/monolith/stills.cjs; fi
-          if [[ -f runtime/monolith/story.html ]]; then
-            python3 runtime/monolith/release.py build
-            if [[ -f runtime/monolith/test.cjs ]]; then SHOTS_ONLY=1 node runtime/monolith/test.cjs; fi
-          fi
+          mkdir -p preview review/sizes
+          python3 runtime/monolith/release.py build
+          SHOTS_ONLY=1 node runtime/monolith/review.cjs
+          SHOTS_ONLY=1 node runtime/monolith/test.cjs
       - name: Save the render review
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
