@@ -1,5 +1,13 @@
 # CURRENT STATE — Apparition Instruments
 
+## WELCOME II — deployed dormant, 23 December 2026
+
+Production website deployment `b6b033bc-7480-45e9-87e1-5ac00fea7119` serves the exact accepted WELCOME II static tree from `44848e4c5e2319039ee4d4eca93e54f17b6ab777`. **Next build baseline:** artifact `17681822586` from [acceptance run 51378044922](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/51378044922), archive SHA256 `236e4b4112d8f9fed654bd3d04bc7535faf928c0991a026bf6472f1351964f41`. Verify SOURCE and SHA256SUMS; artifact retained until 22 January 2027. 827 static files. The prior MONOLITH Pages recovery deployment is `7031728d-2f7b-4346-aafe-188973982dcb`, artifact `17649738074`.
+
+Both protected approvals were recorded in [backend owner review 51379450024](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/51379450024) and [storefront publication 51388861133](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/51388861133). The initial publish job uploaded and confirmed production but failed raw-byte privacy readback because Cloudflare rewrites its email link dynamically. The independent [canonical readback 51391165137](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/51391165137) passed all 18 checks, including exact normalization of the single decoded mailto link and injected email script; no other differences. No republish or configuration change was needed.
+
+Production migration `20261223165726`, create-checkout Edge v42. APPARITION10 remains **unconfigured/inactive**: zero rules, zero welcome claims. Verified ordinary guest quote £3.99, signed-out welcome rejection, protected RPC denials, repeat-order eligibility guard, and exact Edge source. No live email, Stripe session, order, or stock mutation was performed. The account-registration and confirmation journey remains to be tested with a controlled new identity; do not activate or distribute cards pending verification and eBay policy review. See `runtime/welcome-first-order/README.md` and recovery notes.
+
 ## MONOLITH homepage cutaway and Signal Forge · 23 December 2026
 
 The PHANTASM restoration passed both owner reviews and the publication checks in [run 51205879497](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/51205879497). The baseline is `f325f7935425a941837a61308ec52ebfd1c93513`, artifact `17613293089`. Keep Cloudflare deployment `23aac5f6-cf5b-4c1e-b5b1-b4b893ab4898` available for recovery.
