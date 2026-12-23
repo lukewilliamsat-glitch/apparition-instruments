@@ -70,3 +70,31 @@ jobs:
             test -z "$(ip route show table main)"
             exec runuser -u "$1" -- env -i PATH=/usr/bin:/bin HOME="$2/welcome-home" CHROME_BIN="$3" PLAYWRIGHT_MODULE="$2/welcome-browser/node_modules/playwright-core" "$4" "$5" "$2/static"
           ' _ "$(id -un)" "$RUNNER_TEMP" "$chrome" "$(command -v node)" "$PWD/runtime/welcome-first-order/journey.cjs"
+
+      - name: Package the tested review candidate (not a deployment)
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/welcome-package"
+          python3 - "$RUNNER_TEMP/static" "$RUNNER_TEMP/welcome-package" <<'PYTHON'
+          from pathlib import Path
+          import hashlib, sys, zipfile
+          root=Path(sys.argv[1])
+          out=Path(sys.argv[2])
+          files=sorted(p for p in root.rglob('*') if p.is_file())
+          with zipfile.ZipFile(out/'static.zip','w',zipfile.ZIP_DEFLATED) as z:
+              for p in files:
+                  z.write(p,p.relative_to(root).as_posix())
+          (out/'FILES.sha256').write_text(''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+p.relative_to(root).as_posix()+'\n' for p in files))
+          PYTHON
+          cp runtime/welcome-first-order/migration.sql "$RUNNER_TEMP/welcome-package/migration.sql"
+          cp runtime/welcome-first-order/README.md "$RUNNER_TEMP/welcome-package/README.md"
+          (cd runtime/welcome-first-order/checkout; zip -qr "$RUNNER_TEMP/welcome-package/checkout-edge.zip" .)
+          printf '%s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/welcome-package/SOURCE"
+          (cd "$RUNNER_TEMP/welcome-package"; sha256sum static.zip FILES.sha256 migration.sql checkout-edge.zip README.md SOURCE > SHA256SUMS)
+      - name: Retain immutable candidate
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: welcome2-review-candidate
+          path: ${{ runner.temp }}/welcome-package
+          retention-days: 30
+          if-no-files-found: error
