@@ -1,0 +1,59 @@
+name: WELCOME II read-only canonical readback
+on:
+  push:
+    branches: [engineering/phoenix66-preview]
+    paths: [.github/workflows/welcome2-readback.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  readback:
+    if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.actor == 'lukewilliamsat-glitch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Compare the canonical public routes to the already deployed sealed package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/readback"
+          mkdir -p "$work"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17681822586/zip" > "$work/sealed.zip"
+          echo "236e4b4112d8f9fed654bd3d04bc7535faf928c0991a026bf6472f1351964f41  $work/sealed.zip" | sha256sum -c
+          unzip -q "$work/sealed.zip" -d "$work/package"
+          (cd "$work/package"; sha256sum -c SHA256SUMS)
+          unzip -q "$work/package/static.zip" -d "$work/static"
+          cd "$work"
+          export WORK="$work"
+          python3 - <<'PY'
+          import hashlib, os, subprocess, pathlib
+          root=pathlib.Path(os.environ['WORK'])
+          paths=['account/app.mjs','account/bootstrap.mjs','account/index.html','admin/herald/entry.mjs','admin/herald/index.html','admin/herald/repository.mjs','checkout/checkout.css','checkout/checkout.mjs','checkout/index.html','commercial/checkout-quote.mjs','commercial/welcome-ref.mjs','commercial/welcome.mjs','index.html','privacy/index.html','storefront/entry.mjs','wiring-kits/index.html','components/index.html','basket/index.html']
+          domain='https://apparitioninstruments.co.uk'
+          deployment='https://b6b033bc.apparition-instruments.pages.dev'
+          def read(url,path,extra=False):
+              expected=hashlib.sha256((root/'static'/path).read_bytes()).hexdigest()
+              response=subprocess.run(['curl','--silent','--show-error','--max-time','20','--max-filesize','26214400','-D',str(root/'headers'),'-o',str(root/'served'),'-w','%{http_code}',url],capture_output=True,text=True)
+              if response.returncode:
+                  print('REQUEST FAILED',url,response.returncode,flush=True)
+                  return False
+              body=(root/'served').read_bytes()
+              digest=hashlib.sha256(body).hexdigest()
+              ok=response.stdout=='200' and digest==expected
+              selected=[line.strip() for line in (root/'headers').read_text(errors='replace').splitlines() if line.lower().startswith(('cf-cache-status:','age:','content-type:','etag:','cache-control:','location:'))]
+              print(('MATCH' if ok else 'DIFF'),url,response.stdout,digest,'expected',expected,'length',len(body), '; '.join(selected),flush=True)
+              if path=='privacy/index.html':
+                  print('privacy disclosure present:',b'Welcome offer email verification' in body,'prior raw digest:',digest=='242e8553efee4e7a6449113bf84e539422ec9a87422d1b1ce4bde9f5f1ab2566',flush=True)
+              return ok
+          failures=[]
+          for path in paths:
+              route='/'+path.removesuffix('index.html') if path.endswith('index.html') else '/'+path+'?build=welcome2-44848e4c5e2319039ee4d4eca93e54f17b6ab777'
+              if not read(domain+route,path):
+                  failures.append(path)
+                  if path=='privacy/index.html':
+                      read(domain+'/privacy/?build=welcome2-44848e4c5e2319039ee4d4eca93e54f17b6ab777',path)
+                      read(deployment+'/privacy/',path)
+          print('Canonical mismatch list:',failures,flush=True)
+          if failures: raise SystemExit(1)
+          PY
