@@ -1,29 +1,39 @@
-"""Reinstate the earlier harness in the exact approved MONOLITH homepage."""
+"""Compose the revised homepage inside the approved shop shell."""
+import re
 from pathlib import Path
 from hashlib import sha256
 
 src = Path(__file__).resolve().parent
-index = Path('static/index.html')
-old = index.read_text()
-if sha256(old.encode()).hexdigest() != '9917fa5441450bc6fd8be39319d9752e08ffbe44574a7434261f718f2809732a':
-    raise SystemExit('Unexpected MONOLITH homepage baseline')
-scene = Path('static/assets/bleed115d/scene.bundle.mjs')
-if sha256(scene.read_bytes()).hexdigest() != '2ecc77938ab910cd5a15c20038ee119071f0e7825fe48752159b5011882e753c':
-    raise SystemExit('Original harness renderer does not match the previous deployment')
-for asset in ('sv-001.glb', 'sv-002.glb'):
-    if not (Path('static/assets/phantasm-home109') / asset).is_file():
-        raise SystemExit('Missing PHANTASM specimen ' + asset)
+root = Path('static')
+index = root / 'index.html'
+def digest(path):
+    return sha256((root / path).read_bytes()).hexdigest()
 
-start = '<section id="ph-home"'
-stop = '<section class="mn-paper" id="range">'
+for asset, expected in {
+    'index.html': '4e923d2d1a5830e84bd78a3ab03f5d891f54a8363bda3814b17d5c88fc3a9afb',
+    'assets/bleed115d/scene.bundle.mjs': '2ecc77938ab910cd5a15c20038ee119071f0e7825fe48752159b5011882e753c',
+    'assets/phantasm-home109/sv-001.glb': '09c9943f0724aeec3a9f28d07be48b25bf1ba3372c63679da4f8c7632c9bde76',
+    'assets/phantasm-home109/sv-002.glb': 'd749cd9d3f365bebc3928ded64413fa9fed8bd6f9839e0307edcb116f1e27dc9',
+    'visual/ascension/635481eafa5da29d/the-violinist.webp': '635481eafa5da29de645e9a89b3751a78b79711cf64cc9646b631720722f572c',
+}.items():
+    if digest(asset) != expected:
+        raise SystemExit('Unexpected homepage baseline for ' + asset)
+
+old = index.read_text()
+start = '<main id="monolith">'
+head = old[:old.index(start) + len(start)].replace('href="#ph-void"', 'href="#mn-intro"')
 story = (src / 'story.html').read_text()
-hero = story[story.index(start):story.index(stop)]
-if hero.count('<h1') != 1 or hero.count('<canvas') != 1 or 'style=' in hero:
-    raise SystemExit('Invalid harness markup')
-head = old[:old.index(start)]
-for asset in ('home.css', 'home.mjs'):
-    path = '/monolith/' + asset
-    assert head.count(path) == 1
-    key = sha256(Path('static' + path).read_bytes()).hexdigest()[:12]
-    head = head.replace(path, path + '?v=' + key)
-index.write_text(head + hero + old[old.index(stop):])
+marker = '<!-- SIGNAL FORGE -->'
+if story.count(marker) != 1:
+    raise SystemExit('Missing Signal Forge slot')
+story = story.replace(marker, (src / 'forge.html').read_text().strip())
+if story.count('<h1') != 1 or story.count('<canvas') != 1 or story.count('id="signal-forge"') != 1:
+    raise SystemExit('Invalid homepage structure')
+for name in ['home.css', 'home.mjs']:
+    path = 'monolith/' + name
+    head, count = re.subn(re.escape(path) + r'\?v=[a-f0-9]+', path + '?v=' + digest(path)[:12], head)
+    if count != 1:
+        raise SystemExit('Missing versioned asset ' + name)
+css = '<link rel="stylesheet" href="/monolith/forge.css?v=' + digest('monolith/forge.css')[:12] + '">'
+head = head.replace('</head>', css + '\n</head>')
+index.write_text(head + '\n' + story.rstrip() + '\n' + old[old.index('</main>'):])

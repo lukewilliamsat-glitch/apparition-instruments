@@ -1,4 +1,4 @@
-"""Build and seal the harness animation on the verified MONOLITH Pages tree."""
+"""Build and seal The anatomy of tone on the verified MONOLITH Pages tree."""
 
 from hashlib import sha256
 from pathlib import Path
@@ -11,12 +11,16 @@ import sys
 
 SRC = Path(__file__).resolve().parent
 SITE = Path('static')
-PARENT_MANIFEST = '627ef1fb1a9c86d50c967881b5e3b1720061d26d04b0ce43fc23e552f2820e7c'
+PARENT_MANIFEST = '20310524542c25c985859bf68f6803a0145eb92a831e4436a02f480c9b77b4ba'
 ORIGINALS = {
-    'index.html': '9917fa5441450bc6fd8be39319d9752e08ffbe44574a7434261f718f2809732a',
-    'monolith/home.css': 'b4ff7b002425cbefe3a9ffdfe6120f3a0bec96e901b6aec366e7262a311e3ab3',
-    'monolith/home.mjs': '649aeea7a3ddb326940923e1f936b42b8455def7b2e7aef29f6b81f1adad2a03',
-    'monolith/stage.mjs': '33ef4a36532ebdc9e6c09122d887cb2fa8866c5712bf7bcb20ba3304032cd8ba',
+    'index.html': '4e923d2d1a5830e84bd78a3ab03f5d891f54a8363bda3814b17d5c88fc3a9afb',
+    'monolith/home.css': 'cbed1c7f64392257c0cb8dd27302491acc3f3da8f53c25b52233f3b2630f9ae4',
+    'monolith/home.mjs': '605a823f610656a82ff151c948a847d5121cb2d7b94a9e7e1d9c3273939ec4f6',
+    'monolith/forge.css': None,
+    'monolith/forge.mjs': None,
+    'monolith/forge-scenes.json': None,
+    'monolith/cutaway.webp': None,
+    'monolith/cutaway-small.webp': None,
 }
 PIN = SRC / 'expected.sha256'
 
@@ -51,7 +55,7 @@ def listing(files):
 
 def check_base(files):
     require(sha256(listing(files)).hexdigest() == PARENT_MANIFEST,
-            'MONOLITH baseline mismatch. Check for changes outside the harness release.')
+            'MONOLITH baseline mismatch. Check for changes outside the homepage release.')
 
 
 def build():
@@ -63,6 +67,7 @@ def build():
             continue
         require(name in ORIGINALS and name != 'index.html', f'Unexpected source change {name}')
         shutil.copyfile(source / name, SITE / name)
+    subprocess.run(['node', str(SRC / 'forge-scenes.mjs')], check=True)
     subprocess.run([sys.executable, str(SRC / 'build.py')], check=True)
 
 
@@ -73,11 +78,12 @@ def candidate():
     for name, prior in ORIGINALS.items():
         require(name in files and 0 < (SITE / name).stat().st_size <= 25 * 1024**2,
                 f'Missing or invalid file {name}')
-        if files[name] != prior:
-            changed.append(name)
+        require(files[name] != prior, f'Expected homepage change missing at {name}')
+        changed.append(name)
+        if prior is None:
+            del original[name]
+        else:
             original[name] = prior
-    require('index.html' in changed, 'Missing new index.html')
-    require(len(changed) > 1, 'No MONOLITH asset change')
     # Reconstruct the original manifest and verify every other path. This
     # includes all route rules, headers, workers, shop, admin and payment files.
     check_base(original)

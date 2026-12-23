@@ -1,19 +1,16 @@
-// Capture only the built static site. Nothing reaches a service or a customer.
+// Photograph the exact candidate with all external requests blocked. Desktop
+// WebGL poses are already recorded during test.cjs, so don't replay them here.
 const { chromium } = require('playwright');
 const fs = require('node:fs');
 const path = require('node:path');
-const os = require('node:os');
 const assert = require('node:assert/strict');
-const { execFileSync } = require('node:child_process');
 const site = path.resolve('static');
 const origin = 'https://monolith.test';
 const folder = path.resolve('review');
-const mode = process.env.SHOTS_ONLY === '1';
-const shots = ['range','ethos','signal-forge','luthier-hub','build'];
 
 async function scrollFrame(page, top) {
   await page.evaluate(y => new Promise(done => {
-    window.scrollTo({top:y, behavior:'instant'});
+    window.scrollTo({top:y,behavior:'instant'});
     requestAnimationFrame(() => requestAnimationFrame(() => done()));
   }), top);
 }
@@ -21,11 +18,11 @@ async function scrollFrame(page, top) {
 async function review(browser, name, width, height) {
   const mobile = name === 'mobile';
   const context = await browser.newContext({
-    viewport:{width,height}, isMobile:mobile, hasTouch:mobile, deviceScaleFactor:1,
-    reducedMotion:'no-preference', locale:'en-GB', serviceWorkers:'block'
+    viewport:{width,height},isMobile:mobile,hasTouch:mobile,deviceScaleFactor:1,
+    reducedMotion:'no-preference',locale:'en-GB',serviceWorkers:'block'
   });
-  const dir = path.join(folder, name);
-  fs.mkdirSync(dir, {recursive:true});
+  const dir = path.join(folder,name);
+  fs.mkdirSync(dir,{recursive:true});
   const errors = new Set();
   await context.route('**/*', async route => {
     const request = route.request(), url = new URL(request.url());
@@ -39,83 +36,89 @@ async function review(browser, name, width, height) {
     return route.fulfill({path:file,contentType:type});
   });
   const page = await context.newPage();
-  page.on('console',m=>{if (m.type()==='warning' && /[Ss]ignal|response/.test(m.text())) console.log('studio',m.text())});
+  page.on('console',m=>{if(m.type()==='warning' && /[Ss]ignal|response|[Ff]orge/.test(m.text())) console.log('studio',m.text())});
   page.on('pageerror', error => errors.add(error.message));
   const snap = async (id, y) => {
-    await scrollFrame(page, y);
-    await page.waitForTimeout(820);
+    await scrollFrame(page,y);
+    // Await visible assets and any art-directed fade before sampling.
     await page.evaluate(async () => {
       const visible = [...document.images].filter(image => {
         const bounds = image.getBoundingClientRect();
-        return bounds.bottom > 0 && bounds.top < innerHeight;
+        return bounds.bottom > 0 && bounds.top < innerHeight && bounds.width > 0;
       });
-      await Promise.allSettled(visible.map(image => image.decode()));
+      await Promise.all(visible.map(image => image.decode()));
       await document.fonts.ready;
     });
+    await page.waitForTimeout(800);
     await page.screenshot({path:path.join(dir,id+'.jpg'),type:'jpeg',quality:92});
-    console.log(name, id, await page.evaluate(() => ({y:scrollY,width:document.documentElement.scrollWidth,inner:innerWidth,lab:document.querySelector('#signal-forge').dataset.response})));
-    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Unexpected horizontal overflow at '+id);
+    const bounds = await page.evaluate(() => ({
+      y:scrollY,width:document.documentElement.scrollWidth,inner:innerWidth,
+      lab:document.querySelector('#signal-forge').dataset.view
+    }));
+    console.log(name,id,bounds);
+    assert(bounds.width <= bounds.inner + 1, 'Unexpected horizontal overflow at '+id);
+  };
+  const box = selector => page.locator(selector).evaluate(element => {
+    const bounds = element.getBoundingClientRect();
+    const header = document.querySelector('.site-header').getBoundingClientRect().bottom;
+    const space = innerHeight-header;
+    return {start:scrollY+bounds.top-header-Math.max(0,(space-bounds.height)/2),
+      end:scrollY+bounds.bottom-innerHeight};
+  });
+  const section = async (id,selector) => {
+    const {start,end} = await box(selector);
+    await snap(id,start);
+    // Tall mobile layouts need a separate second capture for the controls.
+    if(end-start>75) await snap(id+'-end',end);
   };
   try {
-    await page.goto(origin+'/', {waitUntil:'load'});
-    await page.mouse.move(Math.round(width*0.68), Math.round(height*0.48));
-    const hero = page.locator('#ph-home');
-    await page.waitForFunction(() => ['ready','fallback'].includes(document.querySelector('#ph-home')?.dataset.state),
-      null,{timeout:25000});
-    assert.equal(await hero.getAttribute('data-state'),'ready',name+' render unavailable');
-    const travel = await hero.evaluate(el=>el.offsetHeight - el.querySelector('.mn-grid').offsetHeight);
-    assert(travel > 0,'The hero should have a scroll path');
-    const at = async (name,p) => {
-      await scrollFrame(page,travel*p);
-      await page.waitForFunction(p=>Math.abs(Number(document.querySelector('#mn-canvas').dataset.progress)-p)<.012,p,{timeout:50000});
-      await snap(name,travel*p);
+    await page.goto(origin+'/',{waitUntil:'load'});
+    await page.locator('#mn-intro img.mn-cutaway').waitFor();
+    await snap('01-hero',0);
+
+    // Capture the accessible, non-WebGL presentations on both screen sizes.
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await page.locator('#ph-home[data-state="paused"]').waitFor();
+    const {start,travel} = await page.locator('#ph-home').evaluate(el => ({
+      start:scrollY + el.getBoundingClientRect().top - document.querySelector('.site-header').getBoundingClientRect().bottom,
+      travel:el.offsetHeight - el.querySelector('.mn-grid').offsetHeight
+    }));
+    assert(start>0 && travel>0,'The cutaway and harness should have separate scroll positions');
+    const at = async (name,p,chapter) => {
+      const y=start+travel*p;
+      await scrollFrame(page,y);
+      await page.locator('#ph-home[data-chapter="'+chapter+'"] #mn-poster').waitFor();
+      await snap(name,y);
     };
-    await at('01-hero',0);
-    await page.mouse.move(1,1);
-    if (!mode) {
-      // Sample actual browser frames at known scroll distances. Playback is
-      // normalised to a six-second study, so this is not an FPS benchmark.
-      const frames = fs.mkdtempSync(path.join(os.tmpdir(),'monolith-'));
-      try {
-        const count = 84;
-        for (let n=0;n<count;n++) {
-          const u = n/(count-1);
-          const y = travel * (1 - Math.cos(Math.PI * u)) * 0.5;
-          await scrollFrame(page,y);
-          await page.screenshot({path:path.join(frames,String(n).padStart(3,'0')+'.jpg'),type:'jpeg',quality:89});
-        }
-        execFileSync(process.env.FFMPEG || 'ffmpeg',['-nostdin','-y','-loglevel','error',
-          '-framerate','14','-i',path.join(frames,'%03d.jpg'),'-an','-vcodec','libx264',
-          '-pix_fmt','yuv420p','-preset','veryfast','-crf','18','-movflags','+faststart',
-          path.join(folder,name+'.mp4')],{timeout:60000});
-      } finally {
-        fs.rmSync(frames,{recursive:true,force:true});
-      }
-    }
-    await at('02-inspection',.28);
+    await at('11-harness',0,0);
+    await at('02-inspection',.28,1);
     for (const [part,id] of [['pot','09-pot'],['cap','10-cap'],['full',null]]) {
-      await page.locator('[data-part="' + part + '"]').click({timeout:50000});
-      await page.waitForFunction(key=>{
-        const data=document.querySelector('#mn-canvas').dataset;
-        return data.inspection===key && (key==='full' ? Number(data.inspectionWeight)<.05 : Number(data.inspectionWeight)>.9);
-      },part==='cap'?'715':part,{timeout:50000});
-      if(id) await snap(id,travel*.28);
-    }
-    await at('11-forming',.5);
-    await at('12-wiring',.715);
-    await at('03-assembly',.94);
-    for (const [i,id] of shots.entries()) {
-      const target = await page.locator('#'+id).evaluate(element => {
-        const bounds = element.getBoundingClientRect();
-        const header = document.querySelector('.site-header')?.getBoundingClientRect().height || 0;
-        return scrollY + bounds.top - Math.max(header,(innerHeight - bounds.height + header) / 2);
-      });
-      if (id==='signal-forge') {
-        await scrollFrame(page,target);
-        await page.locator('[data-plot] svg').waitFor({timeout:12000});
+      const control=page.locator('#ph-home [data-part="'+part+'"]');
+      await control.click();
+      assert.equal(await control.getAttribute('aria-pressed'),'true');
+      if(id) {
+        await page.waitForFunction(key=>document.querySelector('#mn-poster').src.endsWith('/'+key+'.webp'),part);
+        await snap(id,start+travel*.28);
       }
-      await snap(String(i+4).padStart(2,'0')+'-'+id,target);
     }
+    await at('03-assembly',.94,2);
+
+    const forge = page.locator('#signal-forge');
+    await scrollFrame(page,(await box('#signal-forge')).start);
+    await page.locator('#signal-forge[data-response="ready"] [data-diagram] svg').first().waitFor();
+    for (const [view,id] of [['trace','06-signal-forge'],['inspect','12-inspect'],['compare','13-compare']]) {
+      if (view!=='trace') await forge.locator('[data-forge-view="'+view+'"]').click();
+      await page.locator('#signal-forge[data-view="'+view+'"]').waitFor();
+      const graphic = view==='compare'?'[data-plot] svg':'[data-diagram] svg';
+      await forge.locator(graphic).first().waitFor();
+      await section(id,'#signal-forge');
+      if(mobile) await section(id+'-detail','#signal-forge '+graphic);
+    }
+    await section('04-range','#range');
+    await section('05-ethos','#ethos');
+    await section('07-luthier-hub','#luthier-hub');
+    await section('14-violinist','#luthier-hub .mn-engraving');
+    await section('08-build','#build');
     assert.deepEqual([...errors],[]);
   } finally {
     await context.close();

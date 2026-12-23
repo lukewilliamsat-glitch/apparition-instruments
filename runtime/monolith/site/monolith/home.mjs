@@ -47,6 +47,29 @@ function resetView() {
   reset.hidden = true;
 }
 
+// PHANTASM idles once the zoom weight reaches one. A direct switch
+// between two close-ups keeps that weight, but still needs frames for
+// the camera to settle on the new part. Match its capped 120 ms step.
+let framing = 0;
+function frameCloseUp() {
+  cancelAnimationFrame(framing);
+  delete canvas.dataset.reframing;
+  if (!index || !scene || paused || state !== 'ready') return;
+  let previous = performance.now(), remaining = 840;
+  canvas.dataset.reframing = study[index];
+  function follow(now) {
+    remaining -= clamp(now - previous,0,120);
+    previous = now;
+    if (remaining <= 0 || !visible || paused || state !== 'ready') {
+      delete canvas.dataset.reframing;
+      return;
+    }
+    scene.inspect(study[index]);
+    framing = requestAnimationFrame(follow);
+  }
+  framing = requestAnimationFrame(follow);
+}
+
 function select(value) {
   index = (value + parts.length) % parts.length;
   get('[data-name]').textContent = labels[index];
@@ -56,6 +79,7 @@ function select(value) {
   parts.forEach((el,i) => el.setAttribute('aria-pressed',String(i === index)));
   resetView();
   update();
+  frameCloseUp();
 }
 
 // Match PHANTASM's pinned travel, chapter boundaries and 0..3 scene clock.
@@ -208,7 +232,7 @@ if (location.hash) followHash();
 
 const lab = document.querySelector('#signal-forge');
 async function connect() {
-  try { await (await import('./response.mjs')).init(lab); }
+  try { await (await import('./forge.mjs')).init(lab); }
   catch (err) { console.warn("Could not load response",err.message); lab.dataset.response = 'unavailable'; }
 }
 if ('IntersectionObserver' in window) {

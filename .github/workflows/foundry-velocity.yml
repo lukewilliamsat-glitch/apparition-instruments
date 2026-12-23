@@ -1,4 +1,4 @@
-name: MONOLITH | Isolated render review
+name: MONOLITH | The anatomy of tone | Isolated render review
 on:
   push:
     branches: [engineering/monolith-review]
@@ -28,15 +28,15 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production" | jq -e '.name=="phoenix66-production" and .can_admins_bypass==false and .deployment_branch_policy.custom_branch_policies==true and any(.protection_rules[]; .type=="required_reviewers" and any(.reviewers[]; .type=="User" and .reviewer.login=="lukewilliamsat-glitch"))' >/dev/null
           gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production/deployment-branch-policies" | jq -e 'any(.branch_policies[]; .type=="branch" and .name=="engineering/phoenix66-preview")' >/dev/null
           gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-preview" | jq -e '.name=="phoenix66-preview" and any(.protection_rules[]; .type=="required_reviewers" and any(.reviewers[]; .type=="User" and .reviewer.login=="lukewilliamsat-glitch"))' >/dev/null
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17609255157/zip" > parent.zip
-          echo 'e0ccb08d4d9f0b9521048bda26c7030b279b001bb40754c9166e3ad14c13f79a  parent.zip' | sha256sum -c
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17613293089/zip" > parent.zip
+          echo '47b50241c7121b02fc9e6ad094766b940b6da9f2c0256703d919159146e89fe7  parent.zip' | sha256sum -c
           unzip -q parent.zip -d parent
           (cd parent && sha256sum -c SHA256SUMS)
-          test "$(cat parent/SOURCE)" = 'e072263b244750a4534577c54c8e6a5a5bed409f'
+          test "$(cat parent/SOURCE)" = 'f325f7935425a941837a61308ec52ebfd1c93513'
           unzip -q parent/static.zip -d static
           (cd static && sha256sum -c ../parent/FILES.sha256 --quiet)
           (cd static && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > verified.sha
-          echo '627ef1fb1a9c86d50c967881b5e3b1720061d26d04b0ce43fc23e552f2820e7c  verified.sha' | sha256sum -c
+          echo '20310524542c25c985859bf68f6803a0145eb92a831e4436a02f480c9b77b4ba  verified.sha' | sha256sum -c
           unset GH_TOKEN
 
       - name: Render MONOLITH in an isolated Chromium fixture

@@ -1,0 +1,67 @@
+<section id="signal-forge" aria-labelledby="sf-title" data-view="trace">
+  <div class="mn-wrap">
+    <div class="sf-study">
+      <div class="sf-intro">
+        <div class="mn-flag">Signal Forge</div>
+        <h2 id="sf-title">Follow the<br> <em>signal.</em></h2>
+        <p data-story>Trace the wiring inside a Les Paul. See how turning down the volume changes the signal and compare different treble bleeds in Signal Forge.</p>
+        <div class="sf-modes" role="group" aria-label="Circuit view">
+          <button type="button" data-forge-view="trace" aria-pressed="true"><small>01</small>Trace</button>
+          <button type="button" data-forge-view="inspect" aria-pressed="false"><small>02</small>Inspect</button>
+          <button type="button" data-forge-view="compare" aria-pressed="false"><small>03</small>Compare</button>
+        </div>
+        <div data-parts role="group" aria-label="Inspect a connection" hidden></div>
+      </div>
+      <div class="sf-stage">
+        <div class="sf-caption">
+          <span>Les Paul · Modern</span>
+          <span>Neck humbucker · 500 kΩ · 0.022 µF</span>
+        </div>
+        <div class="sf-plane">
+          <img class="sf-still" loading="lazy" decoding="async" width="2016" height="1344" src="/monolith/final.webp" alt="Les Paul wiring harness with four controls and two capacitors">
+          <div data-diagram></div>
+          <div data-graph hidden>
+            <div class="sf-metric">Difference at 3 kHz</div>
+            <span data-delta></span>
+            <p data-comparison></p>
+            <div data-plot></div>
+            <div class="sf-keys"><span data-current></span><span data-reference></span></div>
+          </div>
+        </div>
+        <div class="sf-foot">
+          <p data-caption aria-live="polite">Four pots, two tone capacitors and a pair of humbuckers.</p>
+          <button type="button" data-motion aria-pressed="false" hidden>Pause trace</button>
+        </div>
+      </div>
+      <div class="sf-panel">
+        <div class="sf-controls">
+          <div>
+            <label for="sf-volume">Neck volume <output for="sf-volume" data-volume-level>7</output></label>
+            <input id="sf-volume" type="range" min="0" max="10" step="0.1" value="7" data-volume>
+          </div>
+          <div>
+            <label for="sf-tone">Neck tone <output for="sf-tone" data-level>10</output></label>
+            <input id="sf-tone" type="range" min="0" max="10" step="0.1" value="10" data-tone>
+          </div>
+          <div class="sf-bleed">
+            <div class="sf-row">
+              <label for="sf-bleed">Treble bleed</label>
+              <button data-reset-tone type="button">Reset</button>
+            </div>
+            <select data-bleed id="sf-bleed"></select>
+          </div>
+        </div>
+        <div class="sf-actions">
+          <button type="button" data-forge-next class="mn-action">Inspect the volume pot</button>
+          <a href="/circuit-forge/?mode=signal" data-lab class="mn-link">Open Signal Lab ↗</a>
+        </div>
+      </div>
+    </div>
+    <div class="mn-tools">
+      <a href="/circuit-forge/">Signal Forge</a>
+      <a href="/wiring-generator/">Wiring Generator</a>
+      <a href="/treble-bleed-designer/">Treble Bleed Designer</a>
+      <a href="/interactive-tools/">All interactive tools</a>
+    </div>
+  </div>
+</section>
