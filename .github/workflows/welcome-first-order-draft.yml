@@ -1,4 +1,4 @@
-name: WELCOME | isolated first-order gate
+name: WELCOME II | isolated account and first-order gate
 on:
   push:
     branches: [engineering/welcome-first-order-draft]
@@ -58,3 +58,15 @@ jobs:
           done
           node runtime/welcome-first-order/welcome.test.mjs
           node --experimental-strip-types runtime/welcome-first-order/checkout.test.mjs
+      - name: Install pinned browser test transport
+        run: PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --prefix "$RUNNER_TEMP/welcome-browser" --ignore-scripts --no-audit --no-fund --package-lock=false --save=false playwright-core@1.56.1
+      - name: Test five account and checkout journeys with no network
+        run: |
+          set -euo pipefail
+          chrome=$(command -v google-chrome || command -v google-chrome-stable || command -v chromium)
+          mkdir "$RUNNER_TEMP/welcome-home"
+          sudo unshare --net bash -eu -c '
+            ip link set lo up
+            test -z "$(ip route show table main)"
+            exec runuser -u "$1" -- env -i PATH=/usr/bin:/bin HOME="$2/welcome-home" CHROME_BIN="$3" PLAYWRIGHT_MODULE="$2/welcome-browser/node_modules/playwright-core" "$4" "$5" "$2/static"
+          ' _ "$(id -un)" "$RUNNER_TEMP" "$chrome" "$(command -v node)" "$PWD/runtime/welcome-first-order/journey.cjs"

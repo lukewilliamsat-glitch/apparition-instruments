@@ -1,8 +1,9 @@
 export const code='APPARITION10';
-export const verifyMarker='apparition.welcome.verify.v1';
+export const accountReturnMarker='apparition.welcome.account.v2';
 export const qrMarker='apparition.welcome.ref.v1';
+const hour=60*60*1000;
 export function mark(storage,key,now=Date.now()){
- try{storage.setItem(key,String(now+60*60*1000));return true;}catch{return false;}
+ try{storage.setItem(key,String(now+(key===accountReturnMarker?24*hour:hour)));return true;}catch{return false;}
 }
 export function marked(storage,key,now=Date.now()){
  try{const until=Number(storage.getItem(key));if(Number.isFinite(until)&&until>now)return true;storage.removeItem(key);}catch{}
@@ -10,12 +11,18 @@ export function marked(storage,key,now=Date.now()){
 }
 export function clear(storage,key){try{storage.removeItem(key);}catch{}}
 export function matches(value){return typeof value==='string'&&value.trim().toUpperCase()===code;}
-export async function emailLink(auth,email,storage){
- const address=email.trim();
- if(address.length>254||!/^\S+@[^\s@]+\.[^\s@]+$/.test(address))throw Error('Enter a valid email address.');
- if(!mark(storage,verifyMarker))throw Error('Enable browser storage to receive your verification link.');
- try{
-  const {error}=await auth.signInWithOtp({email:address,options:{emailRedirectTo:'https://apparitioninstruments.co.uk/account/',shouldCreateUser:true}});
-  if(error)throw error;
- }catch{clear(storage,verifyMarker);throw Error('We could not send your verification link. Please wait a moment and retry.');}
+export function accountPath(mode){
+ if(mode!=='signup'&&mode!=='signin')throw Error('Invalid account action.');
+ return '/account/?welcome='+mode;
+}
+export function welcomeAccountIntent(href,storage){
+ const url=new URL(href),mode=url.searchParams.get('welcome');
+ const valid=marked(storage,accountReturnMarker)&&!url.searchParams.has('error')&&!new URLSearchParams(url.hash.slice(1)).has('error');
+ return {pending:valid,view:valid&&mode==='signup'?'signup':'signin'};
+}
+export function completeAccountReturn(storage,location,verified,recovery){
+ if(!verified||recovery||!marked(storage,accountReturnMarker))return false;
+ clear(storage,accountReturnMarker);
+ location.assign('/checkout/?welcome=verified');
+ return true;
 }

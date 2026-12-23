@@ -31,7 +31,7 @@ export async function startCheckout(req:Request,env:Environment=Deno.env,request
     input.code!=null&&(typeof input.code!=='string'||input.code.length>32))return err('Invalid basket quote.');
   if(typeof input.code==='string'&&input.code.trim().toUpperCase()==='APPARITION10'){
    const owner=await verifiedCustomer(req,env,request);
-   if(!owner)return err('Verify your email to use the first-order offer.',401);
+   if(!owner)return err('Sign in to a verified Apparition account to use the first-order offer.',401);
    const allowed=await rpcCall('welcome_first_order_eligible',{p_owner:owner.id});
    if(!allowed.ok)return err('Welcome eligibility could not be checked. Please retry shortly.',503);
    if(await allowed.json()!==true)return err('This first-order offer is not available for your account.',409);
