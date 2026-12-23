@@ -1,4 +1,4 @@
-name: WELCOME II read-only canonical readback
+name: WELCOME II read-only normalized canonical readback
 on:
   push:
     branches: [engineering/phoenix66-preview]
@@ -41,7 +41,31 @@ jobs:
               body=(root/'served').read_bytes()
               digest=hashlib.sha256(body).hexdigest()
               ok=response.stdout=='200' and digest==expected
-              selected=[line.strip() for line in (root/'headers').read_text(errors='replace').splitlines() if line.lower().startswith(('cf-cache-status:','age:','content-type:','etag:','cache-control:','location:'))]
+              if path=='privacy/index.html' and not ok and response.stdout=='200':
+                  import re
+                  # Only undo Cloudflare's exact randomized email-protection rewrite.
+                  expected_body=(root/'static'/path).read_bytes()
+                  pattern=rb'<a href="/cdn-cgi/l/email-protection#([0-9a-f]+)"><span class="__cf_email__" data-cfemail="([0-9a-f]+)">\[email&#160;protected\]</span></a>'
+                  def decode(token):
+                      raw=bytes.fromhex(token.decode('ascii'))
+                      assert len(raw)>1
+                      return bytes(v^raw[0] for v in raw[1:])
+                  def restore(match):
+                      a,b=map(decode,match.groups())
+                      assert a==b and re.fullmatch(rb'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}',a)
+                      literal=b'<a href="mailto:'+a+b'">'+a+b'</a>'
+                      assert expected_body.count(literal)==1
+                      return literal
+                  normalized,links=re.subn(pattern,restore,body)
+                  normalized,scripts=re.subn(rb'<script data-cfasync="false" src="/cdn-cgi/scripts/[0-9a-f]{8}/cloudflare-static/email-decode\.min\.js"></script>',b'',normalized)
+                  ok=links==1 and scripts==1 and normalized==expected_body
+                  print('Cloudflare rewrite audit:',links,'decoded links;',scripts,'email script;', 'exact normalized match:',ok,flush=True)
+                  if not ok:
+                      import difflib
+                      matcher=difflib.SequenceMatcher(None,expected_body,normalized,autojunk=False)
+                      for tag,a1,a2,b1,b2 in list(op for op in matcher.get_opcodes() if op[0]!='equal')[:8]:
+                          print('Remaining differing fragment:',tag,repr(expected_body[a1:a2][:100]),repr(normalized[b1:b2][:100]),flush=True)
+              selected=[line.strip() for line in (root/'headers').read_text(errors='replace').splitlines() if line.lower().startswith(('cf-cache-status:','age:','content-type:','etag:','cache-control:'))]
               print(('MATCH' if ok else 'DIFF'),url,response.stdout,digest,'expected',expected,'length',len(body), '; '.join(selected),flush=True)
               if path=='privacy/index.html':
                   print('privacy disclosure present:',b'Welcome offer email verification' in body,'prior raw digest:',digest=='242e8553efee4e7a6449113bf84e539422ec9a87422d1b1ce4bde9f5f1ab2566',flush=True)
