@@ -1,0 +1,45 @@
+name: ANCHOR credential health (no backup or restore)
+on:
+  workflow_dispatch:
+    inputs:
+      approved:
+        description: "I authorise the protected vault credential check (one harmless unreferenced blob)"
+        required: true
+        type: boolean
+        default: false
+permissions: {}
+concurrency:
+  group: cloud-anchor74-production
+  cancel-in-progress: false
+jobs:
+  read:
+    if: github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/tags/watchtower-b-anchor-health-approved' && github.run_attempt == 1 && inputs.approved
+    runs-on: ubuntu-24.04
+    environment: cloud-anchor74-restore
+    timeout-minutes: 3
+    steps:
+      - name: Verify private vault release read access
+        env:
+          GH_TOKEN: ${{ secrets.ANCHOR74_VAULT_READ_TOKEN }}
+        run: |
+          set -euo pipefail
+          test -n "$GH_TOKEN"
+          gh api --method GET 'repos/lukewilliamsat-glitch/apparition-anchor-vault/releases?per_page=1' --jq 'length > 0' | grep -qx true
+          echo 'Vault release read access verified.' >> "$GITHUB_STEP_SUMMARY"
+  write:
+    if: github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/tags/watchtower-b-anchor-health-approved' && github.run_attempt == 1 && inputs.approved
+    runs-on: ubuntu-24.04
+    environment: cloud-anchor74-capture
+    timeout-minutes: 3
+    steps:
+      - name: Verify write access without changing a branch, release or backup
+        env:
+          GH_TOKEN: ${{ secrets.ANCHOR74_VAULT_WRITE_TOKEN }}
+        run: |
+          set -euo pipefail
+          test -n "$GH_TOKEN"
+          repo=lukewilliamsat-glitch/apparition-anchor-vault
+          sha=$(gh api --method POST "repos/$repo/git/blobs" -f encoding=utf-8 -f content="ANCHOR credential health check $GITHUB_RUN_ID" --jq .sha)
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+          gh api --method GET "repos/$repo/git/blobs/$sha" --silent
+          echo 'Vault write and read verified using a synthetic unreferenced blob.' >> "$GITHUB_STEP_SUMMARY"
