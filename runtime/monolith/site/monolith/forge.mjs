@@ -17,11 +17,11 @@ export function labPath(scene,controls) {
 }
 
 const parts = {
-  neckPickup:['Pickup','Neck humbucker','The neck pickup feeds lug 3 on the volume pot. The tone circuit branches off at that same connection.','hot',[0,101,480,408]],
-  neckVolume:['Volume','Volume pot · Lug 2 · Wiper','The middle lug sends the adjusted signal to the selector. A treble bleed connects lugs 3 and 2, giving high frequencies another path.','lug2',[239,41,411,431]],
-  neckTone:['Tone','Tone pot · Lug 2 · Wiper','The 0.022 µF capacitor and tone pot form a path to ground. Turn the tone down and more high frequencies take that path.','lug2',[506,175,480,388]],
-  selector:['Selector','Selector · Neck contact','The switch connects the neck volume control to the output jack. In this position the bridge pickup is disconnected.','neck',[944,326,420,400]],
-  jack:['Jack','Output jack · Tip','The signal reaches the tip of the jack. The sleeve connects to ground, completing the return path through the cable.','tip',[934,846,398,360]]
+  neckPickup:['Pickup','Neck humbucker','The neck pickup feeds lug 3 on the volume pot. The tone circuit branches off at that same connection.','hot',[0,91,330,355]],
+  neckVolume:['Volume','Volume pot · Lug 2 · Wiper','The middle lug sends the adjusted signal to the selector. A treble bleed connects lugs 3 and 2, giving high frequencies another path.','lug2',[279,27,730,477]],
+  neckTone:['Tone','Tone pot · Lug 2 · Wiper','The 0.022 µF capacitor and tone pot form a path to ground. Turn the tone down and more high frequencies take that path.','lug2',[551,157,457,355]],
+  selector:['Selector','Selector · Neck contact','The switch connects the neck volume control to the output jack. In this position the bridge pickup is disconnected.','neck',[986,326,341,379]],
+  jack:['Jack','Output jack · Tip','The signal reaches the tip of the jack. The sleeve connects to ground, completing the return path through the cable.','tip',[985,846,342,360]]
 };
 const modes = {
   trace:['Follow the','signal.','Inspect the volume pot'],
@@ -132,7 +132,9 @@ export async function init(section) {
     const from=svg.getAttribute('viewBox').split(' ').map(Number),to=inspect?box:[0,0,1320,1190];
     function frame(now) {
       const u = instant||reduced.matches?1:Math.min(1,Math.max(0,(now-start)/560));
-      svg.setAttribute('viewBox',to.map((value,i)=>from[i]+(value-from[i])*u*u*(3-2*u)).join(' '));
+      const bounds=to.map((value,i)=>from[i]+(value-from[i])*u*u*(3-2*u));
+      svg.setAttribute('viewBox',bounds.join(' '));
+      svg.style.setProperty('--sf-aspect',String(bounds[2]/bounds[3]));
       if (u<1) animation=requestAnimationFrame(frame);
     }
     const start=performance.now();

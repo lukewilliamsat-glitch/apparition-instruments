@@ -229,6 +229,18 @@ async function response(page, navigate, reduced) {
     await control.click();
     assert.equal(await control.getAttribute('aria-pressed'),'true');
   }
+  // The first inspection shows the entire tone branch, including both
+  // ends of the capacitor and the two pots it connects.
+  await page.waitForFunction(()=>{
+    const svg=document.querySelector('#signal-forge [data-diagram] svg');
+    const b=svg.viewBox.baseVal;
+    if(b.width>800) return false;
+    return ['neckVolume','neckCap','neckTone'].every(id=>{
+      const item=svg.querySelector('[data-component="'+id+'"]');
+      const r=item.getBoundingClientRect(), frame=svg.getBoundingClientRect();
+      return r.width>0 && r.left>=frame.left && r.right<=frame.right && r.top>=frame.top && r.bottom<=frame.bottom;
+    });
+  });
   await view('compare');
   await part('plot').locator('svg').waitFor();
   await curves(false);

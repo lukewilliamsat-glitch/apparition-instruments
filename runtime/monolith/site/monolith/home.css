@@ -364,6 +364,7 @@ html:has(body.monolith-page){scroll-padding-top:0}
 }
 @media(max-width:760px){
  #monolith #mn-intro{grid-template-columns:100%;justify-items:center;text-align:center;padding:clamp(26px,4svh,52px) 0 12px;align-content:space-evenly}
+ #monolith #mn-intro:before{background:linear-gradient(0deg,#090a09,transparent 14%)}
  #monolith .mn-title-block{grid-row:1;width:100%;position:relative}
  #monolith #mn-intro .mn-flag{justify-content:center;letter-spacing:.16em;margin-bottom:20px}
  #monolith #mn-intro .mn-flag:before{content:none}
