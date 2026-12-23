@@ -163,6 +163,11 @@ export async function init(section) {
       get('level').textContent=tone.value;
       updatePotIndicators(svg,{components:potParts,state:{controlPositions:{...scene.state.controlPositions,neck:controls}}});
       lab.setAttribute('href',labPath(scene,controls));
+      if (view==='inspect' && focus==='neckVolume') {
+        get('story').textContent=scene.params.type==='none'
+          ? 'The middle lug sends the signal to the selector. With no treble bleed fitted, try rolling back the volume and compare the response.'
+          : parts.neckVolume[2];
+      }
       if (view==='compare') graph(scene,controls,key==='premium');
       trace();
       section.dataset.response='ready';

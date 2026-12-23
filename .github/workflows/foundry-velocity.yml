@@ -46,8 +46,9 @@ jobs:
           export CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules"
           mkdir -p preview review/sizes
           python3 runtime/monolith/release.py build
-          SHOTS_ONLY=1 node runtime/monolith/review.cjs
-          SHOTS_ONLY=1 node runtime/monolith/test.cjs
+          (cd static && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > candidate.sha
+          echo "$(cat runtime/monolith/expected.sha256)  candidate.sha" | sha256sum -c
+          node runtime/monolith/review.cjs
       - name: Save the render review
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -58,3 +59,8 @@ jobs:
             review/
           if-no-files-found: error
           retention-days: 7
+      - name: Test the circuit handoff and original harness
+        run: |
+          set -euo pipefail
+          export CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules"
+          node runtime/monolith/test.cjs

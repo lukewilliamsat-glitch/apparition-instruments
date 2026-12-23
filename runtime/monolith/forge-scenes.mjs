@@ -26,6 +26,13 @@ for (const [id,{network,label}] of Object.entries(demoBleeds)) {
     toggleJoin:['selector.outN','selector.outB'],
     jackSignal:['selector.outB','jack.tip']
   };
+  // Both modern tone branches must agree with the PHANTASM cutaway.
+  for (const side of ['neck','bridge']) {
+    route[side+'ToneFeed'] = [side+'Volume.lug3',side+'Cap.a'];
+    route[side+'ToneCap'] = [side+'Cap.b',side+'Tone.lug2'];
+    route[side+'ToneGround'] = [side+'Tone.lug1',side+'Tone.case'];
+    route[side+'Cases'] = [side+'Volume.case',side+'Tone.case'];
+  }
   for (const [key,terminals] of Object.entries(route)) {
     const wire = circuit.connections.find(w=>w.id===key);
     assert.deepEqual([wire.from,wire.to],terminals);
