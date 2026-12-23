@@ -1,0 +1,211 @@
+name: WELCOME II protected storefront publication
+on:
+  push:
+    branches: [engineering/phoenix66-preview]
+    paths: [.github/release-intents/welcome2-backend-ready.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: phoenix66-pages-publisher
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: Verify the sealed backend receipt and both protected reviews
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/51379450024" | jq -e '.head_sha=="5345496567a65745345ba2e800e396749eed2663" and .path==".github/workflows/welcome2-owner-approval.yml" and .head_branch=="engineering/phoenix66-preview" and .event=="push" and .conclusion=="success"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/51379450024/approvals" | jq -e 'any(.[]; .state=="approved" and .user.login=="lukewilliamsat-glitch" and any(.environments[]; .name=="phoenix66-production"))' >/dev/null
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/.github/release-intents/welcome2.json?ref=5345496567a65745345ba2e800e396749eed2663" | jq -e '.source=="44848e4c5e2319039ee4d4eca93e54f17b6ab777" and .artifact==17681822586 and .campaign_activation==false and .static_publication==false' >/dev/null
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/.github/release-intents/welcome2-backend-ready.json?ref=$GITHUB_SHA" | jq -e '.source=="44848e4c5e2319039ee4d4eca93e54f17b6ab777" and .artifact==17681822586 and .artifact_sha256=="236e4b4112d8f9fed654bd3d04bc7535faf928c0991a026bf6472f1351964f41" and .approval_run==51379450024 and .approval_head=="5345496567a65745345ba2e800e396749eed2663" and .backend_ready==true and .campaign_activation==false and .static_publication==true and .migration_version=="20261223165726" and .checkout_edge_version==42 and .production_checks.welcome_rules==0 and .production_checks.welcome_claims==0 and .production_checks.edge_contents_exact==true' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-preview" | jq -e '.name=="phoenix66-preview" and any(.protection_rules[]; .type=="required_reviewers" and any(.reviewers[]; .type=="User" and .reviewer.login=="lukewilliamsat-glitch"))' >/dev/null
+      - name: Verify immutable storefront package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/welcome2"
+          mkdir -p "$work"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17681822586/zip" > "$work/sealed.zip"
+          echo "236e4b4112d8f9fed654bd3d04bc7535faf928c0991a026bf6472f1351964f41  $work/sealed.zip" | sha256sum -c
+          unzip -q "$work/sealed.zip" -d "$work/package"
+          cd "$work/package"
+          sha256sum -c SHA256SUMS
+          test "$(cat SOURCE)" = '44848e4c5e2319039ee4d4eca93e54f17b6ab777'
+          unzip -q static.zip -d "$work/static"
+          (cd "$work/static" && sha256sum -c "$work/package/FILES.sha256" --quiet)
+          python3 - "$work" <<'PY'
+          import hashlib,sys
+          from pathlib import Path
+          work=Path(sys.argv[1])
+          root=work/'static'
+          manifest={line.split(maxsplit=1)[1].removeprefix('./'):line.split(maxsplit=1)[0] for line in (work/'package/FILES.sha256').read_text().splitlines()}
+          actual={p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file()}
+          assert actual==manifest
+          PY
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.20.0'
+      - name: Read-only production quote and access checks
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/welcome2"
+          node --input-type=module <<'PROBE'
+          import assert from 'node:assert/strict';
+          import {pathToFileURL} from 'node:url';
+          const {publicBackendConfig:config}=await import(pathToFileURL(process.cwd()+'/static/backend/public-config.mjs').href);
+          assert.equal(new URL(config.url).hostname,'acdxpxvksvdwfajntzfx.supabase.co');
+          const headers={apikey:config.publishableKey,'Content-Type':'application/json'};
+          const post=(path,body)=>fetch(config.url+path,{method:'POST',headers,body:JSON.stringify(body),signal:AbortSignal.timeout(12000)});
+          const endpoint='/functions/v1/create-checkout';
+          const items=[{product:'component',sku:'AI-CAP-CDE-225P-223J-200V-S01',quantity:1}];
+          const invalid=await post(endpoint,{action:'quote',items:[]});
+          assert.equal(invalid.status,400);assert.equal((await invalid.json()).message,'Invalid basket quote.');
+          const ordinary=await post(endpoint,{action:'quote',items,code:null});
+          assert.equal(ordinary.status,200,'Ordinary guest quote must remain available');
+          const q=await ordinary.json();assert.match(q.quoteId,/^[a-f0-9]{64}$/);assert.equal(q.subtotalMinor,399);assert.equal(q.discountMinor,0);assert.equal(q.originalMinor,q.subtotalMinor);assert.equal(q.lines[0].quantity,1);assert.equal(q.lines[0].lineMinor,399);assert(q.delivery.length>0);
+          const guest=await post(endpoint,{action:'quote',items,code:'APPARITION10'});
+          assert.equal(guest.status,401);assert.match((await guest.json()).message,/verified Apparition account/);
+          for(const [name,body] of [['welcome_first_order_eligible',{p_owner:'00000000-0000-0000-0000-000000000000'}],['welcome_campaign_summary',{p_from:'2026-12-01',p_to:'2026-12-23'}]]){
+            const res=await post('/rest/v1/rpc/'+name,body);
+            assert([401,403].includes(res.status),'Anonymous access must be denied: '+name+' '+res.status);
+          }
+          console.log('PASS: real public checkout quotes, normal guest £3.99 price, verified-account guard and anonymous RPC denials. No order, payment or stock mutation.');
+          PROBE
+          echo 'WELCOME II backend verified; campaign remains inactive. Second owner review required for Pages publication.' >> "$GITHUB_STEP_SUMMARY"
+  publish:
+    needs: verify
+    environment: phoenix66-preview
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Verify recorded second owner approval and unchanged branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" | jq -e 'any(.[]; .state=="approved" and .user.login=="lukewilliamsat-glitch" and any(.environments[]; .name=="phoenix66-preview"))' >/dev/null
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$GITHUB_REF_NAME" --jq .object.sha)" = "$GITHUB_SHA"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/51379450024" | jq -e '.head_sha=="5345496567a65745345ba2e800e396749eed2663" and .path==".github/workflows/welcome2-owner-approval.yml" and .head_branch=="engineering/phoenix66-preview" and .event=="push" and .conclusion=="success"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/51379450024/approvals" | jq -e 'any(.[]; .state=="approved" and .user.login=="lukewilliamsat-glitch" and any(.environments[]; .name=="phoenix66-production"))' >/dev/null
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/.github/release-intents/welcome2.json?ref=5345496567a65745345ba2e800e396749eed2663" | jq -e '.source=="44848e4c5e2319039ee4d4eca93e54f17b6ab777" and .artifact==17681822586 and .campaign_activation==false and .static_publication==false' >/dev/null
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/.github/release-intents/welcome2-backend-ready.json?ref=$GITHUB_SHA" | jq -e '.source=="44848e4c5e2319039ee4d4eca93e54f17b6ab777" and .artifact==17681822586 and .artifact_sha256=="236e4b4112d8f9fed654bd3d04bc7535faf928c0991a026bf6472f1351964f41" and .approval_run==51379450024 and .approval_head=="5345496567a65745345ba2e800e396749eed2663" and .backend_ready==true and .campaign_activation==false and .static_publication==true and .migration_version=="20261223165726" and .checkout_edge_version==42 and .production_checks.welcome_rules==0 and .production_checks.welcome_claims==0 and .production_checks.edge_contents_exact==true' >/dev/null
+      - name: Download and verify the exact same sealed artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/welcome2"
+          mkdir -p "$work"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17681822586/zip" > "$work/sealed.zip"
+          echo "236e4b4112d8f9fed654bd3d04bc7535faf928c0991a026bf6472f1351964f41  $work/sealed.zip" | sha256sum -c
+          unzip -q "$work/sealed.zip" -d "$work/package"
+          cd "$work/package"
+          sha256sum -c SHA256SUMS
+          test "$(cat SOURCE)" = '44848e4c5e2319039ee4d4eca93e54f17b6ab777'
+          unzip -q static.zip -d "$work/static"
+          (cd "$work/static" && sha256sum -c "$work/package/FILES.sha256" --quiet)
+          python3 - "$work" <<'PY'
+          import hashlib,sys
+          from pathlib import Path
+          work=Path(sys.argv[1])
+          root=work/'static'
+          manifest={line.split(maxsplit=1)[1].removeprefix('./'):line.split(maxsplit=1)[0] for line in (work/'package/FILES.sha256').read_text().splitlines()}
+          actual={p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file()}
+          assert actual==manifest
+          PY
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17649738074/zip" > "$work/baseline.zip"
+          echo "5927e446c1066faaa03557d8e222c0867c93291df930785b4f79e27d86f8cd87  $work/baseline.zip" | sha256sum -c
+          unzip -q "$work/baseline.zip" -d "$work/baseline"
+          test "$(cat "$work/baseline/SOURCE")" = 'e5a2b61555b3283706cec05f4f0477d4fb9c6e29'
+          python3 - "$work" <<'PY'
+          from pathlib import Path
+          import sys
+          root=Path(sys.argv[1])
+          def sums(path):
+              return {line.split(maxsplit=1)[1].removeprefix('./'):line.split(maxsplit=1)[0] for line in path.read_text().splitlines()}
+          old=sums(root/'baseline/FILES.sha256')
+          new=sums(root/'package/FILES.sha256')
+          changed=sorted(k for k in old.keys()|new.keys() if old.get(k)!=new.get(k))
+          assert changed==["account/app.mjs","account/bootstrap.mjs","account/index.html","admin/herald/entry.mjs","admin/herald/index.html","admin/herald/repository.mjs","checkout/checkout.css","checkout/checkout.mjs","checkout/index.html","commercial/checkout-quote.mjs","commercial/welcome-ref.mjs","commercial/welcome.mjs","index.html","privacy/index.html","storefront/entry.mjs"] and old.keys()<=new.keys(),changed
+          (root/'CHANGED').write_text('\n'.join(changed)+'\n')
+          PY
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.20.0'
+      - name: Repeat read-only checkout probes before publication
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/welcome2"
+          node --input-type=module <<'PROBE'
+          import assert from 'node:assert/strict';
+          import {pathToFileURL} from 'node:url';
+          const {publicBackendConfig:config}=await import(pathToFileURL(process.cwd()+'/static/backend/public-config.mjs').href);
+          assert.equal(new URL(config.url).hostname,'acdxpxvksvdwfajntzfx.supabase.co');
+          const headers={apikey:config.publishableKey,'Content-Type':'application/json'};
+          const post=(path,body)=>fetch(config.url+path,{method:'POST',headers,body:JSON.stringify(body),signal:AbortSignal.timeout(12000)});
+          const endpoint='/functions/v1/create-checkout';
+          const items=[{product:'component',sku:'AI-CAP-CDE-225P-223J-200V-S01',quantity:1}];
+          const invalid=await post(endpoint,{action:'quote',items:[]});
+          assert.equal(invalid.status,400);assert.equal((await invalid.json()).message,'Invalid basket quote.');
+          const ordinary=await post(endpoint,{action:'quote',items,code:null});
+          assert.equal(ordinary.status,200,'Ordinary guest quote must remain available');
+          const q=await ordinary.json();assert.match(q.quoteId,/^[a-f0-9]{64}$/);assert.equal(q.subtotalMinor,399);assert.equal(q.discountMinor,0);assert.equal(q.originalMinor,q.subtotalMinor);assert.equal(q.lines[0].quantity,1);assert.equal(q.lines[0].lineMinor,399);assert(q.delivery.length>0);
+          const guest=await post(endpoint,{action:'quote',items,code:'APPARITION10'});
+          assert.equal(guest.status,401);assert.match((await guest.json()).message,/verified Apparition account/);
+          for(const [name,body] of [['welcome_first_order_eligible',{p_owner:'00000000-0000-0000-0000-000000000000'}],['welcome_campaign_summary',{p_from:'2026-12-01',p_to:'2026-12-23'}]]){
+            const res=await post('/rest/v1/rpc/'+name,body);
+            assert([401,403].includes(res.status),'Anonymous access must be denied: '+name+' '+res.status);
+          }
+          console.log('PASS: real public checkout quotes, normal guest £3.99 price, verified-account guard and anonymous RPC denials. No order, payment or stock mutation.');
+          PROBE
+      - name: Prepare the approved Pages uploader
+        run: npm install --prefix "$RUNNER_TEMP/cloudflare-uploader" --ignore-scripts --no-audit --no-fund --package-lock=false --save=false wrangler@4.162.0
+      - name: Verify MONOLITH rollback, publish once, verify served bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.PHOENIX66_PAGES_EDIT_TOKEN }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$GITHUB_REF_NAME" --jq .object.sha)" = "$GITHUB_SHA"
+          work="$RUNNER_TEMP/welcome2"
+          endpoint="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/apparition-instruments"
+          prior='7031728d-2f7b-4346-aafe-188973982dcb'
+          prior_source='e5a2b61555b3283706cec05f4f0477d4fb9c6e29'
+          candidate='44848e4c5e2319039ee4d4eca93e54f17b6ab777'
+          project() { curl -fsS --max-time 12 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint"; }
+          project | jq -e --arg id "$prior" --arg source "$prior_source" '.success and (.result.domains|index("apparitioninstruments.co.uk")!=null) and .result.production_branch=="production" and .result.canonical_deployment.id==$id and .result.canonical_deployment.environment=="production" and .result.canonical_deployment.latest_stage.status=="success" and .result.canonical_deployment.deployment_trigger.metadata.commit_hash==$source' >/dev/null
+          curl -fsS --max-time 12 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint/deployments/$prior" | jq -e --arg id "$prior" '.success and .result.id==$id and .result.environment=="production" and .result.latest_stage.status=="success"' >/dev/null
+          "$RUNNER_TEMP/cloudflare-uploader/node_modules/.bin/wrangler" pages deploy "$work/static" --project-name=apparition-instruments --branch=production --commit-hash="$candidate" --commit-dirty=true --commit-message="WELCOME II | Dormant first-order offer"
+          project | jq -e --arg old "$prior" --arg source "$candidate" 'select(.success) | .result.canonical_deployment | select(.id!=$old and .environment=="production" and .latest_stage.status=="success" and .deployment_trigger.metadata.commit_hash==$source) | {id,environment,source:.deployment_trigger.metadata.commit_hash}' | tee -a "$GITHUB_STEP_SUMMARY"
+          readback() {
+            local route="$1" expected="$2" attempt status
+            for attempt in {1..6}; do
+              status=$(curl --silent --show-error --max-time 14 --max-filesize 26214400 --output "$work/served" --write-out '%{http_code}' "https://apparitioninstruments.co.uk$route") || true
+              if [[ "$status" = "200" ]] && cmp -s "$work/static/$expected" "$work/served"; then
+                printf 'MATCH %s\n' "$route"
+                return
+              fi
+              if [[ "$attempt" != 6 ]]; then sleep 6; fi
+            done
+            printf 'Readback differs for %s (HTTP %s)\n' "$route" "$status" >&2
+            return 1
+          }
+          while IFS= read -r path; do
+            if [[ "$path" == *index.html ]]; then
+              readback "/${path%index.html}" "$path"
+            else
+              readback "/$path?build=welcome2-$candidate" "$path"
+            fi
+          done < "$work/CHANGED"
+          readback "/wiring-kits/" "wiring-kits/index.html"
+          readback "/components/" "components/index.html"
+          readback "/basket/" "basket/index.html"
+          echo 'WELCOME II published: all 15 changed files and existing shop routes match the accepted bundle. APPARITION10 not activated.' >> "$GITHUB_STEP_SUMMARY"
