@@ -10,6 +10,11 @@ CREATE FUNCTION coronation122b.require_int(p jsonb,lo int,hi int) RETURNS int LA
 CREATE TABLE coronation122b.claims(order_id uuid PRIMARY KEY,rule_id uuid,rule_revision int,released_at timestamptz);
 CREATE TABLE coronation122b.checkout_quotes(order_id uuid PRIMARY KEY,discount_minor bigint,offers jsonb);
 CREATE FUNCTION coronation122b.admin_actor() RETURNS uuid LANGUAGE plpgsql AS $$BEGIN IF current_setting('fixture.admin',true) IS DISTINCT FROM 'true' THEN RAISE EXCEPTION 'not admin';END IF;RETURN '00000000-0000-4000-8000-000000000001';END$$;
+CREATE FUNCTION public.coronation122b_save_rule(p_id uuid,p_expected int,p_rule jsonb) RETURNS jsonb LANGUAGE plpgsql AS $$DECLARE r coronation122b.rules;BEGIN
+ IF p_rule->>'code'<>'APPARITION10' OR p_rule#>>'{data,stacking}'<>'exclusive' OR p_rule#>>'{data,tiers,0,value}'<>'1000' THEN RAISE EXCEPTION 'Wrong campaign config';END IF;
+ UPDATE coronation122b.rules SET state=p_rule->>'state',revision=revision+1,data=p_rule->'data' WHERE id=p_id AND revision=p_expected RETURNING * INTO STRICT r;
+ RETURN to_jsonb(r);
+END$$;
 \ir migration.sql
 INSERT INTO coronation122b.rules(id,code) VALUES ('00000000-0000-4000-8000-000000000001','APPARITION10'),('00000000-0000-4000-8000-000000000002','OTHER');
 INSERT INTO auth.users VALUES ('10000000-0000-4000-8000-000000000001',' Buyer@EXAMPLE.test ',now()),('10000000-0000-4000-8000-000000000002','buyer@example.test',now()),('10000000-0000-4000-8000-000000000003','past@example.test',now()),('10000000-0000-4000-8000-000000000004','unverified@example.test',null);
@@ -61,4 +66,22 @@ DO $$DECLARE p record; result jsonb;BEGIN
  IF result->>'discountMinor'<>'250' OR result#>>'{items,0,snapshot,pricing,total}'<>'2499' OR result#>>'{items,0,snapshot,pricing,originalUnitPrice}'<>'2499' THEN RAISE EXCEPTION 'Kit pricing snapshot was not preserved %',result;END IF;
  IF public.welcome_first_order_eligible('10000000-0000-4000-8000-000000000001') OR public.welcome_first_order_eligible('10000000-0000-4000-8000-000000000003') THEN RAISE EXCEPTION 'Existing customer eligibility not denied';END IF;
  IF has_function_privilege('authenticated','public.welcome_first_order_eligible(uuid)','execute') THEN RAISE EXCEPTION 'Eligibility should be server-only';END IF;
+END$$;
+
+-- Exercise the config wrapper against a stub of the existing revisioned save RPC.
+DO $$DECLARE result jsonb; failed boolean:=false;BEGIN
+ PERFORM set_config('fixture.admin','true',true);
+ result:=public.welcome_campaign_config('paused',1);
+ IF result->>'state'<>'paused' OR result->>'revision'<>'2' THEN RAISE EXCEPTION 'Campaign pause did not return saved revision';END IF;
+ BEGIN PERFORM public.welcome_campaign_config('active',1);EXCEPTION WHEN SQLSTATE '40001' THEN failed:=true;END;
+ IF NOT failed THEN RAISE EXCEPTION 'Stale campaign revision allowed';END IF;
+ result:=public.welcome_campaign_config('active',2);
+ IF result->>'state'<>'active' OR result->>'revision'<>'3' THEN RAISE EXCEPTION 'Campaign activation did not return saved revision';END IF;
+END$$;
+INSERT INTO auth.users VALUES ('10000000-0000-4000-8000-000000000005','stack@example.test',now());
+INSERT INTO public.orders VALUES ('20000000-0000-4000-8000-000000000010','WEBSITE','10000000-0000-4000-8000-000000000005','unpaid','{}',499,0,null);
+INSERT INTO coronation122b.checkout_quotes VALUES ('20000000-0000-4000-8000-000000000010',100,'[{"id":"00000000-0000-4000-8000-000000000001","discountMinor":50}]');
+DO $$DECLARE rejected boolean:=false;BEGIN
+ BEGIN INSERT INTO coronation122b.claims(order_id,rule_id,rule_revision) VALUES ('20000000-0000-4000-8000-000000000010','00000000-0000-4000-8000-000000000001',3);EXCEPTION WHEN SQLSTATE 'PT409' THEN rejected:=true;END;
+ IF NOT rejected THEN RAISE EXCEPTION 'Stacked welcome offer was accepted';END IF;
 END$$;
