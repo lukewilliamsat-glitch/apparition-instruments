@@ -18,8 +18,8 @@ async function build(){
     assert(!rel.startsWith('..')&&fs.statSync(absolute).isFile(),rel);
     // Leave the optional guide behind its own failure boundary. Share the
     // catalogue instance across all consumers, including deferred packs.
-    if(rel===guide||/^(admin|backend|operations)\//.test(rel)||['deployment.mjs','components/catalogue.mjs','basket-storage.mjs'].includes(rel)){
-     return {path:'/'+rel+(rel==='components/catalogue.mjs'?'?build=completion-1':suffix),external:true};
+    if((rel===guide&&a.kind==='dynamic-import')||/^(admin|backend|operations)\//.test(rel)||['deployment.mjs','components/catalogue.mjs','basket-storage.mjs'].includes(rel)){
+     return {path:path.posix.relative(prefix,rel)+(rel==='components/catalogue.mjs'?'?build=completion-1':suffix),external:true};
     }
     return {path:absolute}
    });
@@ -33,7 +33,7 @@ async function build(){
  for(const o of r.outputFiles){
   assert(o.path.startsWith(outdir+path.sep));
   for(const edge of r.metafile.outputs[path.relative(root,o.path)].imports){
-   const target=path.resolve(root,(edge.external?'.':'')+edge.path.split('?')[0]);
+   const target=path.resolve(edge.external?outdir:root,edge.path.split('?')[0]);
    assert(target.startsWith(root+path.sep)&&(output.has(target)||fs.existsSync(target)),edge.path);
   }
   save(path.relative(root,o.path),o.contents);

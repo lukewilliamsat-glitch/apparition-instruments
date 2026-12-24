@@ -60,7 +60,9 @@ jobs:
       - name: Verify catalogue stability, verified zoom and kit rendering
         run: |
           node runtime/velocity67/components-test.cjs
-          node runtime/velocity67/kits-test.cjs
+      - name: Verify constrained motion and GPU handoff
+        if: ${{ !cancelled() && steps.staged.outcome == 'success' }}
+        run: node runtime/velocity67/kits-test.cjs
       - name: Compare cold loads
         if: ${{ !cancelled() && steps.staged.outcome == 'success' }}
         run: |
