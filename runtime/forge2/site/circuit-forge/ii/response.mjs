@@ -12,7 +12,7 @@ export function analyse(circuit){
 }
 const db=n=>n<=dbFloor?'Below floor':(n>0?'+':'')+n.toFixed(1)+' dB';
 const hz=n=>n<1000?Math.round(n)+' Hz':+(n/1000).toFixed(2)+' kHz';
-export function mountResponse(el,{getInstrument,apply}){
+export function mountResponse(el,{getInstrument,apply,jump}){
  el.innerHTML=`<header class="sf-line"><h3>Output response</h3><div>
  <button data-pin>Pin A</button><button data-recall hidden>Recall A</button>
  </div></header>
@@ -38,6 +38,7 @@ export function mountResponse(el,{getInstrument,apply}){
   if(!live.samples)return;
   const k=+range.value,f=hz(frequency(k)),x=a?.samples[k],y=live.samples[k];
   const difference=a&&Math.min(x,y)>dbFloor?db(y-x):'';
+  jump.querySelector('b').textContent=f+' · '+db(y);
   q('[data-cursor]').style.left=k/3+'%';
   q('[data-cursor]').style.top=position(y)+'%';
   q('.sf-reading b').textContent=f;
@@ -47,8 +48,10 @@ export function mountResponse(el,{getInstrument,apply}){
   range.setAttribute('aria-valuetext',f+', '+(a?'A '+db(x)+', B ':'')+db(y));
  }
  function paint(){
+  jump.hidden=!live.samples;
+  pin.title=a?'Remove the pinned curve':'Keep this response while editing the circuit';
   pin.disabled=!live.samples&&!a;
-  pin.textContent=a?'Clear A':'Pin A';
+  pin.textContent=a?'Clear A':'Pin A to compare';
   recall.hidden=!a;
   q('[data-memory]').textContent=a?'A  ·  '+a.name:'';
   q('[data-plot]').hidden=!live.samples;

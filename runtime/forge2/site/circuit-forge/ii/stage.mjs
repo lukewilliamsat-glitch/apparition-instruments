@@ -38,6 +38,7 @@ export function mountGuitar({shell,getCircuit,getInstrument,apply,start}){
  <section class="sf-desk" aria-label="Instrument controls">
   <header class="sf-line"><h3>Controls</h3><div><button data-undo>Undo</button><button data-redo>Redo</button></div></header>
   <div class="sf-knobs"></div>
+  <button type="button" data-jump><span>Modelled output ↓</span><b></b></button>
   <div class="sf-wiring">
    <div class="sf-line"><h4>Wiring</h4><a data-study target="_blank" rel="noopener">Explore wiring ↗</a></div>
    <div class="sf-choices" role="group" aria-label="Wiring style"></div>
@@ -72,7 +73,9 @@ export function mountGuitar({shell,getCircuit,getInstrument,apply,start}){
  q('[data-list]').onclick=()=>show('build');
  q('[data-undo]').onclick=()=>byId('forge-undo').click();
  q('[data-redo]').onclick=()=>byId('forge-redo').click();
- const plot=mountResponse(q('.sf-graph'),{getInstrument,apply:commit});
+ const graph=q('.sf-graph'),jump=q('[data-jump]');
+ const plot=mountResponse(graph,{getInstrument,apply:commit,jump});
+ jump.onclick=()=>{graph.scrollIntoView({block:'center'});q('.sf-probe input').focus({preventScroll:true});};
  let identity='',selections=[],currentTitle='',values=[],knobs=[],positions=[],wiring=[],dragFrame=0;
  function commit(next){
   cancelAnimationFrame(dragFrame);

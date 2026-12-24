@@ -319,6 +319,10 @@ function extendedStudy(){
 // The instrument is another view of the editor. Keep project identity, history,
 // export, kit eligibility and cloud revision ownership in the existing controllers.
 if(circuitReady){
+ // A slow optional enhancement must not block the original workspace or
+ // move a user who has already started editing.
+ let waiting=true;
+ const showCircuit=setTimeout(()=>{waiting=false;window.__forgeEntry?.ready();},2400);
  try{
   const {mountGuitar}=await import('./ii/stage.mjs?v=1224');
   guitarView=mountGuitar({
@@ -341,10 +345,10 @@ if(circuitReady){
    }
   });
   guitarView.sync();
-  if(initialMode==='guitar'||(!initialMode&&!explicitView&&!professionalBridge?.context&&(!importedCircuit.notice||importedCircuit.state)))shell.selectView('guitar');
+  if(waiting&&(initialMode==='guitar'||(!initialMode&&!explicitView&&!professionalBridge?.context&&(!importedCircuit.notice||importedCircuit.state))))shell.selectView('guitar');
  }catch(error){
   if(shell.state.view==='guitar')shell.selectView('circuit');
   shell.node.querySelector('[aria-controls="sf-instrument"]').hidden=true;
   console.warn('Guitar view unavailable. Circuit Lab is still active.',error);
- }finally{window.__forgeEntry?.ready();}
+ }finally{clearTimeout(showCircuit);window.__forgeEntry?.ready();}
 }

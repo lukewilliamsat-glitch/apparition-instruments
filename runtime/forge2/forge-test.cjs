@@ -17,6 +17,12 @@ async function exercise(b,width){
  await p.goto(origin+'/circuit-forge/');await p.waitForSelector('#sf-instrument:visible');await p.evaluate(()=>document.fonts.ready);
  await shot('entry');await $('#sf-instrument').screenshot({path:'qa-forge/'+width+'-stage.png'});
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ if(width===390){
+  await $('[data-jump]').click();
+  assert(await $('.sf-probe input').evaluate(e=>document.activeElement===e));
+  await p.keyboard.press('ArrowRight');
+  assert.match(await $('[data-jump] b').innerText(),/dB/);
+ }
  await $('[data-pinpoint="neck"]').click();
  await $('[data-pin]').click();
  await $('[data-knob="neckVolume"]').fill('4.5');
@@ -95,6 +101,13 @@ async function exercise(b,width){
    await p.waitForSelector('.forge-shell-views [aria-controls="sf-instrument"]:visible');
    assert.equal(await active(),mode==='physical'?'circuit':'signal');
   }
+ }
+ if(width===1024){
+  await p.route('**/circuit-forge/ii/stage.mjs*',r=>r.abort());
+  await p.goto(origin+'/circuit-forge/');
+  await $('#forge-diagram svg').first().waitFor();
+  assert.equal(await active(),'circuit');
+  assert.equal(await $('.forge-shell-views [aria-controls=sf-instrument]').isVisible(),false);
  }
  console.log('PASS instrument',width,errors);
  assert.deepEqual(errors,[]);

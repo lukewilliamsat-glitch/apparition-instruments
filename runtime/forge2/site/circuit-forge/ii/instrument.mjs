@@ -24,6 +24,7 @@ export function mountInstrument(root,{pick,focus}){
   canvas.hidden=true;
   angle=0;
   poster.src=asset+(back?'rear':'lp')+'.webp';
+  poster.alt=back?'Rear cavity of the SV-017 reference guitar':'Flame maple Les Paul reference, SV-017';
   button.textContent=back?'Front view':broken?'Rear view':'Inspect in 3D';
   tip.textContent=back?'Reference harness · see Circuit Lab for your wiring.':'Tap a pickup or control to edit it.';
  }
@@ -104,6 +105,8 @@ export function mountInstrument(root,{pick,focus}){
      const b=document.createElement('button');
      b.type='button';
      b.innerHTML=pickupLayoutArtwork([pickup]);
+     b.querySelector('svg > g > text:last-child')?.remove();
+     const name=document.createElement('span');name.textContent=pickup.position;b.append(name);
      b.setAttribute('aria-label','Select '+pickup.position+' pickup');
      b.dataset.target=pickup.position;
      b.onclick=()=>pick(pickup.position);flat.append(b);

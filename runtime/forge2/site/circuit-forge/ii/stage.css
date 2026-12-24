@@ -183,3 +183,20 @@
  #main #sf-instrument .sf-dial input::-webkit-slider-thumb{width:16px;height:16px;margin-top:-6.5px}
  #main #sf-instrument .sf-line button[data-turn]{padding:6px 8px}
 }
+
+#main #sf-instrument .sf-layout button{flex-direction:column;gap:10px;padding-block:3%;color:#fff2d2}
+#main #sf-instrument .sf-layout span{display:block;text-transform:capitalize;font:500 13px Inter,sans-serif;color:#fff2d2}
+#main #sf-instrument .sf-frame[data-inspect=true]{overflow:hidden;border:1px solid #67462455;background:radial-gradient(#e6cfaa70,#5b371217)}
+#main #sf-instrument .sf-plate:has([data-inspect=true]){align-self:center;margin-bottom:4px}
+#main #sf-instrument .sf-desk button[data-jump]{display:none}
+@media(max-width:900px){
+ #main #sf-instrument .sf-desk button[data-jump]{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px;background:#12120f;color:#ddd5c1;padding:9px 10px;border-color:#ffffff24;font-size:12px}
+ #main #sf-instrument .sf-desk button[data-jump] b{color:#efc681;font:500 12px var(--mono)}
+ #main #sf-instrument .sf-layout span{font-size:12px}
+}
+@media(max-width:650px){
+ #main.forge-main .forge-app-shell[data-active-view=guitar][data-local-notice=true] .forge-shell-appbar{flex-wrap:wrap}
+ #main.forge-main .forge-app-shell[data-active-view=guitar][data-local-notice=true] .forge-shell-appbar [aria-live]{display:block;order:5;flex-basis:100%;font-size:12px}
+ #main #sf-instrument .sf-graph .sf-line{align-items:center}
+ #main #sf-instrument .sf-graph .sf-line h3{font-size:19px}
+}
