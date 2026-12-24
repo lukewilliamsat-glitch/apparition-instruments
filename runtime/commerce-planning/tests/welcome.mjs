@@ -49,15 +49,29 @@ assert.equal(marked(newTab,qr),true);
 assert.deepEqual([...newTab.map.keys()],[qr]);
 assert.match(newTab.map.get(qr),/^\d+$/);
 assert.equal(local.map.size,0);
+// A verified return with blocked browser storage still reaches checkout.
+// Its URL requests instructions, never a discount, and is single use.
+for(const session of [undefined,{setItem(){throw Error('quota');}}]){
+ const shared=store(),routes=[];
+ mark(shared,account);
+ const target={assign:url=>routes.push(url)};
+ assert.equal(completeAccountReturn(shared,target,true,false,session),true);
+ assert.deepEqual(routes,['/checkout/?welcome=manual']);
+ assert.equal(marked(shared,account),false);
+ assert.equal(completeAccountReturn(shared,target,true,false,session),false);
+ assert.equal(routes.length,1);
+}
 mark(local,account);forgetOffer(local,tab);
 assert.equal(marked(tab,qr),false);
 assert.equal(marked(local,account),false);
 const read=file=>readFileSync('static/'+file,'utf8');
 for(const [file,links] of Object.entries({
- 'index.html':['welcome-ref.mjs?v=welcome3'],'commercial/welcome-ref.mjs':['welcome.mjs?v=welcome3'],
- 'checkout/index.html':['checkout.css?v=welcome3','entry.mjs?build=welcome3'],
- 'storefront/entry.mjs':['checkout.mjs?build=welcome3'],'checkout/checkout.mjs':['welcome.mjs?v=welcome3'],
- 'account/index.html':['account.css?build=welcome3','bootstrap.mjs?build=welcome3','name="referrer" content="no-referrer"'],
- 'account/bootstrap.mjs':['app.mjs?build=welcome3'],'account/app.mjs':['welcome.mjs?v=welcome3']
+ 'index.html':['welcome-ref.mjs?v=welcome4'],'commercial/welcome-ref.mjs':['welcome.mjs?v=welcome4'],
+ 'checkout/index.html':['checkout.css?v=welcome3','entry.mjs?build=welcome4'],
+ 'storefront/entry.mjs':['checkout.mjs?build=welcome4'],'checkout/checkout.mjs':['welcome.mjs?v=welcome4'],
+ 'account/index.html':['account.css?build=welcome3','bootstrap.mjs?build=welcome4','name="referrer" content="no-referrer"'],
+ 'checkout/success/index.html':['success.mjs?v=welcome4'],
+ 'checkout/success/success.mjs':['welcome.mjs?v=welcome4'],
+ 'account/bootstrap.mjs':['app.mjs?build=welcome4','welcome.mjs?v=welcome4'],'account/app.mjs':['welcome.mjs?v=welcome4']
 }))for(const link of links)assert(read(file).includes(link),file+' → '+link);
-console.log('PASS WELCOME III preferences, callback flags, cross-tab return, expiry, cancellation and cache versions');
+console.log('PASS WELCOME IV preferences, callback flags, cross-tab return, expiry, cancellation and cache versions');

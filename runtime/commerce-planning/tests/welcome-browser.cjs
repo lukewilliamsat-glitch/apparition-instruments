@@ -1,4 +1,4 @@
-// WELCOME III. Use shipped Supabase SDK, account, basket, checkout, quote and
+// WELCOME IV. Use shipped Supabase SDK, account, basket, checkout, quote and
 // provider handoff logic. All requests are intercepted. Synthetic identity only.
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const assert=require('node:assert/strict');
@@ -56,7 +56,7 @@ async function open(browser,width=390,seed=true){
  const ctx=await browser.newContext({viewport:{width,height:844},deviceScaleFactor:1,isMobile:width<700,
   hasTouch:width<700,locale:'en-GB',serviceWorkers:'block'});
  ctx.setDefaultTimeout(12000);
- const state={events:[],errors:[],quotes:[],payments:[],status:'unpaid',active:true};
+ const state={events:[],errors:[],quotes:[],payments:[],status:'unpaid',available:true,checks:[],active:true};
  ctx.on('page',p=>p.on('pageerror',error=>state.errors.push(error.message)));
  await ctx.addInitScript(({site,basket,seed})=>{
   if(location.origin!==site)return;
@@ -75,6 +75,13 @@ async function open(browser,width=390,seed=true){
   if(file.startsWith('/__fixture/')){
    const p=file.slice('/__fixture'.length),body=request.postData()?request.postDataJSON():{};
    const verified=request.headers().authorization==='Bearer '+token;
+   if(p==='/rest/v1/rpc/welcome_offer_available'){
+    const headers=request.headers();
+    state.checks.push(state.available);
+    if(request.method()!=='POST'||headers.apikey!=='public-fixture'||headers.authorization||headers.cookie||
+       headers.referer||Object.keys(body).length)state.errors.push('Expected anonymous availability lookup with empty body');
+    return state.available===null?reply({},503):reply(state.available);
+   }
    if(p==='/auth/v1/signup'||p==='/auth/v1/resend'){
     state.events.push({p,redirect:url.searchParams.get('redirect_to'),challenge:!!body.code_challenge,kind:body.type});
     return reply(p.endsWith('signup')?{...user,email_confirmed_at:null,identities:[]}:{});
@@ -118,7 +125,8 @@ async function open(browser,width=390,seed=true){
  const page=await ctx.newPage();
  async function start(){
   await page.goto(site+'/?ref=welcome');
-  await page.waitForFunction(key=>sessionStorage.getItem(key)!==null,qr);
+  await page.locator('#mn-intro [role=status]').filter({hasText:'Save 10%'}).waitFor({state:'attached'});
+  assert(await page.evaluate(key=>sessionStorage.getItem(key),qr));
   assert.equal(page.url(),site+'/');
   await page.goto(site+'/checkout/');
   await page.locator('.welcome-account-panel').waitFor();
@@ -170,8 +178,52 @@ async function total(page,value){
     state.status=status;
     await callback.goto(site+'/checkout/success/?session_id=cs_live_SyntheticOnly000');
     await callback.getByText(message,{exact:false}).first().waitFor();
+    const marker=await callback.evaluate(key=>sessionStorage.getItem(key),qr);
+    if(status==='unpaid')assert.match(marker,/^\d+$/,'Pending orders retain the welcome preference');
+    else assert.equal(marker,null,'Confirmed payment or refund clears the welcome preference');
    }
    await close();console.log('PASS new-tab confirmation, provider handoff, pending, paid and both refund receipts');
+  }
+  {
+   const {page,state,close}=await open(browser);
+   state.available=false;
+   await page.goto(site+'/?ref=welcome');
+   await page.locator('#mn-intro [role=status]').filter({hasText:'welcome offer isn’t active'}).waitFor({state:'attached'});
+   assert.equal(page.url(),site+'/');
+   assert.equal(await page.evaluate(key=>sessionStorage.getItem(key),qr),null);
+   await page.goto(site+'/checkout/');await total(page,'£5.98');
+   assert.equal(await page.locator('.welcome-account-panel').count(),0);
+   assert.deepEqual(state.checks,[false]);
+   assert.deepEqual(state.quotes.at(-1),{verified:false,code:null});
+   await preserved(page);await close();
+   console.log('PASS paused card link strips referral and keeps guest checkout available');
+  }
+  for(const available of [false,null]){
+   const {page,state,close}=await open(browser);
+   await page.goto(site+'/?ref=welcome');
+   await page.locator('#mn-intro [role=status]').filter({hasText:'Save 10%'}).waitFor({state:'attached'});
+   state.available=available;
+   await page.goto(site+'/checkout/');
+   await page.locator('#checkout-content [role=alert]').filter({hasText:available===false?
+    'This welcome offer is not active':'We couldn’t check the welcome offer'}).waitFor();
+   assert.deepEqual(state.checks,[true,available]);
+   assert.equal(await page.locator('.welcome-account-panel,#checkout-submit').count(),0);
+   assert.equal(state.events.length+state.quotes.length+state.payments.length,0);
+   if(available===null){
+    state.available=true;
+    await page.getByRole('button',{name:'Check code again'}).click();
+    await page.locator('.welcome-account-panel').waitFor();
+    assert.deepEqual(state.checks,[true,null,true]);
+   }
+   await page.getByRole('button',{name:'Continue without discount'}).click();
+   await total(page,'£5.98');await preserved(page);
+   assert.equal(await page.evaluate(key=>sessionStorage.getItem(key),qr),null);
+   assert.deepEqual(state.quotes.at(-1),{verified:false,code:null});
+   assert.equal(state.payments.length,0);
+   await page.locator('#checkout-submit').click();
+   await page.waitForURL('https://checkout.stripe.com/c/pay/test-only');
+   assert.deepEqual(state.payments,[{verified:false,code:null,delivery:199}]);
+   await close();console.log('PASS offer '+(available===false?'paused while shopping':'outage with retry')+', explicit guest without discount');
   }
   {
    const original=await open(browser,360);
@@ -219,6 +271,7 @@ async function total(page,value){
    await page.locator('#checkout-content [role=alert]').waitFor();
    assert.equal(await page.locator('#checkout-submit').count(),0);
    await page.getByRole('button',{name:'Continue without discount'}).click();await total(page,'£5.98');
+   // The availability endpoint says yes but the final authenticated quote refuses it.
    state.active=false;
    await start();await page.locator('a[href="/account/?welcome=signin"]').click();await login(page);
    await page.waitForURL(site+'/checkout/');

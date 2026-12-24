@@ -64,6 +64,7 @@ async function flow(browser,otherBrowser){
      }
      return route.fulfill({status:r.status,json:data});
     }
+    if(p==='/__local/rest/v1/rpc/welcome_offer_available')return route.fulfill({json:true});
     if(p==='/__local/functions/v1/create-checkout'){
      assert.equal(req.postDataJSON().action,'quote');
      const r=await startCheckout(new Request(req.url(),{method:'POST',headers:req.headers(),body:req.postData()}),env,gateway);
@@ -85,7 +86,9 @@ async function flow(browser,otherBrowser){
  }
  try{
   const ctx=await context(true),page=await ctx.newPage();
-  await page.goto(origin+'/?ref=welcome');await page.goto(origin+'/checkout/');
+  await page.goto(origin+'/?ref=welcome');
+  await page.waitForFunction(()=>sessionStorage.getItem('apparition.welcome.ref.v1'));
+  await page.goto(origin+'/checkout/');
   await page.getByRole('link',{name:'Create account',exact:true}).click();
   await page.locator('#signup-form input[name=email]').fill(email);
   for(const name of ['password','confirm'])await page.locator('#signup-form input[name='+name+']').fill(pass);

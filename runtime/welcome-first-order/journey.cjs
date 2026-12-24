@@ -45,6 +45,7 @@ const mime={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript'
     const req=route.request(),u=new URL(req.url());const respond=(json,status=200)=>route.fulfill({status,contentType:'application/json',body:JSON.stringify(json)});
     if(u.hostname==='checkout.stripe.com'){return route.fulfill({contentType:'text/html',body:'<h1>Fixture Stripe handoff (no payment)</h1>'});}
     if(u.origin!==origin)return route.abort();
+    if(u.pathname==='/__fixture/rest/v1/rpc/welcome_offer_available')return respond(true);
     if(u.pathname==='/__fixture/functions/v1/create-checkout'){
      const data=req.postDataJSON(),auth=req.headers().authorization||null;
      if(data.action==='quote'){
