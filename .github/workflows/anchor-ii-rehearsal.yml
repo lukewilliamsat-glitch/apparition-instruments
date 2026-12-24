@@ -1,0 +1,97 @@
+name: ANCHOR II | Isolated recovery rehearsal
+on:
+  push:
+    branches: [engineering/anchor-ii-rehearsal]
+    paths:
+      - .github/workflows/anchor-ii-rehearsal.yml
+      - 'runtime/anchor2/**'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: anchor-ii-recovery
+  cancel-in-progress: false
+jobs:
+  site:
+    if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/anchor-ii-rehearsal' && github.actor == 'lukewilliamsat-glitch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.20.0'
+      - name: Fetch only the pinned, public release from the successful publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          start=$(date +%s%3N)
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/51578352851" |
+            jq -e '.conclusion=="success" and .head_sha=="a4c317190d4f373735c69ffea4ce882abc0f159e"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17765233374/zip" >release50.zip
+          echo '5e5854a3c6b3fd528dfe8392647516dbc48d3472855a225cfd05d1537d25d7e4  release50.zip' | sha256sum -c
+          echo "Checked archive available in $(( $(date +%s%3N) - start )) ms"
+      - name: Prepare headless browser
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/pw" --ignore-scripts --no-fund --no-audit playwright@1.56.1
+          echo "CHROME=$(which google-chrome)" >> "$GITHUB_ENV"
+          echo "NODE_PATH=$RUNNER_TEMP/pw/node_modules" >> "$GITHUB_ENV"
+      - name: Rehearse site recovery in isolation
+        run: bash runtime/anchor2/site/run.sh
+      - name: Record the aggregate checks only
+        run: |
+          set -euo pipefail
+          jq -e '(.status // .result) as $s | ($s=="passed" or $s=="pass")' proof/site.json >/dev/null
+          { echo '### ANCHOR II · site'; echo '~~~json'; cat proof/site.json; echo '~~~'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: anchor-ii-site-receipt
+          path: proof/site.json
+          if-no-files-found: error
+          retention-days: 30
+  database:
+    if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/anchor-ii-rehearsal' && github.actor == 'lukewilliamsat-glitch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Rehearse database recovery in isolation
+        run: bash runtime/anchor2/database/run.sh
+      - name: Record the aggregate checks only
+        run: |
+          set -euo pipefail
+          jq -e '(.status // .result) as $s | ($s=="passed" or $s=="pass")' proof/database.json >/dev/null
+          { echo '### ANCHOR II · database'; echo '~~~json'; cat proof/database.json; echo '~~~'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: anchor-ii-database-receipt
+          path: proof/database.json
+          if-no-files-found: error
+          retention-days: 30
+  identity:
+    if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/anchor-ii-rehearsal' && github.actor == 'lukewilliamsat-glitch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Rehearse identity recovery in isolation
+        run: bash runtime/anchor2/identity/run.sh
+      - name: Record the aggregate checks only
+        run: |
+          set -euo pipefail
+          jq -e '(.status // .result) as $s | ($s=="passed" or $s=="pass")' proof/identity.json >/dev/null
+          { echo '### ANCHOR II · identity'; echo '~~~json'; cat proof/identity.json; echo '~~~'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: anchor-ii-identity-receipt
+          path: proof/identity.json
+          if-no-files-found: error
+          retention-days: 30
