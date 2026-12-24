@@ -97,7 +97,7 @@ export function mountGuitar({shell,getCircuit,getInstrument,apply,start}){
   box.append(name,dial,out,input);q('.sf-knobs').append(box);
   function read(value){
    input.value=value;out.value=Number(value).toFixed(1);
-   dial.style.setProperty('--travel',value*27+'deg');
+   dial.style.setProperty('--travel',value*27+'deg');input.style.setProperty('--setting',value*10+'%');
   }
   // Native keyboard and touch behaviour. Drag previews are transient.
   // Only the final value enters project history and the URL.
@@ -110,6 +110,26 @@ export function mountGuitar({shell,getCircuit,getInstrument,apply,start}){
    });
   };
   input.onchange=()=>edit(change);
+  let drag;
+  dial.title='Drag up or down. Use the slider for fine adjustments.';
+  dial.onpointerdown=e=>{
+   if(e.button!==0||drag)return;
+   e.preventDefault();dial.setPointerCapture(e.pointerId);
+   input.focus({preventScroll:true});
+   drag={id:e.pointerId,y:e.clientY,v:+input.value};
+  };
+  dial.onpointermove=e=>{
+   if(drag?.id!==e.pointerId)return;
+   const next=Math.max(0,Math.min(10,drag.v+(drag.y-e.clientY)/13)).toFixed(1);
+   if(+next!==+input.value){input.value=next;input.oninput();}
+  };
+  dial.onpointerup=e=>{
+   if(drag?.id!==e.pointerId)return;
+   const initial=drag.v;drag=null;
+   if(initial!==+input.value)edit(change);
+  };
+  dial.onlostpointercapture=()=>{if(drag){drag=null;input.onpointercancel();}};
+  dial.onclick=e=>e.preventDefault();
   input.onpointercancel=()=>{cancelAnimationFrame(dragFrame);sync();};
   knobs.push({id:p.id,input,read,box});
  }
@@ -182,7 +202,15 @@ export function mountGuitar({shell,getCircuit,getInstrument,apply,start}){
   for(const [query,title] of links){
    const a=create('a',title+' ↗');a.href=partsURL(query);a.target='_blank';a.rel='noopener';target.append(a);
   }
-  q('[data-study]').href=deploymentPath('/luthier-hub/?study='+(i.wiring==='modern'?'pots':i.wiring)+'#tone-bench');
+  const lesson=q('[data-study]'),study=new URLSearchParams({study:i.wiring});
+  const vol=i.controls.find(c=>c.id==='neckVolume'),tone=i.controls.find(c=>c.id==='neckTone');
+  const copyBranch=matchingReference(i)==='les-paul'&&vol&&tone&&!i.switching?.length;
+  if(copyBranch){
+   for(const [k,v] of Object.entries({source:'forge',volume:vol.position,tone:tone.position,pot:vol.pot,cap:tone.capacitor,bleed:vol.bleed}))study.set(k,v);
+  }
+  lesson.textContent=copyBranch?'Study neck wiring ↗':'Explore wiring ↗';
+  lesson.title='Open a separate Les Paul neck example with a 500 kΩ tone pot and reference pickup.';
+  lesson.href=deploymentPath('/luthier-hub/?'+study+'#tone-bench');
  }
  function sync(){
   const i=getInstrument(),circuit=getCircuit(),ref=matchingReference(i),family=instrumentFamily(i),dual=ref==='les-paul',lp=dual&&family==='les-paul';
@@ -192,7 +220,7 @@ export function mountGuitar({shell,getCircuit,getInstrument,apply,start}){
   const selected=selections[i.selector.selection-1]||[];
   currentTitle=[name,label[i.wiring],selected.map(p=>label[p]).join(' + ')].filter(Boolean).join(' · ');
   q('.sf-title span').textContent=name;
-  q('[data-summary]').textContent=[i.layout,i.controlLayout,i.selector.family.replaceAll('-',' ')].join('   /   ');
+  q('[data-summary]').textContent=[i.layout,i.controlLayout,i.selector.family.replace('-way-','-way ')].join(' / ');
   q('[data-specimen]').textContent=lp?'SV-017':'';
   q('[data-undo]').disabled=byId('forge-undo').disabled;
   q('[data-redo]').disabled=byId('forge-redo').disabled;

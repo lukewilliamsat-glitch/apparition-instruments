@@ -2,8 +2,7 @@
 // model, part values and Forge handoff all share the same validated state.
 import {normaliseCircuitState, applyCircuitAnalysis, circuitStateURL} from '../electronics/state/circuit-state.mjs?build=sentinel77a-c1';
 import {makeCircuit} from '../wiring-generator/model.mjs?build=sentinel77a-c1';
-import {circuitResponse} from '../electronics/response/circuit.mjs?build=sentinel77a-c1';
-import {magnitudeDB, responseAt} from '../electronics/response/engine.mjs?build=sentinel77a-c1';
+import {modelFor, level} from '../circuit-forge/architect-830ca0e6a1bc7aa7/analysis.mjs';
 import {deploymentPath} from '../deployment.mjs?build=sentinel77a-c1';
 
 const studies = {
@@ -15,14 +14,14 @@ const choices = {wiring:'modern', pot:500, cap:'0.022', bleed:'none', volume:7, 
 const ohms = v => v === 1000 ? '1 MΩ' : v + ' kΩ';
 const db = v => Math.abs(v) < .05 ? '0.0 dB' : (v > 0 ? '+' : '') + v.toFixed(1) + ' dB';
 function reading(report) {
-  if (!report.supported) return 'Connections only. Switch to Modern for modelled voltage transfer.';
-  const {state} = report;
+  const state = report.channels?.neck;
+  if (!state) return 'Connections only. The voltage model is unavailable for this setting.';
   if (!state.volume) return 'Volume at zero grounds the output. Turn it up to see modelled voltage transfer.';
-  const value = s => magnitudeDB(responseAt(s, 4000));
-  const level = value(state);
-  const baseline = report.reference ? {...state,type:'none'} : {...state,volume:10};
-  const vs = report.reference ? 'without bleed' : 'at volume 10';
-  return 'Model at 4 kHz · ' + db(level) + ' relative to source. ' + db(value(baseline)) + ' ' + vs + '.';
+  const bleed = state.type !== 'none';
+  const baseline = bleed ? {...state,type:'none'} : {...state,volume:10};
+  const comparison = {...report,channels:{neck:baseline}};
+  const vs = bleed ? 'without bleed' : 'at volume 10';
+  return 'Model at 4 kHz · ' + db(level(report,4000)) + ' relative to source. ' + db(level(comparison,4000)) + ' ' + vs + '.';
 }
 
 export function experiment(settings = {}) {
@@ -33,7 +32,7 @@ export function experiment(settings = {}) {
     responseAssumptions: {channels:{neck:{volumePot:pot}}}
   });
   const circuit = applyCircuitAnalysis(makeCircuit(state.configuration),state);
-  const report = circuitResponse(circuit, 21);
+  const report = modelFor(circuit);
   const lead = id => circuit.connections.find(w => w.id === 'neck' + id);
   const part = id => circuit.components.find(p => p.id === 'neck' + id);
   const lug = end => Number(end.split('.lug')[1]);
@@ -53,10 +52,10 @@ export function experiment(settings = {}) {
   const bleedNote = bypass
     ? ` The teal bypass bridges volume lugs 3 and 2 with ${bypass}${resistor ? ' and ' + resistor + ' in parallel' : ''}. At full volume those lugs are at the same potential.`
     : ' Add a treble bleed to bridge volume lugs 3 and 2.';
-  const model = report.supported
-    ? `Illustrative neck humbucker, ${report.state.pickupR} kΩ, ${report.state.pickupL} H and ${report.state.pickupC} pF. Audio pots, ${report.state.cableC} pF cable and ${report.state.loadR} MΩ input. The reading compares electrical voltage, without modelling perceived loudness.`
-    : 'Forge opens the physical circuit. The single-pickup response model requires Modern wiring.';
-  const href = circuitStateURL('/circuit-forge/', state, {mode:report.supported?'signal':'physical'});
+  const model = report.ok
+    ? `Illustrative neck humbucker, ${report.channels.neck.pickupR} kΩ, ${report.channels.neck.pickupL} H and ${report.channels.neck.pickupC} pF. Audio pots, ${report.channels.neck.cableC} pF cable and ${report.channels.neck.loadR} MΩ input. The reading compares electrical voltage, without modelling perceived loudness.`
+    : 'Check the physical circuit in Circuit Lab.';
+  const href = circuitStateURL('/circuit-forge/', state, {mode:report.ok?'guitar':'physical'});
   return {href, trace, explain, model, branch:branch + bleedNote, measurement:reading(report),
     diagram: {feed, input, ground, nf, pot, bypass, resistor, description:trace + '. ' + explain + bleedNote}};
 }
@@ -127,8 +126,20 @@ export function mountBench(doc) {
   const el = name => doc.getElementById('tb-' + name);
   const root = el('lesson');
   if (!root) return;
-  const study = new URLSearchParams(doc.location.search).get('study');
+  const q = new URLSearchParams(doc.location.search), study = q.get('study');
   const presets = {...choices, ...(Object.hasOwn(studies, study) ? studies[study] : {})};
+  // Project names and notes never enter the lesson. Take only the five
+  // controls represented on this neck branch, using the form's own ranges.
+  if (q.get('source') === 'forge') {
+    for (const key of ['pot','cap','bleed']) {
+      const v = q.get(key);
+      if ([...el(key).options].some(o=>o.value===v)) presets[key]=key==='pot'?Number(v):v;
+    }
+    for (const key of ['volume','tone']) {
+      const v = q.get(key);
+      if (v && /^(?:[0-9](?:[.][0-9])?|10(?:[.]0)?)$/.test(v)) presets[key]=Number(v);
+    }
+  }
   const style = value => root.querySelector('input[name="tb-style"][value="' + value + '"]');
   const partsLink = (kind, label, filter) => {
     const link = el('find-' + kind);

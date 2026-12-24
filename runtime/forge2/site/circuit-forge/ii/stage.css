@@ -1,146 +1,185 @@
 /* Instrument view. Legacy lab and project tools keep their independent layouts. */
-.forge-main .forge-app-shell[data-active-view=guitar] :is(.forge-shell-grid>.forge-shell-browser,.forge-shell-grid>.forge-shell-properties,.forge-shell-commands,.forge-build-actions,.forge-shell-workspace>h2){display:none!important}
-.forge-main .forge-app-shell[data-active-view=guitar] .forge-shell-grid{display:block;padding:0}
-.forge-main .forge-app-shell[data-active-view=guitar] .forge-shell-workspace{padding:0;border:0;min-height:0;border-radius:0;background:#191814}
-.forge-main .forge-app-shell[data-forge-shell=forge-design] .forge-shell-workspacebar{padding:0 14px;background:#151511}
-.forge-main .forge-app-shell[data-forge-shell=forge-design] .forge-shell-views{display:flex;gap:clamp(10px,2vw,28px);margin:0;align-items:center;justify-content:start;flex-wrap:nowrap;border:0;padding:0}
-.forge-main .forge-app-shell[data-forge-shell=forge-design] .forge-shell-views button{border:0;border-bottom:2px solid transparent;background:none;color:#c5c2b9;min-height:45px;border-radius:0;flex:0 1 auto;padding:4px 3px;font:500 13px/1.15 Inter,sans-serif}
-.forge-main .forge-app-shell[data-forge-shell=forge-design] .forge-shell-views button:is([aria-pressed=true],:hover){color:#f6d699;background:none;border-color:#e7be78}
-.forge-main .forge-app-shell[data-forge-shell=forge-design] .forge-shell-appbar strong{text-transform:none;letter-spacing:-.035em;font:normal 25px/1 Georgia,serif;color:#f2dbad}
-#sf-instrument[hidden],#sf-instrument [hidden]{display:none!important}
-#sf-instrument{
+#main.forge-main .forge-app-shell[data-active-view=guitar] :is(.forge-shell-grid>.forge-shell-browser,.forge-shell-grid>.forge-shell-properties,.forge-shell-commands,.forge-build-actions,.forge-shell-workspace>h2){display:none!important}
+#main.forge-main .forge-app-shell[data-active-view=guitar] .forge-shell-grid{display:block;padding:0}
+#main.forge-main .forge-app-shell[data-active-view=guitar] .forge-shell-workspace{padding:0;border:0;min-height:0;border-radius:0;background:#191814}
+#main.forge-main .forge-app-shell[data-forge-shell=forge-design] .forge-shell-workspacebar{padding:0 14px;background:#151511}
+#main.forge-main .forge-app-shell[data-forge-shell=forge-design] .forge-shell-views{display:flex;gap:clamp(10px,2vw,28px);margin:0;align-items:center;justify-content:start;flex-wrap:nowrap;border:0;padding:0}
+#main.forge-main .forge-app-shell[data-forge-shell=forge-design] .forge-shell-views button{border:0;border-bottom:2px solid transparent;background:none;color:#c5c2b9;min-height:45px;border-radius:0;flex:0 1 auto;padding:4px 3px;font:500 13px/1.15 Inter,sans-serif}
+#main.forge-main .forge-app-shell[data-forge-shell=forge-design] .forge-shell-views button:is([aria-pressed=true],:hover){color:#f6d699;background:none;border-color:#e7be78}
+#main.forge-main .forge-app-shell[data-forge-shell=forge-design] .forge-shell-appbar strong{text-transform:none;letter-spacing:-.035em;font:normal 25px/1 Georgia,serif;color:#f2dbad}
+#main #sf-instrument[hidden],#main #sf-instrument [hidden]{display:none!important}
+#main #sf-instrument{
  --brass:#e5bc77;--rule:#ffffff23;--mono:'JetBrains Mono',monospace;--ink:#302417;
  display:grid;grid-template-columns:minmax(0,1.62fr) minmax(390px,1fr);grid-template-rows:auto 1fr;grid-template-areas:"image desk" "graph desk";
  margin:0;padding:0;max-width:none;border:0;border-radius:0;background:#151511;color:#f8f1e3;font:14px/1.45 Inter,sans-serif;text-align:left
 }
-#sf-instrument *{box-sizing:border-box;min-width:0}
-#sf-instrument :is(h3,h4,p,label,details,summary,nav){margin:0;background:none;padding:0;border:0;text-transform:none;letter-spacing:normal}
-#sf-instrument :is(h3,h4){font:normal 25px/1.08 Georgia,serif;color:#faf1de;letter-spacing:-.025em}
-#sf-instrument p{font:13px/1.52 Inter,sans-serif;color:#c1bdae}
-#sf-instrument p:empty{display:none}
-#sf-instrument :is(button,a,select){font:500 13px/1.3 Inter,sans-serif;text-decoration:none;letter-spacing:normal;text-transform:none}
-#sf-instrument :is(button,a,summary,select,input){cursor:pointer;touch-action:manipulation}
-#sf-instrument :is(button,select){display:inline-flex;justify-content:center;align-items:center;min-height:38px;margin:0;padding:7px 12px;color:#eee9df;background:#ffffff05;border:1px solid #ffffff38;border-radius:5px;box-shadow:none}
-#sf-instrument button:disabled{opacity:.44;cursor:default}
-#sf-instrument :is(a,summary){color:var(--brass)}
-#sf-instrument :is(button,select):not(:disabled):hover{border-color:var(--brass);color:#ffeaca}
-#sf-instrument :is(button,a,summary,select,input):focus-visible{outline:3px solid #f4d393;outline-offset:2px}
-#sf-instrument .sf-line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-#sf-instrument .sf-line>div{display:flex;gap:6px}
-#sf-instrument .sf-visual{
+#main #sf-instrument *{box-sizing:border-box;min-width:0}
+#main #sf-instrument :is(h3,h4,p,label,details,summary,nav){margin:0;background:none;padding:0;border:0;text-transform:none;letter-spacing:normal}
+#main #sf-instrument :is(h3,h4){font:normal 25px/1.08 Georgia,serif;color:#faf1de;letter-spacing:-.025em}
+#main #sf-instrument p{font:13px/1.52 Inter,sans-serif;color:#c1bdae}
+#main #sf-instrument p:empty{display:none}
+#main #sf-instrument :is(button,a,select){font:500 13px/1.3 Inter,sans-serif;text-decoration:none;letter-spacing:normal;text-transform:none}
+#main #sf-instrument :is(button,a,summary,select,input){cursor:pointer;touch-action:manipulation}
+#main #sf-instrument :is(button,select){display:inline-flex;justify-content:center;align-items:center;min-height:38px;margin:0;padding:7px 12px;color:#eee9df;background:#ffffff05;border:1px solid #ffffff38;border-radius:5px;box-shadow:none}
+#main #sf-instrument button:disabled{opacity:.44;cursor:default}
+#main #sf-instrument :is(a,summary){color:var(--brass)}
+#main #sf-instrument :is(button,select):not(:disabled):hover{border-color:var(--brass);color:#ffeaca}
+#main #sf-instrument :is(button,a,summary,select,input):focus-visible{outline:3px solid #f4d393;outline-offset:2px}
+#main #sf-instrument .sf-line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#main #sf-instrument .sf-line>div{display:flex;gap:6px}
+#main #sf-instrument .sf-visual{
  grid-area:image;align-self:stretch;position:relative;isolation:isolate;overflow:hidden;
  background:radial-gradient(ellipse at 37% 42%,#fffaf0 8%,#f6eddc90 58%,#e2d2b480 95%),#eee4d2;
  color:var(--ink);display:flex;flex-direction:column;justify-content:space-between;--inset:clamp(18px,2.6vw,38px)
 }
 .sf-visual::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#83552d16 1px,transparent 1px),linear-gradient(90deg,#83552d16 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(transparent,#000 30%,#000 78%,transparent)}
-#sf-instrument .sf-visual header{position:relative;z-index:3;padding:clamp(18px,1.7vw,30px) var(--inset) 0;flex-wrap:nowrap}
-#sf-instrument .sf-visual header>div{display:block}
-#sf-instrument .sf-tag{font:500 11px/1.25 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:#795a32;white-space:pre-wrap}
-#sf-instrument .sf-visual :is(a,button,summary,select):focus-visible{outline-color:#563005}
-#sf-instrument .sf-title{font:normal clamp(36px,3.6vw,56px)/1.05 Georgia,serif;letter-spacing:-.045em;gap:14px;border:0;padding:0;background:none;color:var(--ink);margin-top:4px;text-align:left}
-#sf-instrument .sf-title svg{color:#865d29;flex:none}
-#sf-instrument .sf-visual button:not(:disabled):hover{color:#774616}
-#sf-instrument [data-turn]{color:#51391d;border-color:#8f714a88;flex:none;background:#fffbf245;border-radius:30px}
-#sf-instrument [data-turn]::before{content:"";display:block;width:14px;height:14px;border:1px solid currentColor;border-radius:50%;box-shadow:inset 4px -2px 0 0 currentColor;margin-right:9px}
-#sf-instrument .sf-plate{position:relative;width:min(100%,max(640px,82vh));align-self:flex-end;margin-top:-4.5%;margin-bottom:-4%}
-#sf-instrument .sf-frame{width:100%;aspect-ratio:3/2;position:relative}
-.sf-frame::before{content:"";width:64%;aspect-ratio:1;position:absolute;top:3%;left:1%;border-radius:50%;border:1px solid #a2825140;box-shadow:0 0 0 12px #edce8e16,0 0 0 13px #8d6a3326;pointer-events:none}
-#sf-instrument .sf-frame :is(img,canvas){position:absolute;width:100%;height:100%;inset:0;display:block;object-fit:contain;filter:drop-shadow(-7px 14px 9px #4a270638)}
-#sf-instrument .sf-frame canvas{touch-action:pan-y;cursor:grab}
-#sf-instrument .sf-frame canvas:active{cursor:grabbing}
-#sf-instrument .sf-frame button{position:absolute;translate:-50% -50%;background:none!important;padding:0;width:clamp(36px,5vw,56px);height:clamp(36px,5vw,56px);min-height:0;border:0;border-radius:50%;z-index:1;box-shadow:none}
-#sf-instrument .sf-frame[data-inspect=true] button{display:none}
-#sf-instrument .sf-frame button::before{content:"";position:absolute;width:13px;height:13px;background:#211d17;border:2px solid #ffefc2;border-radius:50%;box-shadow:0 0 0 4px #3720075c,0 2px 7px #0008}
-#sf-instrument .sf-frame .sf-control::before{background:none;width:clamp(15px,2.3vw,30px);height:clamp(15px,2.3vw,30px);border:1.4px solid #ffe7b9c7;box-shadow:0 0 0 3px #542b102b}
-#sf-instrument .sf-frame button:is([aria-pressed=true],:hover,:focus-visible)::before{background:#ffe1a4;box-shadow:0 0 0 4px #342313,0 0 0 5px #fce0aa,0 0 0 10px #5e3a1b52}
-#sf-instrument .sf-under{margin:0 var(--inset);font:12px/1.45 Inter,sans-serif;color:#624d32;display:flex;align-items:center;justify-content:space-between;position:relative;gap:8px}
-#sf-instrument [data-specimen]{font:11px var(--mono);letter-spacing:.09em;flex:none}
-#sf-instrument [data-spin]{margin:7px auto;width:62%;background:none;accent-color:#774511}
-#sf-instrument :is(.sf-selector,.sf-choices){display:flex;gap:4px;padding:4px;border:1px solid #fff2;border-radius:7px;background:#100f0c}
-#sf-instrument .sf-selector{margin:13px var(--inset) clamp(16px,1.6vw,26px);background:#85683712;border-color:#82663b47}
-#sf-instrument :is(.sf-selector,.sf-choices) button{flex:1;padding:5px 2px;background:none;color:#e0dbce;border:0;font-weight:550}
-#sf-instrument .sf-selector button{color:#614724}
-#sf-instrument .sf-selector button[aria-pressed=true]{background:#252218!important;color:#f8e2b6!important;box-shadow:0 2px 5px #37240925}
-#sf-instrument .sf-layout{display:flex;margin:8% 3%;justify-content:center;gap:1.2%}
-#sf-instrument .sf-layout button{flex:1;max-width:48%;background:#28271f;border:2px solid #463318;opacity:.79;padding:4% 2%}
-#sf-instrument .sf-layout button[aria-pressed=true]{background:#171711;opacity:1;box-shadow:0 0 0 3px #e0ab4d}
-#sf-instrument .sf-layout svg{width:100%;height:auto}
-#sf-instrument .sf-desk{grid-area:desk;display:flex;flex-direction:column;gap:19px;padding:clamp(18px,2vw,32px);background:linear-gradient(125deg,#25241f,#1a1a16 70%);border-left:1px solid var(--rule)}
-#sf-instrument .sf-knobs{display:flex;justify-content:space-around;gap:6px}
-#sf-instrument .sf-dial{display:flex;flex:1;flex-direction:column;align-items:center;gap:8px;justify-content:flex-end;text-align:center;text-transform:capitalize;font:500 12px/1.2 Inter,sans-serif;color:#eae6db}
-#sf-instrument .sf-dial b{font-weight:inherit}
-#sf-instrument .sf-dial>span{position:relative;width:min(90%,68px);aspect-ratio:1;background:conic-gradient(from -135deg,#f4cd86 var(--travel),#ffffff25 var(--travel) 270deg,transparent 270deg);border-radius:50%;box-shadow:0 5px 14px #0004}
+#main #sf-instrument .sf-visual header{position:relative;z-index:3;padding:clamp(18px,1.7vw,30px) var(--inset) 0;flex-wrap:nowrap}
+#main #sf-instrument .sf-visual header>div{display:block}
+#main #sf-instrument .sf-tag{font:500 11px/1.25 var(--mono);text-transform:uppercase;letter-spacing:.085em;color:#795a32;white-space:normal}
+#main #sf-instrument .sf-visual :is(a,button,summary,select):focus-visible{outline-color:#563005}
+#main #sf-instrument .sf-title{font:normal clamp(36px,3.6vw,56px)/1.05 Georgia,serif;letter-spacing:-.045em;gap:14px;border:0;padding:0;background:none;color:var(--ink);margin-top:4px;text-align:left}
+#main #sf-instrument .sf-title svg{color:#865d29;flex:none}
+#main #sf-instrument .sf-visual button:not(:disabled):hover{color:#774616}
+#main #sf-instrument [data-turn]{color:#51391d;border-color:#8f714a88;flex:none;background:#fffbf245;border-radius:30px}
+#main #sf-instrument [data-turn]::before{content:"";display:block;width:14px;height:14px;border:1px solid currentColor;border-radius:50%;box-shadow:inset 4px -2px 0 0 currentColor;margin-right:9px}
+#main #sf-instrument .sf-plate{position:relative;width:min(100%,max(560px,69vh));align-self:flex-end;margin-top:-4.5%;margin-bottom:-4%}
+#main #sf-instrument .sf-frame{width:100%;aspect-ratio:3/2;position:relative}
+.sf-frame::before{content:"";width:64%;aspect-ratio:1;position:absolute;top:3%;left:1%;border-radius:50%;border:1px solid #a2825140;outline:1px dashed #83653538;outline-offset:11px;pointer-events:none}
+#main #sf-instrument .sf-frame :is(img,canvas){position:absolute;width:100%;height:100%;inset:0;display:block;object-fit:contain;filter:drop-shadow(-6px 12px 8px #4a270642)}
+#main #sf-instrument .sf-frame canvas{touch-action:pan-y;cursor:grab}
+#main #sf-instrument .sf-frame canvas:active{cursor:grabbing}
+#main #sf-instrument .sf-frame button{position:absolute;translate:-50% -50%;background:none!important;padding:0;width:clamp(36px,5vw,56px);height:clamp(36px,5vw,56px);min-height:0;border:0;border-radius:50%;z-index:1;box-shadow:none}
+#main #sf-instrument .sf-frame[data-inspect=true] button{display:none}
+#main #sf-instrument .sf-frame button::before{content:"";position:absolute;width:clamp(7px,1vw,12px);height:clamp(7px,1vw,12px);box-sizing:content-box;background:#211d17;border:2px solid #ffefc2;border-radius:50%;box-shadow:0 0 0 4px #3720075c,0 2px 7px #0008}
+#main #sf-instrument .sf-frame .sf-control::before{background:none;width:clamp(15px,2.3vw,30px);height:clamp(15px,2.3vw,30px);border:1.4px solid #ffe7b9c7;box-shadow:0 0 0 3px #542b102b}
+#main #sf-instrument .sf-frame button:is([aria-pressed=true],:hover,:focus-visible)::before{background:#ffe1a4;box-shadow:0 0 0 4px #342313,0 0 0 5px #fce0aa,0 0 0 10px #5e3a1b52}
+#main #sf-instrument .sf-under{margin:0 var(--inset);font:12px/1.45 Inter,sans-serif;color:#624d32;display:flex;align-items:center;justify-content:space-between;position:relative;gap:8px}
+#main #sf-instrument [data-specimen]{font:11px var(--mono);letter-spacing:.09em;flex:none}
+#main #sf-instrument [data-spin]{margin:7px auto;width:62%;background:none;accent-color:#774511}
+#main #sf-instrument :is(.sf-selector,.sf-choices){display:flex;gap:4px;padding:4px;border:1px solid #fff2;border-radius:7px;background:#100f0c}
+#main #sf-instrument .sf-selector{margin:13px var(--inset) clamp(16px,1.6vw,26px);background:#85683712;border-color:#82663b47}
+#main #sf-instrument :is(.sf-selector,.sf-choices) button{flex:1;padding:5px 2px;background:none;color:#e0dbce;border:0;font-weight:550}
+#main #sf-instrument .sf-selector button{color:#614724}
+#main #sf-instrument .sf-selector button[aria-pressed=true]{background:#252218!important;color:#f8e2b6!important;box-shadow:0 2px 5px #37240925}
+#main #sf-instrument .sf-layout{display:flex;margin:8% 3%;justify-content:center;gap:1.2%}
+#main #sf-instrument .sf-layout button{flex:1;max-width:48%;background:#28271f;border:2px solid #463318;opacity:.79;padding:4% 2%}
+#main #sf-instrument .sf-layout button[aria-pressed=true]{background:#171711;opacity:1;box-shadow:0 0 0 3px #e0ab4d}
+#main #sf-instrument .sf-layout svg{width:100%;height:auto}
+#main #sf-instrument .sf-desk{grid-area:desk;display:flex;flex-direction:column;gap:17px;padding:clamp(18px,1.9vw,31px);background:linear-gradient(125deg,#25241f,#1a1a16 70%);border-left:1px solid var(--rule)}
+#main #sf-instrument .sf-knobs{display:flex;justify-content:space-around;gap:6px}
+#main #sf-instrument .sf-dial{display:flex;flex:1;flex-direction:column;align-items:center;gap:8px;justify-content:flex-end;text-align:center;text-transform:capitalize;font:500 12px/1.2 Inter,sans-serif;color:#eae6db}
+#main #sf-instrument .sf-dial b{font-weight:inherit}
+#main #sf-instrument .sf-dial>span{position:relative;width:min(90%,64px);aspect-ratio:1;background:conic-gradient(from -135deg,#f4cd86 var(--travel),#ffffff25 var(--travel) 270deg,transparent 270deg);border-radius:50%;box-shadow:0 5px 14px #0004}
 .sf-dial>span::before{content:"";position:absolute;inset:4px;border-radius:50%;background:linear-gradient(150deg,#57534a,#292821 47%,#141411);border:3px solid #17160f;box-shadow:inset 1px 1px 1px #fff3,inset -1px -2px 2px #0008}
 .sf-dial>span::after{content:"";position:absolute;inset:12% 48% 50%;background:linear-gradient(#ffe6b2 0 50%,transparent 50%);transform-origin:bottom;transform:rotate(calc(var(--travel) - 135deg))}
-#sf-instrument .sf-dial output{color:#ffe3ac;font:500 15px var(--mono)}
-#sf-instrument .sf-passive{opacity:.72}
-#sf-instrument .sf-dial input,#sf-instrument .sf-probe input{display:block;cursor:ew-resize;width:100%;border:0;border-radius:0;padding:0;background:transparent;appearance:auto;accent-color:#eac484;min-height:25px;margin:-5px 0;touch-action:pan-y}
-#sf-instrument .sf-dial:focus-within span{outline:2px solid #ffe3ac;outline-offset:3px}
-#sf-instrument .sf-wiring{padding-top:17px;border-top:1px solid var(--rule);display:grid;gap:12px}
-#sf-instrument .sf-values,#sf-instrument .sf-advanced div{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#sf-instrument label{display:grid;gap:6px;color:#e4dccc;font:500 12px/1.35 Inter,sans-serif}
-#sf-instrument label::first-letter{text-transform:uppercase}
-#sf-instrument select{display:block;appearance:auto;width:100%;min-height:43px;padding:8px;background:#161611;overflow:hidden;text-overflow:ellipsis;color-scheme:dark}
-#sf-instrument details{border-block:1px solid var(--rule)}
-#sf-instrument summary{font-size:13px;color:#e6ddcc;line-height:1.45;padding:13px 0;cursor:pointer;list-style:none}
-#sf-instrument summary::after{content:"+";float:right;font:16px var(--mono);color:var(--brass)}
-#sf-instrument details[open] summary::after{content:"−"}
-#sf-instrument details>div{padding-bottom:15px}
-#sf-instrument .sf-go{display:flex;gap:8px}
-#sf-instrument .sf-go>*{flex:1;min-height:46px;display:flex;align-items:center;justify-content:center;border-radius:5px}
-#sf-instrument :is(.sf-choices button[aria-pressed=true],.sf-go a,.sf-go [data-list],[data-start]){background:#ebc688;color:#241d10;border-color:transparent;font-weight:650}
-#sf-instrument .sf-go>*:hover{box-shadow:inset 0 0 0 1px #fff7d9}
-#sf-instrument [data-kit-note]{margin-top:-10px;font-size:12px}
-#sf-instrument .sf-parts div{display:flex;flex-wrap:wrap;gap:14px}
-#sf-instrument .sf-parts a:hover,#sf-instrument [data-study]:hover{text-decoration:underline}
-#sf-instrument .sf-graph{grid-area:graph;padding:20px clamp(18px,2.5vw,38px);background:#171713;border-top:1px solid #b5966044}
-#sf-instrument .sf-graph p{font-size:12px;margin-top:10px}
-#sf-instrument .sf-probe{position:relative;background:repeating-linear-gradient(90deg,#fff1 0 1px,transparent 1px 33.333%),repeating-linear-gradient(0deg,#ffffff0f 0 1px,transparent 1px 25%);height:clamp(86px,12vh,136px);margin-top:14px}
-#sf-instrument .sf-probe svg{width:100%;height:100%;display:block}
-#sf-instrument .sf-probe input{position:absolute;inset:0;height:100%;margin:0;opacity:0}
-#sf-instrument .sf-probe:focus-within{outline:2px solid var(--brass)}
-#sf-instrument .sf-zero{position:absolute;right:0;color:#c8bdab;font:10px var(--mono);background:#171713}
-#sf-instrument [data-cursor]{position:absolute;width:10px;height:10px;border-radius:50%;translate:-50% -50%;background:#f5ca7f;box-shadow:0 0 0 4px #e4b36b35}
-#sf-instrument .sf-axis,#sf-instrument .sf-reading{display:flex;justify-content:space-between;color:#c8bdab;font:11px var(--mono);gap:5px;margin-top:6px}
-#sf-instrument .sf-reading{justify-content:flex-start;gap:6px 16px;flex-wrap:wrap;font-size:13px;color:#f2ebdb;margin-top:13px}
-#sf-instrument .sf-reading [data-b]{color:#f7cb83}
-#sf-instrument [data-a],#sf-instrument [data-memory]{color:#9bd2c0}
-#sf-instrument .sf-reading :empty{display:none}
-#sf-instrument .sf-switch{background:#201f19;border:1px solid #a48352;color:#fff5d6;border-radius:9px;padding:25px;width:min(400px,91vw);margin:auto}
-#sf-instrument .sf-switch::backdrop{background:#090905b5}
-#sf-instrument .sf-switch :is(label,p){margin:15px 0}
-@media(min-width:1600px){#sf-instrument .sf-plate{width:min(100%,92vh)}}
+#main #sf-instrument .sf-dial output{color:#ffe3ac;font:500 15px var(--mono)}
+#main #sf-instrument .sf-passive{opacity:.72}
+#main #sf-instrument .sf-dial input,#main #sf-instrument .sf-probe input{display:block;cursor:ew-resize;width:100%;border:0;border-radius:0;padding:0;background:transparent;appearance:auto;accent-color:#eac484;min-height:25px;margin:-5px 0;touch-action:pan-y}
+#main #sf-instrument .sf-dial:focus-within span{outline:2px solid #ffe3ac;outline-offset:3px}
+#main #sf-instrument .sf-wiring{padding-top:15px;border-top:1px solid var(--rule);display:grid;gap:12px}
+#main #sf-instrument .sf-values,#main #sf-instrument .sf-advanced div{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#main #sf-instrument label{display:grid;gap:6px;color:#e4dccc;font:500 12px/1.35 Inter,sans-serif}
+#main #sf-instrument label::first-letter{text-transform:uppercase}
+#main #sf-instrument select{display:block;appearance:auto;width:100%;min-height:43px;padding:8px;background:#161611;overflow:hidden;text-overflow:ellipsis;color-scheme:dark}
+#main #sf-instrument details{border-block:1px solid var(--rule)}
+#main #sf-instrument summary{font-size:13px;color:#e6ddcc;line-height:1.45;padding:13px 0;cursor:pointer;list-style:none}
+#main #sf-instrument summary::after{content:"+";float:right;font:16px var(--mono);color:var(--brass)}
+#main #sf-instrument details[open] summary::after{content:"−"}
+#main #sf-instrument details>div{padding-bottom:15px}
+#main #sf-instrument .sf-go{display:flex;gap:8px}
+#main #sf-instrument .sf-go>*{flex:1;min-height:46px;display:flex;align-items:center;justify-content:center;border-radius:5px}
+#main #sf-instrument :is(.sf-choices button[aria-pressed=true],.sf-go a,.sf-go [data-list],[data-start]){background:#ebc688;color:#241d10;border-color:transparent;font-weight:650}
+#main #sf-instrument .sf-go>*:hover{box-shadow:inset 0 0 0 1px #fff7d9}
+#main #sf-instrument [data-kit-note]{margin-top:-10px;font-size:12px}
+#main #sf-instrument .sf-parts div{display:flex;flex-wrap:wrap;gap:14px}
+#main #sf-instrument .sf-parts a:hover,#main #sf-instrument [data-study]:hover{text-decoration:underline}
+#main #sf-instrument .sf-graph{grid-area:graph;padding:20px clamp(18px,2.5vw,38px);background:#171713;border-top:1px solid #b5966044}
+#main #sf-instrument .sf-graph p{font-size:12px;margin-top:10px}
+#main #sf-instrument .sf-probe{position:relative;background:repeating-linear-gradient(90deg,#fff1 0 1px,transparent 1px 33.333%),repeating-linear-gradient(0deg,#ffffff0f 0 1px,transparent 1px 25%);height:clamp(86px,12vh,136px);margin-top:14px}
+#main #sf-instrument .sf-probe svg{width:100%;height:100%;display:block}
+#main #sf-instrument .sf-probe input{position:absolute;inset:0;height:100%;margin:0;opacity:0}
+#main #sf-instrument .sf-probe:focus-within{outline:2px solid var(--brass)}
+#main #sf-instrument .sf-zero{position:absolute;right:0;color:#c8bdab;font:10px var(--mono);background:#171713}
+#main #sf-instrument [data-cursor]{position:absolute;width:10px;height:10px;border-radius:50%;translate:-50% -50%;background:#f5ca7f;box-shadow:0 0 0 4px #e4b36b35}
+#main #sf-instrument .sf-axis,#main #sf-instrument .sf-reading{display:flex;justify-content:space-between;color:#c8bdab;font:11px var(--mono);gap:5px;margin-top:6px}
+#main #sf-instrument .sf-reading{justify-content:flex-start;gap:6px 14px;flex-wrap:wrap;font-size:13px;color:#f2ebdb;margin-top:13px}
+#main #sf-instrument .sf-reading [data-b]{color:#f7cb83}
+#main #sf-instrument [data-a],#main #sf-instrument [data-memory]{color:#9bd2c0}
+#main #sf-instrument .sf-reading :empty{display:none}
+#main #sf-instrument .sf-switch{background:#201f19;border:1px solid #a48352;color:#fff5d6;border-radius:9px;padding:25px;width:min(400px,91vw);margin:auto}
+#main #sf-instrument .sf-switch::backdrop{background:#090905b5}
+#main #sf-instrument .sf-switch :is(label,p){margin:15px 0}
+@media(min-width:1600px){#main #sf-instrument .sf-plate{width:min(100%,max(645px,76vh))}}
 @media(max-width:900px){
- #sf-instrument{grid-template-columns:1fr;grid-template-areas:"image" "desk" "graph"}
- #sf-instrument .sf-plate{width:100%}
- #sf-instrument .sf-desk{border:0;gap:16px}
+ #main #sf-instrument{grid-template-columns:1fr;grid-template-areas:"image" "desk" "graph"}
+ #main #sf-instrument .sf-plate{width:100%}
+ #main #sf-instrument .sf-desk{border:0;gap:16px}
 }
 @media(max-width:650px){
- .forge-page .forge-main .forge-app-shell[data-forge-shell=forge-design] .forge-shell-workspacebar{padding:0 7px}
- .forge-page .forge-main .forge-app-shell[data-forge-shell=forge-design] .forge-shell-views{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;width:100%}
- .forge-page .forge-main .forge-app-shell[data-forge-shell=forge-design] .forge-shell-views button{font-size:11px;min-width:0;padding:4px 1px;width:100%}
- .forge-main .forge-app-shell[data-active-view=guitar] .forge-shell-appbar{display:flex;flex-wrap:wrap;gap:7px;padding:10px}
- .forge-main .forge-app-shell[data-active-view=guitar] .forge-shell-appbar :is(a,span){display:none}
- .forge-main .forge-app-shell[data-active-view=guitar] .forge-shell-appbar strong{margin-right:auto;font-size:20px}
- .forge-main .forge-app-shell[data-active-view=guitar] .forge-shell-appbar button{font-size:11px;padding:7px;min-height:36px}
- #sf-instrument .sf-title{font-size:32px;gap:8px}
- #sf-instrument .sf-tag{font-size:9px;letter-spacing:.03em}
- #sf-instrument [data-turn]{font-size:11px;min-height:36px;padding:7px}
- #sf-instrument [data-turn]::before{margin-right:6px}
- #sf-instrument .sf-under{font-size:11px}
- #sf-instrument :is(.sf-choices,.sf-selector) button{font-size:12px;line-height:1.18;min-height:38px}
- #sf-instrument .sf-dial{font-size:11px}
- #sf-instrument .sf-dial input{min-height:32px}
- #sf-instrument .sf-values select{padding:6px;font-size:13px}
- #sf-instrument .sf-line button:not(.sf-title){padding:6px 8px;font-size:12px}
- #sf-instrument .sf-probe{height:116px}
+ .forge-page #main.forge-main .forge-app-shell[data-forge-shell=forge-design] .forge-shell-workspacebar{padding:0 7px}
+ .forge-page #main.forge-main .forge-app-shell[data-forge-shell=forge-design] .forge-shell-views{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;width:100%}
+ .forge-page #main.forge-main .forge-app-shell[data-forge-shell=forge-design] .forge-shell-views button{font-size:11px;min-width:0;padding:4px 1px;width:100%}
+ #main.forge-main .forge-app-shell[data-active-view=guitar] .forge-shell-appbar{display:flex;flex-wrap:wrap;gap:7px;padding:10px}
+ #main.forge-main .forge-app-shell[data-active-view=guitar] .forge-shell-appbar :is(a,span){display:none}
+ #main.forge-main .forge-app-shell[data-active-view=guitar] .forge-shell-appbar strong{margin-right:auto;font-size:20px}
+ #main.forge-main .forge-app-shell[data-active-view=guitar] .forge-shell-appbar button{font-size:11px;padding:6px;min-height:36px;margin:0}
+ #main #sf-instrument .sf-title{font-size:30px;gap:7px}
+ #main #sf-instrument .sf-tag{font-size:9px;letter-spacing:.03em}
+ #main #sf-instrument [data-turn]{font-size:11px;min-height:36px;padding:7px}
+ #main #sf-instrument [data-turn]::before{margin-right:6px}
+ #main #sf-instrument .sf-under{font-size:11px}
+ #main #sf-instrument :is(.sf-choices,.sf-selector) button{font-size:12px;line-height:1.18;min-height:38px}
+ #main #sf-instrument .sf-dial{font-size:11px}
+ #main #sf-instrument .sf-dial b{max-width:55px;min-height:2.45em;display:grid;align-items:center}
+ #main #sf-instrument .sf-dial input{min-height:32px}
+ #main #sf-instrument .sf-values select{padding:6px;font-size:13px}
+ #main #sf-instrument .sf-line button:not(.sf-title){padding:6px 8px;font-size:12px}
+ #main #sf-instrument .sf-probe{height:116px}
 }
 @media(max-width:375px){
- .forge-main .forge-app-shell[data-active-view=guitar] .forge-shell-appbar [data-architect-open]{display:none}
- #sf-instrument .sf-tag{white-space:normal;max-width:120px}
- #sf-instrument :is(.sf-choices,.sf-selector) button{font-size:11px}
- #sf-instrument .sf-desk{padding:13px}
- #sf-instrument .sf-values{gap:10px 6px}
+ #main.forge-main .forge-app-shell[data-active-view=guitar] .forge-shell-appbar [data-architect-open]{display:none}
+ #main #sf-instrument .sf-tag{white-space:normal;max-width:120px}
+ #main #sf-instrument :is(.sf-choices,.sf-selector) button{font-size:11px}
+ #main #sf-instrument .sf-desk{padding:13px}
+ #main #sf-instrument .sf-values{gap:10px 6px}
 }
-@media(forced-colors:active){#sf-instrument button[aria-pressed=true]{border:2px solid Highlight}#sf-instrument .sf-probe input{opacity:1}}
-@media print{#sf-instrument .sf-frame button{display:none}}
+@media(forced-colors:active){#main #sf-instrument button[aria-pressed=true]{border:2px solid Highlight}#main #sf-instrument .sf-probe input{opacity:1}}
+@media print{#main #sf-instrument .sf-frame button{display:none}}
+
+#main #sf-instrument .sf-visual header button{white-space:normal}
+#main #sf-instrument .sf-visual:has([data-inspect=true]) .sf-plate{margin-top:14px}
+#main #sf-instrument .sf-visual:has([data-inspect=true]) .sf-frame:before{display:none}
+#main #sf-instrument .sf-visual:has([data-inspect=true]) .sf-under{margin-top:8px}
+#main #sf-instrument .sf-dial>span{touch-action:none;cursor:ns-resize;user-select:none}
+#main #sf-instrument .sf-dial input{cursor:ew-resize;appearance:none;color:var(--brass);min-height:26px;margin:-8px 0 -6px}
+#main #sf-instrument .sf-dial input::-webkit-slider-runnable-track{height:3px;background:linear-gradient(90deg,currentColor var(--setting),#625d51 var(--setting));border-radius:3px}
+#main #sf-instrument .sf-dial input::-webkit-slider-thumb{appearance:none;width:12px;height:12px;border:2px solid #f9dba6;background:#ce9f57;border-radius:50%;margin-top:-4.5px;box-shadow:0 1px 4px #0009}
+#main #sf-instrument .sf-dial input::-moz-range-track{background:#625d51}
+#main #sf-instrument .sf-dial input::-moz-range-progress{background:var(--brass)}
+#main #sf-instrument .sf-dial input::-moz-range-thumb{background:#f9dba6}
+#main #sf-instrument .sf-layout button:focus-visible{outline-color:#90612b}
+#main #sf-instrument .sf-go [data-list]:hover,#main #sf-instrument [data-start]:hover,#main #sf-instrument .sf-choices [aria-pressed=true]:hover{color:#241d10;background:#f4d399}
+#main #sf-instrument .sf-visual:has(.sf-plate[hidden]){align-self:stretch}
+#main #sf-instrument .sf-values label,#main #sf-instrument .sf-advanced label{text-transform:capitalize}
+#main #sf-instrument .sf-desk .sf-wiring .sf-line{align-items:baseline}
+#main #sf-instrument .sf-desk .sf-line h4{font-size:23px}
+#main #sf-instrument .sf-selector:has(button:nth-child(5)) button{font-size:12px}
+#main #sf-instrument .sf-graph [data-pin]:not(:disabled){color:#f2cc8c}
+#main #sf-instrument .sf-desk :is(button,select):focus-visible{outline-color:#ffdc97}
+#main #sf-instrument .sf-dial:focus-within>span{outline-color:#faddae}
+#main #sf-instrument .sf-graph .sf-line{gap:8px}
+@media(max-width:650px){
+ #main.forge-main .forge-app-shell[data-active-view=guitar] .forge-shell-appbar{flex-wrap:nowrap;gap:6px}
+ #main.forge-main .forge-app-shell[data-active-view=guitar] .forge-shell-appbar button{white-space:nowrap}
+ #main #sf-instrument .sf-visual{--inset:16px}
+ #main #sf-instrument .sf-selector:has(button:nth-child(5)) button{font-size:10px}
+ #main #sf-instrument .sf-visual .sf-frame .sf-pick::before{box-shadow:0 0 0 2px #342313,0 0 0 5px #eed7a944}
+ #main #sf-instrument .sf-visual .sf-under{font-size:11px}
+ #main #sf-instrument .sf-tag{font-size:9px}
+ #main #sf-instrument .sf-graph .sf-line h3{font-size:21px}
+ #main #sf-instrument .sf-desk .sf-line h4{font-size:21px}
+ #main #sf-instrument .sf-visual .sf-plate{margin-top:-3%}
+ #main #sf-instrument .sf-dial input{min-height:34px}
+ #main #sf-instrument .sf-dial input::-webkit-slider-thumb{width:16px;height:16px;margin-top:-6.5px}
+ #main #sf-instrument .sf-line button[data-turn]{padding:6px 8px}
+}

@@ -27,16 +27,20 @@ async function unit() {
     assert.equal(plate(exp.diagram).includes('BLEED'),!!bypass);
     const u = new URL(exp.href,'https://forge.test/');
     assert.equal(u.pathname,'/circuit-forge/');
-    assert.equal(u.searchParams.get('mode'),wiring==='modern'?'signal':'physical');
+    assert.equal(u.searchParams.get('mode'),'guitar');
     const {configuration:c,controlPositions:p,responseAssumptions:a} = readCircuitState(u.search).state;
     assert.deepEqual([c.position,c.wiring,c.neckCap,c.bleed],['neck',wiring,cap,bleed]);
     assert.deepEqual([a.channels.neck.volumePot,a.channels.neck.tonePot,p.neck.volume,p.neck.tone],[pot,500,6,4]);
-    if (wiring==='modern') {
+    if (wiring!=='50s') {
       const state = {...defaults,volume:6,tonePosition:4,volumePot:pot,toneCap:nf,
         type:bleed==='none'?'none':bleed==='duncan'?'duncan':'capacitor',bleedC:bleed==='prs'?.18:1};
       const value = magnitudeDB(responseAt(state,4000));
       assert.ok(exp.measurement.includes(value.toFixed(1)+' dB relative'),exp.measurement);
-    } else assert.ok(!exp.measurement.includes('dB'));
+    } else {
+      assert.match(exp.measurement,/dB relative/);
+      const modern = experiment({wiring:'modern',pot,cap,bleed,volume:6,tone:4});
+      assert.notEqual(modern.measurement,exp.measurement);
+    }
     count++;
   }
   assert.match(experiment({volume:0}).measurement,/zero/);
@@ -79,7 +83,7 @@ async function check(browser,width) {
     await guide.click();
     await $('#tb-lesson').waitFor();
     assert.match(await $('#tb-trace').innerText(),/Volume 2 → 22 nF → Tone 1/);
-    assert.match(await $('#tb-measure').innerText(),/Connections only/);
+    assert.match(await $('#tb-measure').innerText(),/Model at 4 kHz/);
     await fits();
     await shot('#tone-bench','wiring');
     const active = ()=>$('input[name=tb-style]:checked');
@@ -99,8 +103,8 @@ async function check(browser,width) {
     const link = await $('#tb-forge').getAttribute('href');
     const url = new URL(link,origin);
     const state = JSON.parse(url.searchParams.get('sf'));
-    assert.equal(url.searchParams.get('mode'),'signal');
-    assert.deepEqual(state.controlPositions.neck,{volume:6,tone:9});
+    assert.equal(url.searchParams.get('mode'),'guitar');
+    assert.deepEqual(state.controlPositions.neck,{volume:6.9,tone:9.9});
     assert.deepEqual([state.configuration.wiring,state.configuration.neckCap,state.configuration.bleed,
       state.responseAssumptions.channels.neck.volumePot],['modern','0.047','duncan',250]);
     await $('#tb-reading summary').click();

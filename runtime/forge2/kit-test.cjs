@@ -29,7 +29,10 @@ async function setup(context, {stock = {}, store = 'OPEN'} = {}) {
     catalogue_options:[], catalogue_components:components, catalogue_delivery_v2:components,
   };
   const operations = {
-    get_site_operations:{store:{state:store,desired_state:store},server_time:new Date().toISOString()},
+    get_site_operations:{store:{state:store,desired_state:store,
+      ...(store==='ORDERS_PAUSED' ? {pause_from:new Date(Date.now()-60000).toISOString(),resume_at:null,
+        updated_at:new Date().toISOString(),customer_title:'Orders paused',customer_message:'Browse or edit a kit while ordering is paused.'} : {})
+    },server_time:new Date().toISOString()},
     public_news:[], public_commercial_destinations:{version:2,destinations:[]}, specimen115b_public:{assignments:[]}
   };
   const errors = [];
@@ -132,6 +135,7 @@ async function check(browser,width,scenario='build') {
     await price('£59.99');
     if (scenario!=='build') {
       assert.equal(await $('#add-to-basket').isDisabled(),true);
+      if (scenario==='pause') assert.match(await $('[data-site-announcement]').textContent(),/Orders paused/);
       if (scenario==='stock') {
         await activate('[data-inspect=bridgeCap]');
         assert.match(await $('.lp-description').textContent(),/Out of stock/);
