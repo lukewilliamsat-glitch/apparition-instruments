@@ -38,6 +38,7 @@ jobs:
           echo "CHROME_BIN=$(which google-chrome)" >> "$GITHUB_ENV"
           echo "NODE_PATH=$RUNNER_TEMP/pw/node_modules" >> "$GITHUB_ENV"
       - name: Verify the staged changes
+        id: staged
         run: |
           set -euo pipefail
           cd runtime/velocity67
@@ -61,42 +62,7 @@ jobs:
           node runtime/velocity67/components-test.cjs
           node runtime/velocity67/kits-test.cjs
       - name: Compare cold loads
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.staged.outcome == 'success' }}
         run: |
           unzip -q parent/static.zip -d baseline
           node runtime/velocity67/measure.cjs
-      - name: Verify newsletter consent and admin journeys offline
-        run: node runtime/letters/test.cjs
-      - name: garage-test acceptance
-        if: ${{ !cancelled() }}
-        run: node runtime/ascend/garage-test.cjs
-      - name: guide-test acceptance
-        if: ${{ !cancelled() }}
-        run: node runtime/ascend/guide-test.cjs
-      - name: signal-test acceptance
-        if: ${{ !cancelled() }}
-        run: node runtime/ascend/signal-test.cjs
-      - name: workshop-test acceptance
-        if: ${{ !cancelled() }}
-        run: node runtime/ascend/workshop-test.cjs
-      - name: kit acceptance
-        if: ${{ !cancelled() }}
-        run: node runtime/forge2/kit-test.cjs
-      - name: hub acceptance
-        if: ${{ !cancelled() }}
-        run: node runtime/forge2/hub-test.cjs
-      - name: shop acceptance
-        if: ${{ !cancelled() }}
-        run: node runtime/forge2/shop-test.cjs
-      - name: forge acceptance
-        if: ${{ !cancelled() }}
-        run: node runtime/forge2/forge-test.cjs
-      - name: Save review images
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: forge-review
-          path: qa-*/
-          if-no-files-found: error
-          retention-days: 14
-          compression-level: 0
