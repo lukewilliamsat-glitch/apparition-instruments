@@ -2,7 +2,7 @@
 
 ## ASCENSION | 24 December 2026
 
-Signal Forge III, Guided Build, My Guitars, Luthier Hub and Services. This candidate builds on release 59, source `ba66425d6c3dc2b9af9059d5fdb2b43e65a84a08`, artifact `17774031208`. Its sealed manifest SHA256 is `1ed45750941aa783f7cc3ab38f093aaf0869a6a2f4effeb34b123dcad7fc8edf` for 861 assets with 88 changes. The workflow repeats the isolated browser journeys before both owner reviews. See [the operator notes](runtime/ascend/README.md) for the changes, assumptions, tests and recovery target.
+Signal Forge III, Guided Build, My Guitars, Luthier Hub and Services. This candidate builds on release 59, source `ba66425d6c3dc2b9af9059d5fdb2b43e65a84a08`, artifact `17774031208`. Its sealed manifest SHA256 is `d5b35d0593923bfb5e7e020d9efb2ca1a38690d7e0922f982912579449511aee` for 861 assets with 90 changes. The workflow repeats the isolated browser journeys before both owner reviews. See [the operator notes](runtime/ascend/README.md) for the changes, assumptions, tests and recovery target.
 
 ## Signal Forge II, Kit Builder, Luthier Hub and Components · 24 December 2026
 

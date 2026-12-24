@@ -116,7 +116,7 @@ async function harness(page, requested) {
     return Math.abs(el.offsetHeight-innerHeight*3.35)<2 && getComputedStyle(viewport).position==='sticky';
   }),'PHANTASM travel or pinning changed');
   const opening = await poseAt(page, 0, 'standalone');
-  for (const url of [scene+'?v=118','/assets/phantasm-home109/sv-001.glb','/assets/phantasm-home109/sv-002.glb']) {
+  for (const url of [scene+'?v=119','/assets/phantasm-home109/sv-001.glb','/assets/phantasm-home109/sv-002.glb']) {
     assert(requested.has(url), 'Missing PHANTASM asset ' + url);
   }
   await poseAt(page, .28, 'standalone');
@@ -395,7 +395,11 @@ async function verify(browser, mode, width, height) {
       if (mode === 'ready') {
         assert(await page.evaluate(()=>{
           const z=part=>Number(getComputedStyle(document.querySelector('#ph-home '+part)).zIndex);
-          return z('.ph-stage')>z('.ph-shade');
+          const canvas=document.getElementById('mn-canvas'),gl=canvas.getContext('webgl2');
+          const shade=document.querySelector('#ph-home .ph-shade');
+          return z('.ph-stage')>z('.ph-shade') && gl?.getContextAttributes().alpha &&
+            gl.getParameter(gl.COLOR_CLEAR_VALUE)[3]===0 &&
+            getComputedStyle(shade,'::before').backgroundImage!=='none';
         }), 'Drafting grid must sit behind the live harness');
         await harness(page, requested);
         await models(page);

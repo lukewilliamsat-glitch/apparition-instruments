@@ -9,6 +9,8 @@ here = Path(__file__).resolve().parent
 overlay = here / 'site'
 baseline = '97d285a74b8a1b1ca2c4f965928a64a4c54fc2f9c62f5efd77b171350f3863e4'
 allowed = {
+    'assets/bleed115d/scene.bundle.mjs',
+    'monolith/home.mjs',
     'account/app.mjs',
     'account/bootstrap.mjs',
     'account/collection.mjs',
@@ -127,14 +129,33 @@ def source():
     check(digest(p)==baseline and Path('parent/SOURCE').read_text().strip()=='ba66425d6c3dc2b9af9059d5fdb2b43e65a84a08','Wrong parent')
     return {k:v for v,k in (line.split('  ',1) for line in p.read_text().splitlines())}
 
+# The vendor build already contains the approved harness. Restrict the diff
+# to the renderer context and its clear alpha, retaining lighting and motion.
+scene = 'assets/bleed115d/scene.bundle.mjs'
+def transparent_scene():
+    with ZipFile('parent/static.zip') as parent:
+        src=parent.read(scene)
+    check(sha256(src).hexdigest()==source()[scene], 'Invalid scene source')
+    for old,new in [(b'alpha:!1,powerPreference:"low-power"',b'alpha:!0,powerPreference:"low-power"'),
+                    (b'g.setClearColor(592393)',b'g.setClearColor(592393,0)')]:
+        check(src.count(old)==1, 'Unexpected renderer')
+        src=src.replace(old,new)
+    return src
+
+def layers():
+    changes=files(overlay)
+    check(scene not in changes, 'The scene is derived from the pinned asset')
+    return {**changes,scene:sha256(transparent_scene()).hexdigest()}
+
 def verify():
-    before, after, changed=source(),files(root),files(overlay)
+    before, after, changed=source(),files(root),layers()
     check(set(changed)==allowed,'Unexpected change list '+str(set(changed)^allowed))
     check(after=={**before,**changed} and all(before.get(n)!=v for n,v in changed.items()), 'Candidate drift or redundant files')
     # Guard storefront and existing admin entry points against unrelated edits.
-    check(all(after[k]==before[k] for k in before if k.startswith(('backend/','checkout/','basket/','commercial/','operations/','commerce.mjs','basket-','phantasm/','monolith/stage.mjs','monolith/home.mjs'))),'Unexpected scope')
+    check(all(after[k]==before[k] for k in before if k.startswith(('backend/','checkout/','basket/','commercial/','operations/','commerce.mjs','basket-','phantasm/','monolith/stage.mjs'))),'Unexpected scope')
     check({k for k in changed if k.startswith('admin/')}=={'admin/application.mjs'},'Admin scope')
     check(sha256((root/'admin/application.mjs').read_bytes().replace(b'Signal Forge',b'Circuit FORGE')).hexdigest()==before['admin/application.mjs'],'Admin label only')
+    check(sha256((root/'monolith/home.mjs').read_bytes().replace(b'scene.bundle.mjs?v=119',b'scene.bundle.mjs?v=118')).hexdigest()==before['monolith/home.mjs'],'Home cache key only')
     data=manifest(after)
     identity=sha256(data).hexdigest()
     print(f'{identity}  FILES.sha256 | {len(after)} assets, {len(changed)} changes')
@@ -144,11 +165,14 @@ def verify():
 def build():
     before=source()
     check(before==files(root),'Unverified parent')
-    changes=files(overlay)
+    changes=layers()
     check(set(changes)==allowed,'Unreviewed file in overlay')
     for n in changes:
         (root/n).parent.mkdir(parents=True,exist_ok=True)
-        shutil.copyfile(overlay/n,root/n)
+        if n==scene:
+            (root/n).write_bytes(transparent_scene())
+        else:
+            shutil.copyfile(overlay/n,root/n)
     verify()
 
 def seal():

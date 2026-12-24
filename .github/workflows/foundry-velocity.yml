@@ -8,7 +8,8 @@ permissions:
   actions: read
 concurrency:
   group: phoenix66-pages-publisher
-  cancel-in-progress: false
+  # Supersede only the unapproved opaque-canvas candidate. All later pushes queue normally.
+  cancel-in-progress: ${{ github.event.before == '4517dec0418f84632740c29579935c4f722b19c5' && github.ref == 'refs/heads/engineering/phoenix66-preview' }}
 jobs:
   verify:
     if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
@@ -56,6 +57,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 runtime/ascend/release.py build
+          node --check static/assets/bleed115d/scene.bundle.mjs
           while IFS= read -r -d '' script; do node --check "$script"; done < <(find runtime/ascend/site -name '*.mjs' -print0)
           (cd static && find . -type f -printf '%P\0' | LC_ALL=C sort -z | xargs -0 sha256sum) > candidate.sha
           echo "$(cat runtime/ascend/expected.sha256)  candidate.sha" | sha256sum -c
@@ -196,6 +198,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 runtime/ascend/release.py build
+          node --check static/assets/bleed115d/scene.bundle.mjs
           find runtime/ascend/site -name '*.mjs' -exec node --check {} \;
           mkdir -p review/{welcome,iron,omni}
       - name: Exercise the existing offer migration in a disposable database
@@ -244,6 +247,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 runtime/ascend/release.py build
+          node --check static/assets/bleed115d/scene.bundle.mjs
           find runtime/ascend/site -name '*.mjs' -exec node --check {} \;
           mkdir -p review/{welcome,iron,omni}
       - name: Price floors, quantity breaks, stock and channel coverage
@@ -313,6 +317,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 runtime/ascend/release.py build
+          node --check static/assets/bleed115d/scene.bundle.mjs
           while IFS= read -r -d '' script; do node --check "$script"; done < <(find runtime/ascend/site -name '*.mjs' -print0)
           node runtime/forge2/model-test.mjs
       - name: garage-test acceptance
@@ -388,13 +393,14 @@ jobs:
           (cd static && sha256sum -c ../FILES.sha256 --quiet)
           (cd static && find . -type f -printf '%P\0' | LC_ALL=C sort -z | xargs -0 sha256sum) > published.sha
           cmp FILES.sha256 published.sha
-          test "$APPROVED_FILES" = '1ed45750941aa783f7cc3ab38f093aaf0869a6a2f4effeb34b123dcad7fc8edf'
+          test "$APPROVED_FILES" = 'd5b35d0593923bfb5e7e020d9efb2ca1a38690d7e0922f982912579449511aee'
           printf '%s\n' account/app.mjs \
             account/bootstrap.mjs \
             account/collection.mjs \
             account/index.html \
             account/workshop.css \
             admin/application.mjs \
+            assets/bleed115d/scene.bundle.mjs \
             circuit-forge/app.mjs \
             circuit-forge/application-shell.mjs \
             circuit-forge/architect-830ca0e6a1bc7aa7/parts.mjs \
@@ -459,6 +465,7 @@ jobs:
             luthier-hub/will-a-replacement-guitar-pot-fit/index.html \
             luthier-hub/wiring-circuits-explained/index.html \
             monolith/home.css \
+            monolith/home.mjs \
             services/brief.mjs \
             services/enquiry.mjs \
             services/index.html \
@@ -570,4 +577,4 @@ jobs:
           readback "/wiring-kits/" "wiring-kits/index.html"
           readback "/checkout/" "checkout/index.html"
           readback "/basket/" "basket/index.html"
-          echo 'ASCENSION published. All 88 changed assets plus the kit collection, basket and checkout matched. No campaign activation.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'ASCENSION published. All 90 changed assets plus the kit collection, basket and checkout matched. No campaign activation.' >> "$GITHUB_STEP_SUMMARY"
