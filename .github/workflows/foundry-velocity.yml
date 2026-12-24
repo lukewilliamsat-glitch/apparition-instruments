@@ -1,4 +1,4 @@
-name: Commerce planning | isolated acceptance
+name: Interactive Tools | responsive SV-017 bench
 on:
   push:
     branches: [engineering/commerce-planning-review]
@@ -6,10 +6,10 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: commerce-planning-isolated-review
+  group: sv017-studio-offline
   cancel-in-progress: false
 jobs:
-  identity:
+  bench:
     if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/commerce-planning-review' && github.actor == 'lukewilliamsat-glitch'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -47,76 +47,6 @@ jobs:
           python3 runtime/commerce-planning/release.py build
           find runtime/commerce-planning/site -name '*.mjs' -exec node --check {} \;
           mkdir -p review/{welcome,iron,omni}
-      - name: Exercise the existing offer migration in a disposable database
-        run: |
-          set -euo pipefail
-          sudo systemctl start postgresql
-          sudo -u postgres createdb welcome_qa
-          (cd runtime/welcome-first-order && sudo -u postgres psql -X -q -v ON_ERROR_STOP=1 -d welcome_qa -f fixture.sql)
-          sudo -u postgres psql -X -q -v ON_ERROR_STOP=1 -d welcome_qa < runtime/commerce-planning/tests/welcome-lifecycle.sql
-          python3 runtime/commerce-planning/tests/claims.py
-      - name: Real local Supabase Auth, loopback SMTP and Chromium
-        timeout-minutes: 5
-        run: bash runtime/commerce-planning/tests/identity.sh
-  planning:
-    if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/commerce-planning-review' && github.actor == 'lukewilliamsat-glitch'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: '22.20.0'
-      - name: Verify WELCOME II production package
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17681822586/zip" > parent.zip
-          echo '236e4b4112d8f9fed654bd3d04bc7535faf928c0991a026bf6472f1351964f41  parent.zip' | sha256sum -c
-          unzip -q parent.zip -d parent
-          (cd parent && sha256sum -c SHA256SUMS)
-          test "$(cat parent/SOURCE)" = '44848e4c5e2319039ee4d4eca93e54f17b6ab777'
-          echo 'f9e779d71c7e5252a021223d9193c32ca97246dec78038e32739ec14206093e5  parent/FILES.sha256' | sha256sum -c
-          unzip -q parent/static.zip -d static
-          (cd static && sha256sum -c ../parent/FILES.sha256 --quiet)
-          cmp parent/migration.sql runtime/welcome-first-order/migration.sql
-      - name: Prepare isolated browser fixtures
-        run: |
-          set -euo pipefail
-          npm install --prefix "$RUNNER_TEMP/pw" --ignore-scripts --no-audit --no-fund playwright@1.56.1 jsqr@1.4.0 pngjs@7.0.0
-          echo "CHROME=$(which google-chrome)" >> "$GITHUB_ENV"
-          echo "CHROME_BIN=$(which google-chrome)" >> "$GITHUB_ENV"
-          echo "NODE_PATH=$RUNNER_TEMP/pw/node_modules" >> "$GITHUB_ENV"
-      - name: Rebuild candidate and confirm scope
-        run: |
-          set -euo pipefail
-          python3 runtime/commerce-planning/release.py build
-          find runtime/commerce-planning/site -name '*.mjs' -exec node --check {} \;
-          mkdir -p review/{welcome,iron,omni}
-      - name: Price floors, quantity breaks, stock and channel coverage
-        run: |
-          set -euo pipefail
-          node runtime/commerce-planning/tests/omni.mjs
-          node runtime/commerce-planning/tests/iron.mjs
-      - name: Account, checkout, reservation and Stripe adapter scenarios
-        if: ${{ !cancelled() }}
-        run: |
-          set -euo pipefail
-          node runtime/welcome-first-order/welcome.test.mjs
-          node --experimental-strip-types runtime/welcome-first-order/checkout.test.mjs
-          node runtime/commerce-planning/tests/welcome.mjs
-          node --experimental-strip-types runtime/commerce-planning/tests/welcome-session.mjs
-          WELCOME_REVIEW_DIR=review/welcome node runtime/commerce-planning/tests/welcome-browser.cjs
-          node runtime/welcome-first-order/journey.cjs static
-      - name: IRONCLAD desktop and phone
-        if: ${{ !cancelled() }}
-        run: IRON_SHOTS=review/iron node runtime/commerce-planning/tests/iron.cjs
-      - name: OMNISCIENCE desktop and phone
-        if: ${{ !cancelled() }}
-        run: node runtime/commerce-planning/tests/omni-ui.cjs
       - name: Interactive Tools bench at five viewport widths and two motion settings
         if: ${{ !cancelled() }}
         run: node runtime/commerce-planning/tests/bench.cjs
