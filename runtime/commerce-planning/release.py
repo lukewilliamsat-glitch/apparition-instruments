@@ -9,6 +9,7 @@ here = Path(__file__).resolve().parent
 overlay = here / 'site'
 baseline = 'f9e779d71c7e5252a021223d9193c32ca97246dec78038e32739ec14206093e5'
 allowed = {
+    'interactive-tools/index.html','interactive-tools/bench-sv017.webp',
     'index.html','commercial/welcome.mjs','commercial/welcome-ref.mjs','storefront/entry.mjs',
     'checkout/checkout.mjs','checkout/checkout.css','checkout/index.html',
     'account/account.css','account/index.html','account/app.mjs','account/bootstrap.mjs',
