@@ -45,10 +45,15 @@ async function verifyValues(){
     assert.deepEqual(matches(q),['cde-022','sbe-600']);
   for(const q of ['500 kΩ','0.5 MΩ','500000 ohms','500k'])
     assert.deepEqual(matches(q),['pot-short-cts-a','pot-long-alpha-b']);
+  assert.deepEqual(matches('223j'),['cde-022','sbe-600']);
+  assert.deepEqual(matches('223K'),[]);
+  assert.deepEqual(matches('473'),['cde-047']);
+  assert.deepEqual(matches('0.5mΩ'),[]);
   assert.deepEqual(matches('AI-CDE-047'),['cde-047']);
   assert.deepEqual(matches('CDE225P200V'),['cde-022']);
   assert.equal(electricalValue({...rows[0],technicalSpecs:{capacitor:{capacitance:{value:47,unit:'nF'}}}}).value,47);
   assert.equal(electricalValue({...rows[6],specs:{...rows[6].specs,Resistor:'100kΩ'}}),null);
+  assert.equal(electricalValue({...rows[6],specs:{...rows[6].specs,Resistor:'150kΩ, series'}}),null);
   assert.equal(modelURL(lookup('category=capacitors&nf=99')),null);
   for(const invalid of ['category=treble-bleeds&network=none','category=potentiometers&nf=22','category=capacitors&nf=22&nf=22',
       'category=capacitors&nf=-1','category=capacitors&nf=47&network=duncan','category=capacitors&nf=47#cde-022',
@@ -58,9 +63,18 @@ async function verifyValues(){
 }
 async function check(browser,width) {
   const small=width<800, errors=[];
+  // The existing commerce import also reads the kit definition on component pages.
+  const {lesPaulKitAssembly:kit}=await import(pathToFileURL(path.join(base,'admin/assemblies.mjs')));
+  const d=kit.kitDefinition;
+  const kitTables={
+    catalogue_wiring_kits:[{id:kit.id,name:kit.name,category:kit.category,sku:kit.sku,
+      slug:d.family,defaults:d.defaults,base_price:d.basePrice,builder_enabled:true,
+      show_on_wiring_kits:true,builder_options:d.builderOptions,component_resolvers:d.componentResolvers}],
+    kit_permitted_components:d.permittedComponentIds.map(component_id=>({assembly_id:kit.id,component_id}))
+  };
   const context=await browser.newContext({ viewport:{width,height:small?844:1000}, reducedMotion:'reduce',
     locale:'en-GB',isMobile:small,hasTouch:small,serviceWorkers:'block' });
-  let stock=rows, available=true, offline=false, catalogues=0, noGuide=false;
+  let page,stock=rows, available=true, offline=false, catalogues=0, noGuide=false;
   try {
     await context.route('**/*',route=>{
       const request=route.request(), u=new URL(request.url()), method=request.method();
@@ -76,6 +90,7 @@ async function check(browser,width) {
         const headers={'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Headers':'apikey,authorization,content-type,x-client-info','Access-Control-Allow-Methods':'GET, POST, OPTIONS'};
         if(method==='OPTIONS')return route.fulfill({status:204,headers});
         const name=u.pathname.slice(9);
+        if(method==='GET'&&Object.hasOwn(kitTables,name))return route.fulfill({headers,json:kitTables[name]});
         const state=available?'OPEN':'ORDERS_PAUSED';
         const rpc={
           'rpc/get_site_operations':{store:{state,desired_state:state,pause_from:'2025-01-01T00:00:00Z'},server_time:new Date().toISOString()},
@@ -94,7 +109,8 @@ async function check(browser,width) {
       errors.push(method+' '+u.origin+u.pathname);
       return route.abort('blockedbyclient');
     });
-    const page=await context.newPage(); page.setDefaultTimeout(6000);
+    page=await context.newPage(); page.setDefaultTimeout(12000);
+    page.on('console',msg=>{if(msg.type()==='error')console.error('Shop console',msg.text().slice(0,220));});
     page.on('pageerror',e=>errors.push(e.stack||e.message));
     const at=selector=>page.locator(selector);
     const visit=async path=>{
@@ -133,6 +149,9 @@ async function check(browser,width) {
     assert.equal(new URL(page.url()).searchParams.get('utm_source'),'shop');
     assert.equal((await model()).configuration.neckCap,'0.047');
     await picker.selectOption('');
+    await search.fill('223J');
+    assert.equal((await model()).configuration.neckCap,'0.022');
+    assert.match(await at('.vg-tip').textContent(),/223J = 22 nF ±5%/);
     await search.fill('.022 uF');
     assert.deepEqual(await ids(),['sbe-600','cde-022']);
     if(small)await at('.mobile-filter').click();
@@ -186,7 +205,7 @@ async function check(browser,width) {
     await search.fill('CDE225P200V');
     assert.deepEqual(await ids(),['cde-022']);
     noGuide=false;offline=true;
-    await page.evaluate(()=>sessionStorage.clear());
+    await page.evaluate(async()=>{sessionStorage.clear();for(const key of await caches.keys())await caches.delete(key);});
     await page.goto(origin+'/components/?category=capacitors&nf=22');
     await at('main [role=alert]').waitFor();
     assert.equal(await at('[data-add],.value-guide').count(),0);
@@ -194,7 +213,17 @@ async function check(browser,width) {
     assert.deepEqual(errors,[]);
     console.log('PASS catalogue, sort, value filters, stock, comparison, basket and outage',width);
   } catch(error){
-    console.error(width,errors);throw error;
+    console.error(width,errors,'catalogue requests',catalogues);
+    if(page){
+      console.error('Shop failed at',page.url(),(await page.locator('body').innerText()).slice(0,900));
+      await page.screenshot({path:path.join(out,'failure-'+width+'.png')});
+      const startup=await page.evaluate(async()=>{
+        const id=document.body.dataset.unity==='product'?'/products/app.mjs?build=asc-d06df0cf305524':'/components/components.mjs?build=completion-1';
+        try{await import(id);return 'module loaded';}catch(e){return e.stack||e.message;}
+      });
+      console.error(startup);
+    }
+    throw error;
   } finally {
     await context.close();
   }

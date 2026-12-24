@@ -229,7 +229,7 @@ export function collection(products,names){
  function clear(){selected.clear();search.value='';guide?.reset();guide?.sync();render()}
  function render(){
  const q=search.value.trim().toLowerCase();
- const includes=guide?.filter(q)||(p=>[p.name,p.manufacturer,...Object.values(p.specs)].join(' ').toLowerCase().includes(q));
+ const includes=guide?.filter(search.value)||(p=>[p.name,p.manufacturer,...Object.values(p.specs)].join(' ').toLowerCase().includes(q));
  const match=(p,except)=>includes(p)&&groups.every(({key,get})=>key===except||!selected.get(key)?.size||selected.get(key).has(get(p)));
  const result=rows.filter(x=>match(x.p));
  for(const {key,get,d,entries} of groups){
@@ -239,7 +239,7 @@ export function collection(products,names){
  const group=selected.get('Category'),current=group?.size===1?[...group][0]:'All components';
  for(const b of nav.querySelectorAll('button'))b.setAttribute('aria-pressed',names[b.dataset.cat]===current);
  if(sort.selectedIndex)result.sort(({p:a},{p:b})=>sort.selectedIndex===3?a.name.localeCompare(b.name):(a.price-b.price)*(sort.selectedIndex===1?1:-1));
- guide?.update();
+ guide?.update(result,search.value);
  grid.replaceChildren(...result.map(x=>x.card));
  if(!result.length)grid.append(button('No matches · Clear filters',clear));
  status.textContent=current+' ('+result.length+')';done.textContent='Show results ('+result.length+')';open.textContent='Filters ('+[...selected.values()].reduce((n,a)=>n+a.size,0)+')'

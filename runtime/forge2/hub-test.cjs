@@ -59,7 +59,15 @@ async function check(browser,width) {
     const $ = s => p.locator(s);
     const visit = url => p.goto(new URL(url,origin).href);
     const shot = async (selector,name) => {
-      await $(selector).screenshot({path:path.join(out,name+'-'+width+'.png'),animations:'disabled'});
+      // Keep the whole section onscreen. An offscreen Chromium capture can
+      // include the fixed skip link normally positioned above the viewport.
+      const viewport = p.viewportSize();
+      const height = Math.ceil((await $(selector).boundingBox()).height);
+      await p.setViewportSize({width,height:height+320});
+      try {
+        await $(selector).evaluate(el=>el.scrollIntoView({behavior:'instant',block:'center'}));
+        await $(selector).screenshot({path:path.join(out,name+'-'+width+'.png'),animations:'disabled'});
+      } finally {await p.setViewportSize(viewport);}
     };
     const fits = async () => {
       const overflow = await p.evaluate(()=>[...document.querySelectorAll('#tone-bench,#tone-bench .tb-console,#tone-bench .tb-plate,.hub-shortcuts,.hub-search')]

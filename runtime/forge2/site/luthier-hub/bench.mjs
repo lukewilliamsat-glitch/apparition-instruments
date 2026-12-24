@@ -15,14 +15,14 @@ const choices = {wiring:'modern', pot:500, cap:'0.022', bleed:'none', volume:7, 
 const ohms = v => v === 1000 ? '1 MΩ' : v + ' kΩ';
 const db = v => Math.abs(v) < .05 ? '0.0 dB' : (v > 0 ? '+' : '') + v.toFixed(1) + ' dB';
 function reading(report) {
-  if (!report.supported) return 'Connections only. Switch to Modern to measure voltage transfer.';
+  if (!report.supported) return 'Connections only. Switch to Modern for modelled voltage transfer.';
   const {state} = report;
-  if (!state.volume) return 'Volume at zero grounds the output. Turn it up to measure voltage transfer.';
+  if (!state.volume) return 'Volume at zero grounds the output. Turn it up to see modelled voltage transfer.';
   const value = s => magnitudeDB(responseAt(s, 4000));
   const level = value(state);
   const baseline = report.reference ? {...state,type:'none'} : {...state,volume:10};
   const vs = report.reference ? 'without bleed' : 'at volume 10';
-  return '4 kHz · ' + db(level) + ' relative to source. ' + db(value(baseline)) + ' ' + vs + '.';
+  return 'Model at 4 kHz · ' + db(level) + ' relative to source. ' + db(value(baseline)) + ' ' + vs + '.';
 }
 
 export function experiment(settings = {}) {
@@ -46,7 +46,7 @@ export function experiment(settings = {}) {
   const source = feed === 3 ? 'input' : 'wiper';
   const label = wiring === 'modern' ? 'Modern' : wiring;
   const trace = `Volume ${feed} → ${nf} nF → Tone ${input}`;
-  const explain = `${label} takes the tone feed from the volume ${source}. Tone lug ${ground} goes to the case.`;
+  const explain = `${label} wiring taps the volume ${source}. Tone lug ${ground} goes to the case.`;
   const branch = feed === 2
     ? 'The wiper feeds both the selector and the tone branch. Turning down the volume changes the signal reaching the tone control.'
     : 'The pickup feeds the tone branch directly. Modern and 60s layouts swap the two active tone terminals while keeping the volume input as the feed.';
