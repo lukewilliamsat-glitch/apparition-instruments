@@ -61,7 +61,7 @@ jobs:
           node runtime/velocity67/components-test.cjs
           node runtime/velocity67/kits-test.cjs
       - name: Compare cold loads
-        if: ${{ !cancelled() }} with release 66
+        if: ${{ !cancelled() }}
         run: |
           unzip -q parent/static.zip -d baseline
           node runtime/velocity67/measure.cjs
