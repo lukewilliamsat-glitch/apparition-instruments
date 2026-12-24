@@ -1,4 +1,4 @@
-name: Signal Forge II | Kit Builder | Luthier Hub | Components
+name: ASCENSION | Signal Forge III, Guided Build, My Guitars and Workshop
 on:
   push:
     branches: [engineering/phoenix66-preview]
@@ -32,17 +32,17 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production" | jq -e '.name=="phoenix66-production" and .can_admins_bypass==false and .deployment_branch_policy.custom_branch_policies==true and any(.protection_rules[]; .type=="required_reviewers" and any(.reviewers[]; .type=="User" and .reviewer.login=="lukewilliamsat-glitch"))' >/dev/null
           gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production/deployment-branch-policies" | jq -e 'any(.branch_policies[]; .type=="branch" and .name=="engineering/phoenix66-preview")' >/dev/null
           gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-preview" | jq -e '.name=="phoenix66-preview" and any(.protection_rules[]; .type=="required_reviewers" and any(.reviewers[]; .type=="User" and .reviewer.login=="lukewilliamsat-glitch"))' >/dev/null
-      - name: Verify release 50 production package
+      - name: Verify release 59 production package
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17765233374/zip" > parent.zip
-          echo '5e5854a3c6b3fd528dfe8392647516dbc48d3472855a225cfd05d1537d25d7e4  parent.zip' | sha256sum -c
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17774031208/zip" > parent.zip
+          echo '6be7b5592d65c92ebe5e2c3ddaafaef2cd681bdd68df2ac06699852672d5e9db  parent.zip' | sha256sum -c
           unzip -q parent.zip -d parent
           (cd parent && sha256sum -c SHA256SUMS)
-          test "$(cat parent/SOURCE)" = 'a4c317190d4f373735c69ffea4ce882abc0f159e'
-          echo 'ccdc54fc493dbff06d331c2a03ac932f3df65d9aa74db4aa7038fc9db5d95b87  parent/FILES.sha256' | sha256sum -c
+          test "$(cat parent/SOURCE)" = 'ba66425d6c3dc2b9af9059d5fdb2b43e65a84a08'
+          echo '97d285a74b8a1b1ca2c4f965928a64a4c54fc2f9c62f5efd77b171350f3863e4  parent/FILES.sha256' | sha256sum -c
           unzip -q parent/static.zip -d static
           (cd static && sha256sum -c ../parent/FILES.sha256 --quiet)
       - name: Prepare isolated browser fixtures
@@ -55,10 +55,10 @@ jobs:
       - name: Rebuild candidate and confirm scope
         run: |
           set -euo pipefail
-          python3 runtime/forge2/release.py build
-          while IFS= read -r -d '' script; do node --check "$script"; done < <(find runtime/forge2/site -name '*.mjs' -print0)
+          python3 runtime/ascend/release.py build
+          while IFS= read -r -d '' script; do node --check "$script"; done < <(find runtime/ascend/site -name '*.mjs' -print0)
           (cd static && find . -type f -printf '%P\0' | LC_ALL=C sort -z | xargs -0 sha256sum) > candidate.sha
-          echo "$(cat runtime/forge2/expected.sha256)  candidate.sha" | sha256sum -c
+          echo "$(cat runtime/ascend/expected.sha256)  candidate.sha" | sha256sum -c
       - name: Check the storefront, workshop, stock and financial regressions
         run: |
           set -euo pipefail
@@ -138,13 +138,13 @@ jobs:
           REVIEW_URL: ${{ steps.review.outputs.artifact-url }}
         run: |
           set -euo pipefail
-          python3 runtime/forge2/release.py seal
+          python3 runtime/ascend/release.py seal
           cmp candidate.sha seal/FILES.sha256
           echo "files=$(sha256sum seal/FILES.sha256 | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
           echo "receipts=$(sha256sum seal/SHA256SUMS | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
           {
-            echo '## Signal Forge II | Kit Builder | Luthier Hub | Components'
-            echo 'Signal Forge II, interactive kit assembly, tone studies and electrical value search. No migrations or commerce changes. Both owner reviews required.'
+            echo '## ASCENSION | Signal Forge III, Guided Build, My Guitars and Workshop'
+            echo 'Guitar collection, dual pickup response, guided installation, unified Hub and Services. No migrations or commerce changes. Both owner reviews required.'
             echo
             echo "[Homepage regression captures]($REVIEW_URL)"
             echo
@@ -172,17 +172,17 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22.20.0'
-      - name: Verify release 50 production package
+      - name: Verify release 59 production package
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17765233374/zip" > parent.zip
-          echo '5e5854a3c6b3fd528dfe8392647516dbc48d3472855a225cfd05d1537d25d7e4  parent.zip' | sha256sum -c
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17774031208/zip" > parent.zip
+          echo '6be7b5592d65c92ebe5e2c3ddaafaef2cd681bdd68df2ac06699852672d5e9db  parent.zip' | sha256sum -c
           unzip -q parent.zip -d parent
           (cd parent && sha256sum -c SHA256SUMS)
-          test "$(cat parent/SOURCE)" = 'a4c317190d4f373735c69ffea4ce882abc0f159e'
-          echo 'ccdc54fc493dbff06d331c2a03ac932f3df65d9aa74db4aa7038fc9db5d95b87  parent/FILES.sha256' | sha256sum -c
+          test "$(cat parent/SOURCE)" = 'ba66425d6c3dc2b9af9059d5fdb2b43e65a84a08'
+          echo '97d285a74b8a1b1ca2c4f965928a64a4c54fc2f9c62f5efd77b171350f3863e4  parent/FILES.sha256' | sha256sum -c
           unzip -q parent/static.zip -d static
           (cd static && sha256sum -c ../parent/FILES.sha256 --quiet)
       - name: Prepare isolated browser fixtures
@@ -195,8 +195,8 @@ jobs:
       - name: Rebuild candidate and confirm scope
         run: |
           set -euo pipefail
-          python3 runtime/forge2/release.py build
-          find runtime/forge2/site -name '*.mjs' -exec node --check {} \;
+          python3 runtime/ascend/release.py build
+          find runtime/ascend/site -name '*.mjs' -exec node --check {} \;
           mkdir -p review/{welcome,iron,omni}
       - name: Exercise the existing offer migration in a disposable database
         run: |
@@ -220,17 +220,17 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22.20.0'
-      - name: Verify release 50 production package
+      - name: Verify release 59 production package
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17765233374/zip" > parent.zip
-          echo '5e5854a3c6b3fd528dfe8392647516dbc48d3472855a225cfd05d1537d25d7e4  parent.zip' | sha256sum -c
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17774031208/zip" > parent.zip
+          echo '6be7b5592d65c92ebe5e2c3ddaafaef2cd681bdd68df2ac06699852672d5e9db  parent.zip' | sha256sum -c
           unzip -q parent.zip -d parent
           (cd parent && sha256sum -c SHA256SUMS)
-          test "$(cat parent/SOURCE)" = 'a4c317190d4f373735c69ffea4ce882abc0f159e'
-          echo 'ccdc54fc493dbff06d331c2a03ac932f3df65d9aa74db4aa7038fc9db5d95b87  parent/FILES.sha256' | sha256sum -c
+          test "$(cat parent/SOURCE)" = 'ba66425d6c3dc2b9af9059d5fdb2b43e65a84a08'
+          echo '97d285a74b8a1b1ca2c4f965928a64a4c54fc2f9c62f5efd77b171350f3863e4  parent/FILES.sha256' | sha256sum -c
           unzip -q parent/static.zip -d static
           (cd static && sha256sum -c ../parent/FILES.sha256 --quiet)
       - name: Prepare isolated browser fixtures
@@ -243,8 +243,8 @@ jobs:
       - name: Rebuild candidate and confirm scope
         run: |
           set -euo pipefail
-          python3 runtime/forge2/release.py build
-          find runtime/forge2/site -name '*.mjs' -exec node --check {} \;
+          python3 runtime/ascend/release.py build
+          find runtime/ascend/site -name '*.mjs' -exec node --check {} \;
           mkdir -p review/{welcome,iron,omni}
       - name: Price floors, quantity breaks, stock and channel coverage
         run: |
@@ -289,17 +289,17 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22.20.0'
-      - name: Verify release 50 production package
+      - name: Verify release 59 production package
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17765233374/zip" > parent.zip
-          echo '5e5854a3c6b3fd528dfe8392647516dbc48d3472855a225cfd05d1537d25d7e4  parent.zip' | sha256sum -c
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17774031208/zip" > parent.zip
+          echo '6be7b5592d65c92ebe5e2c3ddaafaef2cd681bdd68df2ac06699852672d5e9db  parent.zip' | sha256sum -c
           unzip -q parent.zip -d parent
           (cd parent && sha256sum -c SHA256SUMS)
-          test "$(cat parent/SOURCE)" = 'a4c317190d4f373735c69ffea4ce882abc0f159e'
-          echo 'ccdc54fc493dbff06d331c2a03ac932f3df65d9aa74db4aa7038fc9db5d95b87  parent/FILES.sha256' | sha256sum -c
+          test "$(cat parent/SOURCE)" = 'ba66425d6c3dc2b9af9059d5fdb2b43e65a84a08'
+          echo '97d285a74b8a1b1ca2c4f965928a64a4c54fc2f9c62f5efd77b171350f3863e4  parent/FILES.sha256' | sha256sum -c
           unzip -q parent/static.zip -d static
           (cd static && sha256sum -c ../parent/FILES.sha256 --quiet)
       - name: Prepare isolated browser fixtures
@@ -312,9 +312,21 @@ jobs:
       - name: Verify the staged changes
         run: |
           set -euo pipefail
-          python3 runtime/forge2/release.py build
-          while IFS= read -r -d '' script; do node --check "$script"; done < <(find runtime/forge2/site -name '*.mjs' -print0)
+          python3 runtime/ascend/release.py build
+          while IFS= read -r -d '' script; do node --check "$script"; done < <(find runtime/ascend/site -name '*.mjs' -print0)
           node runtime/forge2/model-test.mjs
+      - name: garage-test acceptance
+        if: ${{ !cancelled() }}
+        run: node runtime/ascend/garage-test.cjs
+      - name: guide-test acceptance
+        if: ${{ !cancelled() }}
+        run: node runtime/ascend/guide-test.cjs
+      - name: signal-test acceptance
+        if: ${{ !cancelled() }}
+        run: node runtime/ascend/signal-test.cjs
+      - name: workshop-test acceptance
+        if: ${{ !cancelled() }}
+        run: node runtime/ascend/workshop-test.cjs
       - name: kit acceptance
         if: ${{ !cancelled() }}
         run: node runtime/forge2/kit-test.cjs
@@ -376,44 +388,95 @@ jobs:
           (cd static && sha256sum -c ../FILES.sha256 --quiet)
           (cd static && find . -type f -printf '%P\0' | LC_ALL=C sort -z | xargs -0 sha256sum) > published.sha
           cmp FILES.sha256 published.sha
-          test "$APPROVED_FILES" = '97d285a74b8a1b1ca2c4f965928a64a4c54fc2f9c62f5efd77b171350f3863e4'
-          printf '%s\n' assets/evolution115c/sv-001.png \
-            assets/evolution115c/sv-007.png \
-            assets/evolution115c/sv-009.png \
+          test "$APPROVED_FILES" = '1ed45750941aa783f7cc3ab38f093aaf0869a6a2f4effeb34b123dcad7fc8edf'
+          printf '%s\n' account/app.mjs \
+            account/bootstrap.mjs \
+            account/collection.mjs \
+            account/index.html \
+            account/workshop.css \
+            admin/application.mjs \
             circuit-forge/app.mjs \
             circuit-forge/application-shell.mjs \
-            circuit-forge/ii/instrument.mjs \
+            circuit-forge/architect-830ca0e6a1bc7aa7/parts.mjs \
+            circuit-forge/architect-830ca0e6a1bc7aa7/studio.mjs \
+            circuit-forge/ii/channels.mjs \
             circuit-forge/ii/response.mjs \
             circuit-forge/ii/stage.css \
             circuit-forge/ii/stage.mjs \
             circuit-forge/index.html \
-            collection/design.mjs \
-            components/capacitors/index.html \
-            components/index.html \
-            components/potentiometers/index.html \
-            components/treble-bleeds/index.html \
-            components/value-guide.css \
-            components/value-guide.mjs \
-            interactive-tools/index.html \
-            les-paul-kits/assembly-art.mjs \
-            les-paul-kits/assembly.css \
-            les-paul-kits/assembly.mjs \
-            les-paul-kits/diagram.mjs \
-            les-paul-kits/index.html \
-            les-paul-kits/kits.mjs \
+            circuit-forge/instrument-panel.mjs \
+            circuit-forge/model.mjs \
+            circuit-forge/workbench.mjs \
+            electronics/instrument/circuit.mjs \
+            electronics/instrument/configuration.mjs \
+            electronics/response/assumptions.mjs \
+            electronics/state/circuit-state.mjs \
+            electronics/switching/modifiers.mjs \
+            forge-pro/editor-bridge.mjs \
+            forge-pro/guitar-editor.mjs \
+            forge-pro/guitar-record.mjs \
+            grimoire/index.html \
+            grimoire/library.mjs \
+            index.html \
+            initiation/index.html \
+            initiation/v1/reference.mjs \
             luthier-hub/022-vs-047-tone-capacitors/index.html \
             luthier-hub/250k-vs-500k-pots/index.html \
-            luthier-hub/bench.css \
-            luthier-hub/bench.mjs \
+            luthier-hub/audio-vs-linear-taper-pots/index.html \
+            luthier-hub/cable-capacitance/index.html \
+            luthier-hub/capacitors-treble-bleeds/index.html \
+            luthier-hub/coil-splitting-explained/index.html \
+            luthier-hub/edition.css \
+            luthier-hub/edition.mjs \
+            luthier-hub/glossary/index.html \
+            luthier-hub/grounding-output/index.html \
+            luthier-hub/guitar-grounding-common-problems/index.html \
             luthier-hub/guitar-pot-lug-numbering-wiring/index.html \
+            luthier-hub/guitar-three-way-toggle-switch-wiring/index.html \
             luthier-hub/how-a-guitar-tone-control-works/index.html \
             luthier-hub/how-les-paul-controls-work/index.html \
             luthier-hub/hub.mjs \
+            luthier-hub/independent-dependent-volumes/index.html \
             luthier-hub/index.html \
+            luthier-hub/les-paul-installation/index.html \
+            luthier-hub/matching-guitar-pots-and-capacitors/index.html \
             luthier-hub/modern-vs-50s-les-paul-wiring/index.html \
+            luthier-hub/output-jack-faults/index.html \
+            luthier-hub/partial-coil-splits/index.html \
+            luthier-hub/pickup-conductors/index.html \
+            luthier-hub/pickup-dc-resistance-output/index.html \
+            luthier-hub/pickup-inductance/index.html \
+            luthier-hub/pickup-phase-switching/index.html \
+            luthier-hub/potentiometers-explained/index.html \
+            luthier-hub/push-pull-dpdt/index.html \
+            luthier-hub/reading-a-circuit-model/index.html \
+            luthier-hub/reading-guitar-capacitor-codes/index.html \
+            luthier-hub/selectors/index.html \
+            luthier-hub/series-vs-parallel-pickup-wiring/index.html \
+            luthier-hub/tools/index.html \
             luthier-hub/treble-bleeds/index.html \
-            wiring-kits/builder-entry.mjs \
-            wiring-kits/family-repository.mjs | cmp - CHANGED
+            luthier-hub/troubleshooting/index.html \
+            luthier-hub/will-a-replacement-guitar-pot-fit/index.html \
+            luthier-hub/wiring-circuits-explained/index.html \
+            monolith/home.css \
+            services/brief.mjs \
+            services/enquiry.mjs \
+            services/index.html \
+            services/services.css \
+            site.mjs \
+            sitemap.xml \
+            specimen-vault/nav.mjs \
+            visual/immersion/specimens-JQFCDCL5.mjs \
+            wiring-generator/app.mjs \
+            wiring-generator/bench-model.mjs \
+            wiring-generator/bench-plan.mjs \
+            wiring-generator/bench-visual.mjs \
+            wiring-generator/build-bench.css \
+            wiring-generator/guided-build-ui.mjs \
+            wiring-generator/index.html \
+            wiring-generator/layouts.mjs \
+            wiring-generator/model.mjs \
+            workshop/edition.css | cmp - CHANGED
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22.20.0'
@@ -457,9 +520,9 @@ jobs:
           work="$RUNNER_TEMP/foundry-velocity"
 
           endpoint="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/apparition-instruments"
-          prior='bbb4cd90-d40b-4250-8434-f956544d64a9'
+          prior='2468a206-094a-4f2b-8d1d-a982ee7e20e7'
           echo "Recovery deployment $prior"
-          prior_source='a4c317190d4f373735c69ffea4ce882abc0f159e'
+          prior_source='ba66425d6c3dc2b9af9059d5fdb2b43e65a84a08'
           candidate="$GITHUB_SHA"
           project() { curl -fsS --max-time 12 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint"; }
           project | jq -e --arg id "$prior" --arg source "$prior_source" \
@@ -481,7 +544,7 @@ jobs:
           PROBE
           "$RUNNER_TEMP/cloudflare-uploader/node_modules/.bin/wrangler" pages deploy "$work/static" \
             --project-name=apparition-instruments --branch=production --commit-hash="$candidate" \
-            --commit-dirty=true --commit-message="Signal Forge II | Kit Builder | Luthier Hub | Components"
+            --commit-dirty=true --commit-message="ASCENSION | Signal Forge III, Guided Build, My Guitars and Workshop"
           project | jq -e --arg old "$prior" --arg source "$candidate" \
             'select(.success) | .result.canonical_deployment | select(.id!=$old and .environment=="production" and .latest_stage.status=="success" and .deployment_trigger.metadata.commit_hash==$source) | {id,environment,source:.deployment_trigger.metadata.commit_hash}' | tee -a "$GITHUB_STEP_SUMMARY"
           readback() {
@@ -501,10 +564,10 @@ jobs:
             if [[ "$path" == *index.html ]]; then
               readback "/${path%index.html}" "$path"
             else
-              readback "/$path?build=forge2-$candidate" "$path"
+              readback "/$path?build=ascend-$candidate" "$path"
             fi
           done < "$work/CHANGED"
           readback "/wiring-kits/" "wiring-kits/index.html"
           readback "/checkout/" "checkout/index.html"
           readback "/basket/" "basket/index.html"
-          echo 'Signal Forge II published. All 37 changed assets plus the kit collection, basket and checkout matched. No campaign activation.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'ASCENSION published. All 88 changed assets plus the kit collection, basket and checkout matched. No campaign activation.' >> "$GITHUB_STEP_SUMMARY"

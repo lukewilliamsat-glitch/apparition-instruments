@@ -1,0 +1,80 @@
+#main.workshop-main .edition-lead{background:#070706}
+#main.workshop-main .edition-lead>.edition-wrap{padding-block:clamp(32px,4vw,70px)}
+#main.workshop-main .edition-lead h1{font-size:clamp(52px,5.85vw,98px)}
+#main.workshop-main .edition-lead figure{position:relative;min-width:0}
+#main.workshop-main .edition-lead img{display:block;max-width:none;width:122%;height:clamp(330px,28vw,480px);margin-inline:-11%;object-fit:cover;mask-image:radial-gradient(ellipse 64% 62%,#000 45%,transparent 98%)}
+#main .service-book{background:linear-gradient(113deg,#f7f1e5,#ede3cf);color:var(--char);padding-block:clamp(44px,5vw,80px)}
+#main .service-book>.edition-wrap:first-child,#main #request-service{display:grid;grid-template-columns:32% 1fr;gap:9%;align-items:start}
+#main .service-book :is(a,.edition-mark,.edition-heading em){color:var(--brown)}
+#main .service-book p:not(.edition-mark){color:#534a3c;font:400 16px/1.65 var(--ui);margin:0}
+#main .service-book .service-side{position:sticky;top:108px}
+#main .service-book .edition-heading,#main #request-service .edition-heading{font-size:clamp(44px,4vw,65px);max-width:13ch}
+#main #service-choices{display:flex;flex-direction:column;margin:32px 0 22px;border-top:1px solid #55453642}
+#main #service-choices a{display:flex;align-items:center;min-height:58px;padding:14px 12px;gap:15px;border-bottom:1px solid #55453642;color:#282217;text-decoration:none;font:600 clamp(15px,1.15vw,19px)/1.4 var(--ui)}
+#main #service-choices small{color:var(--brown);font:500 12px/1 var(--code)}
+#main #service-choices a:after {content:"→";margin-left:auto}
+#main #service-choices a:hover{background:#e6d7bc}
+#main #service-choices a[aria-current]{background:#27241d;color:#fbefd8}
+#main #service-choices a[aria-current] small{color:var(--brass)}
+#main #service-choices a:focus-visible{outline-color:#704717}
+#main #ask{display:inline-block;padding:12px 0;min-height:44px;font-size:15px;font-weight:600}
+#main .service-content,#main .service-request{min-width:0;overflow-wrap:anywhere}
+#main .service-list h3{font:400 clamp(33px,3.1vw,52px)/1.12 var(--display);letter-spacing:-.035em;color:var(--char);margin:0 0 14px}
+#main .service-list>p{max-width:64ch}
+#main [data-service-category]{margin:26px 0;border-top:1px solid #6f563768}
+#main .workshop-card{display:grid;grid-template-columns:1fr minmax(8em,auto);column-gap:32px;row-gap:10px;border-bottom:1px solid #6f563768;padding:22px 0;align-items:start}
+#main .workshop-card h3{font:600 clamp(18px,1.6vw,24px)/1.32 var(--ui);letter-spacing:-.03em;margin:0;max-width:none}
+#main .workshop-card p.service-price{color:var(--brown);font:400 clamp(22px,1.8vw,30px)/1.2 var(--display);text-align:right}
+#main .workshop-card p:not(.service-price){font-size:15px}
+#main .workshop-card a{display:inline-flex;justify-content:end;align-items:center;min-height:44px;font:600 15px/1.45 var(--ui);text-decoration:underline}
+#main .workshop-card.is-picked{background:#dfcdac55;box-shadow:-5px 0 0 #825721;padding-inline:15px}
+#main .service-book aside.edition-wrap{display:flex;align-items:baseline;gap:24px;padding-top:26px;margin-top:38px;border-top:1px solid #6f563768}
+#main .service-book aside strong{font:500 13px/1.5 var(--code);color:var(--brown);min-width:120px;text-transform:uppercase;letter-spacing:.1em}
+#main .service-book aside p,#main .service-book #catalogue-status{font-size:14px}
+#main #from-forge{margin-top:15px;padding:14px 20px;background:#fff8ea;border-left:3px solid var(--brown)}
+#main #request-service{padding-block:clamp(46px,6vw,100px)}
+#main .service-process ol{list-style:none;margin:38px 0 22px;padding:0;counter-reset:step}
+#main .service-process li{counter-increment:step;position:relative;border-top:1px solid var(--hair);padding:19px 0 19px 38px;line-height:1.55;color:var(--ash)}
+#main .service-process li:before{content:counter(step,decimal-leading-zero);position:absolute;left:0;color:var(--brass);font:500 13px/1.9 var(--code)}
+#main .service-process :is(li strong,p:not(.edition-mark)){display:block;color:var(--paper);font-size:17px;margin-bottom:5px}
+#main .service-process p:not(.edition-mark){font-size:15px;color:var(--brass)}
+#main .service-request .contact-fields{margin:0;gap:20px 16px}
+#main .service-request label{font:500 15px/1.5 var(--ui);color:var(--paper);min-width:0}
+#main .service-request label small{font:400 14px/1.45 var(--ui);color:var(--ash)}
+#main .service-request .contact-fields :is(input,select,textarea){color:var(--paper);background:#1b1c19;border:1px solid #716c60;padding:13px;max-width:100%;min-width:0;min-height:50px;border-radius:2px;font:400 16px/1.4 var(--ui)}
+#main .service-request .contact-fields ::placeholder{color:#b6afa2}
+#main .service-request .contact-actions button{min-height:50px;background:var(--brass);color:var(--char);border:0;letter-spacing:0;text-transform:none;font:600 16px/1.4 var(--ui)}
+#main #service-pick{margin:0 0 24px;background:#201f19;border-left:3px solid var(--brass);padding:20px}
+#main #service-pick [role=status]{font:400 25px/1.3 var(--display);margin:9px 0}
+#main #service-pick a{color:var(--brass);font-size:14px}
+@media(max-height:760px){#main .service-book .service-side{position:static}}
+@media(max-width:900px){
+ #main.workshop-main .edition-lead h1{font-size:clamp(42px,10.6vw,72px)}
+ #main.workshop-main .edition-lead img{height:clamp(160px,48vw,270px);width:110%;margin-inline:-5%;object-fit:cover;object-position:50% 48%}
+ #main .service-book>.edition-wrap:first-child,#main #request-service{grid-template-columns:1fr;gap:30px}
+ #main .service-book .service-side{position:static}
+ #main .service-book .edition-heading,#main #request-service .edition-heading{max-width:none;font-size:clamp(36px,8vw,54px)}
+ #main .service-book aside.edition-wrap{flex-direction:column;gap:10px;margin-top:24px}
+ #main #service-choices{margin:22px 0 14px}
+ #main #service-choices a{min-height:49px;padding-block:10px}
+ #main .service-process ol{margin:20px 0 14px}
+ #main .service-process li{padding-block:13px}
+}
+@media(max-width:580px){
+ #main .workshop-card{grid-template-columns:1fr auto;gap:8px 10px;padding:17px 0 10px}
+ #main .workshop-card h3,#main .workshop-card p:not(.service-price){grid-column:1/-1}
+ #main .workshop-card p.service-price{grid-row:3;text-align:left;align-self:center}
+ #main .workshop-card a{grid-row:3}
+ #main .service-request .contact-fields{grid-template-columns:minmax(0,1fr)}
+}
+
+@media(max-width:900px){
+ #main .service-request{grid-row:1}
+ #main #request-service{gap:40px}
+}
+@media(max-width:900px){
+ #main #request-service{gap:16px}
+ #main .service-process{display:contents}
+ #main #request-service .edition-heading{margin:0 0 12px}
+ #main .service-request{grid-row:3}
+}

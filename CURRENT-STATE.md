@@ -1,5 +1,9 @@
 # CURRENT STATE — Apparition Instruments
 
+## ASCENSION | 24 December 2026
+
+Signal Forge III, Guided Build, My Guitars, Luthier Hub and Services. This candidate builds on release 59, source `ba66425d6c3dc2b9af9059d5fdb2b43e65a84a08`, artifact `17774031208`. Its sealed manifest SHA256 is `1ed45750941aa783f7cc3ab38f093aaf0869a6a2f4effeb34b123dcad7fc8edf` for 861 assets with 88 changes. The workflow repeats the isolated browser journeys before both owner reviews. See [the operator notes](runtime/ascend/README.md) for the changes, assumptions, tests and recovery target.
+
 ## Signal Forge II, Kit Builder, Luthier Hub and Components · 24 December 2026
 
 The combined candidate is built on release 50 (commit `a4c317190d4f373735c69ffea4ce882abc0f159e`, artifact `17765233374`). Its recovery deployment is `bbb4cd90-d40b-4250-8434-f956544d64a9`. The 848-file build changes 37 static assets. Its manifest SHA256 is `97d285a74b8a1b1ca2c4f965928a64a4c54fc2f9c62f5efd77b171350f3863e4`. The protected workflow repeats the [isolated acceptance run](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/51598649971) before the two owner reviews. See [the operator notes](runtime/forge2/README.md) for checks and model limits.
