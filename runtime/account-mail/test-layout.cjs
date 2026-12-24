@@ -11,15 +11,20 @@ async function run(){
  const browser=await chromium.launch({executablePath:process.env.CHROME,args:['--disable-background-networking','--host-resolver-rules=MAP * ~NOTFOUND']});
  fs.mkdirSync(out,{recursive:true});
  try{
-  const ctx=await browser.newContext({serviceWorkers:'block'});
-  const page=await ctx.newPage(),errors=[];
-  let images=true;
-  await ctx.route('**/*',route=>{
+  const errors=[];
+  // A fresh document in a separate context prevents in-memory image reuse
+  // during the images-off test, even if the URLs are identical.
+  async function inbox(images){
+   const ctx=await browser.newContext({serviceWorkers:'block'});
+   await ctx.route('**/*',route=>{
    const url=route.request().url();
    const name=['apparition-logo-email.png','the-violinist-email.png'].find(n=>url===domain+'/assets/'+n);
    if(!name){errors.push('Unexpected asset');return route.abort()}
    return images?route.fulfill({path:path.join(assets,name)}):route.abort()
-  });
+   });
+   return ctx.newPage();
+  }
+  const normal=await inbox(true),blocked=await inbox(false);
   for(const [key,subject] of Object.entries(subjects)){
    const raw=fs.readFileSync(path.join(src,key+'.html'),'utf8');
    assert(Buffer.byteLength(raw)<9000 && subject.length<=70 && !/[\r\n{}]/.test(subject));
@@ -28,7 +33,7 @@ async function run(){
    const html=raw.replace(/{{ \.(\w+) }}/g,(_,k)=>instructions[k]);
    assert(!html.includes('{{'));
    for(const width of [320,390,720,360]){
-    images=width!==360;
+    const images=width!==360,page=images?normal:blocked;
     await page.setViewportSize({width,height:640});
     await page.setContent(images?html:html.replace(/<style>[\s\S]*?<\/style>/,''));
     const q=await page.evaluate(()=>({
