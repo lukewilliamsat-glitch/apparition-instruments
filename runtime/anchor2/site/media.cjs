@@ -62,27 +62,39 @@ async function rebuild() {
         if(!response.ok)throw Error('Missing original model');
         await window.rig.load(await response.arrayBuffer(),{category:'potentiometers'});
         window.rig.preset('iso');
-        await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
-        const still=await window.rig.thumbnail();
-        if(!still || !window.meshCount)throw Error('Empty specimen');
-        const input=await createImageBitmap(still);
+        const canvas=document.querySelector('canvas');
         const output=document.createElement('canvas');
         output.width=output.height=512;
-        const ctx=output.getContext('2d',{alpha:false});
+        const ctx=output.getContext('2d',{alpha:false,willReadFrequently:true});
         ctx.imageSmoothingQuality='high';
-        ctx.drawImage(input,0,0,512,512);
-        input.close();
-        const pixels=ctx.getImageData(0,0,512,512).data;
-        let foreground=0, edge=0;
-        for(let i=0;i<512*512;i++) {
-          if(Math.max(...[0,1,2].map(k=>Math.abs(pixels[i*4+k]-pixels[k])))>12) {
-            foreground++;
-            if(i%512===0 || i%512===511 || i<512 || i>=511*512)edge++;
+        // The isometric projection can be wider than a single model axis.
+        // Move the real viewer camera back instead of padding a clipped still.
+        for(let zoom=0;zoom<=5;zoom++) {
+          if(zoom)canvas.dispatchEvent(new KeyboardEvent('keydown',{key:'-'}));
+          await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+          const still=await window.rig.thumbnail();
+          if(!still || !window.meshCount)throw Error('Empty specimen');
+          const input=await createImageBitmap(still);
+          ctx.drawImage(input,0,0,512,512);
+          input.close();
+          const pixels=ctx.getImageData(0,0,512,512).data;
+          let foreground=0,edge=0,margin=512;
+          for(let i=0;i<512*512;i++) {
+            const j=i*4;
+            if(Math.max(Math.abs(pixels[j]-pixels[0]),Math.abs(pixels[j+1]-pixels[1]),
+                        Math.abs(pixels[j+2]-pixels[2]))>12) {
+              const x=i%512,y=Math.floor(i/512);
+              foreground++;
+              if(x===0 || x===511 || y===0 || y===511)edge++;
+              margin=Math.min(margin,x,y,511-x,511-y);
+            }
           }
+          if(!edge && margin>=16)return {foreground,edge,margin,zoom,meshes:window.meshCount,
+            encoded:output.toDataURL('image/png').split(',')[1]};
         }
-        return {foreground,edge,meshes:window.meshCount,encoded:output.toDataURL('image/png').split(',')[1]};
+        throw Error('Specimen cannot be framed with a clear margin');
       },c.model);
-      assert(view.foreground>3000 && view.foreground<512*512*.9 && view.edge===0,
+      assert(view.foreground>3000 && view.foreground<512*512*.9 && view.edge===0 && view.margin>=16,
         'Blank or clipped '+c.id+' pixels '+view.foreground+' border '+view.edge);
       const bytes=Buffer.from(view.encoded,'base64'), name='recovered-media/'+c.id+'.png';
       assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
@@ -93,8 +105,8 @@ async function rebuild() {
       },name);
       assert.deepEqual(size,[512,512]);
       copies.push({id:c.id,original_hash:c.imageDigest,source:c.model,model_hash:c.modelDigest,
-        derived_hash:digest(bytes),meshes:view.meshes,rendered_pixels:view.foreground});
-      console.log('PASS review-only thumbnail',c.id,view.meshes,'meshes',view.foreground,'visible pixels');
+        derived_hash:digest(bytes),meshes:view.meshes,rendered_pixels:view.foreground,clearance_px:view.margin,zoom_steps:view.zoom});
+      console.log('PASS review-only thumbnail',c.id,view.meshes,'meshes',view.foreground,'visible pixels',view.margin,'pixels clear');
     }
     await page.evaluate(()=>window.rig.destroy());
     assert.equal(new Set(copies.map(c=>c.derived_hash)).size,3);
