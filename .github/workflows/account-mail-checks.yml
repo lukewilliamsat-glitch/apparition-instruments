@@ -1,0 +1,48 @@
+name: Apparition | Account email previews and delivery checks
+on:
+  push:
+    branches: [engineering/phoenix66-preview]
+    paths: ['runtime/account-mail/**', '.github/workflows/account-mail-checks.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  layouts:
+    if: github.repository == 'lukewilliamsat-glitch/apparition-instruments'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Rebuild and verify the release 69 logo and illustration
+        run: |
+          set -euo pipefail
+          python3 runtime/account-mail/render.py --check
+          mkdir -p assets
+          for f in apparition-logo-email.png the-violinist-email.png; do
+            curl --proto '=https' --max-time 15 --retry 2 -fsS "https://apparitioninstruments.co.uk/assets/$f" -o "assets/$f"
+          done
+          echo '800c853008844ca3a7932d0b0b1e757bdf02f5bca32ebee760c1156250014db9  assets/apparition-logo-email.png' | sha256sum -c
+          echo 'e062550e03378a7f908e8384b1af52ae86172343722f6c563e917136bf53dbd8  assets/the-violinist-email.png' | sha256sum -c
+      - name: Check all templates with synthetic data and local image fixtures
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/mail" --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/mail/node_modules" node runtime/account-mail/test-layout.cjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ !cancelled() }}
+        with:
+          name: account-mail-captures
+          path: captures/
+          if-no-files-found: error
+  delivery:
+    if: github.repository == 'lukewilliamsat-glitch/apparition-instruments'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify sign-up and reset using isolated Supabase Auth, local mail and disposable accounts
+        run: bash runtime/account-mail/test-provider/run.sh

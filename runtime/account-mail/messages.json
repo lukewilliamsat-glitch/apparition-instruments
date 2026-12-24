@@ -1,0 +1,131 @@
+{
+  "confirmation": {
+    "title": "Confirm sign-up",
+    "subject": "Confirm your email for Apparition Instruments",
+    "preview": "One last step to save your guitars and wiring designs.",
+    "section": "Account confirmation",
+    "headline": "Welcome to the workshop.",
+    "body": "Confirm your email to finish setting up your account. In My Workshop you can save your guitars, revisit Signal Forge designs and track your orders.",
+    "action": "Confirm email address",
+    "hint": "If you open this link on another device, sign in where you started to return to your basket.",
+    "safety": "If you didn’t create this account, you can ignore this email."
+  },
+  "recovery": {
+    "title": "Reset password",
+    "subject": "Reset your Apparition Instruments password",
+    "preview": "Open this link in the browser where you requested the reset.",
+    "section": "Account recovery",
+    "headline": "Reset your password.",
+    "body": "We received a request to reset your password. Open this link in the browser where you made the request, then choose a new password.",
+    "action": "Reset password",
+    "hint": "This link works once. If it expires, select ‘Forgot your password?’ on the sign-in page to request another.",
+    "safety": "If you didn’t request a reset, ignore this email. Your password will stay the same."
+  },
+  "magic_link": {
+    "title": "Magic link",
+    "subject": "Your Apparition Instruments sign-in link",
+    "preview": "Use this one-time link to sign in to My Workshop.",
+    "section": "Account access",
+    "headline": "Sign in to My Workshop.",
+    "body": "Use the button below to sign in to your Apparition Instruments account. Open it in the browser where you requested the link.",
+    "action": "Sign in to My Workshop",
+    "hint": "This link works once. Keep it private.",
+    "safety": "If you didn’t ask to sign in, ignore this email."
+  },
+  "invite": {
+    "title": "Invite user",
+    "subject": "Your invitation to Apparition Instruments",
+    "preview": "Accept your invitation to set up your account.",
+    "section": "Account invitation",
+    "headline": "You’re invited.",
+    "body": "You’ve been invited to join Apparition Instruments. Accept the invitation below to start setting up your account.",
+    "action": "Accept invitation",
+    "hint": "This invitation is for you. Please don’t forward it.",
+    "safety": "If you weren’t expecting an invitation, you can ignore this email."
+  },
+  "email_change": {
+    "title": "Change email address",
+    "subject": "Confirm the email change for your Apparition account",
+    "preview": "Check the proposed email address before confirming.",
+    "section": "Account details",
+    "headline": "Confirm your email change.",
+    "body": "We received a request to change the email address on your Apparition Instruments account to {{ .NewEmail }}.",
+    "action": "Confirm email change",
+    "hint": "If you received confirmation links at both addresses, open each one to complete the change.",
+    "safety": "If you didn’t request this change, leave it unconfirmed and contact the workshop straight away."
+  },
+  "reauthentication": {
+    "title": "Reauthentication",
+    "subject": "Your Apparition Instruments verification code",
+    "preview": "Use this code to confirm a change to your account.",
+    "section": "Account security",
+    "headline": "Your verification code.",
+    "body": "Enter this code where you started the change to your Apparition Instruments account.",
+    "code": true,
+    "hint": "Keep this code private. We’ll never ask you to send it to us.",
+    "safety": "If you didn’t request this code, ignore it and contact the workshop."
+  },
+  "password_changed_notification": {
+    "title": "Password changed",
+    "subject": "Your Apparition Instruments password has changed",
+    "preview": "Check a recent change to your account.",
+    "section": "Account security",
+    "headline": "Password changed.",
+    "body": "The password for your Apparition Instruments account has changed. Use your new password the next time you sign in.",
+    "safety": "If you didn’t change your password, reset it on our website and contact the workshop straight away."
+  },
+  "email_changed_notification": {
+    "title": "Email address changed",
+    "subject": "Your Apparition account email has changed",
+    "preview": "Your sign-in address has been updated.",
+    "section": "Account security",
+    "headline": "Email address changed.",
+    "body": "The email address for your Apparition Instruments account has changed. Use your new address the next time you sign in.",
+    "safety": "If you didn’t make this change, contact the workshop straight away."
+  },
+  "phone_changed_notification": {
+    "title": "Phone number changed",
+    "subject": "The phone number on your Apparition account has changed",
+    "preview": "Check a recent update to your account details.",
+    "section": "Account security",
+    "headline": "Phone number changed.",
+    "body": "The phone number on your Apparition Instruments account has been updated.",
+    "safety": "If you didn’t change your number, contact the workshop straight away."
+  },
+  "identity_linked_notification": {
+    "title": "Sign-in method linked",
+    "subject": "A new way to sign in to your Apparition account",
+    "preview": "A sign-in method has been linked to your account.",
+    "section": "Account security",
+    "headline": "Sign-in method added.",
+    "body": "You can now use {{ .Provider }} to sign in to your Apparition Instruments account.",
+    "safety": "If you didn’t add this sign-in method, contact the workshop straight away."
+  },
+  "identity_unlinked_notification": {
+    "title": "Sign-in method removed",
+    "subject": "A sign-in method was removed from your Apparition account",
+    "preview": "You’ll need to use a different sign-in method.",
+    "section": "Account security",
+    "headline": "Sign-in method removed.",
+    "body": "You can no longer use {{ .Provider }} to sign in to your Apparition Instruments account. Use another sign-in method next time.",
+    "safety": "If you didn’t remove this sign-in method, contact the workshop straight away."
+  },
+  "mfa_factor_enrolled_notification": {
+    "title": "Verification method added",
+    "subject": "A verification method was added to your Apparition account",
+    "preview": "Check a recent change to two-step verification.",
+    "section": "Account security",
+    "headline": "Verification method added.",
+    "body": "A new verification method ({{ .FactorType }}) has been added to your Apparition Instruments account.",
+    "safety": "If you didn’t add this verification method, contact the workshop straight away."
+  },
+  "mfa_factor_unenrolled_notification": {
+    "title": "Verification method removed",
+    "subject": "A verification method was removed from your Apparition account",
+    "preview": "Check a recent change to two-step verification.",
+    "section": "Account security",
+    "headline": "Verification method removed.",
+    "body": "A verification method ({{ .FactorType }}) has been removed from your Apparition Instruments account.",
+    "safety": "If you didn’t remove this verification method, contact the workshop straight away."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "confirmation": "Confirm your email for Apparition Instruments",
+  "recovery": "Reset your Apparition Instruments password",
+  "magic_link": "Your Apparition Instruments sign-in link",
+  "invite": "Your invitation to Apparition Instruments",
+  "email_change": "Confirm the email change for your Apparition account",
+  "reauthentication": "Your Apparition Instruments verification code",
+  "password_changed_notification": "Your Apparition Instruments password has changed",
+  "email_changed_notification": "Your Apparition account email has changed",
+  "phone_changed_notification": "The phone number on your Apparition account has changed",
+  "identity_linked_notification": "A new way to sign in to your Apparition account",
+  "identity_unlinked_notification": "A sign-in method was removed from your Apparition account",
+  "mfa_factor_enrolled_notification": "A verification method was added to your Apparition account",
+  "mfa_factor_unenrolled_notification": "A verification method was removed from your Apparition account"
+}
