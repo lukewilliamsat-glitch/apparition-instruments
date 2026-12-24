@@ -1,5 +1,11 @@
 # CURRENT STATE — Apparition Instruments
 
+## VELOCITY | 24 December 2026
+
+Release 67 candidate built from the verified [newsletter package](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/51665130228) (artifact 17800203173, source `c0bbf11db2f8be9c41f37cb3517a7da860474d62`). Recovery deployment `691172e3-bfb4-4a0b-b3d5-744d82b5fc31`. Release 66 was published and its [separate readback](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/51675375609) confirmed the privacy page differed only by Cloudflare email protection. Its newsletter storage and sender remain in place.
+
+The candidate changes 53 assets. Expected complete 879-file manifest `a274b64df1f321160af322ff79dc90042f5f24d856b91216ceaa6b9acc255736`. See [operator notes](runtime/velocity67/README.md) and [isolated measurements](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/51676768815). The two owner reviews and successful publication are still required before using this as the live baseline.
+
 ## ASCENSION | 24 December 2026
 
 Signal Forge III, Guided Build, My Guitars, Luthier Hub and Services. This candidate builds on release 59, source `ba66425d6c3dc2b9af9059d5fdb2b43e65a84a08`, artifact `17774031208`. Its sealed manifest SHA256 is `d5b35d0593923bfb5e7e020d9efb2ca1a38690d7e0922f982912579449511aee` for 861 assets with 90 changes. The workflow repeats the isolated browser journeys before both owner reviews. See [the operator notes](runtime/ascend/README.md) for the changes, assumptions, tests and recovery target.

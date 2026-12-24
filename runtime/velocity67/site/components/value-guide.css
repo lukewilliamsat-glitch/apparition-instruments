@@ -1,0 +1,71 @@
+/* Value lookup shares the paper, ink and type of the existing workshop collection. */
+#main.wc .value-guide{
+ display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;
+ position:relative;padding:12px 16px;margin:0 0 12px;
+ border:1px solid #bca988;border-left:3px solid #906328;
+ background:linear-gradient(110deg,#f9f4e8ee 0%,#f3e9d7cd 75%),var(--u-grid);
+ background-size:auto,18px 18px,18px 18px;
+ color:var(--u-ink);
+}
+#main.wc .value-guide .vg-picker{display:grid;gap:4px;flex:0 1 225px}
+#main.wc .value-guide .vg-title{
+ color:#704919;font:600 11px/1.4 var(--u-mono);text-transform:uppercase;letter-spacing:.12em;
+ display:flex;align-items:center;gap:10px;
+}
+#main.wc .value-guide .vg-title:after{content:"";width:44px;height:1px;background:#b4986d}
+#main.wc .value-guide select.vg-select{
+ max-width:100%;width:100%;min-height:44px;border-color:#a58b67;background-color:#fffaf1;
+ border-radius:2px;font:500 14px/1.35 var(--u-sans);color:#221a10;text-overflow:ellipsis;
+}
+#main.wc .value-guide .vg-info{flex:1 1 235px}
+#main.wc .value-guide .vg-tip{color:#3c3327;font:14px/1.45 var(--u-sans);text-wrap:pretty}
+#main.wc .value-guide .vg-actions{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px}
+#main.wc .value-guide a{
+ display:inline-flex;align-items:center;min-height:32px;
+ font:600 13px/1.35 var(--u-sans);color:#704512;text-decoration:underline;
+ text-decoration-color:#ad8c5c;text-underline-offset:4px;
+}
+#main.wc .value-guide a.vg-model{color:#1e1a13}
+#main.wc .value-guide a:hover{text-decoration-color:currentColor}
+@media(max-width:800px){
+ #main.wc .value-guide{padding:12px 14px 6px;gap:10px 20px}
+ #main.wc .value-guide .vg-picker{display:flex;align-items:center;gap:12px;flex:1 1 240px}
+ #main.wc .value-guide .vg-title{flex:none;letter-spacing:.07em}
+ #main.wc .value-guide .vg-title:after{content:none}
+ #main.wc .value-guide select.vg-select{font-size:16px;flex:1 1 auto}
+ #main.wc .value-guide a{min-height:42px}
+ #main.wc .value-guide .vg-actions{gap:0 16px}
+ #main.wc .value-guide .vg-tip{font-size:13px}
+ #main.wc .wc-drawer .facets label{min-height:42px}
+}
+@media(max-width:480px){
+ #main.wc .value-guide .vg-picker{display:grid;gap:4px}
+ #main.wc .value-guide .vg-actions{justify-content:space-between;gap:0 8px}
+}
+/* Use the ordinary plus present in the fallback fonts on desktop. */
+@media(min-width:961px){
+ #main.wc .u-label button.u-inspect::before{content:"+";font:500 16px/1 var(--u-sans)}
+}
+
+/* Reserve the first view until authorised catalogue data replaces the shell.
+   This sheet loads on both the combined catalogue and its family pages. */
+body[data-unity=catalogue] .wc-pending.collection-pending{
+ min-height:100vh;min-height:100svh;align-content:start;box-sizing:border-box;
+ padding:30px max(5vw,(100vw - 1340px)/2);grid-template-columns:repeat(2,minmax(0,1fr));
+}
+body[data-unity=catalogue] .collection-pending h1{
+ color:var(--u-cream);font-size:clamp(42px,5vw,84px);letter-spacing:-.044em;
+ line-height:1.04;overflow-wrap:anywhere;margin:14px 0;
+}
+body[data-unity=catalogue] .collection-pending small{color:var(--u-gold);font:600 11px/1.4 var(--u-mono)}
+body[data-unity=catalogue] .collection-pending p{color:#cec6b8;font:15px/1.55 var(--u-sans)}
+body[data-unity=catalogue] .collection-pending .wc-mount{
+ width:100%;height:clamp(208px,18vw,290px);aspect-ratio:auto;
+ background:radial-gradient(circle closest-side,transparent 76%,#cba56550 77%,transparent 78% 91%,#cba56542 92%,transparent 93%),var(--u-grid);
+ background-size:auto,32px 32px,32px 32px;
+}
+@media(max-width:720px){
+ body[data-unity=catalogue] .wc-pending.collection-pending{grid-template-columns:1fr;gap:6px;padding:22px 6% 14px}
+ body[data-unity=catalogue] .collection-pending h1{font-size:clamp(36px,10.6vw,56px);margin:8px 0 10px}
+ body[data-unity=catalogue] .collection-pending .wc-mount{height:clamp(132px,36vw,208px)}
+}

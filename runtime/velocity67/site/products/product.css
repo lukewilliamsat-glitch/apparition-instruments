@@ -1,0 +1,39 @@
+.product-breadcrumb{display:flex;flex-wrap:wrap;gap:.4em;align-items:center;margin:0 0 24px;color:var(--muted);font-size:.9rem}.product-breadcrumb a{color:var(--gold)}.product-breadcrumb [aria-current]{color:var(--ink)}.product-main{max-width:1200px;margin:auto;padding:42px 5% 90px;min-height:55vh}.product-main [hidden]{display:none!important}.product-main a:focus-visible,.product-main button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}.product-back{display:inline-block;color:var(--gold);margin:0 0 32px}.product-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}.product-visual{min-height:300px;background:var(--panel);display:grid;place-items:center;align-self:start}.product-image{display:block;width:100%;max-height:600px;object-fit:contain}.product-image-fallback{padding:50px 18px;text-align:center;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}.product-info{min-width:0;overflow-wrap:anywhere}.product-info h1{font:500 clamp(30px,4vw,54px)/1.12 var(--serif);margin:12px 0 20px}.product-description,.product-fitment p{line-height:1.7;color:var(--muted)}.product-stock{color:var(--ink);margin:24px 0 4px}.product-price{font-size:26px;margin:0 0 18px}.product-info button{min-height:44px}.product-info button:disabled{opacity:.55;cursor:not-allowed}.product-feedback{min-height:1.6em}.product-info section{border-top:1px solid var(--line);padding:25px 0}.product-info h2{font:500 23px/1.25 var(--serif);margin:0 0 18px}.product-specifications dl{margin:0}.product-specifications dl>div{display:grid;grid-template-columns:minmax(110px,40%) minmax(0,1fr);gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.product-specifications dt{color:var(--muted)}.product-specifications dd{margin:0;overflow-wrap:anywhere}.product-learning a{display:block;width:fit-content;padding:7px 0;color:var(--gold)}#product-status{line-height:1.6}@media(max-width:760px){.product-layout{grid-template-columns:1fr}.product-visual{min-height:220px}.product-main{padding:28px 16px 55px}.product-info h1{font-size:34px}}
+.product-related{margin-top:46px;border-top:1px solid var(--line);padding-top:25px}.product-related h2{font:500 23px/1.25 var(--serif)}.product-related ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}.product-related li{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.product-related a{color:var(--gold)}.product-related span{color:var(--muted)}
+
+.product-quantity{display:flex;align-items:center;gap:.65rem;margin:.7rem 0}
+.product-quantity input{width:5rem}
+.product-comparison-result table{width:100%;table-layout:fixed;text-align:left;border-collapse:collapse;margin-top:1rem}
+.product-comparison-result caption{text-align:left;margin-bottom:.75rem}
+.product-comparison-result th,.product-comparison-result td{padding:.6rem .45rem;border-bottom:1px solid currentColor;overflow-wrap:anywhere;vertical-align:top}
+.product-comparison select{max-width:100%}
+
+/* Keep the footer out of the initial view while the product is checked.
+   Mirror the loaded mount. The shell contains no price, stock or controls. */
+body[data-unity=product] .wc-pending{
+ min-height:100vh;min-height:100svh;align-content:start;box-sizing:border-box;
+ grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:3.5%;
+ padding:68px max(3.4vw,(100% - 1400px)/2) 28px;
+}
+body[data-unity=product] .wc-pending .wc-mount{
+ width:100%;box-sizing:border-box;border:1px solid #bdb09a;border-radius:2px;
+ background-color:#efe6d7;
+}
+body[data-unity=product] .wc-pending small{font:600 11px/1.4 var(--u-mono);color:#6c512d}
+body[data-unity=product] .wc-pending p{font:15px/1.55 var(--u-sans);color:#504739}
+body[data-unity=product].product-page .wc-pending h1{
+ margin:6px 0 10px;font-size:clamp(36px,3.65vw,64px);line-height:1.04;
+ letter-spacing:-.038em;text-wrap:balance;overflow-wrap:anywhere;
+}
+body[data-unity=product] .wc-pending>div:last-child:after{
+ content:"";display:block;width:min(100%,430px);height:115px;margin-top:22px;
+ background:linear-gradient(#dfd4c3 0 0) 0 0/95% 9px,
+ linear-gradient(#dfd4c3 0 0) 0 22px/74% 9px,
+ linear-gradient(#dfd4c3 0 0) 0 44px/87% 9px,
+ linear-gradient(#d6c7af 0 0) 0 84px/35% 20px;
+ background-repeat:no-repeat;
+}
+@media(max-width:899px){
+ body[data-unity=product] .wc-pending{grid-template-columns:minmax(0,1fr);gap:24px;padding:64px max(16px,3.4vw) 28px}
+ body[data-unity=product] .wc-pending .wc-mount{aspect-ratio:1.65;max-height:390px}
+}
