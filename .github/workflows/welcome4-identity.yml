@@ -1,0 +1,31 @@
+name: WELCOME IV | Single shop-owned registration check
+on:
+  push:
+    branches: [engineering/welcome4-identity-68]
+    paths: [.github/workflows/welcome4-identity.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  identity:
+    if: github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1 && github.ref == 'refs/heads/engineering/welcome4-identity-68'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.20.0'
+      - name: Verify the original sign-up library and published recipient
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17806960490/zip" > verified.zip
+          echo '29ad891ee246790531e49bd06a828e69d5b5bb1679facfe86d05f379971f3a9b  verified.zip' | sha256sum -c
+          unzip -qp verified.zip static.zip > parent.zip
+          unzip -q parent.zip -d static
+      - name: Register one test alias and check confirmed eligibility without placing an order
+        run: node identity-check.mjs
