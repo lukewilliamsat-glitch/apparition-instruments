@@ -44,6 +44,19 @@ def run(*cmd, text=None):
     if p.returncode:
         code = re.search(rb'ERROR:\s+([0-9A-Z]{5}):',p.stderr)
         hint = ' '+code[1].decode() if code else ''
+        if cmd[0]=='pg_restore' and '--verbose' in cmd:
+            # Synthetic drill only. Emit a bounded classification, never
+            # the failed query, parameters or COPY context.
+            details=p.stderr.decode('utf8','replace')
+            classes=('already exists','does not exist','out of shared memory','invalid input syntax',
+                     'cannot insert','cannot execute','syntax error','permission denied',
+                     'violates','duplicate key','not enough','No space left','could not extend',
+                     'read-only','invalid command','could not open','could not read','connection',
+                     'must be owner','cannot be executed','must be superuser','does not match')
+            category=next((m for m in classes if m in details),'unclassified')
+            kinds=re.findall(r'pg_restore: (?:creating|processing data for table) ([A-Za-z_0-9.]+)',details)
+            last=kinds[-1] if kinds else 'start'
+            hint+=' ('+category+', '+last+')'
         raise Rejected('PostgreSQL operation failed: '+cmd[0]+hint)
     return p.stdout.decode()
 
@@ -149,10 +162,20 @@ def objects(profile,token=None):
     sha="o.metadata->>'sha256'"
     join=''
     if source:
-        check(len(source)==5 and all(NAME.fullmatch(i) for i in source),'Invalid digest mapping')
+        check(len(source)==5,'Invalid digest mapping')
         ns,rel,bucket,path,field=source
-        check(rel in profile['schemas'][ns],'Unreviewed digest source')
-        join=f'LEFT JOIN "{ns}"."{rel}" a ON a."{bucket}"=o.bucket_id AND a."{path}"=o.name'
+        check(all(NAME.fullmatch(i) for i in (ns,rel,path,field)) and rel in profile['schemas'][ns],
+              'Unreviewed digest source')
+        if type(bucket) is dict:
+            check(set(bucket)=={'bucket'} and re.fullmatch(r'[a-zA-Z0-9][a-zA-Z0-9._-]{0,99}',bucket['bucket']),
+                  'Invalid bucket binding')
+            match="o.bucket_id='"+bucket['bucket']+"'"
+            # A bucket mismatch must never drop an object from the result.
+            # LEFT JOIN yields a missing digest and the checks below reject it.
+        else:
+            check(NAME.fullmatch(bucket),'Invalid bucket identifier')
+            match=f'a."{bucket}"=o.bucket_id'
+        join=f'LEFT JOIN "{ns}"."{rel}" a ON {match} AND a."{path}"=o.name'
         sha=f'a."{field}"::text'
     fields=sql(prefix(token)+f"""
       SELECT json_build_object('bucket',o.bucket_id,'path',o.name,'bytes',(o.metadata->>'size')::bigint,

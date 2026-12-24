@@ -3,6 +3,7 @@ import argparse
 from contextlib import contextmanager
 import json
 import os
+import re
 from pathlib import Path
 import tempfile
 from time import monotonic
@@ -27,6 +28,7 @@ unix_socket_permissions=0700
 timezone='UTC'
 plpgsql.check_asserts=on
 max_locks_per_transaction=256
+log_error_verbosity=verbose
 """)
     run('pg_ctl','-D',data,'-l',str(root/(name+'.log')),'-w','start')
     try:
@@ -53,6 +55,18 @@ def produce(root,bundle):
         sql(seed())
         sql(PROBE)
         check(objects(profile())==fixture()[0],'Synthetic fixture mismatch')
+        stage('Check the reviewed private bucket and asset digest join')
+        sql('''CREATE TABLE specimen115b.asset AS
+               SELECT name AS path,metadata->>'sha256' AS sha256 FROM storage.objects;
+               INSERT INTO storage.buckets VALUES('empty',false);''')
+        mapped=profile()
+        mapped['schemas']['specimen115b'].append('asset')
+        binding={'bucket':fixture()[0]['objects'][0]['bucket']}
+        mapped['asset_digest_columns']=['specimen115b','asset',binding,'path','sha256']
+        check(objects(mapped)==fixture()[0],'Reviewed asset lookup mismatch')
+        binding['bucket']='empty'
+        refuses(lambda:objects(mapped),'Invalid private asset metadata')
+        sql("DROP TABLE specimen115b.asset; DELETE FROM storage.buckets WHERE id='empty';")
         stage('Reject an extra namespace and an extra table')
         sql('CREATE SCHEMA unreviewed;')
         refuses(lambda:discover(profile()),'Schema or table review required')
@@ -100,8 +114,18 @@ def exercise(root,bundle,independent):
         check(target and source!=target,'Different cluster required')
         stage('Restore all namespaces and privileges in one transaction')
         sql(ROLES)
-        run('pg_restore','-w','--exit-on-error','--single-transaction','-d','postgres',
-            str(bundle/'database.dump'))
+        archive=str(bundle/'database.dump')
+        ddl=run('pg_restore','--schema-only','--file=-',archive)
+        if re.search(r'^CREATE SCHEMA "?public"?;',ddl,re.MULTILINE):
+            sql('DROP SCHEMA public;')  # Empty initdb namespace in this fresh cluster only.
+        try:
+            run('pg_restore','-w','--verbose','--exit-on-error','--single-transaction',
+                '-d','postgres',archive)
+        except Rejected:
+            codes=re.findall(r'ERROR:\s+([A-Z0-9]{5}):',(root/'restored.log').read_text())
+            if codes:
+                stage('Synthetic restore SQLSTATE '+codes[-1])
+            raise
         report['restore_ms']=ms(t)
         stage('Verify database and cross-check the restored private object inventory')
         discover(profile())
