@@ -1,0 +1,58 @@
+/* Private IRONCLAD purchase planner. Keep the established COMMAND palette. */
+.armoury .ip{container-type:inline-size;overflow-wrap:anywhere;max-width:100%;font-variant-numeric:tabular-nums}
+.armoury .ip [hidden]{display:none!important}
+.armoury .ip :is(div,details,label,table,select,input,textarea){min-width:0;max-width:100%}
+.armoury .ip :is(.ip-review,.ip-baskets,.ip-list){scroll-margin-top:8rem}
+.armoury .ip .ip-top{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap;margin:.15rem 0 .65rem}
+.armoury .ip .ip-top .kicker{margin:0 0 .35rem}
+.armoury .ip h2{font-size:1.45rem}
+.armoury .ip h3{margin:.3rem 0;font-size:1.12rem}
+.armoury .ip .ip-top>strong{color:var(--gold);font-size:1.4rem}
+.armoury .ip .ip-metrics,.armoury .ip .ip-callout{display:grid;gap:.55rem;grid-template-columns:repeat(4,minmax(0,1fr));margin:.85rem 0}
+.armoury .ip .ip-callout{grid-template-columns:repeat(2,minmax(0,1fr))}
+.armoury .ip :is(.ip-metric,.ip-callout .ip-stack){display:grid;align-content:start;gap:.25rem;background:color-mix(in srgb,var(--gold) 5%,var(--base));padding:.8rem;border-radius:.38rem;border-top:2px solid var(--line)}
+.armoury .ip .ip-metric:first-child{border-color:var(--gold)}
+.armoury .ip .ip-metric b{font-size:1.32rem;letter-spacing:-.035em;color:var(--gold)}
+.armoury .ip small{font-size:.78rem;color:var(--muted);line-height:1.36}
+.armoury .ip details{padding:.55rem 0;border-top:1px solid var(--line)}
+.armoury .ip summary{cursor:pointer;font-weight:600;font-size:.94rem}
+.armoury .ip .ip-warning summary{color:var(--alert)}
+.armoury .ip .ip-fields,.armoury .ip .ip-toolbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.65rem;align-items:end;margin:.8rem 0}
+.armoury .ip .ip-toolbar{grid-template-columns:2fr 1fr 1fr auto}
+.armoury .ip label.ip-check{display:flex;align-items:center;gap:.5rem;padding:.35rem 0}
+.armoury .ip .ip-check input{width:1.08rem;height:1.08rem;min-height:0;flex:none;accent-color:var(--gold)}
+.armoury .ip .ip-stack{display:grid;gap:.13rem}
+.armoury .ip .ip-flag{font-size:.73rem;color:var(--muted)}
+.armoury .ip .ip-hot{color:var(--alert);font-weight:600}
+.armoury .ip .ip-table{margin:.35rem 0 .85rem}
+.armoury .ip .ip-table table{width:100%;table-layout:fixed;min-width:0}
+.armoury .ip .ip-table th{font-size:.75rem;color:var(--muted);background:var(--base)}
+.armoury .ip .ip-table :is(td,th){vertical-align:middle;padding:.65rem .45rem}
+.armoury .ip .ip-table th:first-child{width:23%}
+.armoury .ip .ip-table:not(.ip-velocity) th:last-child{width:22%}
+.armoury .ip td .actions{margin:0}
+.armoury .ip tbody tr:hover{background:color-mix(in srgb,var(--gold) 5%,transparent)}
+.armoury .ip :is(.ip-basket,.ip-review){padding:clamp(.6rem,2%,1.15rem);border:1px solid var(--line);border-radius:.5rem;margin:1rem 0;background:var(--base)}
+.armoury .ip .ip-review{border-left:3px solid var(--gold)}
+.armoury .ip .ip-review>h3{margin-top:1.3rem}
+.armoury .ip .ip-hint{color:var(--gold)}
+.armoury .ip textarea{width:100%;resize:vertical;padding:.6rem;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:.4rem;font:inherit}
+.armoury .ip :is(p,.ip-editor,.ip-terms){font-size:.89rem}
+.armoury .ip .error{color:var(--alert)}
+@container (max-width:840px){
+ .armoury .ip .ip-metrics,.armoury .ip .ip-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .armoury .ip .ip-table :is(table,tbody){display:block}
+ .armoury .ip .ip-table thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+ .armoury .ip .ip-table tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:.4rem;margin-bottom:.8rem;padding:.65rem;gap:.6rem}
+ .armoury .ip .ip-table td{display:grid;padding:0;gap:.18rem;border:0;align-content:start}
+ .armoury .ip .ip-table td::before{content:attr(data-label);font-size:.74rem;color:var(--muted)}
+ .armoury .ip .ip-table td:is(:first-child,:last-child){grid-column:1/-1}
+ .armoury .ip .ip-table td:is(:first-child,:last-child)::before{content:none}
+ .armoury .ip .ip-table button{min-height:2.75rem;width:100%}
+}
+@container (max-width:380px){
+ .armoury .ip .ip-callout,.armoury .ip .ip-toolbar{grid-template-columns:minmax(0,1fr)}
+ .armoury .ip .ip-metric{padding:.55rem}
+ .armoury .ip .ip-metric b{font-size:1.05rem}
+ .armoury .ip .ip-table tbody tr{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

@@ -1,5 +1,15 @@
 # CURRENT STATE — Apparition Instruments
 
+## WELCOME III, IRONCLAD VII and OMNISCIENCE II · 24 December 2026
+
+This release candidate starts from the verified WELCOME II package `17681822586` described below. The recovery deployment is `b6b033bc-7480-45e9-87e1-5ac00fea7119`. The candidate contains 837 files, 27 changes, manifest SHA256 `ccdc54fc493dbff06d331c2a03ac932f3df65d9aa74db4aa7038fc9db5d95b87`. The [new feature and layout checks](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/51578134107) and [earlier storefront regressions](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/51577003797) are repeated by the protected workflow before approval. See `runtime/commerce-planning/` for evidence, methodology and tests.
+
+- WELCOME III keeps the existing `/?ref=welcome` destination, basket recovery, the explicit choice to pay without the discount and server-side eligibility. Same-browser confirmation and separate-browser confirmation followed by original-browser sign-in used disposable Supabase Auth and a local SMTP inbox. Provider sessions, payment, expiry and refund events were simulated. No live account, order or email was created. Keep APPARITION10 inactive pending separate approval, live service checks and any relevant marketplace policy review.
+- IRONCLAD VII adds the purchase planner under Procurement. It uses the existing private reports, editable timing assumptions and supplier quotes. Purchasing drafts remain unsaved. OMNISCIENCE II adds Channel pricing to Financials. Compare recorded contributions separately from modelled fees, discounts, ads and delivery. Cross-links check component IDs and historical SKUs. No changes to stock, accounting records, prices or jobs.
+- Interactive Tools now shows the whole approved SV-017 Les Paul in the Luthier Hub panel. The static WebP uses the amber pose in `studio.cjs` from [the studio run](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/51577323467). The previous drawing is no longer referenced. The workshop renderer and homepage animations are unchanged.
+
+Require both GitHub owner reviews, first `phoenix66-production` and then `phoenix66-preview`. Treat this as live only after publication and all 30 served-file comparisons succeed. The resulting sealed `foundry-velocity-static` artifact becomes the next baseline. This release has no database migration, Edge function or activation step.
+
 ## WELCOME II — deployed dormant, 23 December 2026
 
 Production website deployment `b6b033bc-7480-45e9-87e1-5ac00fea7119` serves the exact accepted WELCOME II static tree from `44848e4c5e2319039ee4d4eca93e54f17b6ab777`. **Next build baseline:** artifact `17681822586` from [acceptance run 51378044922](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/51378044922), archive SHA256 `236e4b4112d8f9fed654bd3d04bc7535faf928c0991a026bf6472f1351964f41`. Verify SOURCE and SHA256SUMS; artifact retained until 22 January 2027. 827 static files. The prior MONOLITH Pages recovery deployment is `7031728d-2f7b-4346-aafe-188973982dcb`, artifact `17649738074`.

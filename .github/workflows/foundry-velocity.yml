@@ -1,4 +1,4 @@
-name: MONOLITH | The anatomy of tone
+name: WELCOME III | IRONCLAD VII | OMNISCIENCE II
 on:
   push:
     branches: [engineering/phoenix66-preview]
@@ -24,7 +24,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22.20.0'
-      - name: Verify live MONOLITH baseline and both protection rules
+      - name: Verify both protection rules
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -32,24 +32,34 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production" | jq -e '.name=="phoenix66-production" and .can_admins_bypass==false and .deployment_branch_policy.custom_branch_policies==true and any(.protection_rules[]; .type=="required_reviewers" and any(.reviewers[]; .type=="User" and .reviewer.login=="lukewilliamsat-glitch"))' >/dev/null
           gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production/deployment-branch-policies" | jq -e 'any(.branch_policies[]; .type=="branch" and .name=="engineering/phoenix66-preview")' >/dev/null
           gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-preview" | jq -e '.name=="phoenix66-preview" and any(.protection_rules[]; .type=="required_reviewers" and any(.reviewers[]; .type=="User" and .reviewer.login=="lukewilliamsat-glitch"))' >/dev/null
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17613293089/zip" > parent.zip
-          echo '47b50241c7121b02fc9e6ad094766b940b6da9f2c0256703d919159146e89fe7  parent.zip' | sha256sum -c
-          unzip -q parent.zip -d parent
-          (cd parent && sha256sum -c SHA256SUMS)
-          test "$(cat parent/SOURCE)" = 'f325f7935425a941837a61308ec52ebfd1c93513'
-          unzip -q parent/static.zip -d static
-          (cd static && sha256sum -c ../parent/FILES.sha256 --quiet)
-          (cd static && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > verified.sha
-          echo '20310524542c25c985859bf68f6803a0145eb92a831e4436a02f480c9b77b4ba  verified.sha' | sha256sum -c
-          unset GH_TOKEN
-
-      - name: Build only the homepage on the verified static tree
+      - name: Verify WELCOME II production package
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          python3 runtime/monolith/release.py build
-          test -f runtime/monolith/expected.sha256
-          (cd static && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > candidate.sha
-          echo "$(cat runtime/monolith/expected.sha256)  candidate.sha" | sha256sum -c
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17681822586/zip" > parent.zip
+          echo '236e4b4112d8f9fed654bd3d04bc7535faf928c0991a026bf6472f1351964f41  parent.zip' | sha256sum -c
+          unzip -q parent.zip -d parent
+          (cd parent && sha256sum -c SHA256SUMS)
+          test "$(cat parent/SOURCE)" = '44848e4c5e2319039ee4d4eca93e54f17b6ab777'
+          echo 'f9e779d71c7e5252a021223d9193c32ca97246dec78038e32739ec14206093e5  parent/FILES.sha256' | sha256sum -c
+          unzip -q parent/static.zip -d static
+          (cd static && sha256sum -c ../parent/FILES.sha256 --quiet)
+          cmp parent/migration.sql runtime/welcome-first-order/migration.sql
+      - name: Prepare isolated browser fixtures
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/pw" --ignore-scripts --no-audit --no-fund playwright@1.56.1 jsqr@1.4.0 pngjs@7.0.0
+          echo "CHROME=$(which google-chrome)" >> "$GITHUB_ENV"
+          echo "CHROME_BIN=$(which google-chrome)" >> "$GITHUB_ENV"
+          echo "NODE_PATH=$RUNNER_TEMP/pw/node_modules" >> "$GITHUB_ENV"
+      - name: Rebuild candidate and confirm scope
+        run: |
+          set -euo pipefail
+          python3 runtime/commerce-planning/release.py build
+          while IFS= read -r -d '' script; do node --check "$script"; done < <(find runtime/commerce-planning/site -name '*.mjs' -print0)
+          (cd static && find . -type f -printf '%P\0' | LC_ALL=C sort -z | xargs -0 sha256sum) > candidate.sha
+          echo "$(cat runtime/commerce-planning/expected.sha256)  candidate.sha" | sha256sum -c
       - name: Check the storefront, workshop, stock and financial regressions
         run: |
           set -euo pipefail
@@ -64,8 +74,6 @@ jobs:
           (cd runtime/vanguard && sha256sum -c SHA256SUMS)
           (cd runtime/vanguard-batch && sha256sum -c SHA256SUMS)
           node runtime/vanguard/test.mjs
-          npm install --prefix "$RUNNER_TEMP/pw" --ignore-scripts --no-audit --no-fund playwright@1.56.1 jsqr@1.4.0 pngjs@7.0.0
-          export CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules"
           node runtime/mastercraft2/ui.cjs
           node runtime/vanguard/ui.cjs
           node runtime/apex/journey.cjs
@@ -131,16 +139,17 @@ jobs:
           REVIEW_URL: ${{ steps.review.outputs.artifact-url }}
         run: |
           set -euo pipefail
-          python3 runtime/monolith/release.py seal
+          python3 runtime/commerce-planning/release.py seal
           cmp candidate.sha seal/FILES.sha256
           echo "files=$(sha256sum seal/FILES.sha256 | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
           echo "receipts=$(sha256sum seal/SHA256SUMS | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
           {
-            echo '## MONOLITH | The anatomy of tone'
-            echo 'Homepage cutaway, Signal Forge and original violinist colour. Both existing owner reviews required.'
+            echo '## WELCOME III | IRONCLAD VII | OMNISCIENCE II'
+            echo 'Storefront, Interactive Tools and COMMAND. No campaign activation, stock adjustments, database migrations or fee changes. Both owner reviews required.'
             echo
-            echo "[Desktop and mobile screenshots, circuit comparisons and WebGL captures]($REVIEW_URL)"
+            echo "[Homepage regression captures]($REVIEW_URL)"
             echo
+            echo "See commerce-planning-captures on this run for the feature previews with test data."
             echo "Source $GITHUB_SHA"
             echo '~~~'
             sha256sum seal/FILES.sha256
@@ -153,8 +162,127 @@ jobs:
           path: seal/
           if-no-files-found: error
           compression-level: 0
+  identity:
+    if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.20.0'
+      - name: Verify WELCOME II production package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17681822586/zip" > parent.zip
+          echo '236e4b4112d8f9fed654bd3d04bc7535faf928c0991a026bf6472f1351964f41  parent.zip' | sha256sum -c
+          unzip -q parent.zip -d parent
+          (cd parent && sha256sum -c SHA256SUMS)
+          test "$(cat parent/SOURCE)" = '44848e4c5e2319039ee4d4eca93e54f17b6ab777'
+          echo 'f9e779d71c7e5252a021223d9193c32ca97246dec78038e32739ec14206093e5  parent/FILES.sha256' | sha256sum -c
+          unzip -q parent/static.zip -d static
+          (cd static && sha256sum -c ../parent/FILES.sha256 --quiet)
+          cmp parent/migration.sql runtime/welcome-first-order/migration.sql
+      - name: Prepare isolated browser fixtures
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/pw" --ignore-scripts --no-audit --no-fund playwright@1.56.1 jsqr@1.4.0 pngjs@7.0.0
+          echo "CHROME=$(which google-chrome)" >> "$GITHUB_ENV"
+          echo "CHROME_BIN=$(which google-chrome)" >> "$GITHUB_ENV"
+          echo "NODE_PATH=$RUNNER_TEMP/pw/node_modules" >> "$GITHUB_ENV"
+      - name: Rebuild candidate and confirm scope
+        run: |
+          set -euo pipefail
+          python3 runtime/commerce-planning/release.py build
+          find runtime/commerce-planning/site -name '*.mjs' -exec node --check {} \;
+          mkdir -p review/{welcome,iron,omni}
+      - name: Exercise the existing offer migration in a disposable database
+        run: |
+          set -euo pipefail
+          sudo systemctl start postgresql
+          sudo -u postgres createdb welcome_qa
+          (cd runtime/welcome-first-order && sudo -u postgres psql -X -q -v ON_ERROR_STOP=1 -d welcome_qa -f fixture.sql)
+          sudo -u postgres psql -X -q -v ON_ERROR_STOP=1 -d welcome_qa < runtime/commerce-planning/tests/welcome-lifecycle.sql
+          python3 runtime/commerce-planning/tests/claims.py
+      - name: Real local Supabase Auth, loopback SMTP and Chromium
+        timeout-minutes: 5
+        run: bash runtime/commerce-planning/tests/identity.sh
+  planning:
+    if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.20.0'
+      - name: Verify WELCOME II production package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17681822586/zip" > parent.zip
+          echo '236e4b4112d8f9fed654bd3d04bc7535faf928c0991a026bf6472f1351964f41  parent.zip' | sha256sum -c
+          unzip -q parent.zip -d parent
+          (cd parent && sha256sum -c SHA256SUMS)
+          test "$(cat parent/SOURCE)" = '44848e4c5e2319039ee4d4eca93e54f17b6ab777'
+          echo 'f9e779d71c7e5252a021223d9193c32ca97246dec78038e32739ec14206093e5  parent/FILES.sha256' | sha256sum -c
+          unzip -q parent/static.zip -d static
+          (cd static && sha256sum -c ../parent/FILES.sha256 --quiet)
+          cmp parent/migration.sql runtime/welcome-first-order/migration.sql
+      - name: Prepare isolated browser fixtures
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/pw" --ignore-scripts --no-audit --no-fund playwright@1.56.1 jsqr@1.4.0 pngjs@7.0.0
+          echo "CHROME=$(which google-chrome)" >> "$GITHUB_ENV"
+          echo "CHROME_BIN=$(which google-chrome)" >> "$GITHUB_ENV"
+          echo "NODE_PATH=$RUNNER_TEMP/pw/node_modules" >> "$GITHUB_ENV"
+      - name: Rebuild candidate and confirm scope
+        run: |
+          set -euo pipefail
+          python3 runtime/commerce-planning/release.py build
+          find runtime/commerce-planning/site -name '*.mjs' -exec node --check {} \;
+          mkdir -p review/{welcome,iron,omni}
+      - name: Price floors, quantity breaks, stock and channel coverage
+        run: |
+          set -euo pipefail
+          node runtime/commerce-planning/tests/omni.mjs
+          node runtime/commerce-planning/tests/iron.mjs
+      - name: Account, checkout, reservation and Stripe adapter scenarios
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          node runtime/welcome-first-order/welcome.test.mjs
+          node --experimental-strip-types runtime/welcome-first-order/checkout.test.mjs
+          node runtime/commerce-planning/tests/welcome.mjs
+          node --experimental-strip-types runtime/commerce-planning/tests/welcome-session.mjs
+          WELCOME_REVIEW_DIR=review/welcome node runtime/commerce-planning/tests/welcome-browser.cjs
+          node runtime/welcome-first-order/journey.cjs static
+      - name: IRONCLAD desktop and phone
+        if: ${{ !cancelled() }}
+        run: IRON_SHOTS=review/iron node runtime/commerce-planning/tests/iron.cjs
+      - name: OMNISCIENCE desktop and phone
+        if: ${{ !cancelled() }}
+        run: node runtime/commerce-planning/tests/omni-ui.cjs
+      - name: Interactive Tools bench at five viewport widths and two motion settings
+        if: ${{ !cancelled() }}
+        run: node runtime/commerce-planning/tests/bench.cjs
+      - name: Save synthetic browser captures
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: commerce-planning-captures
+          path: review/
+          if-no-files-found: error
+          retention-days: 14
   production_gate:
-    needs: verify
+    needs: [verify, identity, planning]
     environment: phoenix66-production
     runs-on: ubuntu-24.04
     timeout-minutes: 3
@@ -167,9 +295,9 @@ jobs:
           set -euo pipefail
           test "$APPROVED_TARGET" = 'apparition-instruments:production:43845328622'
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" | jq -e 'any(.[]; .state=="approved" and .user.login=="lukewilliamsat-glitch" and any(.environments[]; .name=="phoenix66-production"))' >/dev/null
-          echo 'MONOLITH production review confirmed. Publication requires the second owner review.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Production review confirmed. Publication requires the second owner review.' >> "$GITHUB_STEP_SUMMARY"
   publish:
-    needs: [verify, production_gate]
+    needs: [verify, identity, planning, production_gate]
     environment: phoenix66-preview
     runs-on: ubuntu-24.04
     timeout-minutes: 12
@@ -191,15 +319,52 @@ jobs:
           test "$(cat SOURCE)" = "$GITHUB_SHA"
           unzip -q static.zip -d static
           (cd static && sha256sum -c ../FILES.sha256 --quiet)
-          (cd static && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > published.sha
+          (cd static && find . -type f -printf '%P\0' | LC_ALL=C sort -z | xargs -0 sha256sum) > published.sha
           cmp FILES.sha256 published.sha
-          # Only these eight reviewed files may change, in the sealed manifest order.
-          printf '%s\n' index.html monolith/home.css monolith/home.mjs \
-            monolith/forge.css monolith/forge.mjs monolith/forge-scenes.json \
-            monolith/cutaway.webp monolith/cutaway-small.webp | cmp - CHANGED
+          test "$APPROVED_FILES" = 'ccdc54fc493dbff06d331c2a03ac932f3df65d9aa74db4aa7038fc9db5d95b87'
+          printf '%s\n' account/account.css account/app.mjs \
+            account/bootstrap.mjs account/index.html \
+            admin/ironclad/app.mjs admin/ironclad/entry.mjs \
+            admin/ironclad/index.html admin/ironclad/planning-data.mjs \
+            admin/ironclad/planning-model.mjs admin/ironclad/planning.css \
+            admin/ironclad/planning.mjs admin/ironclad/repository.mjs \
+            admin/omniscience/entry.mjs admin/omniscience/index.html \
+            admin/omniscience/planning.mjs admin/omniscience/pricing.css \
+            admin/omniscience/pricing.mjs admin/omniscience/watchtower-repository.mjs \
+            checkout/checkout.css checkout/checkout.mjs \
+            checkout/index.html commercial/welcome-ref.mjs \
+            commercial/welcome.mjs index.html \
+            interactive-tools/bench-sv017.webp interactive-tools/index.html \
+            storefront/entry.mjs | cmp - CHANGED
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22.20.0'
+      - name: Repeat read-only checkout probes before publication
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/foundry-velocity"
+          node --input-type=module <<'PROBE'
+          import assert from 'node:assert/strict';
+          import {pathToFileURL} from 'node:url';
+          const {publicBackendConfig:config}=await import(pathToFileURL(process.cwd()+'/static/backend/public-config.mjs').href);
+          assert.equal(new URL(config.url).hostname,'acdxpxvksvdwfajntzfx.supabase.co');
+          const headers={apikey:config.publishableKey,'Content-Type':'application/json'};
+          const post=(path,body)=>fetch(config.url+path,{method:'POST',headers,body:JSON.stringify(body),signal:AbortSignal.timeout(12000)});
+          const endpoint='/functions/v1/create-checkout';
+          const items=[{product:'component',sku:'AI-CAP-CDE-225P-223J-200V-S01',quantity:1}];
+          const invalid=await post(endpoint,{action:'quote',items:[]});
+          assert.equal(invalid.status,400);assert.equal((await invalid.json()).message,'Invalid basket quote.');
+          const ordinary=await post(endpoint,{action:'quote',items,code:null});
+          assert.equal(ordinary.status,200,'Ordinary guest quote must remain available');
+          const q=await ordinary.json();assert.match(q.quoteId,/^[a-f0-9]{64}$/);assert.equal(q.subtotalMinor,399);assert.equal(q.discountMinor,0);assert.equal(q.originalMinor,q.subtotalMinor);assert.equal(q.lines[0].quantity,1);assert.equal(q.lines[0].lineMinor,399);assert(q.delivery.length>0);
+          const guest=await post(endpoint,{action:'quote',items,code:'APPARITION10'});
+          assert.equal(guest.status,401);assert.match((await guest.json()).message,/verified Apparition account/);
+          for(const [name,body] of [['welcome_first_order_eligible',{p_owner:'00000000-0000-0000-0000-000000000000'}],['welcome_campaign_summary',{p_from:'2026-12-01',p_to:'2026-12-23'}]]){
+            const res=await post('/rest/v1/rpc/'+name,body);
+            assert([401,403].includes(res.status),'Anonymous access must be denied: '+name+' '+res.status);
+          }
+          console.log('PASS: real public checkout quotes, normal guest £3.99 price, verified-account guard and anonymous RPC denials. No order, payment or stock mutation.');
+          PROBE
       - name: Prepare the approved Pages uploader
         run: npm install --prefix "$RUNNER_TEMP/cloudflare-uploader" --ignore-scripts --no-audit --no-fund --package-lock=false --save=false wrangler@4.162.0
       - name: Verify rollback, publish once and compare the served bytes
@@ -214,9 +379,9 @@ jobs:
           work="$RUNNER_TEMP/foundry-velocity"
 
           endpoint="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/apparition-instruments"
-          prior='23aac5f6-cf5b-4c1e-b5b1-b4b893ab4898'
+          prior='b6b033bc-7480-45e9-87e1-5ac00fea7119'
           echo "Recovery deployment $prior"
-          prior_source='f325f7935425a941837a61308ec52ebfd1c93513'
+          prior_source='44848e4c5e2319039ee4d4eca93e54f17b6ab777'
           candidate="$GITHUB_SHA"
           project() { curl -fsS --max-time 12 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint"; }
           project | jq -e --arg id "$prior" --arg source "$prior_source" \
@@ -238,7 +403,7 @@ jobs:
           PROBE
           "$RUNNER_TEMP/cloudflare-uploader/node_modules/.bin/wrangler" pages deploy "$work/static" \
             --project-name=apparition-instruments --branch=production --commit-hash="$candidate" \
-            --commit-dirty=true --commit-message="MONOLITH | The anatomy of tone"
+            --commit-dirty=true --commit-message="WELCOME III | IRONCLAD VII | OMNISCIENCE II"
           project | jq -e --arg old "$prior" --arg source "$candidate" \
             'select(.success) | .result.canonical_deployment | select(.id!=$old and .environment=="production" and .latest_stage.status=="success" and .deployment_trigger.metadata.commit_hash==$source) | {id,environment,source:.deployment_trigger.metadata.commit_hash}' | tee -a "$GITHUB_STEP_SUMMARY"
           readback() {
@@ -258,10 +423,10 @@ jobs:
             if [[ "$path" == *index.html ]]; then
               readback "/${path%index.html}" "$path"
             else
-              readback "/$path?build=monolith-$candidate" "$path"
+              readback "/$path?build=planning-$candidate" "$path"
             fi
           done < "$work/CHANGED"
           readback "/wiring-kits/" "wiring-kits/index.html"
           readback "/components/" "components/index.html"
-          readback "/checkout/" "checkout/index.html"
-          echo 'MONOLITH published. Homepage, assets and existing shop routes verified against the approved release.' >> "$GITHUB_STEP_SUMMARY"
+          readback "/basket/" "basket/index.html"
+          echo 'WELCOME III, IRONCLAD VII and OMNISCIENCE II published. All 27 changed assets and three additional shop routes matched. No campaign activation.' >> "$GITHUB_STEP_SUMMARY"
