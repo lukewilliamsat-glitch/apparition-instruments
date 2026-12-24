@@ -1,8 +1,8 @@
 import {trebleBleed} from '../electronics/networks/treble-bleed.mjs?build=sentinel77a-c1';
 import {dpdtTerminals,normaliseSwitching} from '../electronics/switching/devices.mjs?build=sentinel77a-c1';
-import {applySwitching} from '../electronics/switching/modifiers.mjs?build=sentinel77a-c1';
+import {applySwitching} from '../electronics/switching/modifiers.mjs?v=sf3';
 import {conductiveIndex} from '../electronics/circuit-connectivity.mjs?build=sentinel77a-c1';
-import {extraCircuit,layoutInfo} from './layouts.mjs?build=sentinel77a-c1';
+import {extraCircuit,layoutInfo} from './layouts.mjs?v=sf3';
 export {layoutInfo};
 import {builderURL} from '../les-paul-kits/config.mjs?build=sentinel77a-c1';
 export const terminalTypes={

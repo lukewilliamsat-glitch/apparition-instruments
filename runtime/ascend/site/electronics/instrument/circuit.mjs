@@ -1,7 +1,7 @@
 // Reusable adapter: the Wiring Engine owns graphs, Signal Lab owns response.
-import {makeCircuit} from '../../wiring-generator/model.mjs?build=sentinel77a-c1';
-import {defaultResponseAssumptions} from '../response/assumptions.mjs?build=sentinel77a-c1';
-import {createReference,configureInstrumentDimensions,normaliseInstrument,generatorConfiguration,instrumentCapabilities} from './configuration.mjs?build=sentinel77a-c1';
+import {makeCircuit} from '../../wiring-generator/model.mjs?v=sf3';
+import {defaultResponseAssumptions} from '../response/assumptions.mjs?v=sf3';
+import {createReference,configureInstrumentDimensions,normaliseInstrument,generatorConfiguration,instrumentCapabilities} from './configuration.mjs?v=sf3';
 export function instrumentCircuitState(input){
  const instrument=normaliseInstrument(input),config=generatorConfiguration(instrument),controlPositions={},responseAssumptions=defaultResponseAssumptions();
  responseAssumptions.channels={};Object.assign(responseAssumptions,instrument.load);

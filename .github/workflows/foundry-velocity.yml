@@ -46,9 +46,15 @@ jobs:
       - name: garage-test acceptance
         if: ${{ !cancelled() }}
         run: node runtime/ascend/garage-test.cjs
+      - name: guide-test acceptance
+        if: ${{ !cancelled() }}
+        run: node runtime/ascend/guide-test.cjs
       - name: signal-test acceptance
         if: ${{ !cancelled() }}
         run: node runtime/ascend/signal-test.cjs
+      - name: workshop-test acceptance
+        if: ${{ !cancelled() }}
+        run: node runtime/ascend/workshop-test.cjs
       - name: kit acceptance
         if: ${{ !cancelled() }}
         run: node runtime/forge2/kit-test.cjs

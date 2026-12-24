@@ -1,6 +1,7 @@
 // Model each physical selector position independently. The neck and bridge
 // curves always answer “what would this pickup do on its own?” A switched
 // pair has its own circuit solution, never a sum or average of dB values.
+import {trebleBleed} from '../../electronics/networks/treble-bleed.mjs?build=sentinel77a-c1';
 import {selectorSelections,generatorConfiguration} from '../../electronics/instrument/configuration.mjs?v=sf3';
 import {makeInstrumentCircuit} from '../../electronics/instrument/circuit.mjs?v=sf3';
 import {audioTaper,bleedAdmittance,magnitudeDB} from '../../electronics/response/engine.mjs?build=sentinel77a-c1';
@@ -37,14 +38,14 @@ function sharedVolume(c,selected){
   group.R=1/(1/group.R+1/R);
  }
  const x=audioTaper(volume.position),rv=volume.pot*1000;
- const bleed=volume.bleed;
+ const bleed=volume.bleed,network=trebleBleed(bleed);
  const type=bleed==='none'?'none':bleed==='duncan'?'parallel':'capacitor';
- const C=bleed==='prs'?180e-12:1e-9;
+ const C=(network.capacitancePf||0)*1e-12,R=(network.resistanceK||0)*1000;
  const samples=Array.from({length:301},(_,index)=>{
   if(!x)return magnitudeDB([0,0]);
   const f=frequency(index),w=2*Math.PI*f;
   const low=inv([1/(rv*x)+1e-6/i.load.loadR,w*i.load.cableC*1e-12]);
-  const high=volume.position===10?[0,0]:inv(add([1/(rv*(1-x)),0],bleedAdmittance(type,f,C,150000)));
+  const high=volume.position===10?[0,0]:inv(add([1/(rv*(1-x)),0],bleedAdmittance(type,f,C,R)));
   const divider=add(low,high);
   let I=[0,0],Y=inv(divider);
   for(const p of sources){
@@ -80,7 +81,7 @@ export function positionResponse(i,position=i.selector.selection){
   }
   confirm(samples.length===301&&samples.every(Number.isFinite));
   return {selected,samples,paired:selected.length>1};
- }catch(error){return unavailable('No validated response for this position.');}
+ }catch{return unavailable('No validated response for this position.');}
 }
 
 export function compareChannels(i){

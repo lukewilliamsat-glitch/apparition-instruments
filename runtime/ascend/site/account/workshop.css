@@ -179,3 +179,12 @@ html:has(#guitar-editor[open]){overflow:hidden}
  #guitar-editor .gr-pair{gap:5px 10px}
  #guitar-editor :is(input,select){padding-inline:8px}
 }
+#instrument-collection .gc-preview{min-width:0;position:relative;display:grid;grid-template-columns:minmax(0,1fr)}
+#main #instrument-collection .gc-preview button{position:absolute;top:10px;left:12px;z-index:1;min-height:40px;padding:6px 12px;background:#181910f5;border:1px solid #ccac7070;border-radius:4px;color:#f5dbaa;font:550 13px var(--u-sans)}
+#main #instrument-collection .gc-preview button:after{content:"+";font-size:17px}
+#main #instrument-collection .gc-preview button[aria-expanded=true]:after{content:"−"}
+#main #instrument-collection .gc-controls{padding:65px 18px 12px;background:var(--u-grid),#171711;background-size:22px 22px}
+#instrument-collection .gc-controls>div{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:var(--cv-border);padding:9px 0}
+#instrument-collection .gc-controls>small{margin-bottom:10px}
+#instrument-collection .gc-controls strong{font:600 15px var(--u-sans)}
+#instrument-collection .gc-controls b{flex:none;font:600 14px var(--u-mono);color:var(--u-gold)}

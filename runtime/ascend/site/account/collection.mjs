@@ -1,6 +1,6 @@
-import {openBook,electronicModel,description,stage,pickupFor,pickupLabel,titleCase,openLink,facts,cleanCircuit} from '../forge-pro/guitar-record.mjs?v=sf3';
+import {openBook,electronicModel,description,stage,pickupFor,pickupLabel,titleCase,openLink,facts,controlName,controlParts,cleanCircuit} from '../forge-pro/guitar-record.mjs?v=sf3';
 import {editor,el,link} from '../forge-pro/guitar-editor.mjs?v=sf3';
-import {instrumentFamily} from '../electronics/instrument/configuration.mjs?v=sf3';
+import {instrumentFamily,instrumentCapabilities} from '../electronics/instrument/configuration.mjs?v=sf3';
 import {pickupName} from '../electronics/response/assumptions.mjs?v=sf3';
 import {pickupLayoutArtwork} from '../wiring-generator/components.mjs?build=afbac1358e782b588d222960eebb03f170a026bb';
 import {deploymentPath} from '../deployment.mjs?build=afbac1358e782b588d222960eebb03f170a026bb';
@@ -20,6 +20,25 @@ function art(i){
   visual.append(svg,el('small','Pickup layout · '+i.layout));
  }
  return visual;
+}
+function preview(i){
+ const wrap=el('div',null,'gc-preview'),visual=art(i),controls=el('div',null,'gc-controls');
+ const selection=instrumentCapabilities(i).selected?.map(titleCase).join(' + ')||'Custom position';
+ controls.id='guitar-settings';controls.hidden=true;
+ controls.append(el('small',selection+' · '+i.selector.family.replaceAll('-',' ')));
+ for(const c of i.controls){
+  const row=el('div'),label=el('div');
+  label.append(el('strong',controlName(c)),el('small',controlParts(c)));
+  row.append(label,el('b',c.position+' / 10'));
+  controls.append(row);
+ }
+ const toggle=button('Control settings',()=>{
+  controls.hidden=!controls.hidden;visual.hidden=!controls.hidden;
+  toggle.textContent=controls.hidden?'Control settings':'Back to preview';
+  toggle.setAttribute('aria-expanded',String(!controls.hidden));
+ });
+ toggle.setAttribute('aria-controls',controls.id);toggle.setAttribute('aria-expanded','false');
+ wrap.append(toggle,visual,controls);return wrap;
 }
 function comparison(a,b){
  const grid=el('table'),head=el('thead'),row=el('tr'),body=el('tbody');
@@ -75,7 +94,10 @@ function card(record,book,edit){
  status.append(el('span',version(r)),el('time',date(r.created_at)));
  heading.append(status,el('h4',p.title),el('p',[pretty(p),w.identity.tuning].filter(Boolean).join(' · ')||'Signal Forge project'));
  const controls=el('dl'),summary=el('div',null,'gc-wiring');
- summary.append(el('span',description(i)),el('small',i.controls.filter(c=>c.role==='tone').map(c=>c.pot+' kΩ · '+c.capacitor+' µF').join(' / ')||'No tone control'));
+ const tones=i.controls.filter(c=>c.role==='tone').sort((a,b)=>b.id.localeCompare(a.id));
+ const parts=[...new Set(tones.map(controlParts))];
+ const caps=parts.length>1?tones.map(c=>titleCase(c.assignments[0])+' '+controlParts(c)).join(' / '):parts[0]||'No tone control';
+ summary.append(el('span',description(i)),el('small',caps));
  for(const pickup of i.pickups){
   const row=pickupFor(w,pickup.position),details=el('dd'),model=pickupLabel(row);
   const resistance=row?.fields.measured_dcr_ohm;
@@ -87,7 +109,7 @@ function card(record,book,edit){
  const launch=el('div',null,'gc-launch'),guide=openLink(record,true);
  launch.append(openInForge(record));
  if(guide)launch.append(link('Guided build',guide));
- face.append(art(i),launch);spec.append(heading,summary,controls,actions);
+ face.append(preview(i),launch);spec.append(heading,summary,controls,actions);
  group.append(face,spec);return group;
 }
 export function mountCollection(root,auth,owner){

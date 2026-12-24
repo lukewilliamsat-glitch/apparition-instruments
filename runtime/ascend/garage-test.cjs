@@ -116,6 +116,9 @@ async function run(browser,width){
   assert.equal(await $('.gc-list button').count(),3);
   assert(!(await $('#instrument-collection').textContent()).includes(deniedTitle));await fit();
   await shot('guitars');
+  await $('.gc-preview button').click();await $('#guitar-settings').waitFor();
+  assert.match(await $('#guitar-settings').textContent(),/0\.022/);await fit();
+  await $('.gc-preview button').click();
   if(width===320){
    await $('#instrument-collection .gc-title button').click();
    await field('starter').selectOption('strat');await field('title').fill('Lake Placid Blue');

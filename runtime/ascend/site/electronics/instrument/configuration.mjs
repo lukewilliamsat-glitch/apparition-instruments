@@ -1,11 +1,11 @@
 import {normaliseSwitching} from '../switching/devices.mjs?build=sentinel77a-c1';
 import {fiveWayAssignments} from './control-assignments.mjs?build=sentinel77a-c1';
 // Instrument descriptions compose existing electrical/catalogue authorities; no equations here.
-import {allowed,configuration} from '../../wiring-generator/model.mjs?build=sentinel77a-c1';
-import {componentPresets,pickupPresets,pickupType} from '../response/assumptions.mjs?build=sentinel77a-c1';
+import {allowed,configuration} from '../../wiring-generator/model.mjs?v=sf3';
+import {componentPresets,pickupPresets,pickupType} from '../response/assumptions.mjs?v=sf3';
 export const instrumentVersion=1;
 export const instrumentFamilies=Object.freeze({'les-paul':'Les Paul-style',sg:'SG-style',tele:'Tele-style',strat:'Strat-style',superstrat:'Superstrat-style',prs:'PRS-style',custom:'Custom instrument'});
-export const instrumentFamily=i=>i.family||({'les-paul':'les-paul',tele:'tele','tele-hs':'tele','tele-sh':'tele','tele-hh':'tele',strat:'strat',hss:'superstrat','prs-hh':'prs'}[i.reference]||'custom');
+export const instrumentFamily=i=>i.family||({'les-paul':'les-paul',tele:'tele','tele-hs':'tele','tele-sh':'tele','tele-hh':'tele',strat:'strat',hss:'superstrat',hsh:'superstrat','prs-hh':'prs'}[i.reference]||'custom');
 export const familyPickupLayouts=Object.freeze({'les-paul':['HH'],sg:['HH'],tele:['SS','HS','SH','HH'],strat:['SSS','HSS','HSH','HH'],superstrat:['SSS','HSS','HSH','HH'],prs:['HH'],custom:['S','SS','HS','SH','SSS','H','HH','HSS','HSH']});
 export const pickupLayouts=Object.freeze({S:{bridge:'single'},SS:{neck:'single',bridge:'single'},HS:{neck:'single',bridge:'humbucker'},SH:{neck:'humbucker',bridge:'single'},SSS:{neck:'single',middle:'single',bridge:'single'},H:{bridge:'humbucker'},HH:{neck:'humbucker',bridge:'humbucker'},HSS:{neck:'single',middle:'single',bridge:'humbucker'},HSH:{neck:'humbucker',middle:'single',bridge:'humbucker'}});
 export const controlLayouts=Object.freeze({'1V':[1,0],'1V1T':[1,1],'1V2T':[1,2],'2V1T':[2,1],'2V2T':[2,2]});
@@ -63,7 +63,10 @@ export function matchingReference(input){const i=normaliseInstrument(input);if(i
  if(i.layout!==r.layout||i.selector.family!==r.selector)continue;
  // The Tele HH and general HH diagrams share controls. Respect a saved
  // instrument family instead of guessing from the switch type alone.
- if(id==='tele-hh'&&instrumentFamily(i)==='custom'&&i.reference!==id)continue;
+ if(instrumentFamily(i)==='custom'&&(
+  id==='tele-hh'&&i.reference!==id||
+  id==='hh'&&i.reference==='prs-hh'&&i.controlLayout==='1V1T'
+ ))continue;
  let base=createReference(id);if(['hss','hsh','strat'].includes(id)&&i.controlLayout==='1V1T'||id==='hh'&&i.controlLayout==='1V2T')base=configureInstrumentDimensions(base,{controlLayout:i.controlLayout});const family=instrumentFamily(i);if(family!=='custom'&&!({'les-paul':['les-paul','sg'],tele:['tele'],'tele-hs':['tele'],'tele-sh':['tele'],'tele-hh':['tele'],strat:['strat','superstrat'],hss:['strat','superstrat'],hsh:['strat','superstrat'],hh:['strat','superstrat','custom'],'prs-hh':['prs']}[id]||[]).includes(family))continue;if(i.layout!==r.layout||i.controlLayout!==base.controlLayout||i.selector.family!==r.selector||i.controls.length!==base.controls.length)continue;if(i.controls.every(c=>base.controls.some(b=>b.id===c.id&&b.role===c.role&&JSON.stringify(b.assignments)===JSON.stringify(c.assignments)&&b.capacitorGroup===c.capacitorGroup)))return id;}return null;}
 export function generatorConfiguration(input){const i=normaliseInstrument(input),id=matchingReference(i),r=references[id];
  if(!r?.generator||i.wiring!=='modern'&&id!=='les-paul')return null;
@@ -111,6 +114,7 @@ export function configureInstrumentDimensions(input,changes={}){
   for(let n=0;n<volumes;n++)next.controls.push({id:volumes===1?'masterVolume':n===0?'neckVolume':'bridgeVolume',role:'volume',assignments:assignments(n),pot,position:7,bleed:'none'});
   for(let n=0;n<tones;n++){const name=tones===1?'masterTone':n===0?'neckTone':names.includes('middle')&&volumes===1?'middleTone':'bridgeTone';next.controls.push({id:name,role:'tone',assignments:tones===1?names:[name.startsWith('middle')?'middle':n===0?names[0]:names.includes('bridge')?'bridge':names.at(-1)],pot,position:10,capacitor:cap,capacitorGroup:controlLayout==='1V2T'&&layout!=='HH'?'shared-tone':name});}
  }
+ if(layoutChanged)delete next.switching;
  if(next.switching&&!(layout==='HSS'&&['1V1T','1V2T'].includes(controlLayout)&&selector==='5-way-blade'||layout==='HSH'&&controlLayout==='1V2T'&&selector==='5-way-blade'||layout==='HH'&&controlLayout==='2V2T'&&selector==='3-way-toggle'&&['les-paul','sg'].includes(family)||layout==='HH'&&controlLayout==='1V1T'&&selector==='3-way-blade'&&family==='prs'))delete next.switching;
  if(['HSS','HSH'].includes(layout)&&controlLayout==='1V2T'){const tone=next.controls.find(c=>c.id==='middleTone');if(tone)tone.assignments=fiveWayAssignments(layout).middleTone;}
  return normaliseInstrument(next);

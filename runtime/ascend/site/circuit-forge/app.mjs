@@ -18,7 +18,7 @@ import {mountForgeShell} from './application-shell.mjs?v=sf3';
 import {mountProfessionalBridge} from '../forge-pro/editor-bridge.mjs?v=sf3';
 import {learningLink,mountKnowledgeCards} from '../knowledge/context.mjs?build=afbac1358e782b588d222960eebb03f170a026bb';
 import {readCircuitState,captureCircuitState,circuitStateURL,circuitStateSummary,wiringHandoff,designerHandoff,kitHandoff} from '../electronics/state/circuit-state.mjs?v=sf3';
-import {setupMobileWorkbench} from './mobile-workbench.mjs?build=afbac1358e782b588d222960eebb03f170a026bb';
+import {setupMobileWorkbench} from './mobile-workbench.mjs?v=sf3';
 import {forgeCircuit,defaultControls} from './model.mjs?v=sf3';
 import {createCircuitHistory} from './history.mjs?build=afbac1358e782b588d222960eebb03f170a026bb';
 import {mountPartsList} from './parts.mjs?build=afbac1358e782b588d222960eebb03f170a026bb';
@@ -29,7 +29,7 @@ import {createResponseGraph} from './response-view.mjs?v=118';
 import {composeResponse,captureResponse,referenceDescription,frequencyFromFraction,fractionFromFrequency} from '../electronics/response/analysis.mjs?build=afbac1358e782b588d222960eebb03f170a026bb';
 import {forgeDiagram,visualCrossings} from './presentation.mjs?build=afbac1358e782b588d222960eebb03f170a026bb';
 import {endpoint} from '../wiring-generator/model.mjs?v=sf3';
-import {selectorReport,changeReport,inspectSelection,selectionHighlight,terminalName} from './workbench.mjs?build=afbac1358e782b588d222960eebb03f170a026bb';
+import {selectorReport,changeReport,inspectSelection,selectionHighlight,terminalName} from './workbench.mjs?v=sf3';
 import {pickupConventions} from '../wiring-generator/colours.mjs?build=afbac1358e782b588d222960eebb03f170a026bb';
 
 const $=query=>document.querySelector(query),form=$('#forge-controls'),mount=$('#forge-diagram'),viewport=$('#forge-viewport');
@@ -51,8 +51,8 @@ const importedCircuit=new URLSearchParams(window.location.search).has('ap')?{sta
 let instrument=importedCircuit.state?.instrument||(importedCircuit.state?.configuration?.switching?instrumentFromLegacy(importedCircuit.state):null),instrumentPanel;
 const circuitHistory=createCircuitHistory();let replayingHistory=false,partsList=null;
 const workflow=el('section');workflow.id='forge-workflow';workflow.setAttribute('aria-label','Getting started and editing history');
-workflow.append(el('h2','Understand your circuit'),el('p','Choose a guitar reference in Guitar & Pickups, then configure its controls and selector. Circuit Lab shows connections; Signal Lab compares the supported electrical response. These are modelled references, not a physical fitment check.'));
-const steps=el('ol');for(const text of ['Choose and configure a supported reference.','Inspect components, connections and capability messages.','Compare a supported response, then save locally or share the circuit.','Continue to wiring, a parts list or a compatible kit when available.'])steps.append(el('li',text));workflow.append(steps);
+workflow.append(el('h2','Understand your circuit'),el('p','Choose an instrument in Guitar & Pickups, then configure its controls and selector. Circuit Lab shows connections; Signal Lab compares the supported electrical response. These are modelled references, not a physical fitment check.'));
+const steps=el('ol');for(const text of ['Choose an instrument and pickup layout.','Inspect components, connections and capability messages.','Compare a supported response, then save locally or share the circuit.','Continue to wiring, a parts list or a compatible kit when available.'])steps.append(el('li',text));workflow.append(steps);
 const modelGuide=el('a','How to read this circuit model');modelGuide.href='../luthier-hub/reading-a-circuit-model/';workflow.append(modelGuide);
 const historyActions=el('div');historyActions.className='project-actions';
 const undo=el('button','Undo circuit change'),redo=el('button','Redo circuit change');undo.id='forge-undo';redo.id='forge-redo';undo.type=redo.type='button';
@@ -237,7 +237,7 @@ function updateInventory(){
 function updateSelector(){
  if(circuit.state.guitar==='instrument'){$('#forge-selector').textContent='Selector described; contact diagram is not yet available.';$('#forge-contacts').replaceChildren();return;}
  const report=selectorReport(circuit),box=$('#forge-contacts');$('#forge-selector').textContent=report.description;box.replaceChildren();
- for(const channel of report.channels){const item=el('div'),button=el('button',channel.label+' volume output');button.type='button';button.addEventListener('click',()=>choose('terminal',channel.ref));item.append(el('strong',channel.active?'Connected to jack':'Not connected to jack'),button);box.append(item);}
+ for(const channel of report.channels){const item=el('div'),button=el('button',channel.label+' '+channel.role);button.type='button';button.addEventListener('click',()=>choose('terminal',channel.ref));item.append(el('strong',channel.active?'Connected to jack':'Not connected to jack'),button);box.append(item);}
  const closed=el('p','Closed contacts: '+(report.closed.map(x=>x.description).join('; ')||'none')+'. Unselected switch contacts remain open.');box.append(closed);
 }
 function updateChanges(previous){if(circuit.state.guitar==='instrument'||previous?.state.guitar==='instrument'){$('#forge-change').textContent='Instrument configuration updated. Unsupported arrangements are retained as descriptions.';return;}const report=changeReport(previous,circuit),box=$('#forge-change');box.replaceChildren(el('h4',report.heading));const list=el('ul');for(const line of report.lines)list.append(el('li',line));box.append(list);}
@@ -370,7 +370,7 @@ if(shell&&circuit){
   button.addEventListener('click',async()=>{
    button.disabled=true;
    try{
-    const {openStudio}=await import('./architect-830ca0e6a1bc7aa7/studio.mjs');
+    const {openStudio}=await import('./architect-830ca0e6a1bc7aa7/studio.mjs?v=sf3');
     button.disabled=false;button.focus({preventScroll:true});
     openStudio({circuit,view,selection,apply(value){
      const old=instrument,prior=circuit,priorSelection=selection;

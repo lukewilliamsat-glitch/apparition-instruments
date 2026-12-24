@@ -104,6 +104,14 @@ export function extraCircuit(state,types){
    wire('bleedROut','masterBleedCap.b','masterBleedResistor.b','tone',[[1010,360],[1010,285]],{network:'auxiliary'});
   }
  }
+ // Preserve conductor roles on the blade layouts for guided terminations
+ // and manufacturer colour lookup. A series splice is a separate local join.
+ for(const pickup of components.filter(p=>p.type==='humbucker')){
+  for(const lead of ['hot','ground','shield']){
+   const w=connections.find(w=>w.from===pickup.id+'.'+lead);
+   if(w)w.conductor=lead;
+  }
+ }
  return {state,components,connections,contacts,...isHSS?{controlAssignments}:{}};
 }
 // Versioned circuit identities keep a guitar family distinct from an actual supported wiring arrangement.

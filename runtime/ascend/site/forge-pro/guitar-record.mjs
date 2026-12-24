@@ -30,6 +30,8 @@ export const pickupFor=(workspace,pos)=>{
 };
 export const pickupLabel=row=>row?[row.fields.manufacturer,row.fields.model].filter(Boolean).join(' '):'';
 export const titleCase=s=>s[0].toUpperCase()+s.slice(1);
+export const controlName=c=>titleCase(c.id.replace(/([A-Z])/g,' $1').toLowerCase());
+export const controlParts=c=>c.pot+' kΩ · '+(c.role==='tone'?c.capacitor+' µF':({none:'No bleed',duncan:'1 nF ∥ 150 kΩ',prs:'180 pF bleed',cap:'1 nF bleed'})[c.bleed]);
 export function facts(record){
  const i=electronicModel(record.local),result=new Map([['Layout',description(i)],['Selector',i.selector.family.replaceAll('-',' ')]]);
  for(const p of i.pickups){
@@ -38,7 +40,7 @@ export function facts(record){
   result.set(titleCase(p.position)+' model',pickupName(p.assumption));
  }
  for(const c of i.controls){
-  result.set(titleCase(c.id.replace(/([A-Z])/g,' $1').toLowerCase()),[c.pot+' kΩ',c.role==='tone'?c.capacitor+' µF':c.bleed==='none'?'No bleed':c.bleed+' bleed','Set to '+c.position].join(' · '));
+  result.set(controlName(c),controlParts(c)+' · Set to '+c.position);
  }
  result.set('Tuning',record.workspace.identity.tuning||'Unrecorded');
  result.set('Cable / load',i.load.cableC+' pF · '+i.load.loadR+' MΩ');

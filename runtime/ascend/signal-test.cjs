@@ -15,6 +15,7 @@ async function units(){
  const {modelFor,sweep}=await local('circuit-forge/architect-830ca0e6a1bc7aa7/analysis.mjs');
  const {frequencyResponse,dbFloor}=await local('electronics/response/engine.mjs');
  const {forgeResponse}=await local('circuit-forge/response.mjs');
+ const {selectorReport,inspectSelection}=await local('circuit-forge/workbench.mjs');
  const {forgeDiagram}=await local('circuit-forge/presentation.mjs');
  const {workshopGuide}=await local('wiring-generator/build-guide.mjs');
  const lp=createReference();lp.selector.selection=2;
@@ -59,6 +60,7 @@ async function units(){
     const c=makeInstrumentCircuit(i);
     assert.ok(instrumentCapabilities(i).canGenerateWiring);assert.ok(validateCircuit(c));
     assert.equal(c.state.guitar,expected);
+    assert.deepEqual(selectorReport(c).channels.filter(p=>p.active).map(p=>p.label.toLowerCase()).sort(),[...selection].sort());
     assert.ok(forgeDiagram(c,{mode:'build'}).includes('<svg'));
     assert.ok(workshopGuide(c).parts.length>0);
     assert.equal(kitHandoff(c).url,null);
@@ -70,6 +72,8 @@ async function units(){
      assert.ok(sleeve.has(id+'.ground'));assert.ok(!sleeve.has(id+'.hot'));
      if(isHB){
       assert.ok(sleeve.has(id+'.shield'));
+      const physical=inspectSelection(c,{kind:'component',id}).physicalWiring;
+      assert.deepEqual(physical.map(x=>x.role).sort(),['Coil ground','Hot','Series link','Shield']);
       assert.equal(humbuckerCoilState(c,id).mode,'full-series');
       assert.ok(net(c,id+'.linkA').has(id+'.linkB'));
      }
