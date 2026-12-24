@@ -82,7 +82,7 @@ WITH ns AS (
  FROM pg_auth_members WHERE pg_get_userbyid(member) !~ '^pg_'
  UNION ALL SELECT 'role',jsonb_build_array(rolname,rolsuper,rolinherit,rolcreaterole,
    rolcreatedb,rolcanlogin,rolreplication,rolbypassrls,rolconfig)
- FROM pg_roles WHERE rolname NOT LIKE 'pg_%'
+ FROM pg_roles WHERE rolname !~ '^pg_'
 )
 SELECT json_build_array(kind,count(*),encode(sha256(convert_to(
  string_agg(definition::text,chr(10) ORDER BY definition::text COLLATE "C"),'UTF8')),'hex'))

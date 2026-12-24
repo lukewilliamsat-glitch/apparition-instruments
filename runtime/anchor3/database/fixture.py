@@ -28,7 +28,12 @@ def profile():
 
 
 def seed():
-    sql=[ROLES]
+    # In PG17, --schema=public can emit CREATE SCHEMA public while ACL
+    # deltas assume the initdb grant to PUBLIC already exists. Model an
+    # explicit least-privilege application schema from the outset. Only the
+    # empty initdb namespace in our fresh synthetic cluster is replaced.
+    sql=[ROLES, 'DROP SCHEMA public; CREATE SCHEMA public AUTHORIZATION postgres; '
+                'REVOKE ALL ON SCHEMA public FROM PUBLIC;']
     for ns in profile()['schemas']:
         if ns!='public':
             sql.append(f'CREATE SCHEMA "{ns}";')
@@ -94,6 +99,8 @@ DO $$ BEGIN
  ASSERT (SELECT net=285 FROM public.control_total);
  ASSERT (SELECT count(*)=61 FROM storage.objects);
  ASSERT (SELECT count(*)=144 FROM supabase_migrations.schema_migrations);
+ ASSERT NOT has_schema_privilege('anon','public','USAGE');
+ ASSERT has_schema_privilege('authenticated','public','USAGE');
  ASSERT NOT has_table_privilege('anon','public.slot_001','SELECT');
  ASSERT NOT has_function_privilege('anon','ironclad_v.probe_000(int)','EXECUTE');
  ASSERT NOT has_table_privilege('authenticated','auth.users','SELECT');

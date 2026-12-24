@@ -129,7 +129,17 @@ def exercise(root,bundle,independent):
         report['restore_ms']=ms(t)
         stage('Verify database and cross-check the restored private object inventory')
         discover(profile())
-        check(manifest(profile())==expected,'Restored fingerprint mismatch')
+        actual=manifest(profile())
+        if actual!=expected:
+            # Print category counts only. No table names, hashes or data.
+            from collections import Counter
+            def tally(rows):
+                return Counter(json.dumps(row,separators=(',',':')) for row in rows)
+            for label,first,second in [('before',expected,actual),('after',actual,expected)]:
+                changed=tally(first)-tally(second)
+                categories=Counter(json.loads(key)[0] for key in changed.elements())
+                stage(label+' unmatched: '+json.dumps(categories,sort_keys=True))
+            raise Rejected('Restored fingerprint mismatch')
         check(objects(profile())==assets==fixture()[0],
               'Storage manifest divergence')
         sql(PROBE)
