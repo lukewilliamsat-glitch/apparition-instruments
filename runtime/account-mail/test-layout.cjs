@@ -27,6 +27,8 @@ async function run(){
   const normal=await inbox(true),blocked=await inbox(false);
   for(const [key,subject] of Object.entries(subjects)){
    const raw=fs.readFileSync(path.join(src,key+'.html'),'utf8');
+   assert(raw.includes('Apparition Instruments Limited<br>Registered in England &amp; Wales · Company No. 17454761</p>'));
+   assert(!/\b[A-Z]{1,2}[0-9][0-9A-Z]?\s?[0-9][A-Z]{2}\b/i.test(raw),'Unexpected postal address in '+key);
    assert(Buffer.byteLength(raw)<9000 && subject.length<=70 && !/[\r\n{}]/.test(subject));
    assert(!/<(?:script|form|iframe|input|object|embed|svg)\b|\bon\w+\s*=|javascript:|data:|url\(|@import/i.test(raw));
    assert.deepEqual([...raw.matchAll(/{{ \.(\w+) }}/g)].map(m=>m[1]).sort(),expected(key));
