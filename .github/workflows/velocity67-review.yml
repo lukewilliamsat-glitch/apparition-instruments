@@ -1,0 +1,102 @@
+name: VELOCITY | Isolated performance checks
+on:
+  push:
+    branches: [engineering/velocity-67-review]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  forge:
+    if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/velocity-67-review' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.20.0'
+      - name: Verify release 66 production package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17800203173/zip" > parent.zip
+          echo '022162ed117d4534d2879937766098e3e1a7d87ebd95c2d63d6ffa9ae5982b0c  parent.zip' | sha256sum -c
+          unzip -q parent.zip -d parent
+          (cd parent && sha256sum -c SHA256SUMS)
+          test "$(cat parent/SOURCE)" = 'c0bbf11db2f8be9c41f37cb3517a7da860474d62'
+          echo '2fdfb1fbaef245ab7da28b43b08071cff2e6e00a4a16294687938affffe8804f  parent/FILES.sha256' | sha256sum -c
+          unzip -q parent/static.zip -d static
+          (cd static && sha256sum -c ../parent/FILES.sha256 --quiet)
+      - name: Prepare isolated browser fixtures
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/pw" --ignore-scripts --no-audit --no-fund playwright@1.56.1 jsqr@1.4.0 pngjs@7.0.0 esbuild@0.25.12 axe-core@4.10.3
+          echo "CHROME=$(which google-chrome)" >> "$GITHUB_ENV"
+          echo "CHROME_BIN=$(which google-chrome)" >> "$GITHUB_ENV"
+          echo "NODE_PATH=$RUNNER_TEMP/pw/node_modules" >> "$GITHUB_ENV"
+      - name: Verify the staged changes
+        run: |
+          set -euo pipefail
+          cd runtime/velocity67
+          touch paths.txt
+          cd ../..
+          python3 -B - <<'PY'
+          import runtime.velocity67.release as r
+          r.prepare()
+          r.allowed=set(r.files(r.overlay))
+          (r.here/'paths.txt').write_text(''.join(n+'\n' for n in sorted(r.allowed)))
+          r.pinned.write_text(r.sha256(r.manifest({**r.source(),**r.files(r.overlay)})).hexdigest()+'\n')
+          print('REVIEWFILES',','.join(sorted(r.allowed)))
+          r.prepare=lambda:None
+          r.build()
+          PY
+          node --check static/assets/bleed115d/scene.bundle.mjs
+          while IFS= read -r -d '' script; do node --check "$script"; done < <(find runtime/velocity67/site -name '*.mjs' -print0)
+          node runtime/forge2/model-test.mjs
+      - name: Verify catalogue stability, verified zoom and kit rendering
+        run: |
+          node runtime/velocity67/components-test.cjs
+          node runtime/velocity67/kits-test.cjs
+      - name: Compare cold loads
+        if: ${{ !cancelled() }} with release 66
+        run: |
+          unzip -q parent/static.zip -d baseline
+          node runtime/velocity67/measure.cjs
+      - name: Verify newsletter consent and admin journeys offline
+        run: node runtime/letters/test.cjs
+      - name: garage-test acceptance
+        if: ${{ !cancelled() }}
+        run: node runtime/ascend/garage-test.cjs
+      - name: guide-test acceptance
+        if: ${{ !cancelled() }}
+        run: node runtime/ascend/guide-test.cjs
+      - name: signal-test acceptance
+        if: ${{ !cancelled() }}
+        run: node runtime/ascend/signal-test.cjs
+      - name: workshop-test acceptance
+        if: ${{ !cancelled() }}
+        run: node runtime/ascend/workshop-test.cjs
+      - name: kit acceptance
+        if: ${{ !cancelled() }}
+        run: node runtime/forge2/kit-test.cjs
+      - name: hub acceptance
+        if: ${{ !cancelled() }}
+        run: node runtime/forge2/hub-test.cjs
+      - name: shop acceptance
+        if: ${{ !cancelled() }}
+        run: node runtime/forge2/shop-test.cjs
+      - name: forge acceptance
+        if: ${{ !cancelled() }}
+        run: node runtime/forge2/forge-test.cjs
+      - name: Save review images
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: forge-review
+          path: qa-*/
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
