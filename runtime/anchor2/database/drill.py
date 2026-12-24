@@ -77,10 +77,13 @@ def populate():
             ('sentinel-queue', files('sentinel-queue','fixture','prior'))]:
         if preparation:
             batch(db, *preparation)
-        if area == 'horizon-refunds':
-            batch(db,'horizon/check','horizon-labels/check')
         for phase in ['migration','rollback','migration']:
             psql(db,b'BEGIN;\n'+(RUNTIME / area / (phase+'.sql')).read_bytes()+b'\nCOMMIT;')
+        # Run the pre-refund suite before seeding the extra revision on
+        # DEMO-5. The original receipt gate counts exactly two revisions.
+        if area == 'horizon-labels':
+            batch(db,'horizon/check')
+            batch(db,'horizon-labels/check')
         if area in ('horizon-refunds','sentinel-queue'):
             batch(db,area+'/check')
 
