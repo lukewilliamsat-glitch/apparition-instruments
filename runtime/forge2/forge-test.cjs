@@ -69,7 +69,7 @@ async function exercise(b,width){
  }
  if(width===320){
   await $('[data-turn]').click();await $('.sf-poster[src$="rear.webp"]').waitFor();
-  assert(await $('.sf-poster').evaluate(n=>n.complete&&n.naturalWidth>0));
+  assert(await $('.sf-poster').evaluate(async n=>{await n.decode();return n.complete&&n.naturalWidth>0;}));
   await $('[data-turn]').click();
  }
  if(width===390||width===1440){
