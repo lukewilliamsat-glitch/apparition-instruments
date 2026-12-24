@@ -22,6 +22,9 @@ const token='synthetic-browser-session-fixture';
 const pass='synthetic-only-password';
 const qr='apparition.welcome.ref.v1',account='apparition.welcome.account.v2';
 const overrides={
+ // Keep site.mjs and the shipped header counter. The store state is
+ // deterministic here, so do not poll announcement or availability feeds.
+ '/operations/public.mjs':'export function bootOperations(){}',
  '/backend/public-config.mjs':"export const publicBackendConfig={url:'"+site+"/__fixture',publishableKey:'public-fixture'};",
  '/les-paul-kits/config.mjs':'export const specLabels={};',
  '/les-paul-kits/snapshot.mjs':"export const createKitSnapshot=()=>{throw Error('Unexpected kit')};export const validateKitSnapshot=createKitSnapshot;",
@@ -33,9 +36,14 @@ const login=async(page)=>{
  await page.locator('#signin-form button[type=submit]').click();
 };
 async function snapshot(page,name){
+ const counter=page.locator('[data-basket-count]');
+ await counter.filter({hasText:/^1$/}).first().waitFor();
+ assert.deepEqual(await counter.allTextContents(),['1'],name+' basket header');
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),name+' horizontal overflow');
  if(process.env.WELCOME_REVIEW_DIR){
   fs.mkdirSync(process.env.WELCOME_REVIEW_DIR,{recursive:true});
+  // A fixed offscreen skip link is painted over a scrolled full-page capture.
+  await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
   await page.screenshot({path:path.join(process.env.WELCOME_REVIEW_DIR,name+'.jpg'),type:'jpeg',quality:90,fullPage:true});
  }
 }
@@ -101,7 +109,7 @@ async function open(browser,width=390,seed=true){
   if(local.endsWith('.html')){
    // Leave authentication, checkout and the deployed journey enhancement in place.
    const html=fs.readFileSync(local,'utf8').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,tag=>
-    /storefront\/entry\.mjs|account\/bootstrap\.mjs|commercial\/welcome-ref\.mjs|\/journey\.mjs|success\.mjs/.test(tag)?tag:'');
+    /\/site\.mjs|storefront\/entry\.mjs|account\/bootstrap\.mjs|commercial\/welcome-ref\.mjs|\/journey\.mjs|success\.mjs/.test(tag)?tag:'');
    return route.fulfill({contentType:'text/html',body:html});
   }
   if(local.endsWith('.mjs'))return route.fulfill({path:local,contentType:'text/javascript'});

@@ -661,7 +661,8 @@ async function manufacturing(signal,p){
  async planning(signal,p){
    const {planner}=await import('./planning.mjs?v=ironclad-vii');
    signal.throwIfAborted();
-   return [await planner({repository,signal,go,sku:p.sku||new URLSearchParams(location.search).get('sku')||''})];
+   const link=new URLSearchParams(location.search);
+   return [await planner({repository,signal,go,sku:p.sku??link.get('sku')??'',productId:p.productId??link.get('productId')??''})];
  },
  review:acquisitionReview,
  async inventory(signal,p){
@@ -683,7 +684,7 @@ async function manufacturing(signal,p){
    r.known_value_minor==null?'Unknown':money(r.known_value_minor)+' · '+qtyText(r.known_units)+' covered',
    acquisitionCoverage(r).label,
  rate(r)?.unitMicro==null?'Not available':'£'+(rate(r).unitMicro/1000000).toFixed(4)+' · '+rate(r).costedUnits+'/'+rate(r).units+' costed',
-   stockMenu(button('Plan purchase',()=>go('planning',{sku:r.sku})),button('Edit component',()=>{location.href='/admin/?edit=component&component='+encodeURIComponent(r.component_id);} ),button('Cost evidence',()=>go('batches',{componentId:r.component_id})),button('Movements',()=>go('movements',{componentId:r.component_id})),
+   stockMenu(button('Plan purchase',()=>go('planning',{sku:r.sku,productId:r.component_id})),button('Edit component',()=>{location.href='/admin/?edit=component&component='+encodeURIComponent(r.component_id);} ),button('Cost evidence',()=>go('batches',{componentId:r.component_id})),button('Movements',()=>go('movements',{componentId:r.component_id})),
    button('Count and stock rules',()=>inventoryDetail(box,r)),...(!['complete','empty'].includes(acquisitionCoverage(r).state)?[button('Review acquisition evidence',()=>r.revision==null?inventoryDetail(box,r):go('batches',{componentId:r.component_id}))]:[]))])),pager(rows));return [box];
  },
  async suppliers(signal,p){

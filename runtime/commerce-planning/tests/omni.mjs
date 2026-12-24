@@ -97,11 +97,11 @@ const repo=financeRepository({pricing:true,config:{url:'https://fixture.test',pu
  }});
 const first=new AbortController();
 const [summary1,page1]=await Promise.all([repo.aggregate(range,first.signal),repo.orders(range,null,first.signal)]);
-assert.equal(page1.rows.length,3);
+assert.equal(page1.rows.length,4);
 assert.equal(events.length,2);
-assert.equal(summary1.currentEvidence.pricing.products.length,2);
+assert.equal(summary1.currentEvidence.pricing.products.length,3);
 assert.equal(summary1.currentEvidence.pricing.products[0].WEBSITE.orders,0);
-assert.deepEqual(new Set(summary1.currentEvidence.pricing.products.map(p=>p.averageCost)),new Set([245,86]));
+assert.deepEqual(new Set(summary1.currentEvidence.pricing.products.map(p=>p.averageCost)),new Set([245,86,125]));
 assert.equal(underTarget(summary1.currentEvidence.pricing,0)[0].title,'AI-225P-OLD');
 orderData.ledgerRevision='d'.repeat(32);
 await assert.rejects(()=>repo.aggregate(range,new AbortController().signal),/Ledger changed/);

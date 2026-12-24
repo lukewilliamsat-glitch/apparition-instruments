@@ -1,6 +1,6 @@
 # IRONCLAD VII · Purchase planner
 
-Open **COMMAND → IRONCLAD → Procurement → Purchase planner**, or choose **Plan purchase** on an inventory row. The planner can open a product from OMNISCIENCE using the exact SKU in `/admin/ironclad/?view=planning&sku=…`. The reverse link sends only the SKU and product ID. Prices, supplier terms and basket drafts remain in memory. Navigating away, refreshing or concealing the workspace discards the scenario.
+Open **COMMAND → IRONCLAD → Procurement → Purchase planner**, or choose **Plan purchase** on an inventory row. OMNISCIENCE opens `/admin/ironclad/?view=planning&productId=…&sku=…`. The exact component ID takes precedence over a historical SKU. A missing ID leaves the selection empty, even if another item now uses that SKU. Links without an ID require a unique exact SKU. The reverse link sends only the SKU and product ID. Prices, supplier terms and basket drafts remain in memory. Navigating away, refreshing or concealing the workspace discards the scenario.
 
 ## Evidence and timing
 

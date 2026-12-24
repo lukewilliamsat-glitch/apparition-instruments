@@ -8,6 +8,19 @@ export const windows=[7,30,90];
 export const defaults={span:30,lead:14,safety:7,cycle:30,slow:180,credit:false};
 const empty=()=>({7:0,30:0,90:0,direct:0,kit:0,pack:0,manual:0,last:null});
 
+// A historical SKU may have changed hands. Never substitute another item
+// when the linked product ID is missing, even if its old SKU is in use.
+export function resolveProduct(inventory,productId='',sku=''){
+ if(!productId&&!sku)return {query:'',row:null,notice:''};
+ const matches=inventory.filter(s=>productId?s.component_id===productId:s.sku===sku);
+ if(matches.length!==1)return {query:'',row:null,notice:matches.length?
+  'This link matches several records. No component was selected. Choose one from the list.':
+  'This product is unavailable in current inventory. No component was selected. Showing all stock.'};
+ const row=matches[0],renamed=sku&&row.sku!==sku;
+ return {row,query:row.sku||row.component_id,notice:renamed?
+  'The recorded SKU differs from the current one. The product ID matches. Check the selling unit before ordering.':''};
+}
+
 // Trust frozen per-unit requirements over current catalogue definitions. A
 // component quantity already recorded in singles must never be doubled again.
 export function aggregate({inventory,sales,today},overrides=new Map()){

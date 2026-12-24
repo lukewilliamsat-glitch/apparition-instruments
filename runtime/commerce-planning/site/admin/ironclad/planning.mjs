@@ -1,5 +1,5 @@
 import {loadPlan} from './planning-data.mjs?v=ironclad-vii';
-import {aggregate,forecast,defaults,windows,parseTiers,compare,basket} from './planning-model.mjs?v=ironclad-vii';
+import {resolveProduct,aggregate,forecast,defaults,windows,parseTiers,compare,basket} from './planning-model.mjs?v=ironclad-vii';
 import {money,pence} from './model.mjs?build=nocturne89-nexus';
 
 function el(tag,text,cls){
@@ -39,6 +39,7 @@ const grid=(...fields)=>block('ip-fields',...fields.map(f=>f.label));
 const actions=(...children)=>block('actions',...children);
 const metric=(label,value,detail)=>block('ip-metric',el('small',label),el('b',value),el('small',detail));
 const unitMoney=minor=>'£'+(minor/100).toFixed(4);
+const counted=(n,label)=>digits(n)+' '+label+(n===1?'':'s');
 const digits=value=>value?.toLocaleString('en-GB')??'—';
 const titleDay=day=>day?new Date(day+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}):'—';
 const note=(label,detail)=>block('ip-stack',el('strong',label),el('small',detail));
@@ -64,7 +65,7 @@ const link=(path,text)=>{
 };
 function reveal(node){node.hidden=false;node.scrollIntoView({block:'start',behavior:'instant'});node.focus({preventScroll:true});}
 
-export async function planner({repository,signal,go,sku}){
+export async function planner({repository,signal,go,sku,productId}){
  const data=await loadPlan(repository,signal);
  signal.throwIfAborted();
  const {inventory,today,sales}=data;
@@ -81,7 +82,9 @@ export async function planner({repository,signal,go,sku}){
   credit=input('Count all open receipts as arriving in time',false,'checkbox');
  const settingsError=el('p',null,'error');settingsError.setAttribute('role','alert');
  const span=select('Sales window',windows.map(x=>[x,x+' days']),defaults.span);
- const search=input('Search component or SKU',sku,'search'),filter=select('Show',[['','All stock'],['due','Reorder'],['risk','Before next delivery'],['idle','Slow stock'],['blocked','Review / inactive'],['missing','Cost gaps']]);
+ const choice=resolveProduct(inventory,productId,sku),notice=el('p',choice.notice,'ip-hint');
+ notice.hidden=!choice.notice;
+ const search=input('Search component or SKU',choice.query,'search'),filter=select('Show',[['','All stock'],['due','Reorder'],['risk','Before next delivery'],['idle','Slow stock'],['blocked','Review / inactive'],['missing','Cost gaps']]);
  filters.append(el('summary','Forecast assumptions'),grid(lead,safety,cycle,slow),credit.label,
   el('p','Use your supplier’s lead time. Reorder when stock is at or below lead time plus safety cover. Top up by a further order cycle. Cover excludes incoming stock. Only count open receipts when all will arrive in time.'),
   actions(button('Update forecast',()=>{try{
@@ -90,7 +93,7 @@ export async function planner({repository,signal,go,sku}){
   }catch(e){settingsError.textContent=e.message;}},true)),settingsError);
  const jump=button('View baskets',()=>reveal(basketArea));jump.hidden=true;
  const toolbar=block('ip-toolbar',search.label,filter.label,span.label,jump);
- panel.append(top,scope,metrics,filters,evidence,toolbar,status,listing,review,basketArea);
+ panel.append(top,scope,metrics,filters,evidence,notice,toolbar,status,listing,review,basketArea);
  let config={...defaults},summary,rows=[],offset=0,selected=null,active='',comparison=null;
  const overrides=new Set(),drafts=new Map(),termsBySupplier=new Map(),quotes=new Map();
  const inactive=s=>data.inactive?data.inactive.has(s.component_id):null;
@@ -106,13 +109,13 @@ export async function planner({repository,signal,go,sku}){
   scope.textContent='Through '+titleDay(new Date(Date.parse(today)-86400000).toISOString().slice(0,10))+' · '+(sales?sales.orders.length+(sales.orders.length===1?' paid order':' paid orders')+' in 90 complete UK days':'Sales unavailable')+' · '+config.lead+' days lead + '+config.safety+' safety + '+config.cycle+' cycle'+(config.credit?' · Incoming included':'');
   metrics.replaceChildren(metric('Reorder',sales?rows.filter(r=>r.due).length:'—',incomplete?'Mapped demand only':'Components due now'),
    metric('At risk',sales?rows.filter(r=>r.risk&&!r.blocked).length:'—','May run out before delivery'),
-   metric('Slow stock',incomplete?'—':money(total),incomplete?'Coverage incomplete':idle.length+' items · '+unknown+' unpriced'),
+   metric('Slow stock',incomplete?'—':money(total),incomplete?'Coverage incomplete':counted(idle.length,'item')+' · '+unknown+' unpriced'),
    metric('Cost gaps',missing,'Items with missing or disputed costs'));
   evidence.replaceChildren(el('summary',!sales?'Sales could not be verified':incomplete?'Partial demand · '+summary.unresolved+' unresolved lines or groups':'How these forecasts work'));
   evidence.classList.toggle('ip-warning',incomplete||!data.inactive);
   if(!sales)evidence.append(el('p','Refresh to retry. Sales rates, reorder quantities and slow stock are unavailable. Stock counts are shown separately.'));
   if(sales){
-   evidence.append(el('p',summary.lines+' order lines · '+sales.excluded+' records excluded · '+summary.partial+' partially refunded orders included at their original quantities. Test, archived, cancelled and fully refunded orders are excluded.'),
+   evidence.append(el('p',counted(summary.lines,'order line')+' · '+counted(sales.excluded,'record')+' excluded · '+counted(summary.partial,'partially refunded order')+' included at original quantities. Test, archived, cancelled and fully refunded orders are excluded.'),
     el('p','Each physical unit is counted once from the saved order, including kit parts and saved set requirements. No deduction is inferred for loose manufacturing inputs. Historical sales are not adjusted for out-of-stock days.'),
     el('p','Slow stock has no mapped demand in 90 days or at least '+config.slow+' days of cover at that rate. Value uses available units at average recorded cost. Unpriced or disputed stock is excluded.'));
    if(incomplete)evidence.append(el('p','Unresolved lines are excluded. The rates below are lower bounds and may understate demand. Check the order history before buying.'));
@@ -159,7 +162,7 @@ export async function planner({repository,signal,go,sku}){
   if(offset+20<hits.length)pager.append(button('Next',()=>{offset+=20;paint();listing.scrollIntoView({block:'start'});}));
   listing.append(pager);
  }
- search.n.oninput=filter.n.onchange=()=>{offset=0;paint();};
+ search.n.oninput=filter.n.onchange=()=>{notice.hidden=true;offset=0;paint();};
  span.n.onchange=()=>{config.span=Number(span.n.value);refresh();};
 
  function inspect(id,scroll){
@@ -171,7 +174,7 @@ export async function planner({repository,signal,go,sku}){
    metric('Physical',digits(s.physical),digits(s.available)+' available'),
    metric('Trigger',sales?digits(row.trigger):'—',config.span+' day rate'),
    metric('Target',sales?digits(row.target):'—','Includes order cycle'),
-   metric('Costed value',money(row.known),digits(s.known_units)+' costed units')));
+   metric('Costed value',money(row.known),counted(s.known_units,'costed unit'))));
   if(sales)review.append(el('p','90-day use · '+u.direct+' loose units · '+u.pack+' in packs · '+u.kit+' in builds'+(u.manual?' · '+u.manual+' assumed from sets':'')+' · Last sale '+titleDay(u.last)));
   if(s.sku)review.append(link('/admin/omniscience/?sku='+encodeURIComponent(s.sku)+'&productId='+encodeURIComponent(id),'Compare selling prices ↗'));
   if(row.blocked)review.append(el('p','Confirm active status, holds and physical balances in Stock health before planning this item.','error'));
@@ -205,7 +208,7 @@ export async function planner({repository,signal,go,sku}){
     clear();try{
      const current=forecastFor(s,integer(delay,0,730));
      suggestion.textContent=(current.suggested==null?'No forecast quantity. Enter a quantity to compare.':
-      'Suggested purchase · '+digits(current.suggested)+' units'+(current.risk?' · Check arrivals before the lead time elapses.':''))+
+      'Suggested purchase · '+counted(current.suggested,'unit')+(current.risk?' · Check arrivals before the lead time elapses.':''))+
        (s.incoming?' · '+s.incoming+' already on order.':'')+(!summary.complete?' · Incomplete demand.':'');
      if(choose)wanted.n.value=current.suggested||'';
     }catch(e){suggestion.textContent=e.message;}
@@ -221,8 +224,8 @@ export async function planner({repository,signal,go,sku}){
      const {results,least,best}=compare(line,rest,terms);
      quotes.set(ref,line);
      const base=results[0],rate=row.units[config.span]/config.span;
-     display.append(block('ip-callout',note('Lowest basket total · '+least.quantity+' units',money(least.total)+' including delivery'),
-       note('Lowest landed unit · '+best.quantity+' units',unitMoney(best.unit)+' each · '+money(best.total-base.total)+' extra cash vs minimum')));
+     display.append(block('ip-callout',note('Lowest basket total · '+counted(least.quantity,'unit'),money(least.total)+' including delivery'),
+       note('Lowest landed unit · '+counted(best.quantity,'unit'),unitMoney(best.unit)+' each · '+money(best.total-base.total)+' extra cash vs minimum')));
      display.append(table('Supplier price break comparison',['Units','Goods','Landed each','Cover added','Basket total','Choice'],
       results.map(option=>{
        const stage=button(prior?'Replace line':'Add to basket',()=>{
@@ -275,9 +278,6 @@ export async function planner({repository,signal,go,sku}){
   }
  }
  refresh();
- if(sku){
-  const matches=inventory.filter(s=>s.sku===sku);
-  if(matches.length===1)inspect(matches[0].component_id,false);
- }
+ if(choice.row)inspect(choice.row.component_id,false);
  return panel;
 }

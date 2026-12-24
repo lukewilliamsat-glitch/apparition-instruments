@@ -55,6 +55,10 @@ async function journey(browser,width){
   await fits();
   if(process.env.IRON_SHOTS){
    fs.mkdirSync(process.env.IRON_SHOTS,{recursive:true});
+   await page.evaluate(async()=>{
+    window.scrollTo({top:0,behavior:'instant'});
+    await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));
+   });
    await page.screenshot({path:path.join(process.env.IRON_SHOTS,'iron-'+name+'-'+width+'.png'),fullPage:true});
   }
  };
@@ -62,6 +66,7 @@ async function journey(browser,width){
   await page.goto(origin+'/admin/ironclad/?view=planning');
   await page.locator('.ip-velocity').waitFor();
   assert.match(await page.locator('.ip').innerText(),/1 paid orders?/);
+  assert.match(await page.locator('.ip-metrics').first().innerText(),/1 item · 0 unpriced/);
   await capture('demand');
   await click('Plan '+inventory[0].sku);
   assert.equal(await page.getByLabel('Units to price').inputValue(),'16');
@@ -86,6 +91,20 @@ async function journey(browser,width){
   assert.equal(await field('Line total (£)').inputValue(),'53.00');
   assert.equal(await field('Quantity purchased').inputValue(),'100');
   assert.equal(await field('Amount paid (£)').inputValue(),'57.00');
+  // A reused historical SKU must never outrank the exact component ID.
+  if(width===390){
+   const base=origin+'/admin/ironclad/?view=planning&productId=';
+   await page.goto(base+'cap&sku='+inventory[1].sku);
+   await page.locator('.ip-review h3').first().waitFor();
+   assert.equal(await field('Search component or SKU').inputValue(),inventory[0].sku);
+   assert.equal(await page.locator('.ip-review h3').first().innerText(),inventory[0].name);
+   assert.match(await page.locator('.ip').innerText(),/recorded SKU differs/);
+   await page.goto(base+'retired&sku='+inventory[1].sku);
+   await page.locator('.ip-velocity').waitFor();
+   assert.match(await page.locator('.ip').innerText(),/No component was selected/);
+   assert.equal(await page.locator('.ip-review').isVisible(),false);
+   assert.equal(await field('Search component or SKU').inputValue(),'');
+  }
   assert.deepEqual(errors,[]);
   console.log('PASS IRONCLAD VII',width,'authenticated shell fixture, sales, quantity breaks, basket changes and unsaved purchase preview');
  }catch(e){console.log('IRONCLAD fixture',errors,(await page.locator('body').innerText()).slice(-950));throw e;}

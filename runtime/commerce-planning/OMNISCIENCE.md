@@ -1,6 +1,6 @@
 # OMNISCIENCE II
 
-Open **COMMAND → Overview → Financials → Channel pricing**. Pick a reporting period, then a product. The planning panel appears immediately below the period controls. An IRONCLAD link can preselect the exact SKU and product ID. A product absent from the period opens as a manual scenario. The user must choose between ambiguous matches.
+Open **COMMAND → Overview → Financials → Channel pricing**. Pick a reporting period, then a product. The planning panel appears immediately below the period controls. An IRONCLAD link can preselect the exact SKU and product ID. A product absent from the period opens as a manual scenario. Where several variants match a partial link, select the right record manually. **Open purchasing** passes the product ID and SKU together when both are available. Records without a SKU use the product ID alone. No prices or costs appear in the link.
 
 ## Interpreting the historical figures
 

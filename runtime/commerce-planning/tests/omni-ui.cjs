@@ -58,11 +58,17 @@ async function exercise(browser,size){
   assert.match(await planner.innerText(),/No orders in the selected period/);
   assert((await planner.innerText()).includes('AI-225P-OLD'));
   assert(!(await planner.innerText()).includes('TEST'));
+  const link=planner.getByRole('link',{name:/Open purchasing/});
+  const purchaseParams=async()=>Object.fromEntries(new URL(await link.getAttribute('href'),origin).searchParams);
+  assert.deepEqual(await purchaseParams(),{view:'planning',sku:'AI-225P-S01',productId:'cap-1'});
   await planner.locator('.oi-variants button').click();
+  assert.deepEqual(await purchaseParams(),{view:'planning',sku:'AI-225P-OLD',productId:'cap-1'});
   assert.equal(await input('cost').inputValue(),'2.45');
   assert.equal(await input('EBAY-price').inputValue(),'3.19');
-  await planner.locator('.oi-variants button').click();
-  assert.equal(await page.locator('#omniscience-workspace caption',{hasText:'Period by currency'}).count(),1);
+  await input('pricing-product').selectOption({label:'cap-2'});
+  assert.deepEqual(await purchaseParams(),{view:'planning',productId:'cap-2'});
+  assert.equal(await input('cost').inputValue(),'1.25');
+  await input('pricing-product').selectOption({label:'AI-225P-S01'});
   assert.equal(await input('cost').inputValue(),'0.86');
   for(const [key,value] of Object.entries({packaging:'0.20',target:'1','EBAY-postage':'0.93','EBAY-buyerPostage':'1.55','EBAY-fee':'13','EBAY-ad':'3','EBAY-fixed':'0.30','WEBSITE-fee':'2','WEBSITE-fixed':'0.20'}))await input(key).fill(value);
   await planner.getByRole('button',{name:/Copy eBay/}).click();
@@ -73,7 +79,9 @@ async function exercise(browser,size){
   assert.deepEqual(actual,['£2.84','£2.36']);
   const exportBtn=planner.getByRole('button',{name:'Export price comparison'});
   assert(await exportBtn.isVisible());
-  await planner.locator('.oi-gap').evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+  await planner.locator('.oi-block').last().evaluate(el=>scrollTo({top:scrollY+el.getBoundingClientRect().top-90,behavior:'instant'}));
+  await page.screenshot({path:path.join(out,'comparison-'+size+'.png')});
+  await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
   await page.screenshot({path:path.join(out,'omni-'+size+'.png'),fullPage:true});
   assert(await planner.evaluate(el=>el.scrollWidth<=el.clientWidth+1),'Pricing overflow at '+size);
   assert(await planner.evaluate(el=>[...el.querySelectorAll('input, select, button')].filter(x=>x.offsetWidth).every(x=>{

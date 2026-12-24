@@ -22,13 +22,14 @@ export function pricingPanel(d,{e,range,evidence,sku,productId,download}){
  const products=summary?.products||[];
  const requested=typeof sku==='string'&&sku.trim()&&sku.length<=200?sku:null;
  const requestedId=typeof productId==='string'&&productId.trim()&&productId.length<=200?productId:null;
- const matches=requested?products.filter(x=>x.sku===requested&&(!requestedId||x.id===requestedId)):[];
+ const requestedLabel=requested||requestedId;
+ const matches=requestedLabel?products.filter(x=>(!requested||x.sku===requested)&&(!requestedId||x.id===requestedId)):[];
  const main=e('details',null,'oi');main.id='channel-pricing';
  const title=e('summary'),headline=e('span',null,'oi-title');
  headline.append(e('small','OMNISCIENCE II'),e('strong','Channel pricing'));
  const headlineInfo=e('span',null,'oi-headline');
  title.append(headline,headlineInfo);main.append(title);
- main.open=!!requested;
+ main.open=!!requestedLabel;
  const content=e('div',null,'oi-body');main.append(content);
  const text=s=>e('p',s,'oi-note'),layout=(type='oi-grid')=>e('div',null,type);
  const action=(label,handler)=>{
@@ -46,14 +47,14 @@ export function pricingPanel(d,{e,range,evidence,sku,productId,download}){
  content.append(intro);
  const menu=layout('oi-menu'),where=e('label','SKU or product ID'),select=e('select');select.name='pricing-product';
  const option=(key,label)=>{const x=e('option',label);x.value=key;select.append(x);};
- option('',requested&&!matches.length?'Manual · '+requested:'Manual product');
+ option('',requestedLabel&&!matches.length?'Manual · '+requestedLabel:'Manual product');
  products.forEach((p,i)=>option(i,p.title));
- if(requested&&matches.length===1)select.value=String(products.indexOf(matches[0]));
- else if(!requested&&products.length)select.value='0';
+ if(requestedLabel&&matches.length===1)select.value=String(products.indexOf(matches[0]));
+ else if(!requestedLabel&&products.length)select.value='0';
  const getProduct=()=>select.value===''?null:products[Number(select.value)];
  const sourceLink=e('a','Open purchasing ↗');sourceLink.target='_blank';sourceLink.rel='noopener noreferrer';
  where.append(select);menu.append(where,sourceLink);intro.append(menu);
- if(requested&&matches.length!==1)intro.append(text(matches.length?'More than one product has this SKU. Select the matching product ID.':'No exact SKU match in this period. Try a wider period or enter a manual scenario.'));
+ if(requestedLabel&&matches.length!==1)intro.append(text(matches.length?'Several records match this link. Select the appropriate historical variant.':'No exact product match in this period. Try a wider period or enter a manual scenario.'));
  if(!summary)intro.append(text(evidence?.state==='limited'?'Select a period with 500 or fewer orders for recorded results.':'Current commercial evidence unavailable. You can still model a manual scenario.'));
  else if(!products.length)intro.append(text('No identified GBP sales on these channels in this period.'));
  const variants=layout('oi-variants');intro.append(variants);
@@ -100,13 +101,18 @@ export function pricingPanel(d,{e,range,evidence,sku,productId,download}){
   text('The maximum advertising rate replaces the entered advertising rate. Fixed fees and other channel rates stay the same. These are scenarios with flat charges per order. Add likely deductions yourself. They do not change listings, checkout prices or the ledger.'));
  results.append(notes);content.append(results);
  function seed(){
-  const p=getProduct(),key=p?.sku||(!p&&!matches.length?requested:null);
-  sourceLink.hidden=!key;
-  if(key)sourceLink.href='/admin/ironclad/?'+new URLSearchParams({view:'planning',sku:key});
+  const p=getProduct(),manual=!p&&!matches.length;
+  // Always carry the selected ID when present. An older SKU may now
+  // identify a different product, even when the original SKU is blank.
+  const key=p?.sku||(manual?requested:null),id=p?.id||(manual?requestedId:null);
+  const link=new URLSearchParams({view:'planning'});
+  if(key)link.set('sku',key);
+  if(id)link.set('productId',id);
+  sourceLink.hidden=!key&&!id;
+  if(!sourceLink.hidden)sourceLink.href='/admin/ironclad/?'+link;
   else sourceLink.removeAttribute('href');
   observed.replaceChildren();observed.hidden=!p;
   variants.replaceChildren();
-  const id=p?.id||(!p?requestedId:null);
   const related=id?products.filter(x=>x.id===id&&x!==p):[];
   variants.hidden=!related.length;
   if(related.length){
@@ -245,7 +251,7 @@ export function pricingPanel(d,{e,range,evidence,sku,productId,download}){
   gap.textContent=diff===0?'Both channels produce the same contribution.':
    (diff>0?'Website':'eBay')+' yields '+asGBP(Math.abs(diff))+' more per order, or '+asGBP(Math.abs(diff)*values.volume)+' across '+heading(values.volume,'order','orders')+'.';
   volume.append(text('Projected results assume identical orders and one deduction for the entered overhead. Figures exclude any taxes, labour, returns or other costs you have not entered.'));
-  output.push(['SKU or product',p?.title||(!matches.length&&requested)||'Manual product'],['Period',range.from,range.to],['Scenario in GBP','Website','eBay']);
+  output.push(['SKU or product',p?.title||(!matches.length&&requestedLabel)||'Manual product'],['Period',range.from,range.to],['Scenario in GBP','Website','eBay']);
   for(const [key,label] of Object.entries(inputLabels)){
    const cell=x=>x==null?'No threshold':['quantity','volume'].includes(key)?x:plain(x);
    output.push([label,cell(direct.input[key]),cell(market.input[key])]);

@@ -1,10 +1,18 @@
 import assert from 'node:assert/strict';
-import {forecast,aggregate,defaults,compare,parseTiers,basket,merchandise} from '../../../static/admin/ironclad/planning-model.mjs';
+import {resolveProduct,forecast,aggregate,defaults,compare,parseTiers,basket,merchandise} from '../../../static/admin/ironclad/planning-model.mjs';
 import {loadPlan,readDemand} from '../../../static/admin/ironclad/planning-data.mjs';
 const today='2026-04-05',day=n=>new Date(Date.parse(today)-n*86400000).toISOString().slice(0,10);
 const stock={component_id:'cap',sku:'CAP-S01',available:4,incoming:7,physical:5,
  revision:2,known_units:5,covered:5,reconciliation:false,pool:{units:5,available:4,
  onHand:5,costedUnits:5,knownValueMinor:170,balanceDelta:0,reservationIntegrity:'consistent'}};
+const renamed=[stock,{...stock,component_id:'new-owner',sku:'former-sku'}];
+assert.equal(resolveProduct(renamed,'cap','former-sku').row,stock);
+assert.equal(resolveProduct(renamed,'cap','former-sku').query,'CAP-S01');
+assert.match(resolveProduct(renamed,'cap','former-sku').notice,/recorded SKU differs/);
+assert.equal(resolveProduct(renamed,'unknown','former-sku').row,null);
+assert.equal(resolveProduct(renamed,'cap').row,stock);
+assert.equal(resolveProduct(renamed,'','CAP-S01').row,stock);
+assert.equal(resolveProduct([stock,stock],'','CAP-S01').row,null);
 const sales={orders:[
  {day:day(7),items:[{type:'component',quantity:2,productId:'cap',sku:'former-sku',snapshot:{componentId:'cap'}}]},
  {day:day(30),items:[{type:'kit',quantity:2,snapshot:{stockRequirements:[{componentId:'cap',quantity:2}]}}]},
