@@ -1,0 +1,22 @@
+name: Storefront visual and loading audit
+on:
+  push:
+    branches: [engineering/ascension-public-audit]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: npm install --prefix "$RUNNER_TEMP/pw" --ignore-scripts --no-audit --no-fund playwright@1.56.1 axe-core@4.10.3
+      - run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" CHROME="$(which google-chrome)" node runtime/ascend/public-audit.cjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: public-review
+          path: audit/
+          retention-days: 5
