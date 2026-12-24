@@ -38,19 +38,19 @@ jobs:
           echo "CHROME_BIN=$(which google-chrome)" >> "$GITHUB_ENV"
           echo "NODE_PATH=$RUNNER_TEMP/pw/node_modules" >> "$GITHUB_ENV"
       - name: Overlay candidate
-        run: cp -r runtime/forge2/site/. static/
-      - name: shop acceptance
-        if: ${{ !cancelled() }}
-        run: node runtime/forge2/shop-test.cjs
+        run: cp -r runtime/forge2/site/. static/ && node runtime/forge2/model-test.mjs
       - name: kit acceptance
         if: ${{ !cancelled() }}
         run: node runtime/forge2/kit-test.cjs
-      - name: hub acceptance
-        if: ${{ !cancelled() }}
-        run: node runtime/forge2/hub-test.cjs
       - name: forge acceptance
         if: ${{ !cancelled() }}
         run: node runtime/forge2/forge-test.cjs
+      - name: shop acceptance
+        if: ${{ !cancelled() }}
+        run: node runtime/forge2/shop-test.cjs
+      - name: hub acceptance
+        if: ${{ !cancelled() }}
+        run: node runtime/forge2/hub-test.cjs
       - name: Save review images
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

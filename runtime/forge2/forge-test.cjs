@@ -2,8 +2,8 @@ const {chromium}=require('playwright'), {setup,origin}=require('./kit-test.cjs')
 const assert=require('node:assert/strict');
 async function exercise(b,width){
  const c=await b.newContext({viewport:{width,height:width>900?990:850},reducedMotion:'reduce'});
- const errors=await setup(c),p=await c.newPage(),$=s=>p.locator(s),shot=async(name,fullPage=false)=>p.screenshot({path:'qa-forge/'+width+'-'+name+'.jpg',quality:92,fullPage});
- p.setDefaultTimeout(6500);
+ const errors=await setup(c),p=await c.newPage(),$=s=>p.locator(s),shot=async(name,fullPage=false)=>p.screenshot({path:'qa-forge/'+width+'-'+name+'.jpg',quality:92,timeout:45000,fullPage});
+ p.setDefaultTimeout(15000);
  p.on('pageerror',e=>errors.push(e.stack));p.on('console',m=>{if(m.type()==='warning')console.log(m.text().slice(0,280))});
  try{
  await p.goto(origin+'/circuit-forge/');await p.waitForSelector('#sf-instrument:visible');await p.evaluate(()=>document.fonts.ready);

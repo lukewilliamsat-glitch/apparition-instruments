@@ -144,7 +144,7 @@ async function check(browser,width,scenario='build') {
     }
     await shot('start');
     assert.equal(await $('#kit-assembly .lp-spot').count(),6);
-    assert.equal(await $('#treble-bleed-options').isDisabled(),true);
+    assert.equal(await $('#treble-bleed-options').evaluate(group=>group.disabled && group.querySelector('input[value=none]').matches(':disabled')),true);
     assert.equal(await $('#add-to-basket').isEnabled(),true);
     assert.equal(await $('[data-cap=neck]').first().textContent(),'0.022 µF');
     assert.equal(await $('[data-cap=bridge]').first().textContent(),'0.047 µF');
@@ -206,7 +206,7 @@ async function check(browser,width,scenario='build') {
     assert.match(await $('#add-to-basket').textContent(),/Save changes/);
     await price('£69.99');
     await choose('wiring','50s');
-    assert.equal(await $('#treble-bleed-options').isDisabled(),true);
+    assert.equal(await $('#treble-bleed-options').evaluate(group=>group.disabled && group.querySelector('input[value=none]').matches(':disabled')),true);
     assert.equal(await $('#kit-assembly .lp-art').evaluate(n=>n.innerHTML.includes('#lp-bleed"')),false);
     await price('£59.99');
     await $('#kit-options [type=reset]').click();

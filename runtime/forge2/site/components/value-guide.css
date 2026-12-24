@@ -42,3 +42,7 @@
  #main.wc .value-guide .vg-picker{display:grid;gap:4px}
  #main.wc .value-guide .vg-actions{justify-content:space-between;gap:0 8px}
 }
+/* Use the ordinary plus present in the fallback fonts on desktop. */
+@media(min-width:961px){
+ #main.wc .u-label button.u-inspect::before{content:"+";font:500 16px/1 var(--u-sans)}
+}
