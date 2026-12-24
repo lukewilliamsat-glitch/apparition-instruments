@@ -40,11 +40,11 @@ async function build() {
         assert.ok(!rel.startsWith('..') && fs.statSync(absolute).isFile(), rel);
         if (args.kind==='dynamic-import') {
           // Keep existing account, engineering and 3D entry points lazy.
-          if (rel===stage) return {path:path.join(dest,stage),namespace:'file',external:true};
-          return {path:absolute,namespace:'file',external:true,suffix};
+          if (rel===stage) return {path:'/'+prefix+'/'+stage,external:true};
+          return {path:'/'+rel+suffix,external:true};
         }
         // This module computes the site's deployment root from its own URL.
-        if (rel==='deployment.mjs') return {path:absolute,namespace:'file',external:true,suffix};
+        if (rel==='deployment.mjs') return {path:'/'+rel+suffix,external:true};
         return {path:absolute};
       });
     }}]
@@ -58,7 +58,7 @@ async function build() {
     // Check that all generated imports still resolve inside the static tree.
     for(const edge of result.metafile.outputs[path.relative(root,out.path)].imports){
       const specifier=edge.path.split('?')[0];
-      const absolute=path.resolve(edge.external ? path.dirname(out.path) : root,specifier);
+      const absolute=path.resolve(root,edge.external ? '.'+specifier : specifier);
       assert.ok(absolute.startsWith(root+path.sep) && (outputs.has(absolute)||fs.existsSync(absolute)),
         'Invalid import from '+rel+' to '+edge.path);
     }
