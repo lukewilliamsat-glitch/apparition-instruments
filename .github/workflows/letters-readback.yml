@@ -27,14 +27,13 @@ jobs:
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          from urllib.request import urlopen
+          from subprocess import check_output
           import difflib,re
           failed=[]
           for name in Path('CHANGED').read_text().splitlines()+['wiring-kits/index.html','basket/index.html','checkout/index.html']:
             path='/'+name.removesuffix('index.html')
             expected=Path('static',name).read_bytes()
-            with urlopen('https://apparitioninstruments.co.uk'+path,timeout=15) as res:
-              data=res.read()
+            data=check_output(['curl','-fsS','--max-time','18','https://apparitioninstruments.co.uk'+path])
             if data==expected:print('MATCH',path);continue
             print('DIFFERENCE',path,len(expected),len(data))
             if path=='/privacy/':
