@@ -1,5 +1,13 @@
 # CURRENT STATE — Apparition Instruments
 
+## Signal Forge II, Kit Builder, Luthier Hub and Components · 24 December 2026
+
+The combined candidate is built on release 50 (commit `a4c317190d4f373735c69ffea4ce882abc0f159e`, artifact `17765233374`). Its recovery deployment is `bbb4cd90-d40b-4250-8434-f956544d64a9`. The 848-file build changes 37 static assets. Its manifest SHA256 is `97d285a74b8a1b1ca2c4f965928a64a4c54fc2f9c62f5efd77b171350f3863e4`. The protected workflow repeats the [isolated acceptance run](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/51598649971) before the two owner reviews. See [the operator notes](runtime/forge2/README.md) for checks and model limits.
+
+- Signal Forge II opens the instrument view from Interactive Tools. Select pickups, turn controls, pin and recall a response, inspect the web-cleared SV-017 and transfer exact supported configurations to Kit Builder. The 3D cavity is a reference. Circuit Lab shows the configured connections.
+- Kit Builder shows the selected harness from the rear and links back through the existing project handoff. The Hub follows the volume and tone wiring, with a 4 kHz model reading and seven guide entry points. The catalogue recognises equivalent electrical units, capacitor codes and supported bleed types.
+- Public UI only. No database migration, campaign activation, inventory write, checkout change, homepage change or ANCHOR action. The browser suites use fixtures. Deployment still requires approval of phoenix66-production followed by phoenix66-preview.
+
 ## WELCOME III, IRONCLAD VII and OMNISCIENCE II · 24 December 2026
 
 This release candidate starts from the verified WELCOME II package `17681822586` described below. The recovery deployment is `b6b033bc-7480-45e9-87e1-5ac00fea7119`. The candidate contains 837 files, 27 changes, manifest SHA256 `ccdc54fc493dbff06d331c2a03ac932f3df65d9aa74db4aa7038fc9db5d95b87`. The [new feature and layout checks](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/51578134107) and [earlier storefront regressions](https://github.com/lukewilliamsat-glitch/apparition-instruments/actions/runs/51577003797) are repeated by the protected workflow before approval. See `runtime/commerce-planning/` for evidence, methodology and tests.

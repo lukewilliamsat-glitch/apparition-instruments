@@ -1,0 +1,243 @@
+/* A fourth destination alongside the existing sticky studio links. */
+.kit-page .kit-main .u-locations #show-assembly {
+  min-height:45px;
+  padding:4px 5px;
+  background:none;
+  color:#edcd92;
+  font:600 14px/1.25 var(--u-sans);
+  border:none;
+  border-bottom:2px solid transparent;
+  margin-bottom:-1px;
+  cursor:pointer;
+}
+.kit-page .kit-main .u-locations #show-assembly:hover {border-color:currentColor}
+.kit-page .kit-main .u-locations a:nth-of-type(1)::before {content:'01'}
+.kit-page .kit-main .u-locations a:nth-of-type(2)::before {content:'02'}
+#kit-assembly {
+  --paper:#eee5d2;
+  --ink:#242019;
+  --brass:#745625;
+  --rule:#825f283d;
+  background:#191a16;
+  color:var(--u-cream);
+  border-radius:6px;
+  border:1px solid var(--edge);
+  scroll-margin-block:var(--offset) calc(14px + var(--buy-h));
+  isolation:isolate;
+  min-width:0;
+  flex:none;
+}
+#kit-assembly .lp-paper {
+  background:
+    linear-gradient(90deg,#866b3d0e 1px,transparent 1px) center / 22px 22px,
+    linear-gradient(#866b3d0e 1px,transparent 1px) center / 22px 22px,
+    radial-gradient(ellipse at 35% 41%,#fffcf6 4%,var(--paper) 80%);
+  color:var(--ink);
+  border-radius:5px 5px 0 0;
+  padding:0 clamp(12px,1.4vw,22px);
+}
+#kit-assembly .lp-caption,
+#kit-assembly .lp-inspector,
+#kit-assembly #kit-project-context {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px 16px;
+}
+#kit-assembly .lp-caption {
+  padding:13px 0 9px;
+  border-bottom:1px solid var(--rule);
+}
+#kit-assembly .lp-caption h2,
+#kit-assembly .lp-title {
+  font:400 clamp(23px,1.9vw,33px)/1.1 var(--u-serif);
+  letter-spacing:-.025em;
+  color:inherit;
+  margin:0;
+}
+#kit-assembly .lp-caption span {
+  font:500 11px/1.5 var(--u-mono);
+  text-transform:uppercase;
+  letter-spacing:.09em;
+  text-align:right;
+  color:#62471f;
+}
+#kit-assembly .lp-stage {
+  position:relative;
+  width:min(100%,max(460px,62dvh),740px);
+  margin:0 auto;
+  aspect-ratio:690 / 398;
+}
+#kit-assembly .lp-art,
+#kit-assembly .lp-art svg {
+  display:block;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+#kit-assembly .lp-art .lp-shade {filter:drop-shadow(3px 7px 4px #39291360)}
+#kit-assembly button {
+  cursor:pointer;
+  border:none;
+  box-sizing:border-box;
+  padding:0;
+  margin:0;
+  text-transform:none;
+  background:none;
+  font:600 14px/1.35 var(--u-sans);
+  color:inherit;
+  letter-spacing:0;
+}
+#kit-assembly .lp-spot {
+  display:grid;
+  position:absolute;
+  transform:translate(-50%,-50%);
+  width:20%;
+  height:34.7%;
+  border-radius:50%;
+  border:2px solid transparent;
+  transition:background-color .12s,border-color .12s;
+}
+#kit-assembly .lp-spot.lp-cap {
+  width:22%;
+  height:max(20%,44px);
+  border-radius:9px;
+}
+#kit-assembly .lp-spot::after {
+  content:'+';
+  display:grid;
+  place-content:center;
+  position:absolute;
+  inset:-3px -4px auto auto;
+  width:clamp(18px,1.55vw,24px);
+  aspect-ratio:1;
+  font:500 clamp(15px,1.35vw,20px)/1 var(--u-sans);
+  border-radius:50%;
+  box-shadow:0 1px 4px #36281638;
+  color:#fff3d7;
+  background:#28251e;
+  border:1px solid var(--paper);
+}
+#kit-assembly .lp-spot:is(:hover,[aria-pressed=true]) {
+  border-color:#84601d;
+  background-color:#f5bf401a;
+}
+#kit-assembly .lp-spot[aria-pressed=true]::after {content:'✓';background:#79561a}
+#kit-assembly .lp-strip {
+  border-top:1px solid var(--rule);
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+}
+#kit-assembly .lp-strip button {
+  min-height:45px;
+  color:#43311a;
+  padding:7px 4px;
+  border-bottom:3px solid transparent;
+  overflow-wrap:anywhere;
+}
+#kit-assembly .lp-strip button[aria-pressed=true] {
+  background:#7c530f12;
+  border-bottom-color:#8a621e;
+  color:#281c0c;
+}
+#kit-assembly .lp-strip button:hover {background:#7c530f21}
+#kit-assembly .lp-inspector {padding:13px clamp(12px,1.4vw,22px)}
+#kit-assembly .lp-title {font-size:clamp(21px,1.65vw,26px)}
+#kit-assembly .lp-description,
+#kit-assembly #kit-project-context p {
+  margin:5px 0 0;
+  font:400 14px/1.45 var(--u-sans);
+  color:#e5dece;
+  overflow-wrap:anywhere;
+  max-width:58ch;
+}
+#kit-assembly .lp-edit {
+  flex:none;
+  min-height:44px;
+  padding:8px 14px;
+  border:1px solid #a68751;
+  border-radius:4px;
+  color:#f5d599;
+}
+#kit-assembly .lp-edit:hover {color:#151510;background:#efcf96}
+#kit-assembly #kit-project-context {
+  border-top:1px solid var(--u-line);
+  padding:3px clamp(12px,1.4vw,22px);
+}
+#kit-assembly #kit-project-context a {
+  flex:none;
+  display:flex;
+  align-items:center;
+  min-height:44px;
+  font:600 14px/1.4 var(--u-sans);
+  color:#edcd92;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+#kit-assembly #kit-project-context p {
+  font-size:13px;
+  margin:6px 0;
+  color:#ccc5b6;
+}
+/* Keep the existing radios, prices and access to the explanatory notes. */
+#kit-options [data-option=wiring] .choices {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:6px;
+}
+#kit-options [data-option=wiring] .choice {
+  display:flex;
+  align-items:flex-start;
+  justify-content:flex-start;
+  flex-direction:column;
+  gap:7px;
+  padding:10px;
+  font-size:14px;
+  min-height:112px;
+  overflow-wrap:anywhere;
+}
+#kit-options [data-option=wiring] .choice small:not([data-option-price]) {
+  position:absolute;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+}
+#kit-options [data-option=wiring] .choice small[data-option-price] {margin-top:5px}
+#kit-options .choice:has(input:focus-visible) {outline:2px solid #f2d9ad;outline-offset:3px}
+#kit-options .choice-with-info:has(input:checked) .choice-visual {border-color:#e1be80}
+@media (min-width:960px) and (max-width:1140px) {
+  #kit-assembly #kit-project-context {display:block;padding-block:0 5px}
+  #kit-assembly #kit-project-context p {margin-top:0}
+}
+@media (max-width:959px) {
+  .kit-page .kit-main .u-locations #show-assembly {flex:auto}
+  #kit-assembly .lp-stage {width:min(100%,575px)}
+  .kit-page main.kit-main .kit-intro {padding-block:12px 15px}
+  .kit-page main.kit-main .kit-intro .text-link {margin-bottom:6px}
+}
+@media (max-width:690px) {
+  .kit-page .kit-main .u-locations #show-assembly {font-size:13px;min-height:47px;padding-inline:3px}
+  #kit-assembly .lp-strip button {font-size:13px}
+  #kit-assembly .lp-caption {padding-block:10px 7px}
+  #kit-assembly .lp-caption span {font-size:10px;max-width:14ch}
+  #kit-assembly .lp-spot::after {right:-6px;top:-5px}
+  #kit-assembly .lp-inspector {padding-block:11px;gap:8px}
+  #kit-assembly .lp-description {font-size:13px}
+  #kit-assembly .lp-edit {padding:6px 9px;font-size:13px;max-width:110px}
+  #kit-assembly #kit-project-context {display:block;padding-block:0 4px}
+  #kit-assembly #kit-project-context p {margin-top:0;font-size:12px}
+  #kit-options [data-option=wiring] .choice {padding:9px 7px;min-height:104px}
+}
+@media (max-width:364px) {
+  .kit-page .kit-main .u-locations :is(a,#show-assembly) {font-size:12px}
+  #kit-assembly .lp-inspector {flex-wrap:wrap}
+  #kit-assembly .lp-edit {max-width:none}
+  #kit-options [data-option=wiring] .choice {padding:9px 5px;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce) {
+  #kit-assembly .lp-spot {transition:none}
+}
+@media print {
+  .kit-page .kit-main .u-locations, #kit-assembly {display:none}
+}
