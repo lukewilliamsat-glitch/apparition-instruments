@@ -69,7 +69,7 @@ export function mountGuitar({shell,getCircuit,getInstrument,apply,start}){
  }
  q('.sf-title').onclick=()=>{
   const current=getInstrument(),family=instrumentFamily(current);
-  q('dialog select').value=family==='sg'?'sg':family==='strat'&&current.layout==='HH'?'strat-hh':family==='custom'?'custom':matchingReference(current)||'custom';
+  q('dialog select').value=family==='sg'?'sg':family==='strat'&&current.layout==='HH'?'strat-hh':current.family==='custom'?'custom':matchingReference(current)||'custom';
   switcher.showModal();
  };
  q('[data-cancel]').onclick=()=>switcher.close();
@@ -190,7 +190,7 @@ export function mountGuitar({shell,getCircuit,getInstrument,apply,start}){
   }
   for(const p of i.pickups){
    const get=n=>n.pickups.find(a=>a.position===p.position);
-   field(q('.sf-pickups'),label[p.position]+(p.type==='single'?' single coil':' humbucker'),pickupOptions(p.type).map(o=>[o.value,o.label]),n=>get(n).assumption,(n,v)=>{get(n).assumption=v;},p.position+'Pickup');
+   field(q('.sf-pickups'),label[p.position]+(p.type==='single'?' single coil':' humbucker'),pickupOptions(p.type,p.assumption).map(o=>[o.value,o.label]),n=>get(n).assumption,(n,v)=>{get(n).assumption=v;},p.position+'Pickup');
    const select=q('[data-field="'+p.position+'Pickup"]');
    values.push(n=>{
     const preset=pickupPresets[get(n).assumption];
@@ -228,9 +228,9 @@ export function mountGuitar({shell,getCircuit,getInstrument,apply,start}){
  }
  function sync(){
   const i=getInstrument(),circuit=getCircuit(),ref=matchingReference(i),family=instrumentFamily(i),dual=ref==='les-paul',lp=dual&&family==='les-paul';
-  const signature=JSON.stringify([ref,i.layout,i.selector.family,i.pickups.map(p=>p.type),i.controls.map(p=>[p.id,p.role,p.capacitorGroup]),dual?null:i.wiring]);
+  const signature=JSON.stringify([ref,i.layout,i.selector.family,i.pickups.map(p=>p.type==='humbucker'&&p.assumption==='single'?'legacy':p.type),i.controls.map(p=>[p.id,p.role,p.capacitorGroup]),dual?null:i.wiring]);
   if(identity!==signature){layout(i,dual);identity=signature;}
-  const name=family==='custom'?'Custom':({sg:'SG',strat:'Strat',superstrat:'Superstrat',tele:'Tele'})[family]||referenceNames[ref]||instrumentFamilies[family];
+  const name=i.family==='custom'?'Custom':({sg:'SG',strat:'Strat',superstrat:'Superstrat',tele:'Tele'})[family]||referenceNames[ref]||instrumentFamilies[family];
   const selected=selections[i.selector.selection-1]||[];
   currentTitle=[name,label[i.wiring],selected.map(p=>label[p]).join(' + ')].filter(Boolean).join(' · ');
   q('.sf-title span').textContent=name;

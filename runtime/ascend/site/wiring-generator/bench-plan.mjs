@@ -11,7 +11,10 @@ export const selectorTypes = new Set(['toggle', 'blade', 'blade3', 'blade5', 'su
 export const pickups = new Set(['singlecoil', 'p90', 'humbucker']);
 const options = ['switchFitted', 'switchWired', 'jackWired', 'pickupsFitted'];
 const settings = prefs => Object.fromEntries(options.map(name => [name, prefs?.[name] === true]));
-export const benchIdentity = c => c.state.guitar + '|' + buildIdentity(c);
+// The actuator state changes the live contact display, never the installation.
+export const benchIdentity = c => c.state.guitar + '|' + buildIdentity({...c,
+  components:c.components.map(p => p.type==='dpdt' ?
+    {...p,value:p.value?.replace(/^(UP|DOWN)\s*·\s*/,'')} : p)});
 export const benchKey = c => progressKey(benchIdentity(c)).replace('-v3-', '-v4-');
 export function sessionKey(c, route, prefs) {
   return benchKey(c) + '-' + route + (route === 'kit' ? '-' + Object.values(settings(prefs)).map(Number).join('') : '');
@@ -61,7 +64,7 @@ export function planBuild(circuit, guide, route, prefs, assembly = null) {
     if (selector && !hardware.switchFitted) add('switch','Install the selector switch',
       'Route the leads without trapping them. Check which position selects the neck, then secure the switch. Identify the terminals on the actual switch before wiring.',[selector.id]);
     if (bucket.selector.length) add('selector',
-      (hardware.switchWired ? 'Check the switch connections to ' : 'Connect the switch to ') + (twoVolumes ? 'neck and bridge volume' : 'the master controls'),
+      (hardware.switchWired ? 'Check the switch connections to ' : 'Connect the switch to ') + (twoVolumes ? 'the neck and bridge volume pots' : 'the master controls'),
       hardware.switchWired ? 'Trace the existing switch leads against the endpoints below. Leave matching joints intact.' :
       selector?.type === 'toggle' ? 'Take each volume output to its own switch input. Join the two output contacts if separate. Check the frame ground.' :
       'Confirm the common and throws for each pole using the actual switch. Follow the functional labels below. Leave matching links intact.',

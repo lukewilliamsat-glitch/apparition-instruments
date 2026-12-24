@@ -23,7 +23,7 @@ export function mountResponse(el,{getInstrument,apply,jump}){
  <div class="sf-panels"></div>
  <div class="sf-probe"><output></output><input type="range" min="0" max="300" step="1" value="170" aria-label="Inspect model frequency">
  </div>
- <div class="sf-reading"><span data-selected></span><span data-a></span><span data-b></span><span data-gap></span></div>
+ <div class="sf-reading"><span data-selected></span><span data-a></span><span data-b></span><span data-gap></span><span data-balance></span></div>
  <p data-limits></p></div><p data-memory></p>`;
  const q=s=>el.querySelector(s),pin=q('[data-pin]'),recall=q('[data-recall]'),range=q('input');
  let a,live,position,signature='',plots=[];
@@ -77,7 +77,11 @@ export function mountResponse(el,{getInstrument,apply,jump}){
   q('[data-a]').textContent=a?'A  '+db(x):'';
   q('[data-b]').textContent=live.samples?(a?'B  ':'')+db(y):'';
   q('[data-gap]').textContent=difference?'Δ '+difference:'';
-  range.setAttribute('aria-valuetext',[f,...readings,...live.paired?['combined '+db(y)]:[]].join(', '));
+  const neck=live.channels.neck?.samples?.[k],bridge=live.channels.bridge?.samples?.[k];
+  const differenceNB=bridge-neck;
+  const balance=Math.min(neck,bridge)>dbFloor?(Math.abs(differenceNB)<.05?'Neck and bridge match here':'Bridge '+db(differenceNB)+' vs neck'):'';
+  q('[data-balance]').textContent=balance;
+  range.setAttribute('aria-valuetext',[f,...readings,...(live.paired?['combined '+db(y)]:[]),balance].filter(Boolean).join(', '));
  }
  function paint(){
   const ids=Object.keys(live.channels);
@@ -110,7 +114,7 @@ export function mountResponse(el,{getInstrument,apply,jump}){
    get('.sf-zero').style.top=position(0)+'%';
    get('[data-unavailable]').textContent=reason||'';
   }
-  q('[data-limits]').textContent='Gold shows each pickup alone, on the same scale.'+(live.paired?' White dashes show the combined output with equal, in-phase sources.':'')+' Drag either curve to inspect both.';
+  q('[data-limits]').textContent='Gold shows each pickup alone, on the same scale.'+(live.paired?' White dashes show the combined output with equal, in-phase sources.':'')+' Drag a curve to inspect all positions.';
   inspect();
  }
  range.oninput=inspect;

@@ -57,7 +57,7 @@ async function unit(){
  await assert.rejects(book.save(payload),/same confirmed/);
  assert.equal(calls.length,2);
  book.close();await assert.rejects(book.list(),/same confirmed/);
- console.log('PASS guitar records, 8 starter circuits, redacted handoffs, retry IDs, ownership and stale revisions');
+ console.log('PASS guitar records, '+Object.keys(G.starters).length+' starter circuits, redacted handoffs, retry IDs, ownership and stale revisions');
 }
 async function fixture(context){
  const errors=await setup(context);
@@ -105,6 +105,19 @@ async function run(browser,width){
  page.on('pageerror',e=>errors.push(e.stack));
  page.setDefaultTimeout(10000);
  try{
+  let guest;
+  if(width===390){
+   guest=await context.newPage();guest.setDefaultTimeout(10000);
+   guest.on('pageerror',e=>errors.push(e.stack));
+   await guest.goto(origin+'/circuit-forge/');
+   await guest.locator('#sf-save-instrument button').click();
+   const authLink=guest.locator('#guitar-editor .gr-body a');
+   assert.equal(await authLink.getAttribute('target'),'_blank');
+   assert((await authLink.getAttribute('rel')).includes('noopener'));
+   assert.equal(await authLink.getAttribute('href'),'/account/');
+   assert.equal(await guest.locator('#guitar-editor input').count(),0);
+   assert.deepEqual(db.operations,[]);
+  }
   await page.goto(origin+'/account/');
   await $('#signin-form').waitFor();await fit();await shot('signin');
   await $('#signin-form [name=email]').fill(confirmed.email);
@@ -116,6 +129,13 @@ async function run(browser,width){
   assert.equal(await $('.gc-list button').count(),3);
   assert(!(await $('#instrument-collection').textContent()).includes(deniedTitle));await fit();
   await shot('guitars');
+  if(guest){
+   await guest.locator('#guitar-editor .gr-body button').click();
+   await guest.locator('#guitar-editor [name=destination]').selectOption(db.projects[0].id);
+   await guest.locator('#guitar-editor [name=bridge]').waitFor();
+   assert.equal(await guest.locator('#guitar-editor [name=bridge]').inputValue(),'JB');
+   assert.deepEqual(db.operations,[]);
+  }
   await $('.gc-preview button').click();await $('#guitar-settings').waitFor();
   assert.match(await $('#guitar-settings').textContent(),/0\.022/);await fit();
   await $('.gc-preview button').click();
@@ -138,9 +158,13 @@ async function run(browser,width){
    assert.equal(await field('state').inputValue(),'planned');
    await field('bridge').fill('Custom 5');
    await field('bridgeDCR').fill('14.1');
+   assert(await field('neck').evaluate(n=>n.clientWidth>=135),'Pickup field too narrow');
    await shot('save',false);
    await $('#guitar-editor button[type=submit]').click();
    await $('#guitar-editor .gr-body a.gr-action').waitFor();
+   const storage=await page.evaluate(()=>JSON.stringify([localStorage,sessionStorage]));
+   assert(!/SECRET-|Black Winter|Custom 5/.test(storage));
+   assert(!/SECRET-|Black Winter|Custom 5/.test(decodeURIComponent(page.url())));
    assert.deepEqual(db.operations,['save']);
    assert.equal(db.versions[0].workspace.components[1].fields.measured_dcr_ohm,14100);
    assert.equal(db.revisions[0].snapshot.electronics.configuration.neckCap,'0.047');
@@ -156,6 +180,7 @@ async function run(browser,width){
    assert.deepEqual(db.operations,['save','create']);
   }
   await $('#account-signout').click();await $('#signin-form').waitFor();
+  if(guest)await guest.locator('#guitar-editor').waitFor({state:'detached'});
   assert.equal(await $('#instrument-collection').textContent(),'');
   assert.equal(await $('#my-orders-list').textContent(),'');
   assert.deepEqual(errors,[]);

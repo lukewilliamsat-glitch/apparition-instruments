@@ -1,5 +1,5 @@
 import {allowed} from '../../wiring-generator/model.mjs?build=afbac1358e782b588d222960eebb03f170a026bb';
-import {componentPresets,pickupPresets,pickupType,pickupName} from '../../electronics/response/assumptions.mjs?v=sf3';
+import {componentPresets,pickupPresets,pickupOptions} from '../../electronics/response/assumptions.mjs?v=sf3';
 import {modelFor,editable,diagnostics,makeInstrumentCircuit,study,title} from './analysis.mjs';
 import {bindChart,finding,toleranceText,names,describe} from './graph.mjs';
 import {inspection,shopping,esc} from './parts.mjs?v=sf3';
@@ -22,7 +22,7 @@ function settings(i,ch){
  '<div class="ar-pair">'+select('Tone cap','capacitor',allowed.neckCap.map(x=>[x,Number(x)*1000+' nF']),tone.capacitor)+
  select('Treble bleed','bleed',[['none','None'],['prs','180 pF'],['cap','1 nF'],['duncan','Parallel RC']],vol.bleed)+'</div>'+
  '<div class="ar-pair">'+select('Volume pot','volumePot',componentPresets.volumePot.map(x=>[x,x+' kΩ']),vol.pot)+select('Tone pot','tonePot',componentPresets.tonePot.map(x=>[x,x+' kΩ']),tone.pot)+'</div>'+
- select('Pickup model','pickup',Object.entries(pickupPresets).filter(([key])=>pickupType(key)===pick.type).map(([k,p])=>[k,pickupName(k)+' / '+p.pickupL+' H']),pick.assumption)+
+ select('Pickup model','pickup',pickupOptions(pick.type,pick.assumption).map(({value,label})=>[value,label+' / '+pickupPresets[value].pickupL+' H']),pick.assumption)+
  '<div class="ar-pair">'+select('Cable','cableC',componentPresets.cableC.map(x=>[x,x+' pF']),i.load.cableC)+select('Amp input','loadR',componentPresets.loadR.map(x=>[x,x+' MΩ']),i.load.loadR)+'</div>';
 }
 function changeInstrument(source,channel,key,value){

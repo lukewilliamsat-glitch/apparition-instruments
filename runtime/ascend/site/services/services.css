@@ -67,3 +67,14 @@
  #main .workshop-card a{grid-row:3}
  #main .service-request .contact-fields{grid-template-columns:minmax(0,1fr)}
 }
+
+@media(max-width:900px){
+ #main .service-request{grid-row:1}
+ #main #request-service{gap:40px}
+}
+@media(max-width:900px){
+ #main #request-service{gap:16px}
+ #main .service-process{display:contents}
+ #main #request-service .edition-heading{margin:0 0 12px}
+ #main .service-request{grid-row:3}
+}

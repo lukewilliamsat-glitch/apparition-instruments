@@ -139,9 +139,12 @@ export function mountCollection(root,auth,owner){
    }
    const stage=el('div',null,'gc-grid'),list=el('div',null,'gc-list');
    screen=el('div',null,'gc-detail');
+   const chooser=el('select',null,'gc-switch');chooser.setAttribute('aria-label','Choose a guitar');
+   chooser.addEventListener('change',()=>show(projects.find(p=>p.id===chooser.value)));
+   if(projects.length>1)stage.append(chooser);
    stage.append(list,screen);root.append(stage);
    async function show(project){
-    const current=++epoch;
+    const current=++epoch;chooser.value=project.id;
     for(const b of list.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.project===project.id));
     screen.textContent='Opening guitar…';
     try{
@@ -163,6 +166,8 @@ export function mountCollection(root,auth,owner){
     });
    }
    for(const [n,p] of projects.entries()){
+    const option=el('option',String(n+1).padStart(2,'0')+' / '+p.title);
+    option.value=p.id;chooser.append(option);
     const b=button('',()=>show(p));b.dataset.project=p.id;
     const label=el('span');label.append(el('strong',p.title),el('small',pretty(p)||'Revision '+p.version));
     b.append(el('span',String(n+1).padStart(2,'0')),label);list.append(b);

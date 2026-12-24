@@ -7,7 +7,7 @@ function references(circuit,stage,row) {
   const result=new Map();
   for(const ref of refs) {
     const [id,pin]=ref.split('.');
-    const part=id==='harness' ? {id,label:'Four-control harness'} : circuit.components.find(p=>p.id===id);
+    const part=id==='harness' ? {id,label:'Example four-control harness'} : circuit.components.find(p=>p.id===id);
     if(!part)continue;
     if(!result.has(id))result.set(id,{part,terminals:[]});
     if(pin)result.get(id).terminals.push(pin);

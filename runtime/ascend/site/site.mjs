@@ -60,12 +60,13 @@ for(const item of dropdowns){item.addEventListener('pointerenter',()=>{if(hoverN
 if (['circuit-forge','wiring-generator'].includes(document.body.dataset.cv)) {
  const here=location.pathname.replace(/index\.html$/,'');
  const prepare=a=>{
-  if (!a?.hasAttribute('href')||a.hasAttribute('download')) return;
-  const url=new URL(a.getAttribute('href'),document.baseURI);
+  if (!(a instanceof HTMLAnchorElement)||!a.hasAttribute('href')||a.hasAttribute('download')) return;
+  const url=a;
   if (!['http:','https:'].includes(url.protocol)) return;
   if (url.origin===location.origin && url.pathname.replace(/index\.html$/,'')===here) return;
-  a.target='_blank';
-  a.relList.add('noopener','noreferrer');
+  if(a.target!=='_blank')a.target='_blank';
+  if(!a.relList.contains('noopener')||!a.relList.contains('noreferrer'))a.relList.add('noopener','noreferrer');
+  if(!a.hasAttribute('aria-description'))a.setAttribute('aria-description','Opens in a new tab');
   if (!a.hasAttribute('title')) a.title='Opens in a new tab';
  };
  const scan=n=>{

@@ -55,6 +55,17 @@ jobs:
       - name: workshop-test acceptance
         if: ${{ !cancelled() }}
         run: node runtime/ascend/workshop-test.cjs
+      - name: Account, checkout, reservation and Stripe adapter scenarios
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          mkdir -p review/welcome
+          node runtime/welcome-first-order/welcome.test.mjs
+          node --experimental-strip-types runtime/welcome-first-order/checkout.test.mjs
+          node runtime/commerce-planning/tests/welcome.mjs
+          node --experimental-strip-types runtime/commerce-planning/tests/welcome-session.mjs
+          WELCOME_REVIEW_DIR=review/welcome node runtime/commerce-planning/tests/welcome-browser.cjs
+          node runtime/welcome-first-order/journey.cjs static
       - name: kit acceptance
         if: ${{ !cancelled() }}
         run: node runtime/forge2/kit-test.cjs

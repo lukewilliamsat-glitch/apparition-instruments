@@ -5,16 +5,17 @@ import {capabilities,requireCapability,hasCapability} from './capabilities.mjs?b
 import {normaliseInstrumentWorkspace,emptyInstrumentWorkspace} from './instrument-workspace.mjs?build=afbac1358e782b588d222960eebb03f170a026bb';
 import {canonical,createSnapshot,validateSnapshot} from './domain.mjs?build=afbac1358e782b588d222960eebb03f170a026bb';
 import {normaliseProject,projectURL} from '../electronics/state/project.mjs?build=afbac1358e782b588d222960eebb03f170a026bb';
-import {createReference,instrumentFromLegacy,instrumentFamilies,instrumentFamily,publicInstrument} from '../electronics/instrument/configuration.mjs?v=sf3';
+import {createReference,configureInstrumentDimensions,instrumentFromLegacy,instrumentFamilies,instrumentFamily,publicInstrument} from '../electronics/instrument/configuration.mjs?v=sf3';
 import {pickupName} from '../electronics/response/assumptions.mjs?v=sf3';
 
 export const starters={
- 'les-paul':'Les Paul · HH',sg:'SG · HH',tele:'Tele · SS',strat:'Strat · SSS',
+ 'les-paul':'Les Paul · HH',sg:'SG · HH',tele:'Tele · SS',
+ 'tele-hh':'Tele · HH','tele-hs':'Tele · HS','tele-sh':'Tele · SH',strat:'Strat · SSS','strat-hh':'Strat · HH',
  hss:'Superstrat · HSS',hsh:'Custom · HSH','prs-hh':'PRS Custom 24 · HH',hh:'Custom · HH'
 };
 export function startingProject(key='les-paul'){
  if(!Object.hasOwn(starters,key))throw Error('Choose an instrument.');
- const instrument=createReference(key==='sg'?'les-paul':key);
+ const instrument=key==='strat-hh'?configureInstrumentDimensions(createReference('strat'),{layout:'HH'}):createReference(key==='sg'?'les-paul':key);
  if(key==='sg')instrument.family='sg';
  return normaliseProject({version:1,electronics:{version:2,instrument}});
 }

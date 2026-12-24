@@ -64,7 +64,7 @@ export function modelKey(part) {
 }
 
 const angles = {
-  harness:[-.48,.14,.21],1:[-1.85,.1,.18],2:[-.24,.18,.42],4:[-.25,-.24,.26],
+  harness:[-.48,.14,.21],2:[-.24,.18,.42],4:[-.25,-.24,.26],
   8:[-.45,.33,-.28],12:[-.99,.45,-1.13],13:[-.86,.43,-1.1],20:[-.45,.24,.27],
   singlecoil:[-.38,.17,.29],ground:[-.23,.12,.3]
 };
@@ -83,14 +83,16 @@ function mounted(asset,key,terminals,marker) {
     const dot=marker.clone();dot.position.set(...point);dot.renderOrder=10;
     frame.add(dot);marked=true;
   }
-  const box=new Box().setFromObject(part,true);
-  frame.position.copy(box.getCenter(new Vector())).negate();
   pivot.add(frame);
   // Local Y is the shaft axis. Lay the lugs down and put the rear case
   // toward the camera, with 3, 2, 1 running left to right on the CTS pot.
   if(key===1) pivot.rotation.set(-Math.PI/2+.43,Math.PI,.15,'ZXY');
   else pivot.rotation.set(...(angles[key]||[-.26,.3,.21]),'ZXY');
-  const size=new Box().setFromObject(pivot,true).getSize(new Vector());
+  // Offset using the projected bounds so the terminal bank remains visible
+  // on asymmetric parts, especially a pot seen from the rear.
+  const bounds=new Box().setFromObject(pivot,true);
+  frame.position.copy(pivot.worldToLocal(bounds.getCenter(new Vector()))).negate();
+  const size=bounds.getSize(new Vector());
   const scale=1/Math.max(size.x,size.y,size.z*.85);
   pivot.scale.setScalar(scale);
   return {pivot,marked,w:size.x*scale,h:size.y*scale};

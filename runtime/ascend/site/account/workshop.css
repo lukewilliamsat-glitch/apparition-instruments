@@ -155,7 +155,7 @@ html:has(#guitar-editor[open]){overflow:hidden}
 #guitar-editor form,#guitar-editor .gr-pickups{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:0}
 #guitar-editor .gr-fields,#guitar-editor .gr-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 #guitar-editor .gr-pair{grid-template-columns:minmax(0,1fr) minmax(100px,32%);gap:5px 14px}
-#guitar-editor .gr-full{grid-column:1/-1}
+#guitar-editor :is(.gr-full,.gr-pickups){grid-column:1/-1}
 #guitar-editor :is(label,summary){display:grid;gap:6px;font:600 14px/1.5 var(--type);letter-spacing:normal;color:var(--ink)}
 #guitar-editor :is(input,select,textarea){width:100%;min-height:46px;padding:10px 12px;color:var(--ink);background:#fffefa;border:1px solid #9e9076;border-radius:4px;font:400 16px/1.35 var(--type)}
 #guitar-editor textarea{min-height:100px;resize:vertical}
@@ -188,3 +188,10 @@ html:has(#guitar-editor[open]){overflow:hidden}
 #instrument-collection .gc-controls>small{margin-bottom:10px}
 #instrument-collection .gc-controls strong{font:600 15px var(--u-sans)}
 #instrument-collection .gc-controls b{flex:none;font:600 14px var(--u-mono);color:var(--u-gold)}
+
+#main #instrument-collection .gc-switch{display:none}
+#main #account-signed-in #welcome-resume{border:var(--cv-border);padding:8px 16px;color:#19150d;background:var(--u-gold);border-radius:4px}
+@media(max-width:1050px){
+ #main #instrument-collection .gc-list{display:none}
+ #main #instrument-collection .gc-switch{display:block;width:100%;max-width:100%;min-height:48px;margin-bottom:14px;padding:10px;background:#251f16;color:var(--u-cream);border:1px solid #8f7447;border-radius:4px;font:500 16px var(--u-sans)}
+}

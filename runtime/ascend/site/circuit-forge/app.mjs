@@ -202,7 +202,7 @@ function renderLab(){
  drawLab(report,graph);
  setText($('#forge-response-magnitude'),report.explanation.magnitude?report.explanation.magnitude+' electrical difference':'');
  setText($('#forge-frozen-differences'),comparisonMode==='frozen'&&frozenReference?(report.comparedChanges.length?'Changed from frozen: '+report.comparedChanges.map(c=>c.label.replace(' changed','')).join(' · '):'Current values match the frozen electrical state.'):'');
- for(const key of Object.keys(componentPresets))$('#forge-lab-'+key).value=String(report.state[key]);$('#forge-lab-pickup').value=circuit.state.responseAssumptions.channels[report.channel].pickup;for(const option of $('#forge-lab-pickup').options)option.disabled=option.hidden=pickupType(option.value)!==(instrument?.pickups.find(p=>p.position===report.channel)?.type||'humbucker');
+ for(const key of Object.keys(componentPresets))$('#forge-lab-'+key).value=String(report.state[key]);$('#forge-lab-pickup').value=circuit.state.responseAssumptions.channels[report.channel].pickup;for(const option of $('#forge-lab-pickup').options)option.disabled=option.hidden=!option.selected&&pickupType(option.value)!==(instrument?.pickups.find(p=>p.position===report.channel)?.type||'humbucker');
  setText($('#forge-response-summary'),report.explanation.what);setText($('#forge-response-why'),report.explanation.why);setText($('#forge-response-limits'),report.explanation.caveat);
  if(report.changes.length)lastCause='Latest adjustment: '+report.changes.map(change=>change.label).join(' · ');
  setText($('#forge-response-cause'),lastCause);
@@ -280,7 +280,7 @@ for(const [key,values] of Object.entries(componentPresets)){
  const select=$('#forge-lab-'+key);for(const value of values){const option=el('option',value+(key==='cableC'?' pF':key==='loadR'?' MΩ':' kΩ'));option.value=String(value);select.append(option);}
  select.addEventListener('change',()=>{const a=circuit.state.responseAssumptions;if(['volumePot','tonePot'].includes(key))a.channels[selectedChannel()][key]=Number(select.value);else a[key]=Number(select.value);if(instrument)instrument=instrumentFromCircuit(circuit);render();});
 }
-for(const [id,preset] of Object.entries(pickupPresets)){const option=el('option',pickupName(id)+' / '+preset.pickupL+' H / '+preset.pickupC+' pF');option.value=id;$('#forge-lab-pickup').append(option);}
+for(const [id,preset] of Object.entries(pickupPresets)){const option=el('option',pickupName(id)+(pickupType(id)==='single'?' single coil':' humbucker')+' / '+preset.pickupL+' H / '+preset.pickupC+' pF');option.value=id;$('#forge-lab-pickup').append(option);}
 $('#forge-lab-pickup').addEventListener('change',event=>{circuit.state.responseAssumptions.channels[selectedChannel()].pickup=event.target.value;if(instrument)instrument=instrumentFromCircuit(circuit);render();});
 for(const button of document.querySelectorAll('[data-response-mode]'))button.addEventListener('click',()=>{comparisonMode=button.dataset.responseMode;renderLab();});
 $('#forge-freeze').addEventListener('click',()=>{if(!signalReport?.supported)return;frozenReference=captureResponse(signalReport);comparisonMode='frozen';renderLab();});

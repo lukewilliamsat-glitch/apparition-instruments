@@ -7,6 +7,8 @@ async function unit(){
   const {workshopGuide}=await load('wiring-generator/build-guide.mjs');
   const {toneSplitModifier}=await load('electronics/switching/devices.mjs');
   const {planBuild,restorePlan,markTask,sessionKey,benchKey}=await load('wiring-generator/bench-plan.mjs');
+  assert.equal(benchKey(makeCircuit({switching:[toneSplitModifier('bridge','up')]})),
+    benchKey(makeCircuit({switching:[toneSplitModifier('bridge','down')]})));
   const all=Object.keys(layoutInfo).flatMap(guitar=>[{guitar},{guitar,bleed:'duncan',shielding:'no'}]);
   all.push({guitar:'les-paul',switching:[toneSplitModifier('neck'),toneSplitModifier('bridge')]});
   const savedKeys=new Set();
@@ -77,6 +79,8 @@ async function browser(b,width){
   try{
     await p.goto(origin+'/wiring-generator/?build=guided');
     await root.locator('[data-route=kit]').waitFor();await noOverflow();await shot('entry');
+    const cards=await root.locator('.gb-choice').evaluateAll(nodes=>nodes.map(n=>getComputedStyle(n).backgroundColor));
+    assert.equal(cards.length,2);assert.deepEqual(cards,['rgb(16, 17, 14)','rgb(16, 17, 14)']);
     await root.locator('[data-route=kit]').click();
     assert.match(await root.innerText(),/10 steps/);
     await root.locator('[name=switchFitted]').check();await root.locator('[name=pickupsFitted]').check();

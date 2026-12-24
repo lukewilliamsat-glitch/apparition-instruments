@@ -16,7 +16,13 @@ export const pickupName=id=>{
  if(!Object.hasOwn(pickupPresets,id))return 'Unknown pickup';
  return ({low:'Vintage',generic:'Standard',high:'High output',singleLow:'Vintage',single:'Standard',singleHigh:'High output'})[id]+' · '+p.pickupR+' kΩ';
 };
-export const pickupOptions=type=>['low','generic','high','singleLow','single','singleHigh'].filter(id=>pickupType(id)===type).map(value=>({value,label:pickupName(value)}));
+// Old projects could override an HH pickup with the single-coil model.
+// Display that assumption honestly on import without offering it on new builds.
+export function pickupOptions(type,active){
+ const choices=['low','generic','high','singleLow','single','singleHigh'].filter(id=>pickupType(id)===type).map(value=>({value,label:pickupName(value)}));
+ if(type==='humbucker'&&active==='single')choices.push({value:'single',label:'Legacy single coil · 6 kΩ'});
+ return choices;
+}
 export const componentPresets=Object.freeze({volumePot:[250,300,500,1000],tonePot:[250,300,500,1000],cableC:[200,500,800,1200],loadR:[.5,1,2]});
 export function defaultResponseAssumptions(){return {channels:{neck:{pickup:'generic',volumePot:500,tonePot:500},bridge:{pickup:'generic',volumePot:500,tonePot:500}},cableC:500,loadR:1};}
 export function resolveResponseAssumptions(assumptions,channel){

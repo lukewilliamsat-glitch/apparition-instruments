@@ -308,3 +308,7 @@
  #main #forge-response-lab #forge-response-components{grid-template-columns:1fr}
  #main #forge-response-lab .forge-response-components select{font-size:13px}
 }
+
+#main #sf-instrument [data-balance]{margin-left:auto;color:#decba9;font:500 12px/1.35 Inter,sans-serif}
+@media(max-width:640px){#main #sf-instrument [data-balance]{flex:0 0 100%}}
+body > a.skip:not(:focus){opacity:0;pointer-events:none}

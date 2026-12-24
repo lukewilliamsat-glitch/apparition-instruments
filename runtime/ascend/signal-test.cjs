@@ -42,6 +42,12 @@ async function units(){
   assert.equal(limited.samples,undefined);assert.equal(limited.channels.bridge.samples,undefined);
   assert.ok(limited.channels.neck.samples);
  }
+ const {instrumentFromLegacy}=await local('electronics/instrument/configuration.mjs');
+ const {normaliseCircuitState}=await local('electronics/state/circuit-state.mjs');
+ const old=normaliseCircuitState({responseAssumptions:{channels:{neck:{pickup:'single'}}}});
+ const override=instrumentFromLegacy(old);
+ assert.equal(override.pickups.find(p=>p.position==='neck').assumption,'single');
+ assert.equal(compareChannels(override).samples.length,301);
  const invalid=edit(lp,{selector:'5-way-blade'});
  assert.equal(compareChannels(invalid).samples,undefined);
  let count=0;
@@ -145,6 +151,7 @@ async function browser(){
    assert.ok(await $('.sf-channel[data-channel=bridge] .sf-mix').getAttribute('d'));
    assert.ok(await $('.sf-panels').evaluate(el=>el.children[0].getBoundingClientRect().right<=el.children[1].getBoundingClientRect().left));
    await $('.sf-probe input').fill('241');
+   assert.match(await $('.sf-graph [data-balance]').innerText(),/Bridge [+-][0-9.]+ dB vs neck/);
    await capture('guitar','#sf-instrument');
    await capture('response','.sf-graph');
    await view('Signal Lab');

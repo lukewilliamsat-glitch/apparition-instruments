@@ -118,7 +118,7 @@ export function createAccountApp({auth,document,location,history,loadOrders=asyn
    el('account-email').textContent=verifiedEmail(data.user);
    display(recoveryMode?'recovery':'in');
    setStatus('');showError('');
-   if(!recoveryMode){onIdentity(data.user);await showOrders(run);}
+   if(!recoveryMode){onIdentity(data.user,{defer:requested||intent.pending});await showOrders(run);}
   }catch{
    if(run!==sequence)return;
    display('out');setStatus('');showError('Account service is temporarily unavailable. Please try again shortly.');

@@ -18,6 +18,8 @@ export async function mountServices(document=globalThis.document,{load=loadCatal
    target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:'start',behavior:'instant'});
   }
  }
+ // Retain the old package heading deep link as well.
+ if(location.hash==='#packages-title')history.replaceState(history.state,'','#packages');
  const open=links.some(a=>a.hash===location.hash);
  choose(open?location.hash:'#setup-maintenance',open);
  for(const link of links)link.addEventListener('click',event=>{
