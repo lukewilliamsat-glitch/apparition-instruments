@@ -134,3 +134,24 @@ jobs:
           path: proof/services.json
           if-no-files-found: error
           retention-days: 30
+  postgres17:
+    if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/anchor-ii-rehearsal' && github.actor == 'lukewilliamsat-glitch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Rehearse postgres17 recovery in isolation
+        run: bash runtime/anchor2/database/postgres17.sh
+      - name: Record the aggregate checks only
+        run: |
+          set -euo pipefail
+          jq -e '(.status // .result) as $s | ($s=="passed" or $s=="pass")' proof/postgres17.json >/dev/null
+          { echo '### ANCHOR II · postgres17'; echo '~~~json'; cat proof/postgres17.json; echo '~~~'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: anchor-ii-postgres17-receipt
+          path: proof/postgres17.json
+          if-no-files-found: error
+          retention-days: 30
