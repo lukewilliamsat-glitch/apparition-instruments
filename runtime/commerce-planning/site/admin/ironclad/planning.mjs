@@ -103,7 +103,7 @@ export async function planner({repository,signal,go,sku}){
   const idle=rows.filter(r=>r.idle&&!r.blocked),total=idle.reduce((n,r)=>n+(r.slowValue??0),0),unknown=idle.filter(r=>r.slowValue==null).length;
   const missing=rows.filter(r=>r.stock.physical&&(!r.valid||r.known==null||r.stock.known_units!==r.stock.physical)).length;
   const incomplete=!summary.complete;
-  scope.textContent='Through '+titleDay(new Date(Date.parse(today)-86400000).toISOString().slice(0,10))+' · '+(sales?sales.orders.length+' paid orders in 90 complete UK days':'Sales unavailable')+' · '+config.lead+' days lead + '+config.safety+' safety + '+config.cycle+' cycle'+(config.credit?' · Incoming included':'');
+  scope.textContent='Through '+titleDay(new Date(Date.parse(today)-86400000).toISOString().slice(0,10))+' · '+(sales?sales.orders.length+(sales.orders.length===1?' paid order':' paid orders')+' in 90 complete UK days':'Sales unavailable')+' · '+config.lead+' days lead + '+config.safety+' safety + '+config.cycle+' cycle'+(config.credit?' · Incoming included':'');
   metrics.replaceChildren(metric('Reorder',sales?rows.filter(r=>r.due).length:'—',incomplete?'Mapped demand only':'Components due now'),
    metric('At risk',sales?rows.filter(r=>r.risk&&!r.blocked).length:'—','May run out before delivery'),
    metric('Slow stock',incomplete?'—':money(total),incomplete?'Coverage incomplete':idle.length+' items · '+unknown+' unpriced'),

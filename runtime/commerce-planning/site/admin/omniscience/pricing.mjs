@@ -2,7 +2,8 @@ import {pennies,scenario,underTarget} from './planning.mjs?v=omni2';
 
 const names={WEBSITE:'Website · Stripe',EBAY:'eBay'};
 const channels=Object.keys(names);
-const asGBP=n=>n==null?'Unavailable':new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(n/100);
+const sterling=new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'});
+const asGBP=n=>n==null?'Unavailable':sterling.format(n/100);
 const plain=n=>n==null?'':(n/100).toFixed(2);
 const pct=n=>(n/100).toFixed(2)+'%';
 const delta=n=>(n>0?'+':'')+asGBP(n);
@@ -67,7 +68,7 @@ export function pricingPanel(d,{e,range,evidence,sku,productId,download}){
   input.type='text';input.autocomplete='off';input.maxLength=12;input.name=(channel?channel+'-':'')+key;
   input.setAttribute('aria-label',(channel?names[channel]+' · ':'')+inputLabels[key]);
   input.inputMode=['quantity','volume'].includes(key)?'numeric':'decimal';
-  input.value=initial;input.required=key!=='threshold';input.placeholder=key==='threshold'?'No threshold':'Required';
+  input.value=String(initial);input.required=key!=='threshold';input.placeholder=key==='threshold'?'No threshold':'Required';
   label.append(input);parent.append(label);fields[input.name]=input;
  };
  for(const [key,val] of Object.entries({cost:'',quantity:1,packaging:'',other:'0.00',target:'0.00',margin:'0.00',volume:100,overhead:'0.00'}))f(common,key,val);
@@ -244,7 +245,7 @@ export function pricingPanel(d,{e,range,evidence,sku,productId,download}){
   gap.textContent=diff===0?'Both channels produce the same contribution.':
    (diff>0?'Website':'eBay')+' yields '+asGBP(Math.abs(diff))+' more per order, or '+asGBP(Math.abs(diff)*values.volume)+' across '+heading(values.volume,'order','orders')+'.';
   volume.append(text('Projected results assume identical orders and one deduction for the entered overhead. Figures exclude any taxes, labour, returns or other costs you have not entered.'));
-  output.push(['SKU or product',p?.title||requested||'Manual product'],['Period',range.from,range.to],['Scenario in GBP','Website','eBay']);
+  output.push(['SKU or product',p?.title||(!matches.length&&requested)||'Manual product'],['Period',range.from,range.to],['Scenario in GBP','Website','eBay']);
   for(const [key,label] of Object.entries(inputLabels)){
    const cell=x=>x==null?'No threshold':['quantity','volume'].includes(key)?x:plain(x);
    output.push([label,cell(direct.input[key]),cell(market.input[key])]);

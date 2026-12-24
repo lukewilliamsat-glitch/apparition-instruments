@@ -113,7 +113,7 @@ jobs:
           node runtime/welcome-first-order/journey.cjs static
       - name: IRONCLAD desktop and phone
         if: ${{ !cancelled() }}
-        run: node runtime/commerce-planning/tests/iron.cjs
+        run: IRON_SHOTS=review/iron node runtime/commerce-planning/tests/iron.cjs
       - name: OMNISCIENCE desktop and phone
         if: ${{ !cancelled() }}
         run: node runtime/commerce-planning/tests/omni-ui.cjs

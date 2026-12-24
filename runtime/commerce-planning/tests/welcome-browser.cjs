@@ -6,6 +6,13 @@ const fs=require('node:fs');
 const path=require('node:path');
 const root=path.resolve('static');
 const site='https://apparitioninstruments.co.uk';
+// Exact @import in style.css. Respond locally with empty CSS, so the
+// browser uses fallback fonts and makes no further requests to Google.
+const fontImport='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap';
+function diagnostic(url){
+ const path=url.pathname.split('/').map(segment=>/^(?:[a-z][a-z0-9_-]{0,20}(?:[.]\w{1,5})?)?$/i.test(segment)?segment:'[redacted]').join('/');
+ return url.origin.slice(0,90)+path.slice(0,100);
+}
 const basket=JSON.stringify({version:1,items:[{id:'line-welcome',product:'component',sku:'synthetic',quantity:1}]});
 const component={id:'synthetic',sku:'TEST-22',name:'Fixture capacitor',sale_price:399,category:'capacitors',
  individually:true,manufacturer:'Synthetic',stock:5,specs:{Capacitance:'22 nF'}};
@@ -53,8 +60,10 @@ async function open(browser,width=390,seed=true){
  await ctx.route('**/*',async route=>{
   const request=route.request(),url=new URL(request.url()),file=url.pathname;
   const reply=(body,status=200)=>route.fulfill({status,contentType:'application/json',body:JSON.stringify(body)});
-  if(url.origin==='https://checkout.stripe.com'&&file==='/c/pay/test-only')return route.fulfill({contentType:'text/html',body:'<h1>Isolated checkout</h1>'});
-  if(url.origin!==site){state.errors.push('External request blocked');return route.abort();}
+  if(request.method()==='GET'&&request.resourceType()==='stylesheet'&&url.href===fontImport)
+   return route.fulfill({status:200,contentType:'text/css',body:'/* Offline font fallback */'});
+  if(request.method()==='GET'&&url.href==='https://checkout.stripe.com/c/pay/test-only')return route.fulfill({contentType:'text/html',body:'<h1>Isolated checkout</h1>'});
+  if(url.origin!==site){state.errors.push('External request blocked '+diagnostic(url));return route.abort();}
   if(file.startsWith('/__fixture/')){
    const p=file.slice('/__fixture'.length),body=request.postData()?request.postDataJSON():{};
    const verified=request.headers().authorization==='Bearer '+token;
@@ -84,7 +93,7 @@ async function open(browser,width=390,seed=true){
     state.payments.push({verified,code:body.code,delivery:body.expectedDeliveryPence});
     return reply({url:'https://checkout.stripe.com/c/pay/test-only',reference:'AI-900001',totalPence:body.code?558:598});
    }
-   state.errors.push('Unexpected fixture path '+p);return reply({},404);
+   state.errors.push('Unexpected fixture path '+diagnostic(url));return reply({},404);
   }
   if(overrides[file])return route.fulfill({contentType:'text/javascript',body:overrides[file]});
   const local=path.resolve(root,'.'+file+(file.endsWith('/')?'index.html':''));

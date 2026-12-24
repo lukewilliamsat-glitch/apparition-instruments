@@ -28,7 +28,7 @@ async function exercise(browser,size){
    return route.fulfill({path:file,contentType:file.endsWith('.mjs')?'text/javascript':undefined});
   });
   const page=await context.newPage();page.setDefaultTimeout(12000);
-  page.on('pageerror',e=>failures.push(e.message));
+  page.on('pageerror',e=>{const error=e.stack||e.message;failures.push(error);console.error('OMNISCIENCE page error at '+size+'px',error);});
   await page.goto(origin+'/admin/omniscience/?sku=AI-225P-S01&productId=cap-1&from=2026-11-01&to=2026-11-12');
   const fixture=(await import('./omni-fixture.mjs')).periodFixture({from:'2026-11-01',to:'2026-11-12'});
   await page.evaluate(async payload=>{
@@ -51,6 +51,7 @@ async function exercise(browser,size){
   const planner=page.locator('#channel-pricing');
   await planner.locator('form').waitFor();
   const input=key=>planner.locator('[name="'+key+'"]');
+  assert.equal(await page.locator('#omniscience-workspace caption',{hasText:'Period by currency'}).count(),1);
   assert.equal(await input('cost').inputValue(),'0.86');
   assert.equal(await input('EBAY-price').inputValue(),'3.99');
   assert.equal(await input('WEBSITE-price').inputValue(),'');
@@ -61,6 +62,7 @@ async function exercise(browser,size){
   assert.equal(await input('cost').inputValue(),'2.45');
   assert.equal(await input('EBAY-price').inputValue(),'3.19');
   await planner.locator('.oi-variants button').click();
+  assert.equal(await page.locator('#omniscience-workspace caption',{hasText:'Period by currency'}).count(),1);
   assert.equal(await input('cost').inputValue(),'0.86');
   for(const [key,value] of Object.entries({packaging:'0.20',target:'1','EBAY-postage':'0.93','EBAY-buyerPostage':'1.55','EBAY-fee':'13','EBAY-ad':'3','EBAY-fixed':'0.30','WEBSITE-fee':'2','WEBSITE-fixed':'0.20'}))await input(key).fill(value);
   await planner.getByRole('button',{name:/Copy eBay/}).click();
