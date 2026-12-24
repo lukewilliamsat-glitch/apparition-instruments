@@ -1,169 +1,13 @@
-name: WELCOME III | IRONCLAD VII | OMNISCIENCE II
+name: Signal Forge II | isolated acceptance
 on:
   push:
-    branches: [engineering/phoenix66-preview]
-    paths: [.github/workflows/foundry-velocity.yml]
+    branches: [engineering/signal-forge-ii-review]
 permissions:
   contents: read
   actions: read
-concurrency:
-  group: phoenix66-pages-publisher
-  cancel-in-progress: false
 jobs:
-  verify:
-    if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
-    runs-on: ubuntu-24.04
-    timeout-minutes: 56
-    outputs:
-      files: ${{ steps.seal.outputs.files }}
-      receipts: ${{ steps.seal.outputs.receipts }}
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: '22.20.0'
-      - name: Verify both protection rules
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production" | jq -e '.name=="phoenix66-production" and .can_admins_bypass==false and .deployment_branch_policy.custom_branch_policies==true and any(.protection_rules[]; .type=="required_reviewers" and any(.reviewers[]; .type=="User" and .reviewer.login=="lukewilliamsat-glitch"))' >/dev/null
-          gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production/deployment-branch-policies" | jq -e 'any(.branch_policies[]; .type=="branch" and .name=="engineering/phoenix66-preview")' >/dev/null
-          gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-preview" | jq -e '.name=="phoenix66-preview" and any(.protection_rules[]; .type=="required_reviewers" and any(.reviewers[]; .type=="User" and .reviewer.login=="lukewilliamsat-glitch"))' >/dev/null
-      - name: Verify WELCOME II production package
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17681822586/zip" > parent.zip
-          echo '236e4b4112d8f9fed654bd3d04bc7535faf928c0991a026bf6472f1351964f41  parent.zip' | sha256sum -c
-          unzip -q parent.zip -d parent
-          (cd parent && sha256sum -c SHA256SUMS)
-          test "$(cat parent/SOURCE)" = '44848e4c5e2319039ee4d4eca93e54f17b6ab777'
-          echo 'f9e779d71c7e5252a021223d9193c32ca97246dec78038e32739ec14206093e5  parent/FILES.sha256' | sha256sum -c
-          unzip -q parent/static.zip -d static
-          (cd static && sha256sum -c ../parent/FILES.sha256 --quiet)
-          cmp parent/migration.sql runtime/welcome-first-order/migration.sql
-      - name: Prepare isolated browser fixtures
-        run: |
-          set -euo pipefail
-          npm install --prefix "$RUNNER_TEMP/pw" --ignore-scripts --no-audit --no-fund playwright@1.56.1 jsqr@1.4.0 pngjs@7.0.0
-          echo "CHROME=$(which google-chrome)" >> "$GITHUB_ENV"
-          echo "CHROME_BIN=$(which google-chrome)" >> "$GITHUB_ENV"
-          echo "NODE_PATH=$RUNNER_TEMP/pw/node_modules" >> "$GITHUB_ENV"
-      - name: Rebuild candidate and confirm scope
-        run: |
-          set -euo pipefail
-          python3 runtime/commerce-planning/release.py build
-          while IFS= read -r -d '' script; do node --check "$script"; done < <(find runtime/commerce-planning/site -name '*.mjs' -print0)
-          (cd static && find . -type f -printf '%P\0' | LC_ALL=C sort -z | xargs -0 sha256sum) > candidate.sha
-          echo "$(cat runtime/commerce-planning/expected.sha256)  candidate.sha" | sha256sum -c
-      - name: Check the storefront, workshop, stock and financial regressions
-        run: |
-          set -euo pipefail
-          (cd runtime/mastercraft2 && sha256sum -c SHA256SUMS)
-          node runtime/mastercraft2/test.mjs
-          (cd runtime/horizon && sha256sum -c SHA256SUMS)
-          (cd runtime/horizon-labels && sha256sum -c SHA256SUMS)
-          (cd runtime/horizon-refunds && sha256sum -c SHA256SUMS)
-          node runtime/apex/read.test.mjs
-          node runtime/sentinel/health.test.mjs
-          node runtime/relay/pulse.test.mjs
-          (cd runtime/vanguard && sha256sum -c SHA256SUMS)
-          (cd runtime/vanguard-batch && sha256sum -c SHA256SUMS)
-          node runtime/vanguard/test.mjs
-          node runtime/mastercraft2/ui.cjs
-          node runtime/vanguard/ui.cjs
-          node runtime/apex/journey.cjs
-          sudo systemctl start postgresql
-          sudo -u postgres createdb vanguard_prior
-          cat runtime/vanguard/{fixture,prior,auto-ad-prior,migration,check}.sql | sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d vanguard_prior
-          sudo -u postgres createdb vanguard_batch
-          cat runtime/vanguard/{fixture,prior,auto-ad-prior,migration}.sql runtime/vanguard-batch/{seed-fixture,migration,check}.sql | sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d vanguard_batch
-          echo 'PASS: original VANGUARD evidence, successive bounded batches, revalidation, ordinary debit, later signed evidence and idempotency.'
-          sudo -u postgres createdb horizon_ci
-          sql=(sudo -u postgres psql -X -q -v ON_ERROR_STOP=1 -d horizon_ci)
-          cat runtime/vanguard/{fixture,prior,auto-ad-prior,migration}.sql runtime/vanguard-batch/migration.sql runtime/horizon/{fixture,prior,dependencies}.sql | "${sql[@]}"
-          for phase in migration rollback migration; do
-            "${sql[@]}" --single-transaction -f - < "runtime/horizon/$phase.sql"
-          done
-          "${sql[@]}" < runtime/horizon-labels/fulfilment-fixture.sql
-          for phase in migration rollback migration; do
-            "${sql[@]}" --single-transaction -f - < "runtime/horizon-labels/$phase.sql"
-          done
-          "${sql[@]}" < runtime/horizon/check.sql
-          "${sql[@]}" < runtime/horizon-labels/check.sql
-          cat runtime/horizon-refunds/{prior-plan,fixture}.sql | "${sql[@]}"
-          for phase in migration rollback migration; do
-            "${sql[@]}" --single-transaction -f - < "runtime/horizon-refunds/$phase.sql"
-          done
-          "${sql[@]}" < runtime/horizon-refunds/check.sql
-          (cd runtime/sentinel-queue && sha256sum -c SHA256SUMS)
-          cat runtime/sentinel-queue/{fixture,prior}.sql | "${sql[@]}"
-          for phase in migration rollback migration; do
-            "${sql[@]}" --single-transaction -f - < "runtime/sentinel-queue/$phase.sql"
-          done
-          "${sql[@]}" < runtime/sentinel-queue/check.sql
-      - name: Exercise MONOLITH and capture desktop and mobile journeys
-        run: |
-          set -euo pipefail
-          export CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules"
-          node runtime/monolith/test.cjs
-          node runtime/monolith/review.cjs
-          for size in desktop mobile; do
-            for view in 01-hero 02-inspection 03-assembly 04-range 05-ethos 06-signal-forge 07-luthier-hub \
-              08-build 09-pot 10-cap 11-harness 12-inspect 13-compare 14-violinist; do
-              test -s "review/$size/$view.jpg"
-            done
-          done
-          for stage in 06-signal-forge 12-inspect 13-compare; do
-            test -s "review/mobile/$stage-detail.jpg"
-          done
-          for pose in opening forming installed; do
-            test -s "review/desktop/gl-$pose.jpg"
-          done
-      - name: Save the homepage review
-        id: review
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: monolith-homepage-review
-          path: review/
-          if-no-files-found: error
-          retention-days: 14
-          compression-level: 0
-      - name: Seal the exact reviewed tree
-        id: seal
-        env:
-          REVIEW_URL: ${{ steps.review.outputs.artifact-url }}
-        run: |
-          set -euo pipefail
-          python3 runtime/commerce-planning/release.py seal
-          cmp candidate.sha seal/FILES.sha256
-          echo "files=$(sha256sum seal/FILES.sha256 | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
-          echo "receipts=$(sha256sum seal/SHA256SUMS | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
-          {
-            echo '## WELCOME III | IRONCLAD VII | OMNISCIENCE II'
-            echo 'Storefront, Interactive Tools and COMMAND. No campaign activation, stock adjustments, database migrations or fee changes. Both owner reviews required.'
-            echo
-            echo "[Homepage regression captures]($REVIEW_URL)"
-            echo
-            echo "See commerce-planning-captures on this run for the feature previews with test data."
-            echo "Source $GITHUB_SHA"
-            echo '~~~'
-            sha256sum seal/FILES.sha256
-            cat seal/CHANGED
-            echo '~~~'
-          } >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: foundry-velocity-static
-          path: seal/
-          if-no-files-found: error
-          compression-level: 0
-  identity:
-    if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
+  forge:
+    if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/signal-forge-ii-review' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -173,20 +17,19 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22.20.0'
-      - name: Verify WELCOME II production package
+      - name: Verify release 50 production package
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17681822586/zip" > parent.zip
-          echo '236e4b4112d8f9fed654bd3d04bc7535faf928c0991a026bf6472f1351964f41  parent.zip' | sha256sum -c
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17765233374/zip" > parent.zip
+          echo '5e5854a3c6b3fd528dfe8392647516dbc48d3472855a225cfd05d1537d25d7e4  parent.zip' | sha256sum -c
           unzip -q parent.zip -d parent
           (cd parent && sha256sum -c SHA256SUMS)
-          test "$(cat parent/SOURCE)" = '44848e4c5e2319039ee4d4eca93e54f17b6ab777'
-          echo 'f9e779d71c7e5252a021223d9193c32ca97246dec78038e32739ec14206093e5  parent/FILES.sha256' | sha256sum -c
+          test "$(cat parent/SOURCE)" = 'a4c317190d4f373735c69ffea4ce882abc0f159e'
+          echo 'ccdc54fc493dbff06d331c2a03ac932f3df65d9aa74db4aa7038fc9db5d95b87  parent/FILES.sha256' | sha256sum -c
           unzip -q parent/static.zip -d static
           (cd static && sha256sum -c ../parent/FILES.sha256 --quiet)
-          cmp parent/migration.sql runtime/welcome-first-order/migration.sql
       - name: Prepare isolated browser fixtures
         run: |
           set -euo pipefail
@@ -194,239 +37,13 @@ jobs:
           echo "CHROME=$(which google-chrome)" >> "$GITHUB_ENV"
           echo "CHROME_BIN=$(which google-chrome)" >> "$GITHUB_ENV"
           echo "NODE_PATH=$RUNNER_TEMP/pw/node_modules" >> "$GITHUB_ENV"
-      - name: Rebuild candidate and confirm scope
-        run: |
-          set -euo pipefail
-          python3 runtime/commerce-planning/release.py build
-          find runtime/commerce-planning/site -name '*.mjs' -exec node --check {} \;
-          mkdir -p review/{welcome,iron,omni}
-      - name: Exercise the existing offer migration in a disposable database
-        run: |
-          set -euo pipefail
-          sudo systemctl start postgresql
-          sudo -u postgres createdb welcome_qa
-          (cd runtime/welcome-first-order && sudo -u postgres psql -X -q -v ON_ERROR_STOP=1 -d welcome_qa -f fixture.sql)
-          sudo -u postgres psql -X -q -v ON_ERROR_STOP=1 -d welcome_qa < runtime/commerce-planning/tests/welcome-lifecycle.sql
-          python3 runtime/commerce-planning/tests/claims.py
-      - name: Real local Supabase Auth, loopback SMTP and Chromium
-        timeout-minutes: 5
-        run: bash runtime/commerce-planning/tests/identity.sh
-  planning:
-    if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: '22.20.0'
-      - name: Verify WELCOME II production package
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17681822586/zip" > parent.zip
-          echo '236e4b4112d8f9fed654bd3d04bc7535faf928c0991a026bf6472f1351964f41  parent.zip' | sha256sum -c
-          unzip -q parent.zip -d parent
-          (cd parent && sha256sum -c SHA256SUMS)
-          test "$(cat parent/SOURCE)" = '44848e4c5e2319039ee4d4eca93e54f17b6ab777'
-          echo 'f9e779d71c7e5252a021223d9193c32ca97246dec78038e32739ec14206093e5  parent/FILES.sha256' | sha256sum -c
-          unzip -q parent/static.zip -d static
-          (cd static && sha256sum -c ../parent/FILES.sha256 --quiet)
-          cmp parent/migration.sql runtime/welcome-first-order/migration.sql
-      - name: Prepare isolated browser fixtures
-        run: |
-          set -euo pipefail
-          npm install --prefix "$RUNNER_TEMP/pw" --ignore-scripts --no-audit --no-fund playwright@1.56.1 jsqr@1.4.0 pngjs@7.0.0
-          echo "CHROME=$(which google-chrome)" >> "$GITHUB_ENV"
-          echo "CHROME_BIN=$(which google-chrome)" >> "$GITHUB_ENV"
-          echo "NODE_PATH=$RUNNER_TEMP/pw/node_modules" >> "$GITHUB_ENV"
-      - name: Rebuild candidate and confirm scope
-        run: |
-          set -euo pipefail
-          python3 runtime/commerce-planning/release.py build
-          find runtime/commerce-planning/site -name '*.mjs' -exec node --check {} \;
-          mkdir -p review/{welcome,iron,omni}
-      - name: Price floors, quantity breaks, stock and channel coverage
-        run: |
-          set -euo pipefail
-          node runtime/commerce-planning/tests/omni.mjs
-          node runtime/commerce-planning/tests/iron.mjs
-      - name: Account, checkout, reservation and Stripe adapter scenarios
-        if: ${{ !cancelled() }}
-        run: |
-          set -euo pipefail
-          node runtime/welcome-first-order/welcome.test.mjs
-          node --experimental-strip-types runtime/welcome-first-order/checkout.test.mjs
-          node runtime/commerce-planning/tests/welcome.mjs
-          node --experimental-strip-types runtime/commerce-planning/tests/welcome-session.mjs
-          WELCOME_REVIEW_DIR=review/welcome node runtime/commerce-planning/tests/welcome-browser.cjs
-          node runtime/welcome-first-order/journey.cjs static
-      - name: IRONCLAD desktop and phone
-        if: ${{ !cancelled() }}
-        run: IRON_SHOTS=review/iron node runtime/commerce-planning/tests/iron.cjs
-      - name: OMNISCIENCE desktop and phone
-        if: ${{ !cancelled() }}
-        run: node runtime/commerce-planning/tests/omni-ui.cjs
-      - name: Interactive Tools bench at five viewport widths and two motion settings
-        if: ${{ !cancelled() }}
-        run: node runtime/commerce-planning/tests/bench.cjs
-      - name: Save synthetic browser captures
-        if: ${{ !cancelled() }}
+      - run: node runtime/forge2/baseline.cjs
+      - name: Save review images
+        if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: commerce-planning-captures
-          path: review/
+          name: forge-review
+          path: qa-*/
           if-no-files-found: error
           retention-days: 14
-  production_gate:
-    needs: [verify, identity, planning]
-    environment: phoenix66-production
-    runs-on: ubuntu-24.04
-    timeout-minutes: 3
-    steps:
-      - name: Confirm protected target and exact owner approval
-        env:
-          APPROVED_TARGET: ${{ vars.PHOENIX66_APPROVED_TARGET }}
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          test "$APPROVED_TARGET" = 'apparition-instruments:production:43845328622'
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" | jq -e 'any(.[]; .state=="approved" and .user.login=="lukewilliamsat-glitch" and any(.environments[]; .name=="phoenix66-production"))' >/dev/null
-          echo 'Production review confirmed. Publication requires the second owner review.' >> "$GITHUB_STEP_SUMMARY"
-  publish:
-    needs: [verify, identity, planning, production_gate]
-    environment: phoenix66-preview
-    runs-on: ubuntu-24.04
-    timeout-minutes: 12
-    steps:
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          name: foundry-velocity-static
-          path: ${{ runner.temp }}/foundry-velocity
-      - name: Verify the same reviewed source, manifest and publication scope
-        env:
-          APPROVED_FILES: ${{ needs.verify.outputs.files }}
-          APPROVED_RECEIPTS: ${{ needs.verify.outputs.receipts }}
-        run: |
-          set -euo pipefail
-          cd "$RUNNER_TEMP/foundry-velocity"
-          echo "$APPROVED_RECEIPTS  SHA256SUMS" | sha256sum -c
-          sha256sum -c SHA256SUMS
-          echo "$APPROVED_FILES  FILES.sha256" | sha256sum -c
-          test "$(cat SOURCE)" = "$GITHUB_SHA"
-          unzip -q static.zip -d static
-          (cd static && sha256sum -c ../FILES.sha256 --quiet)
-          (cd static && find . -type f -printf '%P\0' | LC_ALL=C sort -z | xargs -0 sha256sum) > published.sha
-          cmp FILES.sha256 published.sha
-          test "$APPROVED_FILES" = 'ccdc54fc493dbff06d331c2a03ac932f3df65d9aa74db4aa7038fc9db5d95b87'
-          printf '%s\n' account/account.css account/app.mjs \
-            account/bootstrap.mjs account/index.html \
-            admin/ironclad/app.mjs admin/ironclad/entry.mjs \
-            admin/ironclad/index.html admin/ironclad/planning-data.mjs \
-            admin/ironclad/planning-model.mjs admin/ironclad/planning.css \
-            admin/ironclad/planning.mjs admin/ironclad/repository.mjs \
-            admin/omniscience/entry.mjs admin/omniscience/index.html \
-            admin/omniscience/planning.mjs admin/omniscience/pricing.css \
-            admin/omniscience/pricing.mjs admin/omniscience/watchtower-repository.mjs \
-            checkout/checkout.css checkout/checkout.mjs \
-            checkout/index.html commercial/welcome-ref.mjs \
-            commercial/welcome.mjs index.html \
-            interactive-tools/bench-sv017.webp interactive-tools/index.html \
-            storefront/entry.mjs | cmp - CHANGED
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: '22.20.0'
-      - name: Repeat read-only checkout probes before publication
-        run: |
-          set -euo pipefail
-          cd "$RUNNER_TEMP/foundry-velocity"
-          node --input-type=module <<'PROBE'
-          import assert from 'node:assert/strict';
-          import {pathToFileURL} from 'node:url';
-          const {publicBackendConfig:config}=await import(pathToFileURL(process.cwd()+'/static/backend/public-config.mjs').href);
-          assert.equal(new URL(config.url).hostname,'acdxpxvksvdwfajntzfx.supabase.co');
-          const headers={apikey:config.publishableKey,'Content-Type':'application/json'};
-          const post=(path,body)=>fetch(config.url+path,{method:'POST',headers,body:JSON.stringify(body),signal:AbortSignal.timeout(12000)});
-          const endpoint='/functions/v1/create-checkout';
-          const items=[{product:'component',sku:'AI-CAP-CDE-225P-223J-200V-S01',quantity:1}];
-          const invalid=await post(endpoint,{action:'quote',items:[]});
-          assert.equal(invalid.status,400);assert.equal((await invalid.json()).message,'Invalid basket quote.');
-          const ordinary=await post(endpoint,{action:'quote',items,code:null});
-          assert.equal(ordinary.status,200,'Ordinary guest quote must remain available');
-          const q=await ordinary.json();assert.match(q.quoteId,/^[a-f0-9]{64}$/);assert.equal(q.subtotalMinor,399);assert.equal(q.discountMinor,0);assert.equal(q.originalMinor,q.subtotalMinor);assert.equal(q.lines[0].quantity,1);assert.equal(q.lines[0].lineMinor,399);assert(q.delivery.length>0);
-          const guest=await post(endpoint,{action:'quote',items,code:'APPARITION10'});
-          assert.equal(guest.status,401);assert.match((await guest.json()).message,/verified Apparition account/);
-          for(const [name,body] of [['welcome_first_order_eligible',{p_owner:'00000000-0000-0000-0000-000000000000'}],['welcome_campaign_summary',{p_from:'2026-12-01',p_to:'2026-12-23'}]]){
-            const res=await post('/rest/v1/rpc/'+name,body);
-            assert([401,403].includes(res.status),'Anonymous access must be denied: '+name+' '+res.status);
-          }
-          console.log('PASS: real public checkout quotes, normal guest £3.99 price, verified-account guard and anonymous RPC denials. No order, payment or stock mutation.');
-          PROBE
-      - name: Prepare the approved Pages uploader
-        run: npm install --prefix "$RUNNER_TEMP/cloudflare-uploader" --ignore-scripts --no-audit --no-fund --package-lock=false --save=false wrangler@4.162.0
-      - name: Verify rollback, publish once and compare the served bytes
-        env:
-          GH_TOKEN: ${{ github.token }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.PHOENIX66_PAGES_EDIT_TOKEN }}
-        run: |
-          set -euo pipefail
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" | jq -e 'any(.[]; .state=="approved" and .user.login=="lukewilliamsat-glitch" and any(.environments[]; .name=="phoenix66-production")) and any(.[]; .state=="approved" and .user.login=="lukewilliamsat-glitch" and any(.environments[]; .name=="phoenix66-preview"))' >/dev/null
-          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$GITHUB_REF_NAME" --jq .object.sha)" = "$GITHUB_SHA"
-          work="$RUNNER_TEMP/foundry-velocity"
-
-          endpoint="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/apparition-instruments"
-          prior='b6b033bc-7480-45e9-87e1-5ac00fea7119'
-          echo "Recovery deployment $prior"
-          prior_source='44848e4c5e2319039ee4d4eca93e54f17b6ab777'
-          candidate="$GITHUB_SHA"
-          project() { curl -fsS --max-time 12 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint"; }
-          project | jq -e --arg id "$prior" --arg source "$prior_source" \
-            '.success and (.result.domains|index("apparitioninstruments.co.uk")!=null) and .result.production_branch=="production" and .result.canonical_deployment.id==$id and .result.canonical_deployment.environment=="production" and .result.canonical_deployment.latest_stage.status=="success" and .result.canonical_deployment.deployment_trigger.metadata.commit_hash==$source' >/dev/null
-          curl -fsS --max-time 12 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint/deployments/$prior" |
-            jq -e --arg id "$prior" '.success and .result.id==$id and .result.environment=="production" and .result.latest_stage.status=="success"' >/dev/null
-          cd "$work"
-          node --input-type=module <<'PROBE'
-          import assert from 'node:assert/strict';
-          import {pathToFileURL} from 'node:url';
-          const {publicBackendConfig:config}=await import(pathToFileURL(process.cwd()+'/static/backend/public-config.mjs').href);
-          assert.equal(new URL(config.url).hostname,'acdxpxvksvdwfajntzfx.supabase.co');
-          const headers={apikey:config.publishableKey,'Content-Type':'application/json'};
-          for(const [name,body] of [['masterwork_bench',{p_action:'used',p_data:{units:[]}}],['command63_financial_nexus',{p_order_ids:[]}],['watchtower_b_test_orders',{p_action:'list'}],['nexus_resolution_coverage',{p_actor:'00000000-0000-4000-8000-000000000001',p_subject:'fixture-denied',p_action:'inventory',p_keys:[]}],['omniscience92_scope',{p_from:'2026-12-01',p_to:'2026-12-15'}]]){
-            const res=await fetch(config.url+'/rest/v1/rpc/'+name,{method:'POST',headers,body:JSON.stringify(body),signal:AbortSignal.timeout(12000)});
-            assert([401,403].includes(res.status),'Protected RPC must exist and deny anonymous access: '+name+' '+res.status);
-          }
-          console.log('Financial Core and protected administrative RPCs deny anonymous access; no provider requests performed.');
-          PROBE
-          "$RUNNER_TEMP/cloudflare-uploader/node_modules/.bin/wrangler" pages deploy "$work/static" \
-            --project-name=apparition-instruments --branch=production --commit-hash="$candidate" \
-            --commit-dirty=true --commit-message="WELCOME III | IRONCLAD VII | OMNISCIENCE II"
-          project | jq -e --arg old "$prior" --arg source "$candidate" \
-            'select(.success) | .result.canonical_deployment | select(.id!=$old and .environment=="production" and .latest_stage.status=="success" and .deployment_trigger.metadata.commit_hash==$source) | {id,environment,source:.deployment_trigger.metadata.commit_hash}' | tee -a "$GITHUB_STEP_SUMMARY"
-          readback() {
-            local route="$1" expected="$2" attempt status
-            for attempt in {1..6}; do
-              status=$(curl --silent --show-error --max-time 14 --max-filesize 26214400 --output served --write-out '%{http_code}' "https://apparitioninstruments.co.uk$route") || true
-              if [[ "$status" = "200" ]] && cmp -s "$work/static/$expected" served; then
-                printf 'MATCH %s\n' "$route"
-                return
-              fi
-              if [[ "$attempt" != 6 ]]; then sleep 6; fi
-            done
-            printf 'Readback differs for %s (HTTP %s)\n' "$route" "$status" >&2
-            return 1
-          }
-          while IFS= read -r path; do
-            if [[ "$path" == *index.html ]]; then
-              readback "/${path%index.html}" "$path"
-            else
-              readback "/$path?build=planning-$candidate" "$path"
-            fi
-          done < "$work/CHANGED"
-          readback "/wiring-kits/" "wiring-kits/index.html"
-          readback "/components/" "components/index.html"
-          readback "/basket/" "basket/index.html"
-          echo 'WELCOME III, IRONCLAD VII and OMNISCIENCE II published. All 27 changed assets and three additional shop routes matched. No campaign activation.' >> "$GITHUB_STEP_SUMMARY"
+          compression-level: 0
