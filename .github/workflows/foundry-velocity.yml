@@ -37,7 +37,14 @@ jobs:
           echo "CHROME=$(which google-chrome)" >> "$GITHUB_ENV"
           echo "CHROME_BIN=$(which google-chrome)" >> "$GITHUB_ENV"
           echo "NODE_PATH=$RUNNER_TEMP/pw/node_modules" >> "$GITHUB_ENV"
-      - run: node runtime/forge2/baseline.cjs
+      - name: Overlay candidate
+        run: cp -r runtime/forge2/site/. static/
+      - name: hub acceptance
+        if: ${{ !cancelled() }}
+        run: node runtime/forge2/hub-test.cjs
+      - name: shop acceptance
+        if: ${{ !cancelled() }}
+        run: node runtime/forge2/shop-test.cjs
       - name: Save review images
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
