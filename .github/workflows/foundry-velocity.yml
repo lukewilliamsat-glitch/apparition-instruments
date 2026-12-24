@@ -105,7 +105,7 @@ jobs:
             "${sql[@]}" --single-transaction -f - < "runtime/sentinel-queue/$phase.sql"
           done
           "${sql[@]}" < runtime/sentinel-queue/check.sql
-      - name: Exercise MONOLITH and capture desktop and mobile journeys
+      - name: Check the harness layers, Hub route and desktop and mobile journeys
         run: |
           set -euo pipefail
           export CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules"

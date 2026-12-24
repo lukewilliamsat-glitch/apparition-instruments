@@ -365,9 +365,13 @@ async function verify(browser, mode, width, height) {
       await staticModel(page);
       await violinist(page);
       const destinations = await page.locator('main a[href]').evaluateAll(links => links.map(el => el.href));
-      for (const route of ['/components/','/wiring-kits/','/les-paul-kits/','/interactive-tools/','/circuit-forge/','/wiring-generator/','/treble-bleed-designer/','/grimoire/','/initiation/']) {
+      for (const route of ['/components/','/wiring-kits/','/les-paul-kits/','/interactive-tools/','/circuit-forge/','/wiring-generator/','/treble-bleed-designer/','/luthier-hub/','/initiation/']) {
         assert(destinations.some(href => new URL(href).pathname === route), 'Missing destination ' + route);
       }
+      assert(destinations.includes(origin+'/luthier-hub/#fault-finder'), 'Missing direct fault finder link');
+      assert(!destinations.some(href=>new URL(href).pathname==='/grimoire/'), 'Homepage must link directly to Luthier Hub');
+      const legacy=localFile(new URL('/grimoire/',origin));
+      assert(legacy && fs.readFileSync(legacy,'utf8').includes('href="/luthier-hub/"'), 'Legacy bookmarks need a no-script destination');
       for (const href of destinations) {
         const url = new URL(href);
         assert(url.origin === origin && localFile(url), 'Unreachable destination ' + url.pathname);
@@ -389,6 +393,10 @@ async function verify(browser, mode, width, height) {
       const expected = mode === 'reduced' ? 'paused' : mode;
       await page.locator('#ph-home[data-state="' + expected + '"]').waitFor(webGL);
       if (mode === 'ready') {
+        assert(await page.evaluate(()=>{
+          const z=part=>Number(getComputedStyle(document.querySelector('#ph-home '+part)).zIndex);
+          return z('.ph-stage')>z('.ph-shade');
+        }), 'Drafting grid must sit behind the live harness');
         await harness(page, requested);
         await models(page);
         await navigation(page,false);
