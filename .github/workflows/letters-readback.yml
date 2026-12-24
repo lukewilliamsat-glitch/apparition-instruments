@@ -1,0 +1,77 @@
+name: Newsletter | Production readback only
+on:
+  push:
+    branches: [engineering/newsletter-66-readback]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  readback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Verify reviewed package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17800203173/zip" > parent.zip
+          echo '022162ed117d4534d2879937766098e3e1a7d87ebd95c2d63d6ffa9ae5982b0c  parent.zip' | sha256sum -c
+          unzip -q parent.zip
+          sha256sum -c SHA256SUMS
+          test "$(cat SOURCE)" = 'c0bbf11db2f8be9c41f37cb3517a7da860474d62'
+          echo '2fdfb1fbaef245ab7da28b43b08071cff2e6e00a4a16294687938affffe8804f  FILES.sha256' | sha256sum -c
+          unzip -q static.zip -d static
+          (cd static && sha256sum -c ../FILES.sha256 --quiet)
+      - name: Compare served files, including unversioned modules
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from urllib.request import urlopen
+          import difflib,re
+          failed=[]
+          for name in Path('CHANGED').read_text().splitlines()+['wiring-kits/index.html','basket/index.html','checkout/index.html']:
+            path='/'+name.removesuffix('index.html')
+            expected=Path('static',name).read_bytes()
+            with urlopen('https://apparitioninstruments.co.uk'+path,timeout=15) as res:
+              data=res.read()
+            if data==expected:print('MATCH',path);continue
+            print('DIFFERENCE',path,len(expected),len(data))
+            if path=='/privacy/':
+              for x in difflib.unified_diff(expected.decode().replace('><','>\n<').splitlines(),data.decode().replace('><','>\n<').splitlines(),n=0):
+                print(x[:650])
+            failed.append(path)
+          assert not failed,failed
+          PY
+      - name: Public access and consent checks with no form submission
+        if: always()
+        run: |
+          npm i --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          CHROME="$(which google-chrome)" node <<'JS'
+          const {chromium}=require('playwright'),assert=require('node:assert/strict')
+          ;(async()=>{
+           const b=await chromium.launch({executablePath:process.env.CHROME})
+           try{
+            const origin='https://apparitioninstruments.co.uk'
+            for(const width of [390,1440]){
+             const p=await b.newPage({viewport:{width,height:900}})
+             p.setDefaultTimeout(12000)
+             await p.route('**/*',r=>['GET','HEAD','OPTIONS'].includes(r.request().method())?r.continue():r.abort())
+             for(const path of ['/newsletter/','/admin/newsletters/','/privacy/']){
+              await p.goto(origin+path,{waitUntil:'domcontentloaded'})
+              if(path==='/newsletter/'){
+               await p.locator('#join-letter').waitFor()
+               assert(await p.locator('input[name=consent]').evaluate(x=>x.required&&!x.checked))
+               assert(await p.locator('input[name=email]').evaluate(x=>x.required))
+              }else if(path==='/admin/newsletters/'){
+               await p.locator('#gate').waitFor()
+               assert(await p.locator('main').isHidden())
+              }else await p.getByRole('heading',{name:'Workshop newsletter'}).waitFor()
+              assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+              console.log('PUBLIC PASS',width,path)
+             }
+             await p.close()
+            }
+           }finally{await b.close()}
+          })()
+          JS
