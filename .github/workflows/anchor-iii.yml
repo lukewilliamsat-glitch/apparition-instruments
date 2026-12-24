@@ -1,0 +1,29 @@
+name: ANCHOR III | Encrypted independent rehearsal
+on:
+  push:
+    branches: [engineering/anchor-iii]
+    paths:
+      - '.github/workflows/anchor-iii.yml'
+      - 'runtime/anchor3/**'
+permissions:
+  contents: read
+concurrency:
+  group: anchor-iii-synthetic
+  cancel-in-progress: false
+jobs:
+  independent:
+    if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/anchor-iii' && github.actor == 'lukewilliamsat-glitch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Seal synthetic database and assets, destroy the first container and restore in another
+        run: bash runtime/anchor3/trial.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: anchor-iii-receipt
+          path: proof/independent.json
+          retention-days: 30
+          if-no-files-found: error
