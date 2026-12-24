@@ -21,7 +21,9 @@ ORDER BY n.nspname,c.relname
 \gexec
 
 -- Use names rather than cluster-local object IDs. ACL entries are sorted,
--- since GRANT replay can change their physical order.
+-- since GRANT replay can change their physical order. PostgreSQL may
+-- store a default ACL as NULL after dump/restore, e.g. when REVOKE removed
+-- no existing table rights. Compare effective grants, preserving empty ACLs.
 WITH ns AS (
  SELECT * FROM pg_namespace WHERE nspname NOT LIKE 'pg_%' AND nspname<>'information_schema'
 ), rel AS (
@@ -29,16 +31,25 @@ WITH ns AS (
  WHERE c.relkind IN ('r','v','S','p','m')
 ), entries(kind, definition) AS (
  SELECT 'schema',jsonb_build_array(nspname,pg_get_userbyid(nspowner),
-   ARRAY(SELECT a::text FROM unnest(nspacl) a ORDER BY 1)) FROM ns
+   ARRAY(SELECT jsonb_build_array(pg_get_userbyid(grantor),
+      CASE WHEN grantee=0 THEN 'PUBLIC' ELSE pg_get_userbyid(grantee) END,
+      privilege_type, is_grantable) FROM aclexplode(coalesce(nspacl,acldefault('n',nspowner))) a ORDER BY 1)) FROM ns
  UNION ALL SELECT 'relation',jsonb_build_array(oid::regclass::text,relkind,relrowsecurity,
-   relforcerowsecurity,pg_get_userbyid(relowner),ARRAY(SELECT a::text FROM unnest(relacl) a ORDER BY 1)) FROM rel
+   relforcerowsecurity,pg_get_userbyid(relowner),ARRAY(SELECT jsonb_build_array(pg_get_userbyid(grantor),
+      CASE WHEN grantee=0 THEN 'PUBLIC' ELSE pg_get_userbyid(grantee) END,
+      privilege_type, is_grantable) FROM aclexplode(coalesce(relacl,
+      acldefault(CASE WHEN relkind='S' THEN 's'::"char" ELSE 'r'::"char" END,relowner))) a ORDER BY 1)) FROM rel
  UNION ALL SELECT 'column',jsonb_build_array(a.attrelid::regclass::text,attname,format_type(atttypid,atttypmod),
    attnotnull,attidentity,attgenerated,pg_get_expr(adbin,adrelid),
-   ARRAY(SELECT u::text FROM unnest(attacl) u ORDER BY 1))
+   ARRAY(SELECT jsonb_build_array(pg_get_userbyid(grantor),
+      CASE WHEN grantee=0 THEN 'PUBLIC' ELSE pg_get_userbyid(grantee) END,
+      privilege_type, is_grantable) FROM aclexplode(attacl) u ORDER BY 1))
  FROM pg_attribute a JOIN rel ON rel.oid=a.attrelid LEFT JOIN pg_attrdef d ON adrelid=attrelid AND adnum=attnum
  WHERE attnum>0 AND NOT attisdropped
  UNION ALL SELECT 'function',jsonb_build_array(p.oid::regprocedure::text,pg_get_userbyid(p.proowner),
-   pg_get_functiondef(p.oid),ARRAY(SELECT a::text FROM unnest(p.proacl) a ORDER BY 1))
+   pg_get_functiondef(p.oid),ARRAY(SELECT jsonb_build_array(pg_get_userbyid(grantor),
+      CASE WHEN grantee=0 THEN 'PUBLIC' ELSE pg_get_userbyid(grantee) END,
+      privilege_type, is_grantable) FROM aclexplode(coalesce(p.proacl,acldefault('f',p.proowner))) a ORDER BY 1))
  FROM pg_proc p JOIN ns n ON n.oid=p.pronamespace WHERE p.prokind IN ('f','p')
  UNION ALL SELECT 'constraint',jsonb_build_array(conrelid::regclass::text,conname,convalidated,pg_get_constraintdef(c.oid))
  FROM pg_constraint c JOIN rel ON rel.oid=conrelid

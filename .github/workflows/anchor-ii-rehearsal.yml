@@ -53,6 +53,16 @@ jobs:
           path: proof/site.json
           if-no-files-found: error
           retention-days: 30
+      - name: Keep the separate replacement thumbnails for review
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: anchor-ii-recovered-media
+          path: |
+            recovered-media/sv-001.png
+            recovered-media/sv-007.png
+            recovered-media/sv-009.png
+          if-no-files-found: error
+          retention-days: 30
   database:
     if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/anchor-ii-rehearsal' && github.actor == 'lukewilliamsat-glitch'
     runs-on: ubuntu-24.04
@@ -93,5 +103,34 @@ jobs:
         with:
           name: anchor-ii-identity-receipt
           path: proof/identity.json
+          if-no-files-found: error
+          retention-days: 30
+  services:
+    if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/anchor-ii-rehearsal' && github.actor == 'lukewilliamsat-glitch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ac7af5b46120bfb1d8fb03969a9519ace9f23364
+          path: baseline
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.20.0'
+      - name: Rehearse services recovery in isolation
+        run: bash runtime/anchor2/services/run.sh
+      - name: Record the aggregate checks only
+        run: |
+          set -euo pipefail
+          jq -e '(.status // .result) as $s | ($s=="passed" or $s=="pass")' proof/services.json >/dev/null
+          { echo '### ANCHOR II · services'; echo '~~~json'; cat proof/services.json; echo '~~~'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: anchor-ii-services-receipt
+          path: proof/services.json
           if-no-files-found: error
           retention-days: 30
