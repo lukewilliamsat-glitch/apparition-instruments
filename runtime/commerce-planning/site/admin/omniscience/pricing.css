@@ -1,0 +1,69 @@
+/* Private financial workspace only. Respects the COMMAND high-contrast shell. */
+#channel-pricing {
+ --oi-gold:#ddc18b;--oi-soft:#b9bfc5;--oi-rule:#393d42;
+ padding:0;min-width:0;border:1px solid #595141;background:#17191c;color:#eeeae2;
+ border-radius:9px;overflow-wrap:anywhere;scroll-margin-top:6rem;
+ font-variant-numeric:tabular-nums;
+}
+#channel-pricing *{box-sizing:border-box;min-width:0}
+#channel-pricing > summary{list-style:none;display:flex;align-items:center;gap:1rem;padding:1.15rem clamp(.9rem,2.4vw,1.6rem);background:linear-gradient(105deg,#29271f,#1d2023 68%);border-radius:8px}
+#channel-pricing > summary::-webkit-details-marker{display:none}
+#channel-pricing > summary::after{content:'+';color:var(--oi-gold);font-size:1.6rem;font-weight:400}
+#channel-pricing[open] > summary::after{content:'−'}
+#channel-pricing .oi-title{display:grid;gap:3px}
+#channel-pricing .oi-title small,#channel-pricing h5{letter-spacing:.13em;color:var(--oi-gold);font-size:.685rem;text-transform:uppercase}
+#channel-pricing .oi-title strong{font-size:clamp(1.125rem,2vw,1.35rem);font-weight:600;line-height:1.2}
+#channel-pricing .oi-headline{margin-left:auto;color:var(--oi-soft);font-weight:450;text-align:right;font-size:.85rem}
+#channel-pricing .oi-body{padding:0 clamp(.8rem,2.4vw,1.6rem)}
+#channel-pricing .oi-block{padding:1.25rem 0;border-top:1px solid var(--oi-rule)}
+#channel-pricing h3,#channel-pricing h4,#channel-pricing p{margin:0}
+#channel-pricing h3{font-size:1.1rem;font-weight:600}
+#channel-pricing h4,#channel-pricing legend{color:var(--oi-gold);font-size:.92rem;font-weight:600}
+#channel-pricing h5{margin:1.1rem 0 .4rem}
+#channel-pricing .oi-note{margin:.45rem 0 .75rem;line-height:1.55;color:var(--oi-soft);font-size:.82rem;max-width:110ch}
+#channel-pricing .oi-menu,#channel-pricing .oi-actions,#channel-pricing .oi-row{display:flex;flex-wrap:wrap;align-items:end;gap:.6rem .8rem;margin:.8rem 0}
+#channel-pricing .oi-row{align-items:center;font-size:.88rem}
+#channel-pricing .oi-row strong{margin-left:auto}
+#channel-pricing .oi-menu label{flex:1 1 18rem}
+#channel-pricing .oi-menu a{padding:.7rem 0;font-size:.9rem;color:var(--oi-gold)}
+#channel-pricing .oi-pair,#channel-pricing .oi-grid{display:grid;gap:.85rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr))}
+#channel-pricing .oi-grid{grid-template-columns:repeat(4,minmax(0,1fr));align-items:end}
+#channel-pricing .oi-card,#channel-pricing fieldset,#channel-pricing .oi-inset{margin:0;padding:clamp(.8rem,1.6vw,1.1rem);background:#1c1f23;border:1px solid var(--oi-rule);border-radius:7px}
+#channel-pricing .oi-card{background:#131619}
+#channel-pricing .oi-inset,#channel-pricing fieldset{margin-top:.9rem}
+#channel-pricing .oi-inset summary{font-size:.9rem;color:#e3d9c7}
+#channel-pricing .oi-list{max-height:22rem;overflow:auto}
+#channel-pricing .oi-row+.oi-row{padding-top:.65rem;border-top:1px solid var(--oi-rule)}
+#channel-pricing .oi-variants{border-left:2px solid #bca374;padding-left:.8rem}
+#channel-pricing fieldset .oi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#channel-pricing legend{padding:0 .3rem}
+#channel-pricing .oi-card .oi-total{display:block;margin:.3rem 0 0;color:#efebe3;font-size:clamp(1.55rem,2.4vw,2rem);line-height:1.2;letter-spacing:-.03em;font-weight:580}
+#channel-pricing .oi-badge{display:inline-block;padding:.25rem 0 .65rem;font-size:.82rem}
+#channel-pricing .oi-line{display:flex;justify-content:space-between;align-items:baseline;gap:.7rem;padding:.42rem 0;border-top:1px solid #303439;font-size:.845rem;line-height:1.4}
+#channel-pricing .oi-line span{color:var(--oi-soft)}
+#channel-pricing .oi-line strong{font-weight:550;text-align:right}
+#channel-pricing .oi-gap{font-size:.94rem;margin:.8rem 0;padding:.7rem 1rem;color:#ead7ad;background:#29251e;border-left:2px solid var(--oi-gold);max-width:none}
+#channel-pricing label{display:grid;gap:.32rem;color:#d6d8db;line-height:1.35;font-size:.83rem}
+#channel-pricing input,#channel-pricing select{width:100%;min-height:44px;border-radius:5px;background:#101214;color:#f7f4ec;border:1px solid #50545a;font:inherit;font-size:1rem;padding:.55rem .65rem}
+#channel-pricing input::placeholder{color:#a4a9af;font-size:.8rem}
+#channel-pricing [aria-invalid=true]{border-color:#ffac9d}
+#channel-pricing button{border:1px solid #555962;background:#25292e;color:#eeeae2;padding:.5rem .8rem;font-size:.84rem;line-height:1.4;min-height:44px;max-width:100%;white-space:normal}
+#channel-pricing button:hover{background:#36312a;border-color:#cfb985}
+#channel-pricing .oi-block > button{background:#dfc18c;border-color:#dfc18c;color:#151616;font-weight:650}
+#channel-pricing [data-sign=positive]{color:#97dbb3}
+#channel-pricing [data-sign=negative]{color:#ffb39e}
+#channel-pricing .oi-volumes:empty{display:none}
+@media(max-width:800px){
+ #channel-pricing .oi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #channel-pricing > summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem}
+ #channel-pricing > summary::after{grid-column:2;grid-row:1/3}
+ #channel-pricing .oi-headline{text-align:left;margin:0}
+}
+@media(max-width:390px){
+ #channel-pricing fieldset .oi-grid,#channel-pricing .oi-grid{gap:.65rem}
+ #channel-pricing .oi-actions button{width:100%}
+ #channel-pricing .oi-line{font-size:.79rem}
+}
+@media(max-width:350px){
+ #channel-pricing fieldset .oi-grid,#channel-pricing .oi-grid{grid-template-columns:1fr}
+}
