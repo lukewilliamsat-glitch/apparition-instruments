@@ -71,6 +71,7 @@ async function exercise(b,width){
   await knob.scrollIntoViewIfNeeded();
   const pos=await knob.boundingBox(),x=pos.x+pos.width/2,y=pos.y+pos.height/2;
   await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x,y+26,{steps:3});await p.mouse.up();
+  await p.waitForURL(u=>JSON.parse(u.searchParams.get('sf')).controlPositions.neck.volume===5,{timeout:4500});
   assert.equal(state().controlPositions.neck.volume,5);
   await $(instrument+'[data-undo]').click();
   assert.equal(state().controlPositions.neck.volume,7);
@@ -97,7 +98,7 @@ async function exercise(b,width){
  }
  console.log('PASS instrument',width,errors);
  assert.deepEqual(errors,[]);
- }catch(error){await shot('failure');console.log(errors);throw error;}finally{await c.close();}
+ }catch(error){await shot('failure');console.log(errors,await $('#sf-instrument').innerText({timeout:1000}).then(t=>t.slice(0,850)).catch(()=>''));throw error;}finally{await c.close();}
 }
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROME,args:['--no-sandbox','--enable-unsafe-swiftshader']});try{
  for(const w of [1440,390,320,1024]){try{await exercise(b,w)}catch(err){process.exitCode=1;console.error(err);}}
