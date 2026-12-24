@@ -1,0 +1,5 @@
+admin/newsletters/app.mjs
+admin/newsletters/index.html
+newsletter/app.mjs
+newsletter/index.html
+newsletter/style.css

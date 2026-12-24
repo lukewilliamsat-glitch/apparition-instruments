@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Newsletters | Apparition COMMAND</title>
+<script type="module" src="app.mjs?v=herald3"></script>
+<style>
+body{background:#111416;color:#ebece6;font:16px/1.55 system-ui;margin:0}
+#gate{padding:12vh 8vw}
+.letters,.letters *,#review,#review *{box-sizing:border-box}
+a,.letters small{color:#ebca92}
+.letters{max-width:1160px;margin:auto;overflow-wrap:anywhere}
+.letters h1{font:clamp(34px,4vw,48px)/1.1 Georgia;letter-spacing:-.03em;margin:8px 0 0}
+.letters h2{font-size:20px;line-height:1.3;margin:0}
+.letters section,#metrics button,dialog#review{background:var(--admin-surface,#191d20);color:#f4f0ea;border:1px solid var(--admin-line,#383e41);border-radius:8px;padding:clamp(14px,2vw,24px);min-width:0}
+.letters section,.compose,#metrics{margin-top:18px}
+.compose section{margin:0}
+.compose,#metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+#metrics button{text-align:left;padding:15px clamp(10px,1.6vw,20px);margin:0;font-size:14px;color:#cbd0c8;overflow-wrap:anywhere}
+#metrics button[aria-pressed=true],#metrics button:hover{border-color:#c4aa72;background:#25271e}
+#metrics strong{display:block;font:clamp(27px,3vw,36px)/1.15 Georgia;color:#ebca92;margin-bottom:4px;font-variant-numeric:tabular-nums}
+.letters :is(button,input,select,textarea),#review :is(button,input){box-sizing:border-box;background:#101315;color:#f3eee6;font:14px/1.45 system-ui;border:1px solid #565b5f;padding:10px 13px;max-width:100%;border-radius:5px;margin:4px 0}
+.letters label,.letters label input,.letters textarea,#review input{display:block;width:100%;margin-block:10px}
+.letters button,#review button{cursor:pointer}
+.letters button.gold,#review button.gold{background:#e6c48c;color:#141412;font-weight:bold}
+.letters button:disabled{opacity:.45;cursor:default}
+.letters :is(article,.line,header,#find,.links,.pager){display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.letters :is(.line,header,.pager){justify-content:space-between}
+.letters :is(.line,.pager,.links,.note){font-size:14px;color:#bfc6c1}
+.letters .links{gap:16px}
+.letters .note{margin:10px 0}
+.letters article{border-top:1px solid var(--admin-line,#383e41);padding:14px 0}
+.letters article div{flex:1 1 220px;min-width:0}
+.letters article span{display:block;color:#bfc6ca;font-size:14px}
+.letters article .state{display:inline-block;margin-top:3px;font-weight:600;color:#e8c78f}
+.letters article[data-state=active] .state{color:#afd8b5}
+.letters article[data-state=removed] .state{color:#c0c3c0}
+.letters .welcome-list{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 0;padding:14px 0 0;border-top:1px solid var(--admin-line,#383e41);list-style:none;font-size:14px}
+.letters .welcome-list strong{color:#ebca92;font-variant-numeric:tabular-nums;margin-right:6px}
+.letters [data-outcome=failed],.letters [data-outcome=unknown]{color:#ffbeaa}
+.letters #members{max-height:390px;overflow:auto;overscroll-behavior:contain;padding:6px 6px 6px 0}
+.letters #find{margin:12px 0}
+.letters #find input{flex:1 1 220px}
+.letters #find select{min-width:0}
+.letters .pager{border-top:1px solid var(--admin-line,#383e41);padding-top:10px}
+#copy,#summary{white-space:pre-wrap;overflow-wrap:anywhere}
+.letters .preview{background:#262621;color:#f4efe6;border:1px solid #504433;align-self:start;overflow:hidden;padding:0}
+.preview .mast{background:#20201c;border-bottom:2px solid #bd9354;display:flex;align-items:center;justify-content:space-between;padding:10px 7%}
+.preview .mast img{width:62%;height:auto}
+.preview .mast img+img{width:20%}
+.preview .page{padding:7%}
+.preview h2{font:normal clamp(25px,2.6vw,37px)/1.18 Georgia;color:#fff3db;margin-top:12px}
+.preview p{font:16px/1.55 Arial;margin:14px 0 0}
+.preview .foot{background:#1d1d1b;padding:18px 7%;font:13px/1.6 Arial;color:#d1cabb}
+.preview .foot b{color:#e5bf7e}
+#review{width:min(90vw,570px);overflow-wrap:anywhere}
+#review::backdrop{background:#000b}
+#message:empty{margin:0}
+#message:not(:empty){position:sticky;top:var(--admin-topbar-height,80px);background:#362d20;color:#ffe7bf;padding:14px;z-index:3}
+body [hidden]{display:none!important}
+@media(max-width:760px){
+ .compose{grid-template-columns:1fr}
+ #metrics{gap:6px}
+ #metrics button{padding:10px 6px;font-size:12px}
+ .letters #find{gap:4px}
+ .letters #find input{flex-basis:100%}
+ .letters #find select{flex:1}
+ .letters #members article{gap:6px}
+ .letters #members article div{flex-basis:100%}
+ .letters .pager #range{order:-1;flex-basis:100%;text-align:center}
+}
+</style>
+</head>
+<body>
+<div id="gate"><a href="/admin/">Sign in to COMMAND</a></div>
+<main class="admin-main" hidden data-admin-workspace-owns-title>
+<div class="letters">
+<header><div><small>COMMUNICATIONS &nbsp; / &nbsp; FROM THE BENCH</small><h1>Newsletters</h1></div>
+<div class="links"><a href="/admin/herald/#amplify">Welcome offer</a><a href="/newsletter/" target="_blank" rel="noopener noreferrer">View sign-up page ↗</a></div></header>
+<p role="status" id="message"></p>
+<div id="metrics" aria-label="Filter by subscription status" role="group"></div>
+<section aria-labelledby="audience-title">
+<div class="line"><h2 id="audience-title">Subscribers</h2><span id="updated"></span></div>
+<p class="note">Only confirmed subscribers receive issues. Search and filters change the list you see. Campaigns go to the full confirmed audience.</p>
+<form id="find">
+<input type="search" id="search" aria-label="Search subscriber email" placeholder="Search by email" autocomplete="off" maxlength="254">
+<select id="filter" aria-label="Subscription status"><option value="">All statuses</option><option value="active">Confirmed</option><option value="pending">Pending</option><option value="removed">Unsubscribed</option></select>
+<button type="submit">Refresh</button><button id="reset" type="button">Clear filters</button></form>
+<div id="members" tabindex="0" role="region" aria-label="Subscriber list"></div>
+<div class="pager"><button id="prev">Previous</button><span id="range" role="status"></span><button id="more">Next 50</button></div>
+</section>
+<section aria-labelledby="welcome-title" id="welcome-log" hidden>
+<h2 id="welcome-title">Welcome emails</h2>
+<div id="welcome-switch" hidden></div>
+<div id="welcome-results" hidden><ul class="welcome-list" id="welcome-counts"></ul>
+<p class="note">Accepted means the mail server accepted the message. Inbox delivery is unverified. Held means welcome emails were switched off. Skipped means the send window closed, consent changed or the setting changed.</p></div>
+</section>
+<div class="compose">
+<section><h2>Write an issue</h2>
+<select id="import" aria-label="Start from a published news item"><option value="">Import published news…</option></select>
+<form id="editor"><label>Subject<input id="subject" maxlength="120" required></label>
+<label>Message<textarea id="body" rows="10" maxlength="6000" required></textarea></label><button class="gold">Save draft</button> <button type="button" id="clear">New issue</button></form>
+<p class="note">Each issue includes an unsubscribe link, workshop contact and registered office details.</p>
+</section>
+<section class="preview" aria-label="Issue preview">
+<div class="mast"><img src="/assets/apparition-logo-email.png" alt="Apparition Instruments"><img src="/assets/the-violinist-email.png" alt=""></div>
+<div class="page"><small>FROM THE BENCH</small><h2 id="headline"></h2><p id="copy"></p></div>
+<div class="foot"><b>Unsubscribe from the newsletter</b><br>Apparition Instruments Limited<br>Registered office and workshop contact included on send</div></section>
+</div>
+<section><h2>Drafts &amp; sends</h2>
+<p class="note">Keep this tab open while sending. Pause between messages and resume from the remaining queue. Failed and uncertain attempts are never retried automatically.</p>
+<div id="issues"></div></section>
+</div></main>
+<dialog id="review" aria-labelledby="question" aria-describedby="summary"><form method="dialog"><h2 id="question"></h2><p id="summary"></p><label id="check">Type the phrase above<input autocomplete="off" id="phrase"></label><button value="cancel" formnovalidate>Cancel</button> <button id="approve" class="gold" value="yes">Confirm</button></form></dialog>
+</body>
+</html>

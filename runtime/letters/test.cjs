@@ -4,7 +4,7 @@ const {chromium}=require('playwright'),fs=require('node:fs'),assert=require('nod
  try{
  fs.mkdirSync('qa-letters',{recursive:true})
  for(const width of [390,1440]){
- const p=await browser.newPage({viewport:{width,height:900}}), base='https://apparitioninstruments.co.uk',id='a'.repeat(36),calls=[],errors=[]
+ const p=await browser.newPage({viewport:{width,height:900}}), base='https://apparitioninstruments.co.uk',id='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',calls=[],errors=[]
  let issues=[]
  p.setDefaultTimeout(7000)
  p.on('pageerror',e=>{errors.push(e.message);console.error(e.message)})
@@ -30,7 +30,7 @@ const {chromium}=require('playwright'),fs=require('node:fs'),assert=require('nod
  await p.click('#join-letter button');assert(!calls.includes('join'))
  await p.check('[name=consent]');await p.click('#join-letter button');await p.waitForSelector('#join-letter',{state:'hidden'})
  await p.goto(base+'/news/');await p.goto(base+'/newsletter/#stop='+id)
- assert(!calls.includes('stop'));await p.click('#verify');await p.getByText(/Unsubscribed\./).waitFor()
+ assert(!calls.includes('stop'));await p.click('#verify');await p.getByText(/unsubscribed\./i).waitFor()
  await p.goto(base+'/admin/newsletters/')
  await p.getByText('fixture@example.invalid').waitFor()
  await p.fill('#subject','New components');await p.fill('#body','Bench update');await p.click('#editor button.gold')

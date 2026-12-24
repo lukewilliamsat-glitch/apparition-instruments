@@ -1,4 +1,4 @@
-name: WELCOME IV + HERALD II | First-order offer readiness
+name: HERALD III | Newsletter consent and welcome emails
 on:
   push:
     branches: [engineering/phoenix66-preview]
@@ -32,17 +32,17 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production" | jq -e '.name=="phoenix66-production" and .can_admins_bypass==false and .deployment_branch_policy.custom_branch_policies==true and any(.protection_rules[]; .type=="required_reviewers" and any(.reviewers[]; .type=="User" and .reviewer.login=="lukewilliamsat-glitch"))' >/dev/null
           gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-production/deployment-branch-policies" | jq -e 'any(.branch_policies[]; .type=="branch" and .name=="engineering/phoenix66-preview")' >/dev/null
           gh api "repos/$GITHUB_REPOSITORY/environments/phoenix66-preview" | jq -e '.name=="phoenix66-preview" and any(.protection_rules[]; .type=="required_reviewers" and any(.reviewers[]; .type=="User" and .reviewer.login=="lukewilliamsat-glitch"))' >/dev/null
-      - name: Verify release 68 production package
+      - name: Verify release 69 production package
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17806960490/zip" > parent.zip
-          echo '29ad891ee246790531e49bd06a828e69d5b5bb1679facfe86d05f379971f3a9b  parent.zip' | sha256sum -c
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17808375371/zip" > parent.zip
+          echo '5dc4ee65a626974bd227b734109d3d2e608bb75f1a54fae1f60ac199d3ecd204  parent.zip' | sha256sum -c
           unzip -q parent.zip -d parent
           (cd parent && sha256sum -c SHA256SUMS)
-          test "$(cat parent/SOURCE)" = '2fdbf5c97793a3041066899b21d84aa3560fae67'
-          echo 'a274b64df1f321160af322ff79dc90042f5f24d856b91216ceaa6b9acc255736  parent/FILES.sha256' | sha256sum -c
+          test "$(cat parent/SOURCE)" = '99fd4b99ed983a0974acd0bde059b5680f6a156e'
+          echo '1688d4d9856549a5f01c5a4c51ec8b4e00cf5d8e5ad84210f545f7864ccb19a5  parent/FILES.sha256' | sha256sum -c
           unzip -q parent/static.zip -d static
           (cd static && sha256sum -c ../parent/FILES.sha256 --quiet)
       - name: Prepare isolated browser fixtures
@@ -55,11 +55,11 @@ jobs:
       - name: Rebuild candidate and confirm scope
         run: |
           set -euo pipefail
-          python3 runtime/welcome4/release.py build
+          python3 runtime/herald3/release.py build
           node --check static/assets/bleed115d/scene.bundle.mjs
-          while IFS= read -r -d '' script; do node --check "$script"; done < <(find runtime/welcome4/site -name '*.mjs' -print0)
+          while IFS= read -r -d '' script; do node --check "$script"; done < <(find runtime/herald3/site -name '*.mjs' -print0)
           (cd static && find . -type f -printf '%P\0' | LC_ALL=C sort -z | xargs -0 sha256sum) > candidate.sha
-          echo "$(cat runtime/welcome4/expected.sha256)  candidate.sha" | sha256sum -c
+          echo "$(cat runtime/herald3/expected.sha256)  candidate.sha" | sha256sum -c
       - name: Check the storefront, workshop, stock and financial regressions
         run: |
           set -euo pipefail
@@ -139,20 +139,20 @@ jobs:
           REVIEW_URL: ${{ steps.review.outputs.artifact-url }}
         run: |
           set -euo pipefail
-          python3 runtime/welcome4/release.py seal
+          python3 runtime/herald3/release.py seal
           cmp candidate.sha seal/FILES.sha256
           echo "files=$(sha256sum seal/FILES.sha256 | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
           echo "receipts=$(sha256sum seal/SHA256SUMS | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
           {
-            echo '## WELCOME IV + HERALD II | First-order offer readiness'
-            echo 'Checks welcome offer availability before registration. Guest checkout is preserved. Both owner reviews required. This workflow cannot activate the campaign or change live data.'
+            echo '## HERALD III | Newsletter consent and welcome emails'
+            echo 'Five newsletter files. Existing order and payment flows are unchanged. Both owner reviews required. This workflow cannot activate the campaign or change live data.'
             echo
             echo "[Homepage regression captures]($REVIEW_URL)"
             echo
-            echo "See commerce-planning-captures for checkout and HERALD tests. The read-only database function is a separate reviewed change. See runtime/welcome4/README.md. Keep APPARITION10 inactive pending live confirmation."
+            echo "See HERALD III review captures for subscriber monitoring and email layouts. Welcome sends and the first-order campaign are separate controls. No batch sends or automatic activation."
             echo "Source $GITHUB_SHA"
             echo '~~~'
-            sha256sum seal/FILES.sha256 runtime/welcome4/sql/{migration,rollback}.sql
+            sha256sum seal/FILES.sha256 runtime/herald3/sql/migration.sql
             cat seal/CHANGED
             echo '~~~'
           } >> "$GITHUB_STEP_SUMMARY"
@@ -173,17 +173,17 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22.20.0'
-      - name: Verify release 68 production package
+      - name: Verify release 69 production package
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17806960490/zip" > parent.zip
-          echo '29ad891ee246790531e49bd06a828e69d5b5bb1679facfe86d05f379971f3a9b  parent.zip' | sha256sum -c
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17808375371/zip" > parent.zip
+          echo '5dc4ee65a626974bd227b734109d3d2e608bb75f1a54fae1f60ac199d3ecd204  parent.zip' | sha256sum -c
           unzip -q parent.zip -d parent
           (cd parent && sha256sum -c SHA256SUMS)
-          test "$(cat parent/SOURCE)" = '2fdbf5c97793a3041066899b21d84aa3560fae67'
-          echo 'a274b64df1f321160af322ff79dc90042f5f24d856b91216ceaa6b9acc255736  parent/FILES.sha256' | sha256sum -c
+          test "$(cat parent/SOURCE)" = '99fd4b99ed983a0974acd0bde059b5680f6a156e'
+          echo '1688d4d9856549a5f01c5a4c51ec8b4e00cf5d8e5ad84210f545f7864ccb19a5  parent/FILES.sha256' | sha256sum -c
           unzip -q parent/static.zip -d static
           (cd static && sha256sum -c ../parent/FILES.sha256 --quiet)
       - name: Prepare isolated browser fixtures
@@ -196,9 +196,9 @@ jobs:
       - name: Rebuild candidate and confirm scope
         run: |
           set -euo pipefail
-          python3 runtime/welcome4/release.py build
+          python3 runtime/herald3/release.py build
           node --check static/assets/bleed115d/scene.bundle.mjs
-          find runtime/welcome4/site -name '*.mjs' -exec node --check {} \;
+          find runtime/herald3/site -name '*.mjs' -exec node --check {} \;
           mkdir -p review/{welcome,iron,omni}
       - name: Exercise the existing offer migration in a disposable database
         run: |
@@ -227,17 +227,17 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22.20.0'
-      - name: Verify release 68 production package
+      - name: Verify release 69 production package
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17806960490/zip" > parent.zip
-          echo '29ad891ee246790531e49bd06a828e69d5b5bb1679facfe86d05f379971f3a9b  parent.zip' | sha256sum -c
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17808375371/zip" > parent.zip
+          echo '5dc4ee65a626974bd227b734109d3d2e608bb75f1a54fae1f60ac199d3ecd204  parent.zip' | sha256sum -c
           unzip -q parent.zip -d parent
           (cd parent && sha256sum -c SHA256SUMS)
-          test "$(cat parent/SOURCE)" = '2fdbf5c97793a3041066899b21d84aa3560fae67'
-          echo 'a274b64df1f321160af322ff79dc90042f5f24d856b91216ceaa6b9acc255736  parent/FILES.sha256' | sha256sum -c
+          test "$(cat parent/SOURCE)" = '99fd4b99ed983a0974acd0bde059b5680f6a156e'
+          echo '1688d4d9856549a5f01c5a4c51ec8b4e00cf5d8e5ad84210f545f7864ccb19a5  parent/FILES.sha256' | sha256sum -c
           unzip -q parent/static.zip -d static
           (cd static && sha256sum -c ../parent/FILES.sha256 --quiet)
       - name: Prepare isolated browser fixtures
@@ -250,9 +250,9 @@ jobs:
       - name: Rebuild candidate and confirm scope
         run: |
           set -euo pipefail
-          python3 runtime/welcome4/release.py build
+          python3 runtime/herald3/release.py build
           node --check static/assets/bleed115d/scene.bundle.mjs
-          find runtime/welcome4/site -name '*.mjs' -exec node --check {} \;
+          find runtime/herald3/site -name '*.mjs' -exec node --check {} \;
           mkdir -p review/{welcome,iron,omni}
       - name: Price floors, quantity breaks, stock and channel coverage
         run: |
@@ -300,17 +300,17 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22.20.0'
-      - name: Verify release 68 production package
+      - name: Verify release 69 production package
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17806960490/zip" > parent.zip
-          echo '29ad891ee246790531e49bd06a828e69d5b5bb1679facfe86d05f379971f3a9b  parent.zip' | sha256sum -c
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17808375371/zip" > parent.zip
+          echo '5dc4ee65a626974bd227b734109d3d2e608bb75f1a54fae1f60ac199d3ecd204  parent.zip' | sha256sum -c
           unzip -q parent.zip -d parent
           (cd parent && sha256sum -c SHA256SUMS)
-          test "$(cat parent/SOURCE)" = '2fdbf5c97793a3041066899b21d84aa3560fae67'
-          echo 'a274b64df1f321160af322ff79dc90042f5f24d856b91216ceaa6b9acc255736  parent/FILES.sha256' | sha256sum -c
+          test "$(cat parent/SOURCE)" = '99fd4b99ed983a0974acd0bde059b5680f6a156e'
+          echo '1688d4d9856549a5f01c5a4c51ec8b4e00cf5d8e5ad84210f545f7864ccb19a5  parent/FILES.sha256' | sha256sum -c
           unzip -q parent/static.zip -d static
           (cd static && sha256sum -c ../parent/FILES.sha256 --quiet)
       - name: Prepare isolated browser fixtures
@@ -323,15 +323,15 @@ jobs:
       - name: Verify the staged changes
         run: |
           set -euo pipefail
-          python3 runtime/welcome4/release.py build
+          python3 runtime/herald3/release.py build
           node --check static/assets/bleed115d/scene.bundle.mjs
-          while IFS= read -r -d '' script; do node --check "$script"; done < <(find runtime/welcome4/site -name '*.mjs' -print0)
+          while IFS= read -r -d '' script; do node --check "$script"; done < <(find runtime/herald3/site -name '*.mjs' -print0)
           node runtime/forge2/model-test.mjs
       - name: Verify catalogue stability, verified zoom and kit rendering
         run: |
           node runtime/velocity67/components-test.cjs
           node runtime/velocity67/kits-test.cjs
-      - name: Compare cold loads with release 68
+      - name: Compare cold loads with release 69
         run: |
           unzip -q parent/static.zip -d baseline
           node runtime/velocity67/measure.cjs
@@ -370,8 +370,71 @@ jobs:
           if-no-files-found: error
           retention-days: 14
           compression-level: 0
+  newsletters:
+    if: github.event_name == 'push' && github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.ref == 'refs/heads/engineering/phoenix66-preview' && github.actor == 'lukewilliamsat-glitch' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.20.0'
+      - name: Verify release 69 production package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17808375371/zip" > parent.zip
+          echo '5dc4ee65a626974bd227b734109d3d2e608bb75f1a54fae1f60ac199d3ecd204  parent.zip' | sha256sum -c
+          unzip -q parent.zip -d parent
+          (cd parent && sha256sum -c SHA256SUMS)
+          test "$(cat parent/SOURCE)" = '99fd4b99ed983a0974acd0bde059b5680f6a156e'
+          echo '1688d4d9856549a5f01c5a4c51ec8b4e00cf5d8e5ad84210f545f7864ccb19a5  parent/FILES.sha256' | sha256sum -c
+          unzip -q parent/static.zip -d static
+          (cd static && sha256sum -c ../parent/FILES.sha256 --quiet)
+      - name: Prepare isolated browser fixtures
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/pw" --ignore-scripts --no-audit --no-fund playwright@1.56.1 jsqr@1.4.0 pngjs@7.0.0 esbuild@0.25.12 axe-core@4.10.3
+          echo "CHROME=$(which google-chrome)" >> "$GITHUB_ENV"
+          echo "CHROME_BIN=$(which google-chrome)" >> "$GITHUB_ENV"
+          echo "NODE_PATH=$RUNNER_TEMP/pw/node_modules" >> "$GITHUB_ENV"
+      - name: Rebuild candidate and confirm scope
+        run: |
+          set -euo pipefail
+          python3 runtime/herald3/release.py build
+          node --check static/assets/bleed115d/scene.bundle.mjs
+          while IFS= read -r -d '' script; do node --check "$script"; done < <(find runtime/herald3/site -name '*.mjs' -print0)
+          (cd static && find . -type f -printf '%P\0' | LC_ALL=C sort -z | xargs -0 sha256sum) > candidate.sha
+          echo "$(cat runtime/herald3/expected.sha256)  candidate.sha" | sha256sum -c
+
+      - name: Test email layouts, consent, admin controls and unsubscribes with local fixtures
+        run: |
+          set -euo pipefail
+          node --experimental-strip-types runtime/herald3/render-check.cjs
+          HERALD_REVIEW_DIR=captures/desk node runtime/herald3/journey.cjs
+          node runtime/letters/test.cjs
+      - name: Exercise newsletter and offer SQL locally
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          sudo systemctl start postgresql
+          bash runtime/herald3/offer-tests/run.sh
+          sudo -u postgres createdb herald3_mail
+          (cd runtime/herald3/sql && sudo -u postgres psql -X -q -v ON_ERROR_STOP=1 -d herald3_mail -f test.sql)
+      - name: Test the actual edge handler with synthetic mailboxes only
+        if: ${{ !cancelled() }}
+        run: node --experimental-strip-types runtime/herald3/edge-test.cjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: herald-iii-review
+          path: captures/
+          if-no-files-found: error
   production_gate:
-    needs: [verify, identity, planning, forge]
+    needs: [verify, identity, planning, newsletters, forge]
     environment: phoenix66-production
     runs-on: ubuntu-24.04
     timeout-minutes: 3
@@ -386,7 +449,7 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" | jq -e 'any(.[]; .state=="approved" and .user.login=="lukewilliamsat-glitch" and any(.environments[]; .name=="phoenix66-production"))' >/dev/null
           echo 'Production review confirmed. Publication requires the second owner review.' >> "$GITHUB_STEP_SUMMARY"
   publish:
-    needs: [verify, identity, planning, forge, production_gate]
+    needs: [verify, identity, planning, newsletters, forge, production_gate]
     environment: phoenix66-preview
     runs-on: ubuntu-24.04
     timeout-minutes: 12
@@ -410,8 +473,8 @@ jobs:
           (cd static && sha256sum -c ../FILES.sha256 --quiet)
           (cd static && find . -type f -printf '%P\0' | LC_ALL=C sort -z | xargs -0 sha256sum) > published.sha
           cmp FILES.sha256 published.sha
-          test "$APPROVED_FILES" = '1688d4d9856549a5f01c5a4c51ec8b4e00cf5d8e5ad84210f545f7864ccb19a5'
-          printf '%s\n' account/app.mjs account/bootstrap.mjs account/index.html admin/herald/entry.mjs admin/herald/index.html admin/site-operations/index.html checkout/checkout.mjs checkout/index.html checkout/success/index.html checkout/success/success.mjs commercial/offers-admin.mjs commercial/welcome-ref.mjs commercial/welcome.mjs index.html storefront/entry.mjs | cmp - CHANGED
+          test "$APPROVED_FILES" = 'cdb5754ab56aec22bfec83253aedd005e75239fbdf577446b61d6f953c32b70c'
+          printf '%s\n' admin/newsletters/app.mjs admin/newsletters/index.html newsletter/app.mjs newsletter/index.html newsletter/style.css | cmp - CHANGED
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22.20.0'
@@ -455,9 +518,9 @@ jobs:
           work="$RUNNER_TEMP/foundry-velocity"
 
           endpoint="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/apparition-instruments"
-          prior='18f81529-810b-4595-b13a-85fc900cc726'
+          prior='1a9192e0-d66d-424f-8fae-cdf073209348'
           echo "Recovery deployment $prior"
-          prior_source='2fdbf5c97793a3041066899b21d84aa3560fae67'
+          prior_source='99fd4b99ed983a0974acd0bde059b5680f6a156e'
           candidate="$GITHUB_SHA"
           project() { curl -fsS --max-time 12 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint"; }
           project | jq -e --arg id "$prior" --arg source "$prior_source" \
@@ -479,7 +542,7 @@ jobs:
           PROBE
           "$RUNNER_TEMP/cloudflare-uploader/node_modules/.bin/wrangler" pages deploy "$work/static" \
             --project-name=apparition-instruments --branch=production --commit-hash="$candidate" \
-            --commit-dirty=true --commit-message="WELCOME IV + HERALD II | First-order offer readiness"
+            --commit-dirty=true --commit-message="HERALD III | Newsletter consent and welcome emails"
           project | jq -e --arg old "$prior" --arg source "$candidate" \
             'select(.success) | .result.canonical_deployment | select(.id!=$old and .environment=="production" and .latest_stage.status=="success" and .deployment_trigger.metadata.commit_hash==$source) | {id,environment,source:.deployment_trigger.metadata.commit_hash}' | tee -a "$GITHUB_STEP_SUMMARY"
           readback() {
@@ -499,9 +562,9 @@ jobs:
             if [[ "$path" == *index.html ]]; then
               readback "/${path%index.html}" "$path"
             else
-              readback "/$path?build=welcome4-$candidate" "$path"
+              readback "/$path?build=herald3-$candidate" "$path"
             fi
           done < "$work/CHANGED"
           readback "/" "index.html"
           readback "/admin/newsletters/" "admin/newsletters/index.html"
-          echo 'WELCOME IV + HERALD II published. All 15 changed assets matched. The release does not activate any offer.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'HERALD III published. All 5 changed assets matched. The release does not activate any offer.' >> "$GITHUB_STEP_SUMMARY"
