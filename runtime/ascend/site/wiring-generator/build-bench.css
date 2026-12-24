@@ -1,0 +1,158 @@
+/* Scoped so the site's older first-button rules cannot make all rows gold. */
+#main .guided-workshop {
+  container-type:inline-size;
+  background:linear-gradient(165deg,#242219 0,#191b16 18rem,#151611);
+  border-color:#6a5a3b;
+  scroll-margin-top:24px;
+}
+#main #guided-build {
+  --gb-accent:#e5c58c;
+  --gb-line:#58533e;
+  --gb-muted:#ccc4b2;
+  --gb-text:#faf3e3;
+  color:var(--gb-text);
+  font:400 15px/1.52 var(--u-sans);
+  scroll-margin-top:24px;
+  min-width:0;
+}
+#main #guided-build * {box-sizing:border-box;min-width:0;overflow-wrap:anywhere}
+#main #guided-build h3 {color:var(--gb-text);font:600 clamp(19px,2.3cqi,25px)/1.28 var(--u-sans);letter-spacing:-.018em;margin:7px 0 10px}
+#main #guided-build p {font:400 15px/1.55 var(--u-sans);margin:7px 0 12px;color:#e1dccc}
+#main #guided-build small {font:400 13px/1.5 var(--u-sans);margin-top:13px;color:var(--gb-muted)}
+#main #guided-build button,#main #guided-build select {
+  margin:0;min-height:44px;padding:10px 14px;display:inline-flex;gap:8px;align-items:center;justify-content:center;
+  background:#21221c;border:1px solid #71674d;color:var(--gb-text);font:550 14px/1.4 var(--u-sans);
+  white-space:normal;text-align:center;cursor:pointer;
+}
+#main #guided-build button:hover:not(:disabled) {border-color:var(--gb-accent);background:#353022}
+#main #guided-build :is(button,select,input):focus-visible {outline:3px solid #f7dc95;outline-offset:3px}
+#main #guided-build button:disabled {cursor:default;opacity:.55}
+#main #guided-build button:is(.gb-primary,[aria-pressed=true]):not(:disabled) {background:var(--gb-accent);color:#15120b;border-color:var(--gb-accent);font-weight:680}
+#main #guided-build button:is(.gb-primary,[aria-pressed=true]):hover:not(:disabled){background:#f7daa5}
+#main #guided-build button.gb-link {background:none;color:var(--gb-accent);border-color:transparent;padding-inline:4px}
+#main #guided-build button.gb-link:hover {text-decoration:underline;text-underline-offset:4px}
+#main #guided-build .gb-routes {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 4px}
+#main #guided-build .gb-routes button {
+  padding:12px 15px 12px 0;position:relative;display:grid;grid-template-columns:32% 1fr;
+  background:radial-gradient(ellipse at left,#473723 0,transparent 58%),#10110e;
+  border-color:#95815a;text-align:left;gap:4px;isolation:isolate;min-height:145px;
+}
+#main #guided-build .gb-routes button:hover {background-color:#362d1c;border-color:#f7db99}
+#main #guided-build .gb-routes img {width:100%;height:auto;max-height:140px;object-fit:contain;transform:scale(1.35);pointer-events:none;z-index:-1}
+#main #guided-build .gb-choice strong {font:400 clamp(22px,2.85cqi,31px)/1.06 var(--u-serif);display:block;letter-spacing:-.02em;margin:0 18px 8px 0}
+#main #guided-build .gb-choice > span > span {font:400 14px/1.42 var(--u-sans);color:#d0c7b4}
+#main #guided-build .gb-go {color:#e6c78d;font-size:18px;line-height:1}
+#main #guided-build .gb-choice .gb-go {position:absolute;right:13px;top:13px}
+#main #guided-build .gb-fields {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));padding:5px 0 0;gap:7px;margin:18px 0;border:0}
+#main #guided-build .gb-fields legend {font:600 15px var(--u-sans);color:var(--gb-accent);padding:0;margin-bottom:8px}
+#main #guided-build .gb-fields label {margin:0;padding:10px 13px;min-height:52px;background:#10110e;border:1px solid var(--gb-line);border-radius:4px;display:flex;align-items:center;gap:12px;color:var(--gb-text);cursor:pointer}
+#main #guided-build .gb-fields label:has(:checked) {border-color:#d9b87c;background:#332d22}
+#main #guided-build input[type=checkbox] {appearance:auto;flex:none;width:21px;height:21px;min-height:21px;margin:0;padding:0;accent-color:var(--gb-accent);cursor:pointer}
+#main #guided-build .gb-outcomes {font-size:14px;color:#e5c58c}
+#main #guided-build .gb-progress {display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin-bottom:18px}
+#main #guided-build .gb-progress strong {font:600 14px/1.35 var(--u-sans)}
+#main #guided-build output {font:500 13px/1.4 var(--u-mono);text-align:right}
+#main #guided-build progress {grid-column:1/-1;height:4px;accent-color:var(--gb-accent);width:100%;display:block;appearance:none;border:none;background:#484435}
+#main #guided-build progress::-webkit-progress-bar {background:#484435}
+#main #guided-build progress::-webkit-progress-value {background:var(--gb-accent)}
+#main #guided-build .gb-grid {display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(12px,2.5cqi,32px);align-items:start}
+#main #guided-build :is(.gb-kicker,.gb-label) {font:600 12px/1.5 var(--u-mono);letter-spacing:.07em;text-transform:uppercase;color:var(--gb-accent)}
+#main #guided-build .gb-kicker {display:flex;gap:12px;justify-content:space-between}
+#main #guided-build .gb-kicker > :last-child {color:#d2cbb9}
+#main #guided-build .gb-task .gb-ends {
+  border:1px solid var(--gb-line);background:#10110e;padding:13px;border-radius:4px;margin-top:7px;
+}
+#main #guided-build .gb-ends {display:grid;grid-template-columns:1fr 19px 1fr;align-items:center;gap:8px;width:100%}
+#main #guided-build .gb-ends > span {display:grid;gap:2px;font:500 14px/1.42 var(--u-sans);color:var(--gb-text)}
+#main #guided-build .gb-ends strong {font:600 12px/1.42 var(--u-mono);letter-spacing:.025em;color:#ead39d}
+#main #guided-build .gb-ends em {font:400 13px/1.35 var(--u-sans);color:#c9dcd5}
+#main #guided-build .gb-ends .gb-arrow {font-size:18px;color:var(--gb-accent)}
+#main #guided-build p.gb-method {font-size:14px;color:#d5cdbb}
+#main #guided-build .gb-visual {border:1px solid var(--gb-line);border-radius:5px;background:#10110e;overflow:hidden}
+#main #guided-build .gb-strip {display:grid;grid-template-columns:1fr 1fr}
+#main #guided-build .gb-strip button {border-radius:0;border:0;padding-inline:5px}
+#main #guided-build .gb-scene {
+  display:flex;align-items:center;justify-content:space-evenly;
+  height:clamp(176px,24cqi,290px);background:linear-gradient(#5138140b 1px,transparent 1px),linear-gradient(90deg,#5138140b 1px,transparent 1px),#f6f0e1;
+  background-size:17px 17px;position:relative;overflow:hidden;
+}
+#main #guided-build :is([data-view='3d'],.gb-photo) .gb-scene,#main #guided-build .gb-scene.gb-photo {
+  background:var(--u-grid),radial-gradient(ellipse at 50% 64%,#433320,#11100e 82%);background-size:27px 27px,27px 27px,100% 100%;
+}
+#main #guided-build .gb-scene img {object-fit:contain;width:100%;height:100%}
+#main #guided-build .gb-scene canvas {display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#main #guided-build .gb-scene canvas:active {cursor:grabbing}
+#main #guided-build .gb-ink {flex:1 1 0;height:100%;padding:8px;display:grid;place-items:center}
+#main #guided-build .gb-ink svg {display:block;width:100%;height:100%;max-height:clamp(160px,24cqi - 16px,274px)}
+#main #guided-build .gb-pin {fill:#eae1ce;stroke:#464337;stroke-width:1.5}
+#main #guided-build .gb-target {fill:#36e6db;stroke:#003a38;stroke-width:3}
+#main #guided-build .gb-scene:has(canvas) {height:clamp(220px,28cqi,330px);padding-bottom:45px}
+#main #guided-build .gb-tools {position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:4px}
+#main #guided-build .gb-tools button {font-size:19px;min-width:40px;padding:6px 10px;background:#191913}
+#main #guided-build .gb-tools button:last-child {font-size:13px}
+#main #guided-build .gb-legend {display:flex;align-items:center;gap:8px;color:#e4c88b;font:600 12px/1.4 var(--u-mono);text-align:center;margin:10px 8px 4px}
+#main #guided-build .gb-legend span {flex:1}
+#main #guided-build .gb-caption {padding:3px 12px 12px;font:400 13px/1.4 var(--u-sans);color:var(--gb-muted);text-align:center}
+#main #guided-build :is(.gb-controls,.gb-footer,.gb-reset) {display:flex;flex-wrap:wrap;align-items:center;gap:7px 12px;margin-top:13px;scroll-margin-top:12px}
+#main #guided-build .gb-controls .gb-primary {margin-left:auto}
+#main #guided-build select {padding:8px 11px;background:#0d0e0c;text-align:left;white-space:nowrap;text-overflow:ellipsis;width:auto;max-width:100%}
+#main #guided-build .gb-footer {border-top:1px solid var(--gb-line);padding-top:13px}
+#main #guided-build .gb-footer button[aria-expanded=true] {border-color:var(--gb-accent);color:var(--gb-accent)}
+#main #guided-build .gb-reset {padding:10px;background:#31261b}
+#main #guided-build .gb-reset p {margin:0 auto 0 0}
+#main #guided-build #build-guide-steps section {margin:18px 0 0;background:transparent;border:0;padding:0;box-shadow:none}
+#main #guided-build h4 {display:flex;align-items:center;gap:14px;font:550 16px/1.42 var(--u-sans);color:var(--gb-text);margin:0;padding:10px 12px;background:#302b20}
+#main #guided-build h4 span {flex:none;font:500 13px/1.4 var(--u-mono);color:var(--gb-accent)}
+#main #guided-build h4 span:last-child {margin-left:auto}
+#main #guided-build .gb-entry {display:grid;align-items:stretch;grid-template-columns:minmax(116px,16%) 1fr;gap:6px;background:#11120f;border:1px solid #4b493d;border-top:none}
+#main #guided-build .gb-entry[aria-current] {box-shadow:inset 4px 0 var(--gb-accent);background:#26241b}
+#main #guided-build .gb-entry label,#main #guided-build .gb-entry > span {
+  font:500 14px/1.4 var(--u-sans);color:#ded7c5;display:flex;gap:9px;margin:0;padding:10px 13px;align-items:center;border-right:1px solid #413f34;min-height:44px;
+}
+#main #guided-build .gb-entry label {cursor:pointer}
+#main #guided-build .gb-entry[data-mark=Checked] label {color:#abdabf}
+#main #guided-build .gb-entry[data-mark=Skipped] label {color:#ffb996}
+#main #guided-build .gb-entry button.gb-inspect {text-align:left;padding:13px 12px;border:none;background:none;font:400 14px/1.5 var(--u-sans);justify-content:space-between}
+#main #guided-build .gb-entry button.gb-inspect:hover {background:#2e2d22}
+#main #guided-build .gb-inspect .gb-go {flex:none}
+@container (max-width:725px) {
+ #main #guided-build .gb-grid {grid-template-columns:1fr}
+ #main #guided-build .gb-routes {grid-template-columns:1fr}
+ #main #guided-build .gb-routes button {min-height:123px;grid-template-columns:28% 1fr}
+ #main #guided-build .gb-controls .gb-primary {flex:1 0 auto}
+ #main #guided-build .gb-scene:has(canvas) {height:245px}
+}
+@container (max-width:540px) {
+ #main #guided-build .gb-entry {grid-template-columns:1fr;gap:0}
+ #main #guided-build .gb-entry label,#main #guided-build .gb-entry > span {border:0;padding-block:8px}
+ #main #guided-build .gb-entry button.gb-inspect {padding-top:1px}
+ #main #guided-build .gb-ends {gap:6px;grid-template-columns:1fr 13px 1fr}
+ #main #guided-build .gb-progress strong {font-size:13px}
+ #main #guided-build output {font-size:12px}
+ #main #guided-build .gb-footer {display:grid;grid-template-columns:1fr 1fr;gap:5px}
+ #main #guided-build .gb-footer button {padding-inline:6px}
+ #main #guided-build .gb-controls select {width:100%}
+ #main #guided-build .gb-controls .gb-primary {flex-basis:100%}
+ #main #guided-build .gb-controls > button {flex:1}
+ #main #guided-build h4 {font-size:15px;gap:9px}
+}
+@container (max-width:340px) {
+ #main #guided-build .gb-ends {grid-template-columns:1fr;gap:3px}
+ #main #guided-build .gb-ends .gb-arrow {transform:rotate(90deg);width:20px}
+ #main #guided-build .gb-routes button {grid-template-columns:24% 1fr}
+ #main #guided-build .gb-choice strong {font-size:20px}
+ #main #guided-build .gb-choice > span > span {font-size:13px}
+}
+#gb-print-sheet {display:none}
+@media print {
+ body.gb-print > :not(#gb-print-sheet) {display:none!important}
+ body.gb-print #gb-print-sheet {display:block!important;margin:0;background:white;color:black;font:10pt/1.4 Arial,sans-serif}
+ #gb-print-sheet h1 {font:600 17pt Georgia,serif;margin:0 0 3mm}
+ #gb-print-sheet section {break-inside:avoid;break-after:avoid}
+ #gb-print-sheet h2 {font:600 13pt Georgia,serif;margin:5mm 0 1mm}
+ #gb-print-sheet p {margin:0 0 2mm;font-size:10pt}
+ #gb-print-sheet .gb-paper-entry {display:grid;grid-template-columns:25mm 1fr;break-inside:avoid;padding:2.5mm 0;border-bottom:1px solid #999}
+ #gb-print-sheet .gb-ends {display:grid;grid-template-columns:1fr 7mm 1fr}
+ #gb-print-sheet .gb-ends span > * {display:block}
+ #gb-print-sheet .gb-ends em {font-size:9pt}
+}

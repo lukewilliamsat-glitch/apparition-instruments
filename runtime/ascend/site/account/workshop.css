@@ -1,0 +1,181 @@
+/* Account and the shared, on-demand guitar editor in Signal Forge. */
+body[data-unity=account] #main.account-main{max-width:1190px;padding-top:clamp(36px,5vw,78px);grid-template-columns:minmax(0,1.15fr) minmax(394px,.92fr)}
+body[data-unity=account] #main .page-intro:after{display:none}
+body[data-unity=account] #main .page-intro{padding:8px 0 0}
+#main.account-main .page-intro h1,#main #account-home-title{font:400 clamp(42px,5vw,76px)/1.06 var(--u-serif);letter-spacing:-.045em;margin:0 0 12px;color:var(--u-cream)}
+#main.account-main h1 em{color:var(--u-gold);font-style:normal}
+#main.account-main .page-intro p:not(.eyebrow){font-size:clamp(16px,1.15vw,18px);max-width:49ch}
+.gc-study,.gc-art{position:relative;overflow:hidden;background:var(--u-grid),radial-gradient(ellipse at 46% 50%,#4b3721 0%,#241f16 44%,#12130f 90%);background-size:30px 30px,30px 30px,100% 100%;isolation:isolate}
+.gc-study{margin:32px 0 0;border:var(--cv-border);border-radius:5px;aspect-ratio:1.86}
+.gc-study:before,.gc-art:before{content:"";position:absolute;width:56%;aspect-ratio:1;top:50%;left:33%;transform:translate(-50%,-50%);border-radius:50%;border:1px solid #dfb36452;box-shadow:0 0 0 14px #1110,0 0 0 15px #dfb36427;z-index:-1}
+.gc-study img{display:block;width:100%;height:100%;object-fit:cover;object-position:0 58%;filter:drop-shadow(0 14px 9px #0009)}
+.gc-study figcaption{position:absolute;right:20px;bottom:15px;text-align:right;color:#eed1a3;font:600 12px/1.6 var(--u-mono);letter-spacing:.1em;text-transform:uppercase}
+.gc-study figcaption span{display:block;color:#d3c3a9;font-size:11px}
+#main.account-main .cv-support{padding-top:24px;border-top:var(--cv-border);margin-top:26px}
+#main.account-main .cv-support p{margin:6px 0 0}
+#main :is(#account-signed-out,#account-recovery){color:#231f17;background:linear-gradient(115deg,#fffaf0,#efe5d1);border:1px solid #faecd2;box-shadow:0 16px 60px #0004}
+#main :is(#account-signed-out,#account-recovery) :is(label,h2,p,.account-google span){color:#272419}
+#main :is(#account-signed-out,#account-recovery) form{gap:16px;margin-top:20px}
+#main :is(#account-signed-out,#account-recovery) input{background:#fffdf6;border-color:#a5967b;color:#15160f}
+#main :is(#account-signed-out,#account-recovery) input:focus-visible{outline-color:#784305}
+#main :is(#account-signed-out,#account-recovery) .button{background:#1c1b16;color:#fff0d1;border-color:#1c1b16}
+#main :is(#account-signed-out,#account-recovery) .button:hover{background:#4c361a}
+#main #account-signed-out .account-tabs{gap:26px;border-color:#b6a689;margin-bottom:28px}
+#main #account-signed-out .account-tabs button{color:#62533a;box-shadow:none;padding:0;background:none}
+#main #account-signed-out .account-tabs [aria-current=true]{color:#211708;border-bottom:3px solid #865a1e}
+#main #account-signed-out .account-text-button{color:#64410d;margin-top:10px}
+#main #account-signed-out .account-google{border-color:#bcae96;padding-top:12px;margin-top:16px}
+#main #account-signed-out .account-google span{margin-bottom:12px}
+#main #google-signin{color:#241c10;border-color:#957f57}
+#main #google-signin:hover{background-color:#e4d4b7}
+#main.account-main:has(#account-signed-in:not([hidden])){display:block;padding-top:clamp(24px,3vw,44px)}
+#main.account-main:has(#account-signed-in:not([hidden])) .page-intro{display:none}
+#main #account-signed-in{padding:0;border:0;background:none;color:var(--u-cream)}
+#main #account-signed-in :is(h3,h4,p,dd,figure,dl){margin:0}
+#main #account-signed-in :is(button,a,summary){display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border:0;background:transparent;color:var(--u-gold);padding:0;font:600 14px/1.45 var(--u-sans);text-decoration:none;text-align:center;cursor:pointer}
+#main #account-signed-in :is(button,a,summary):hover{color:#fff2da;text-decoration:underline;text-underline-offset:5px}
+#main #account-signed-in :is(.gc-head,.gc-owner,.gc-nav,.gc-title,.gc-status,.gc-launch,.gc-actions,[data-forge-pro-preview-entry]){display:flex;align-items:center;justify-content:space-between;gap:8px 18px;flex-wrap:wrap}
+#main #account-home-title{font-size:clamp(42px,4.3vw,69px);margin:6px 0 0}
+#main #account-signed-in .gc-head .eyebrow{font:600 11px/1.5 var(--u-mono);color:var(--u-gold)}
+#main #account-signed-in .gc-owner{min-width:0}
+#main #account-signed-in .gc-owner p{font-size:13px}
+#main #account-email{color:#fff9ed;font-weight:500}
+#main #account-signout{border:var(--cv-border);border-radius:4px;padding:8px 16px}
+#main #account-signed-in .gc-nav{justify-content:start;column-gap:clamp(14px,3vw,44px);margin:22px 0 28px;border-block:var(--cv-border);padding:4px 0}
+#main #account-signed-in .gc-nav a:nth-child(3){margin-left:auto}
+#main #account-signed-in .gc-nav a:nth-child(-n+2){color:#fff5e3}
+#main :is(#instrument-collection,#my-orders-title){scroll-margin-top:112px}
+#main #account-signed-in .gc-title{margin-bottom:18px}
+#main #instrument-collection h3 span{color:var(--u-gold);margin-left:12px;font:500 14px var(--u-mono);vertical-align:middle}
+#main #instrument-collection .gc-primary{background:#e3c289;color:#181811;padding:11px 18px;border-radius:4px}
+#main #instrument-collection .gc-primary:hover{background:#f1d8ac;text-decoration:none}
+#main #instrument-collection .gc-grid{display:grid;grid-template-columns:minmax(208px,22%) minmax(0,1fr);gap:20px}
+#instrument-collection .gc-list{max-height:510px;overflow:auto;align-self:start;padding:4px 6px;margin:-4px -6px}
+#instrument-collection .gc-list input{margin-bottom:10px}
+#main #instrument-collection .gc-list button{display:grid;width:100%;grid-template-columns:26px minmax(0,1fr);text-align:left;justify-content:flex-start;color:var(--u-cream);padding:14px 10px;gap:5px;border-bottom:var(--cv-border);border-left:2px solid transparent}
+#main #instrument-collection .gc-list button:hover{background:#23231a;text-decoration:none}
+#main #instrument-collection .gc-list [aria-pressed=true]{background:linear-gradient(115deg,#342a19,#201e17);border-left-color:var(--u-gold)}
+#instrument-collection .gc-list button span:first-child{color:var(--u-gold);font:500 12px var(--u-mono)}
+#instrument-collection small{display:block;color:#cfc7b8;font:400 13px/1.5 var(--u-sans)}
+#instrument-collection .gc-list small{margin-top:4px}
+#instrument-collection :is(.gc-card,.gc-empty){display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:stretch;border:var(--cv-border);border-radius:6px;overflow:hidden;background:linear-gradient(140deg,#262218,#171814)}
+#instrument-collection .gc-empty{grid-template-columns:1fr 1fr}
+#instrument-collection .gc-empty>div:first-child{padding:clamp(24px,4vw,64px)}
+#main #instrument-collection .gc-empty p{margin:15px 0}
+#instrument-collection .gc-face{display:grid;grid-template-rows:minmax(265px,1fr) auto;border-right:var(--cv-border);background:#121310}
+#instrument-collection .gc-art{display:grid;place-items:center;min-height:238px}
+#instrument-collection .gc-art img{position:absolute;display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 14px 10px #0009)}
+#instrument-collection .gc-art>div{width:92%;margin:auto}
+#instrument-collection .gc-art svg{display:block;width:100%;height:auto;max-height:220px}
+#instrument-collection .gc-art small{position:absolute;bottom:12px;right:14px;font:500 11px/1.4 var(--u-mono);text-transform:uppercase;letter-spacing:.09em}
+#main #instrument-collection .gc-launch{justify-content:center;gap:4px 18px;border-top:var(--cv-border);padding:14px}
+#instrument-collection .gc-spec{padding:clamp(18px,2vw,32px) clamp(18px,2.2vw,36px) 14px}
+#instrument-collection .gc-status,#instrument-collection .gc-empty>div>span{color:var(--u-gold);text-transform:uppercase;letter-spacing:.12em;font:500 12px/1.4 var(--u-mono)}
+#main #instrument-collection h4{color:#fff8ed;font:400 clamp(28px,2.6vw,45px)/1.08 var(--u-serif);letter-spacing:-.025em;margin:14px 0 7px}
+#main #instrument-collection .gc-wiring{border-block:var(--cv-border);margin:16px 0 6px;padding-block:14px;font:600 15px/1.5 var(--u-sans);color:var(--u-gold)}
+#main #instrument-collection dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 20px;padding:12px 0 18px}
+#main #instrument-collection dt{color:var(--cv-muted);font:500 14px/1.5 var(--u-sans)}
+#main #instrument-collection dd{font:500 15px/1.45 var(--u-sans)}
+#main #instrument-collection strong{font-weight:600}
+#main #instrument-collection .gc-actions{border-top:var(--cv-border);padding-top:6px;gap:0 14px}
+#main #instrument-collection details{background:#171814;border:var(--cv-border);padding:6px 20px;border-radius:5px;margin-top:12px}
+#main #instrument-collection details summary{justify-content:space-between;width:100%}
+#instrument-collection details summary:after{content:"+";font-size:18px}
+#instrument-collection details[open] summary:after{content:"−"}
+#instrument-collection details label{margin:12px 0}
+#instrument-collection details select{max-width:100%;min-height:44px;padding:8px;background:#121310;color:var(--u-cream);font:16px var(--u-sans);border:var(--cv-border)}
+#instrument-collection table{width:100%;border-collapse:collapse;table-layout:fixed;margin-block:20px}
+#instrument-collection table caption{color:var(--cv-muted);font:400 14px/1.6 var(--u-sans);text-align:left;padding-bottom:12px}
+#instrument-collection :is(td,th){border-top:var(--cv-border);font:400 14px/1.5 var(--u-sans);text-align:left;vertical-align:top;padding:10px}
+#instrument-collection th{color:#f1d8ab;font-weight:600}
+#instrument-collection [data-changed]{background:#362e1d}
+#instrument-collection [data-changed] small{color:var(--u-gold)}
+#main #account-signed-in [data-forge-pro-preview-entry]{justify-content:flex-end;gap:5px 13px;margin:8px 0 25px;font-size:13px}
+#main #account-signed-in .account-orders{border-color:var(--u-line);margin-top:0;padding-top:25px}
+#main #my-orders-title{margin-bottom:18px}
+#main #my-orders-status:empty{display:none}
+#main #my-orders-list{gap:0}
+#main #my-orders-list li{border:0;border-top:var(--cv-border)}
+#main #my-orders-list a{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1.1fr) minmax(0,1fr) 18px;gap:8px 15px;text-align:left;padding:16px 12px}
+#main #my-orders-list a:hover{background:#221f16;text-decoration:none}
+#main #my-orders-list a:after{content:"↗"}
+#main #my-orders-list strong{font:600 15px var(--u-mono);color:var(--u-gold)}
+#main #my-orders-list span:last-child{color:#eee7d6;font-weight:500}
+@media(max-width:1050px){
+ #main #instrument-collection .gc-grid{display:block}
+ #instrument-collection .gc-list{display:flex;align-items:stretch;gap:8px;max-height:none;margin:-4px -6px 12px}
+ #main #instrument-collection .gc-list :is(input,button){flex:0 0 min(75%,225px);margin:0}
+ #instrument-collection .gc-list input{align-self:center}
+}
+@media(max-width:840px){
+ body[data-unity=account] #main.account-main{display:block;padding-top:24px;max-width:700px}
+ #main.account-main .page-intro{margin-bottom:20px}
+ #main :is(#account-signed-out,#account-recovery){margin-top:16px}
+ #main.account-main .gc-study{display:none}
+ #main #account-signed-in .gc-nav{margin:12px 0 20px}
+}
+@media(max-width:720px){
+ #main #instrument-collection :is(.gc-card,.gc-empty){display:flex;flex-direction:column}
+ #main #instrument-collection .gc-face{grid-template-rows:auto auto;border-right:0}
+ #main #instrument-collection .gc-art{min-height:0;aspect-ratio:1.65;max-height:330px;width:100%}
+ #main #instrument-collection .gc-art img{object-fit:cover;object-position:0 58%}
+ #main #instrument-collection .gc-spec{border-top:var(--cv-border)}
+ #main #instrument-collection details{padding-inline:12px}
+ #main #instrument-collection :is(th,td){padding:9px 4px;font-size:13px}
+ #main #my-orders-list a{grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:16px 4px}
+ #main #my-orders-list span:nth-child(2){grid-column:1/-1;grid-row:2}
+ #main #my-orders-list a:after{display:none}
+}
+@media(max-width:550px){
+ #main #account-signed-in .gc-owner{width:100%;gap:3px 12px}
+ #main #account-signed-in .gc-owner p{flex:1}
+ #main #account-signed-in .gc-owner strong{display:block}
+ #main #account-signed-in .gc-nav{display:grid;grid-template-columns:auto auto 1fr 1fr;gap:6px}
+ #main #account-signed-in .gc-nav a{font-size:13px;line-height:1.3}
+ #main #instrument-collection .gc-title{margin-bottom:12px}
+ #main #instrument-collection .gc-launch{gap:6px 13px}
+ #main #instrument-collection .gc-primary{padding-inline:13px}
+ #main #instrument-collection .gc-art small{font-size:10px}
+ #main #account-signed-in [data-forge-pro-preview-entry]{display:block}
+}
+/* Also loaded in Signal Forge when the user first chooses to save. */
+html:has(#guitar-editor[open]){overflow:hidden}
+#guitar-editor{--ink:#1f201a;--paper:#faf3e6;--gold:#e3c289;--rule:1px solid #c7b99e;--type:Inter,system-ui,sans-serif;color-scheme:light;position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(630px,95vw);max-width:95vw;height:fit-content;max-height:92dvh;overflow:auto;overscroll-behavior:contain;border:1px solid #bcac8f;border-radius:7px;background:var(--paper);box-shadow:0 22px 80px #0007;padding:0;color:var(--ink);font:400 16px/1.5 var(--type);text-align:left;overflow-wrap:anywhere}
+#guitar-editor::backdrop{background:#080904c9;backdrop-filter:blur(5px)}
+#guitar-editor *{box-sizing:border-box;min-width:0}
+#guitar-editor .gr-head{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:10px;background:#1d1d17;color:#fff2d8;padding:13px clamp(18px,3vw,32px)}
+#guitar-editor :is(h2,h3){font:400 clamp(23px,2.45vw,32px)/1.16 Georgia,serif;letter-spacing:-.02em;text-transform:none;margin:0;color:inherit}
+#guitar-editor h3{font-size:24px}
+#guitar-editor .gr-body{padding:24px clamp(18px,3vw,32px)}
+#guitar-editor :is(a,button){display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:0;background:transparent;padding:8px 12px;font:600 15px/1.35 var(--type);text-decoration:none;color:var(--ink);text-align:center;cursor:pointer}
+#guitar-editor .gr-head button{color:var(--gold);padding:8px 0;flex:none}
+#guitar-editor .gr-action{background:var(--ink);color:var(--paper);border-radius:4px;padding:13px 18px}
+#guitar-editor .gr-action:hover{background:#563916}
+#guitar-editor :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid #ad7222;outline-offset:3px}
+#guitar-editor form,#guitar-editor .gr-pickups{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:0}
+#guitar-editor .gr-fields,#guitar-editor .gr-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#guitar-editor .gr-pair{grid-template-columns:minmax(0,1fr) minmax(100px,32%);gap:5px 14px}
+#guitar-editor .gr-full{grid-column:1/-1}
+#guitar-editor :is(label,summary){display:grid;gap:6px;font:600 14px/1.5 var(--type);letter-spacing:normal;color:var(--ink)}
+#guitar-editor :is(input,select,textarea){width:100%;min-height:46px;padding:10px 12px;color:var(--ink);background:#fffefa;border:1px solid #9e9076;border-radius:4px;font:400 16px/1.35 var(--type)}
+#guitar-editor textarea{min-height:100px;resize:vertical}
+#guitar-editor input::placeholder{color:#797269}
+#guitar-editor details{border-block:var(--rule);padding:8px 0}
+#guitar-editor details label{margin-bottom:12px}
+#guitar-editor details summary{display:list-item;line-height:44px;cursor:pointer}
+#guitar-editor .gr-summary,#guitar-editor .gr-footer{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+#guitar-editor .gr-summary{padding:13px;background:#ebe0cd;border-left:3px solid #8d6c36;color:#48341b;font:500 14px/1.45 var(--type)}
+#guitar-editor .gr-summary span{font:600 11px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em}
+#guitar-editor .gr-fields h3{border-top:var(--rule);margin-top:7px;padding-top:14px}
+#guitar-editor small{color:#5e5647;font:400 13px/1.5 var(--type)}
+#guitar-editor p{color:var(--ink);font:400 16px/1.55 var(--type);margin:0 0 16px}
+#guitar-editor .gr-footer small{flex:1 1 245px}
+#guitar-editor :is([role=alert],.gr-caution){color:#76280d;font-size:14px;margin:0;background:#fae1ce;border:1px solid #d19d81;padding:12px}
+#guitar-editor [role=alert]:empty{display:none}
+@media(max-width:500px){
+ #guitar-editor .gr-fields{gap:10px}
+ #guitar-editor .gr-fields>label:nth-child(-n+2){grid-column:1/-1}
+ #guitar-editor .gr-action{width:100%}
+ #guitar-editor .gr-pair{gap:5px 10px}
+ #guitar-editor :is(input,select){padding-inline:8px}
+}

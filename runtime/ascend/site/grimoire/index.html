@@ -1,0 +1,13 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luthier Hub | Apparition Instruments</title>
+<link rel="canonical" href="https://apparitioninstruments.co.uk/luthier-hub/">
+<script>
+const target=new URL('/luthier-hub/',location.origin),source=new URL(location.href);
+for(const k of ['q','topic','study'])if(source.searchParams.has(k))target.searchParams.set(k,source.searchParams.get(k).slice(0,100));
+const topic=target.searchParams.get('topic');
+if(['pots','tone','bleed','wire','pickup','fix','basics'].includes(topic))target.searchParams.set('topic','legacy-'+topic);
+target.hash=source.hash||(topic||target.searchParams.has('q')?'library':target.searchParams.has('study')?'compare':'paths');
+location.replace(target);
+</script><noscript><meta http-equiv="refresh" content="0;url=/luthier-hub/"></noscript>
+</head><body><a href="/luthier-hub/">Continue to the Luthier Hub</a></body></html>
