@@ -106,7 +106,7 @@ jobs:
             "${sql[@]}" --single-transaction -f - < "runtime/sentinel-queue/$phase.sql"
           done
           "${sql[@]}" < runtime/sentinel-queue/check.sql
-      - name: Check the harness layers, Hub route and desktop and mobile journeys
+      - name: Check the harness layers, Hub route and Signal Forge handoff with isolated catalogue reads
         run: |
           set -euo pipefail
           export CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules"

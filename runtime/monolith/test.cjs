@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const fs = require('node:fs');
 const root = path.resolve('static');
-const origin = 'https://monolith.test';
+const {origin, setup: setupCatalogue} = require('../forge2/kit-test.cjs');
 const scene = '/assets/bleed115d/scene.bundle.mjs';
 const webGL = {timeout:90000}; // SwiftShader may need several seconds per draw.
 
@@ -321,24 +321,23 @@ async function verify(browser, mode, width, height) {
   });
   const failures = new Set(), requested = new Set();
   try {
+    // Register the offline catalogue first. Only Signal Forge can fall back
+    // to its synthetic responses. All homepage traffic stays isolated.
+    const blocked = mode === 'ready' ? await setupCatalogue(context) : [];
     await context.route('**/*', route => {
       const req = route.request(), url = new URL(req.url());
+      if (url.origin !== origin && mode === 'ready' &&
+          ['GET','OPTIONS'].includes(req.method()) && url.pathname.startsWith('/rest/v1/') &&
+          new URL(req.frame().url()).pathname === '/circuit-forge/') {
+        // Exercise the same public reads for bundled and unbundled modules.
+        return route.fallback();
+      }
       if (url.origin !== origin || req.method() !== 'GET') return route.abort('blockedbyclient');
       requested.add(url.pathname + url.search);
       const file = localFile(url);
       if (!file) {
         failures.add('Missing local file ' + url.pathname);
         return route.fulfill({status:404,body:''});
-      }
-      // The destination app imports commerce at startup. For that page only,
-      // inject the site's built-in local catalogue adapters in this test context.
-      // The homepage must work with every external request blocked.
-      if (new URL(req.frame().url()).pathname === '/circuit-forge/') {
-        const adapter = {
-          '/admin/component-repository.mjs':'setComponentRepository(createLocalComponentRepository(sessionStorage));',
-          '/admin/assembly-repository.mjs':'setAssemblyRepository(createLocalAssemblyRepository(sessionStorage));'
-        }[url.pathname];
-        if (adapter) return route.fulfill({contentType:'text/javascript',body:fs.readFileSync(file,'utf8')+'\n'+adapter});
       }
       return route.fulfill({path:file,contentType:file.endsWith('.mjs') ? 'text/javascript' : undefined});
     });
@@ -418,6 +417,7 @@ async function verify(browser, mode, width, height) {
     if (mode === 'reduced' || mode === 'noscript') {
       assert(!paths.some(p => p === scene || p.endsWith('.glb')), 'Unexpected 3D download in ' + mode);
     }
+    assert.deepEqual(blocked,[]);
     assert.deepEqual([...failures],[]);
     console.log('PASS MONOLITH', mode, width, height);
   } finally {
