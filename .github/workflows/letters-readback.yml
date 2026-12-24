@@ -37,6 +37,18 @@ jobs:
             if data==expected:print('MATCH',path);continue
             print('DIFFERENCE',path,len(expected),len(data))
             if path=='/privacy/':
+              # Only the two known public contact locations and Cloudflare's loader may vary.
+              # Check actual rendered text independently in Chromium below.
+              doc=data.decode()
+              address='luke@apparitioninstruments.co.uk'
+              link=r'<a href="/cdn-cgi/l/email-protection#[0-9a-f]+"><span class="__cf_email__" data-cfemail="[0-9a-f]+">\[email&#160;protected\]</span></a>'
+              standalone=r'<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="[0-9a-f]+">\[email&#160;protected\]</a>'
+              loader=r'<script data-cfasync="false" src="/cdn-cgi/scripts/[0-9a-f]+/cloudflare-static/email-decode.min.js"></script>'
+              doc,n1=re.subn(link,'<a href="mailto:'+address+'">'+address+'</a>',doc)
+              doc,n2=re.subn(standalone,address,doc)
+              doc,n3=re.subn(loader,'',doc)
+              if (n1,n2,n3)==(1,1,1) and doc.encode()==expected:
+                print('MATCH with only Cloudflare email protection',path);continue
               for x in difflib.unified_diff(expected.decode().replace('><','>\n<').splitlines(),data.decode().replace('><','>\n<').splitlines(),n=0):
                 print(x[:650])
             failed.append(path)
@@ -65,7 +77,17 @@ jobs:
               }else if(path==='/admin/newsletters/'){
                await p.locator('#gate').waitFor()
                assert(await p.locator('main').isHidden())
-              }else await p.getByRole('heading',{name:'Workshop newsletter'}).waitFor()
+              }else{
+               await p.getByRole('heading',{name:'Workshop newsletter'}).waitFor()
+               const approved=require('node:fs').readFileSync('static/privacy/index.html','utf8')
+               await p.waitForFunction(html=>{
+                const expected=new DOMParser().parseFromString(html,'text/html').querySelector('main')
+                const actual=document.querySelector('main')
+                const text=n=>n.textContent.replace(/\s+/g,' ').trim()
+                return text(expected)===text(actual)&&actual.querySelector('a[href^="mailto:"]')?.href===expected.querySelector('a[href^="mailto:"]').href
+               },approved)
+               console.log('Privacy text and contact link verified',width)
+              }
               assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
               console.log('PUBLIC PASS',width,path)
              }
