@@ -1,0 +1,412 @@
+{
+  "source": "b48d74f658ce279b99cf478088b59645d51e43ff",
+  "artifact": 17811345158,
+  "run": 51689915943,
+  "release": 70,
+  "static_sha256": "c1aa63cc8d507791aa665575a663bb56a0655d394c332651ecc27e2cc6b95f3f",
+  "base": "cdb5754ab56aec22bfec83253aedd005e75239fbdf577446b61d6f953c32b70c",
+  "candidate": "7a8e811bc0f9b45f5a8697b2dda09e2b1e309d0174101a551e8732519ae5138f",
+  "files": {
+    "404.html": {
+      "base": "eec2532d8a57d5079249f072a15149a4d0d8d79fb445b597aee81e06fce9e269",
+      "candidate": "61ef3b9d052b01a6febed64eaaf91188f88c05a7ebb384196717864ba048b950",
+      "phases": [
+        "0045"
+      ]
+    },
+    "account/app.mjs": {
+      "base": "29cc93a3b0cf1848c6b702a1d2dc85b4f031af61485c51db0b59e10b32f9456d",
+      "candidate": "d710acf59b0cf740c4295e15c36b514be522a4ff28c62437f429ccc4c68d6ee3",
+      "phases": [
+        "0345",
+        "0745"
+      ]
+    },
+    "account/bootstrap.mjs": {
+      "base": "314c05df5ba294f9e948d4a25ca80f67c016c1290704d62313c82d8a2c6f8bab",
+      "candidate": "1e8efe29f67d37e212a7d3662f705f771259e9fc41d9550f0774759dfb132990",
+      "phases": [
+        "0345",
+        "0745"
+      ]
+    },
+    "admin/admin.mjs": {
+      "base": "8beb78c38e77285041207dbd4e27f81d92d37cca672026549d0e279b86d60be5",
+      "candidate": "3fc090d735cc9ae599f57fee65d14e927f66fce48a3015fe1d1b58e0c62f0bae",
+      "phases": [
+        "0445"
+      ]
+    },
+    "admin/application.mjs": {
+      "base": "b2e07f095a5287973a9bc989c087039fccbec69d7145922bd4c0b7a19cd23cea",
+      "candidate": "747e35b56cfc97666a45edc1f6be0e1684ae68ac89906e32d2696b62d684e259",
+      "phases": [
+        "0545"
+      ]
+    },
+    "admin/catalogue.css": {
+      "base": "715a3d318f3970c4d2404df2b60e3beb48d78a8b2f0607c590c7223ff46719b9",
+      "candidate": "0819c62134e6ec45c302137a74996a964be9eedefe2b7ff0fe01bb8c0c290850",
+      "phases": [
+        "0545"
+      ]
+    },
+    "admin/email-preview/index.html": {
+      "base": "223b49e4e6d1638e4bf3c61e7131d2ae731446ae70cc5b508af6e51eff694992",
+      "candidate": "cf0e4019120c09e9cee1764e6b758ac4f6ab898277e53f411db65787eff5658f",
+      "phases": [
+        "0045"
+      ]
+    },
+    "admin/index.html": {
+      "base": "de67a0c8e7b1bc93da355533d6f88a3be17328fc32ca1767194b8bd5c5e833d8",
+      "candidate": "ea6027f04cd9d71742f4460b9308894501ff401e68cc4e5e00356844e4fa52f7",
+      "phases": [
+        "0045"
+      ]
+    },
+    "admin/ironclad/app.mjs": {
+      "base": "2d5c35fc61e4c1052f277a5734a4136b8eacceee269dc008f6f9ae40fc9ed6b0",
+      "candidate": "c169124b5e06e2c074fc05fc8e4a1b7378616e7f60ab341be5d495324713f027",
+      "phases": [
+        "0445"
+      ]
+    },
+    "admin/list.mjs": {
+      "base": "4f591761be560f6040fff028f9c56d6c7e83b2493e0f3d0a13ec8d157b832184",
+      "candidate": "9448b224e839d5ea26a056932c4bc042eb3ed7f03c93536b5990086ddaf0063f",
+      "phases": [
+        "0445"
+      ]
+    },
+    "admin/newsletters/app.mjs": {
+      "base": "47d0e0f273e3995a08911862de5df9bbf766095bf083f6bd4d953a8761ddf6df",
+      "candidate": "a54b412a9978b07f25afe36c52ad9de91c200638cb2005f3126fe5a1872832c3",
+      "phases": [
+        "0445"
+      ]
+    },
+    "admin/newsletters/index.html": {
+      "base": "d58d95b5b116aec102fbe73d233ac65d2579dd44ea830b37651afc259dc1ff5e",
+      "candidate": "6a96ca6f2275db7d3f965f6697aa2f91c15ab20f485209c5d0a35cfce23c3a3a",
+      "phases": [
+        "0545"
+      ]
+    },
+    "admin/orders/build-sheet/index.html": {
+      "base": "dc0d5df210407591ba81d03f626ae29b84ce7cdf5630ceccf7d8005883563f48",
+      "candidate": "9456106bc986f65f86da1d97934c777571a5b6e1f89d4821b6ed45985c37e901",
+      "phases": [
+        "0045"
+      ]
+    },
+    "admin/orders/index.html": {
+      "base": "43e4f8e2624b3a67a3591475f828fd526aa48b2320e06f00d16c5aeecc0bde6e",
+      "candidate": "a1b4a71b1134a8e912f19ffdc6219f8d17b477395de04ebbb7226ac60ca85053",
+      "phases": [
+        "0045"
+      ]
+    },
+    "admin/wiring-kit-master/index.html": {
+      "base": "f69ed5eb47137be7ade7b1341bbda080db6683ac912fba0f056215eb5c2ab4fc",
+      "candidate": "39a8b98339e4b0885cf14cbcea04a97dff62ecfd4b725d335244762485392684",
+      "phases": [
+        "0045"
+      ]
+    },
+    "backend/site-operations.mjs": {
+      "base": "549d3bdb731068d50eb5090da677f751d654a2caf5e80739d54a84f3d128d0fc",
+      "candidate": "8ff5de3a4635f6174cdfca3a9a95c3138ba4b9d3ef4e36e7ed1f70b9cd2f43c7",
+      "phases": [
+        "0045"
+      ]
+    },
+    "basket-storage.mjs": {
+      "base": "e69c773c0df155723fec60fc6bdd7fa0cd30289c44fe1e75116c4cbcec46b620",
+      "candidate": "60f53e7bf5e3625914dfd2675fa68f22b164994994f769c490879a1223561826",
+      "phases": [
+        "0345"
+      ]
+    },
+    "basket-ui.mjs": {
+      "base": "4b357a4d4d93ca33eefd9f88571e03dec24523f20a4cf4abbc3ffb133bcc40fb",
+      "candidate": "b590fa04cbcc8f308f43d83f4d2e6ef9a24cb87c9285b9519770dda8f87f3551",
+      "phases": [
+        "0345",
+        "0545",
+        "0645"
+      ]
+    },
+    "basket/basket.mjs": {
+      "base": "6ca6a8cbb5c8d4193e95959221cf8375409b1a971ab84b260a46f20ca8164b4f",
+      "candidate": "74133b8a48f51acb3f0848b6fef2175ff76f30de057d38d2d38eca713db90dca",
+      "phases": [
+        "0345",
+        "0545",
+        "0645"
+      ]
+    },
+    "checkout/checkout.mjs": {
+      "base": "0ac33d1e22d9bf63b09344cf41787281a866e19f0a08d43e6e64640fd96bef6c",
+      "candidate": "da6392962127a4efab2bcb332b4874e41bd36d6e8099ff5dcb1e6761ad1e7f0f",
+      "phases": [
+        "0345",
+        "0545",
+        "0645"
+      ]
+    },
+    "circuit-forge/ii/stage.css": {
+      "base": "ada90cf5adb6ac8f104f2b916d663e4d6a686c24bce51a9bbeb6a5f83d80d4f8",
+      "candidate": "ab58cfecfc67cae6c8dfb77b8d986a38e22eec764cbc6dc8df66661c004163df",
+      "phases": [
+        "0545"
+      ]
+    },
+    "circuit-forge/index.html": {
+      "base": "0e27fcdeb93e6829b5e6a52dba79dd9a44545ecad4fd6bdcc8cf8fa97df69d0e",
+      "candidate": "3f6120c26c08772793b0d0823feefcfb7a9170d45d07531f7935b142c136d53a",
+      "phases": [
+        "0245"
+      ]
+    },
+    "commercial/checkout-quote.mjs": {
+      "base": "2d6c3c1c08c01b374b9869a2e2fe5c48f54b7502286f2673a96a056f330b53f8",
+      "candidate": "aa230701f33e760111884104d45f566556a14a74b6443f82716fb3b224d787f7",
+      "phases": [
+        "0645"
+      ]
+    },
+    "commercial/packs.mjs": {
+      "base": "1c0c84f307df1b7bb0adc89e808dcaf77080659030aaef1251800e50f6079df2",
+      "candidate": "0889cfc2867f4d85c1bc253378cc9248c3eaa215bdbdd8f1f8ef1c05ff40b56d",
+      "phases": [
+        "0345",
+        "0545",
+        "0645"
+      ]
+    },
+    "components/capacitors/index.html": {
+      "base": "6b3ca7344e96c3f37f02b000b22f2614ffe95ef3e67d5200b9cb2db2386e1e37",
+      "candidate": "c31446b2a8e946448312425566c74e8b0a51610a99589a09232834ea423d2cd4",
+      "phases": [
+        "0045"
+      ]
+    },
+    "components/index.html": {
+      "base": "af74b04176f79fed28df7e4e6249eb5a2062a6d0d97e9856a0ce3a86336c4b2d",
+      "candidate": "f6deaba2b3cce2500fb31980c9d19b9dde3dcb86123bbe981e0788171f406ef8",
+      "phases": [
+        "0045"
+      ]
+    },
+    "components/potentiometers/index.html": {
+      "base": "3fa5760b74ae8c6a34afc0cbaf35c107bca306f19ad645d944acd4079919b1f4",
+      "candidate": "6c3c58a213bbf26ccef9d4f80d482fb326c7b3f0d480b0b6b951febbee78ec8c",
+      "phases": [
+        "0045"
+      ]
+    },
+    "components/treble-bleeds/index.html": {
+      "base": "f67068bc418ea5ce04441cfb01d2006e3ae38c5b218f5420f0711eabdeb133cc",
+      "candidate": "44aeb9468986cf312c801995f30f93d49c6bc298a49de685108c1480180876f3",
+      "phases": [
+        "0045"
+      ]
+    },
+    "grimoire/library.mjs": {
+      "base": "e0472670d0d701eb1bebf4c74e270b72d673a9b638a828432df73ac13f7ae1c3",
+      "candidate": "acdbb4dfbef7414898928b06c65447f523fbecbd38812910345f572783e4265b",
+      "phases": [
+        "0245"
+      ]
+    },
+    "grimoire/plot.mjs": {
+      "base": "14c6d556ef6839c7995060749b9365f12f6331404fc133ca8616673683159869",
+      "candidate": "c6d1333f025893d5f86d4e8de4303f3f480c3eb0cb59de1f285b86252a807974",
+      "phases": [
+        "0245"
+      ]
+    },
+    "luthier-hub/edition.mjs": {
+      "base": "81382bdf81605f7f7c9bcd476fa26cb0221b22e1c09cf35937d4b94fff317b33",
+      "candidate": "f9efe887c4affa6816247d7f2eb679f698a3dc52b80fd3e4b41caa468180fb18",
+      "phases": [
+        "0245",
+        "0545"
+      ]
+    },
+    "luthier-hub/hub.mjs": {
+      "base": "d05a32b1fb2748c7af339bba449730c3d09430cee1fb87b3851b7620322712b4",
+      "candidate": "9ddeb0e8c4f1882596bf8c29c857067476eb0cb770b447a4668ce8685fdf381b",
+      "phases": [
+        "0245",
+        "0545"
+      ]
+    },
+    "luthier-hub/index.html": {
+      "base": "5d76f321809d64bef39be6af2628ff3fa9e8c08ddf9438eb1cc7ffb527bc2dac",
+      "candidate": "49b06461973793d365ec16fc552d27fd02df25697172b8f90fb2f146335c37a2",
+      "phases": [
+        "0245",
+        "0545"
+      ]
+    },
+    "operations/public.mjs": {
+      "base": "02f0658c441a691f13aac2ecd257e5792bf9ae81b01dcfe4eea2b3bf5227fb09",
+      "candidate": "ccb8d36141c4b6baf12ab44703e46a9216b638347e63d85a9889cbcbce65e88f",
+      "phases": [
+        "0045"
+      ]
+    },
+    "products/ai-pot-ss-alphamini-a500k/index.html": {
+      "base": "1df68ad1d980347bbb78bf94e90544310cf18fe54a4a843e155867dbbd1d5881",
+      "candidate": "6b2f69eedd881baed0a64f820dbf20d1ed4bd6bb14a3a24ab2d8890ac49bbff0",
+      "phases": [
+        "0045"
+      ]
+    },
+    "products/ai-pots-bourns-a500k/index.html": {
+      "base": "0c9713eb8b374b058f965042fd213eb259b948298d73de32744a89b5fbf9d3a4",
+      "candidate": "745dc9fa2de44c02e93fd439dc3956ac6067639ac340ec03f5165d8057cafdbe",
+      "phases": [
+        "0045"
+      ]
+    },
+    "products/bleed-cap/index.html": {
+      "base": "b3b66ad9b0fa9b01e9e869fc6918e0e4198cdb9430d7b333d63a361e41d9fd06",
+      "candidate": "61485257d353d1c1530431ff97ba15d4c6eeffc266adfabad97baff53ee11f17",
+      "phases": [
+        "0045"
+      ]
+    },
+    "products/bleed-duncan/index.html": {
+      "base": "e0dd87d7a69567c5505452249b2337f940fc54a491ff03f5b92cec1c2c156a5d",
+      "candidate": "9f82a8dcbaa40269f91b15a9f3565921a7fd2deefdc26b05cea9373ebcc15499",
+      "phases": [
+        "0045"
+      ]
+    },
+    "products/bleed-premium/index.html": {
+      "base": "ed29dbb08b770f778b44618e7818efe5fa910a9a5d3371788bf99a9b38a402e9",
+      "candidate": "c1e07aba8cbb0277632ea0d261b76184ac7c92d5389c928bf463213497993bcf",
+      "phases": [
+        "0045"
+      ]
+    },
+    "products/bleed-prs/index.html": {
+      "base": "cdf16451c4af81d864f90d18b876a29abe2c060abf84d0d9a012c59381919d4a",
+      "candidate": "772b01fa30b41d166d60b729d6f15abf7d36a21190b7fc67dbe3e96d4cf2430f",
+      "phases": [
+        "0045"
+      ]
+    },
+    "products/cde-022/index.html": {
+      "base": "ff833ce658423fa06cfaa06ee562a4384c321b5605fb7035f4c4e44ac1e0d457",
+      "candidate": "2bf9b19a1af457d1cd3a0df8cede5632a58992036736f568317d82ef20637b92",
+      "phases": [
+        "0045"
+      ]
+    },
+    "products/cde-047/index.html": {
+      "base": "b1038a2cafe66c725a89aeab0dffa8a7607dc632899ab5d65dbcee11f4b4f9fc",
+      "candidate": "021af2ded081a64d499ead984d5130a706ebcdaf3a74c79bb9922e8a7550dba7",
+      "phases": [
+        "0045"
+      ]
+    },
+    "products/cde-715p-600/index.html": {
+      "base": "8edf9fede0e9274a2322cbac324e7487f8dde5bdef19fc18dba801b25f1d4345",
+      "candidate": "44d9ecd6a195b580e895f1a919c08cf7c05218b5f2fcd6b8d69f9256e46711c9",
+      "phases": [
+        "0045"
+      ]
+    },
+    "products/index.html": {
+      "base": "0da6af0882cec96030f0eeb1c8f5d7bf5a967c829697d780c6a574c87e21c3d7",
+      "candidate": "3d6471b5b9771a301ba014b91ae89a5b0c78217db95381ed880398b79fcd12a4",
+      "phases": [
+        "0045"
+      ]
+    },
+    "products/pot-long-alpha-b/index.html": {
+      "base": "51990c61d5441fbc6cda98fa691ebaf6dc5260c96d692b823f755a27a159249a",
+      "candidate": "904a77745a8d5e3ee4da624634918acebab393b4e3e29f78ef187acb5570d60d",
+      "phases": [
+        "0045"
+      ]
+    },
+    "products/pot-short-alpha-a/index.html": {
+      "base": "5de6f72c577540fd5761358ccb61beb8598c645be4ca2a4593168f55ddfe0243",
+      "candidate": "519334f7fd7966275a03bdbce58291821dda22602f3a1c9a929ec2a5b939cc97",
+      "phases": [
+        "0045"
+      ]
+    },
+    "products/pot-short-cts-a/index.html": {
+      "base": "bdac8190b062f19dbb24a6344a3c2eedf81d39d315cb19275af275acba2b9dee",
+      "candidate": "7885665dd10a7807dd98958692c216f6414fc3a07685d6c054a7c19f12f1b479",
+      "phases": [
+        "0045"
+      ]
+    },
+    "products/sbe-600/index.html": {
+      "base": "eebd55b6da3d617594f7bbd947ddc1f909008ab48c256f54004fb470652c59e0",
+      "candidate": "ecbfab3354bb858ff662479567ead69899ca53b27b19d8be3c363f11186740ce",
+      "phases": [
+        "0045"
+      ]
+    },
+    "site.mjs": {
+      "base": "d729a8cd1037338acecc3c6615dabeb760de60201786d116a608bc28b9917886",
+      "candidate": "e9a2984cf91b1437156d77f2dfbb2232c1ac751156c77daac323479fcde34409",
+      "phases": [
+        "0045",
+        "0545"
+      ]
+    },
+    "storefront/entry.mjs": {
+      "base": "d528ff493d2f87995545b310e74a1aed4e5c75e69cb0f779039686f1d6a0dfbf",
+      "candidate": "0e712b7be573cf3a5291ff1866019b2b216b58962839fab07bb40e3242940979",
+      "phases": [
+        "0345",
+        "0545",
+        "0645"
+      ]
+    },
+    "visual/velocity/catalogue-67/detail.mjs": {
+      "base": "4c9ec859d29b982206500700b37ed69cf0a76f28901a0e0a42c7e0908a72ee0b",
+      "candidate": "ee257dd87c587a1ac4f7cbeb6a970a0aaefe95a6d72a898f29266852a257e3d8",
+      "phases": [
+        "0145"
+      ]
+    },
+    "visual/velocity/catalogue-67/guide.mjs": {
+      "base": "3b5a66bb0063904e78a01e9ae7b0bf39b425598e9c845eaf8771ffca5350b657",
+      "candidate": "c73e3f096acca40f217ad9bcc307244909d21ee2a15efff0c6c6a5efd2716559",
+      "phases": [
+        "0145"
+      ]
+    },
+    "visual/velocity/catalogue-67/listing.mjs": {
+      "base": "3df17e396f4cfc1bde03a702f418b2a3de232db0b2b26a0efd1877545958edf2",
+      "candidate": "dbd3f93108550873ad40ebbf904360d4834d7171b1a50fe3631197f13a72b49a",
+      "phases": [
+        "0145"
+      ]
+    },
+    "visual/velocity/catalogue-67/part-JBSEKVMV.mjs": {
+      "base": "a188deb1937747b82895e5366af1c2ba69fcdabdb6a2ec63c1626bc2513f5143",
+      "candidate": "d44700b8683f1cad2570b084795b0af322af5a25c8dd5e9ee74c401441246206",
+      "phases": [
+        "0145"
+      ]
+    },
+    "visual/velocity/signal-67/circuit-forge/app.mjs": {
+      "base": "10130d6a83d0866c1fb91a9c66ecd7596d95e5b3006aea707887cb99823960e9",
+      "candidate": "437057be021179bf3b4d4768dfb1195379c197682a737a3b68205aec1e9a3398",
+      "phases": [
+        "0245"
+      ]
+    }
+  }
+}
