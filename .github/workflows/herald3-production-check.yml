@@ -1,0 +1,23 @@
+name: HERALD III | Verify the published newsletter without sending email
+on:
+  push:
+    branches: [engineering/phoenix66-preview]
+    paths:
+      - .github/workflows/herald3-production-check.yml
+      - runtime/herald3/production-check.cjs
+permissions:
+  contents: read
+jobs:
+  readback:
+    if: github.repository == 'lukewilliamsat-glitch/apparition-instruments' && github.actor == 'lukewilliamsat-glitch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Compare public files and exercise the deployed pages without submitting a form
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/qa" --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          CHROME="$(which google-chrome)" NODE_PATH="$RUNNER_TEMP/qa/node_modules" node runtime/herald3/production-check.cjs
