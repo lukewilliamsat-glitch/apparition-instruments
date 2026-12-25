@@ -1,0 +1,2095 @@
+{
+  "commit": "7bc47b79eca685fc11db977941de8967a3e3cf0a",
+  "input": "7a8e811bc0f9b45f5a8697b2dda09e2b1e309d0174101a551e8732519ae5138f",
+  "output": "2eb2a72edb127066bb5784fbdedb2ae1febbb2e68af6af815418a4385b1e99c4",
+  "changes": {
+    "account/index.html": {
+      "before": "44fba6148670a15db85908022df7b568bcc474c0fe9bd6909ae7be2c11696e40",
+      "after": "d3ba5850669fe52251a7c97bd77b47d7f16ae17c00e45f4594e2bfa8c1bb1c42",
+      "insert": [
+        [
+          788,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          873,
+          "/account/bootstrap.mjs?build=welcome4&v=sf3"
+        ]
+      ]
+    },
+    "account/order/index.html": {
+      "before": "c4221b42c634b0018824c9287e3d3303bd355f9e137b266d754c39dbbf53b1fd",
+      "after": "734f640de700997fe3440b8e2fb2b144cc0adefc5b93221abf932260ed6d3f6d",
+      "insert": [
+        [
+          778,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ]
+      ]
+    },
+    "admin/admin-gate.mjs": {
+      "before": "5464e33ef5b1b703b00ba425f42e7bd09800e99c7152d0c399f4bdab57ae845d",
+      "after": "c8ceb3bc10b624966bc8366eb9ebc20ce36a30b1dbef604702c119092f2d8d08",
+      "insert": [
+        [
+          223,
+          "/admin/application.mjs?build=vanguard1"
+        ]
+      ]
+    },
+    "admin/admin.mjs": {
+      "before": "3fc090d735cc9ae599f57fee65d14e927f66fce48a3015fe1d1b58e0c62f0bae",
+      "after": "20df7c8fd55908b9457eb521d8265467aa1491db41e0ca064f3c388f7c663582",
+      "insert": [
+        [
+          2565,
+          "/admin/list.mjs?v=delete1"
+        ],
+        [
+          2618,
+          "/admin/editor.mjs?v=delete1"
+        ],
+        [
+          2673,
+          "/admin/review.mjs?v=delete1"
+        ]
+      ]
+    },
+    "admin/artificer/index.html": {
+      "before": "fe4bdad1214e07970ed8f9c98083f79acb5992d508cc51c5836014b36ff70097",
+      "after": "fa72b4ef956c49b5be5463f16654c1b2045d414a099ff4f4e58751c812b55f6e",
+      "insert": [
+        [
+          537,
+          "/admin/admin-gate.mjs?build=vanguard1"
+        ]
+      ]
+    },
+    "admin/bundles/index.html": {
+      "before": "792b058a216151e472ac1d20143823c138e226b9fd7b2be79373b940c87c05ea",
+      "after": "aee684c6195c664ad1c72861672b965f0d5baf69a37d1695d030da0b7f1af7f3",
+      "insert": [
+        [
+          406,
+          "/admin/admin-gate.mjs?build=vanguard1"
+        ]
+      ]
+    },
+    "admin/catalogue-settings/index.html": {
+      "before": "60911454a224987ba28f1b4fd32f45d708b25e8b72f42681867bcbf846af5b79",
+      "after": "08558123a2dfa34f745491d628bd9b54ee5458f6c663036186dd72733ef0f618",
+      "insert": [
+        [
+          484,
+          "/admin/admin-gate.mjs?build=vanguard1"
+        ]
+      ]
+    },
+    "admin/conjure/index.html": {
+      "before": "cdfa0c987973809dd735fedab2250e5a74b3eaedadcfded343d1fa36fcc3418d",
+      "after": "ef415790dfb58741c9aa4487e0c1fcb8ac3251e40a0c0de93cfff38c04c72655",
+      "insert": [
+        [
+          519,
+          "/admin/admin-gate.mjs?build=vanguard1"
+        ]
+      ]
+    },
+    "admin/delivery/index.html": {
+      "before": "21a95394a80247336ca67331e69fa4b08c89053abae5f7fee2a9f839fb7cb4da",
+      "after": "a2e951d61b1b0caf5d919038d126f4b6535ef641e99ca6160061f1154af53b3b",
+      "insert": [
+        [
+          640,
+          "/admin/admin-gate.mjs?build=vanguard1"
+        ]
+      ]
+    },
+    "admin/dominion/index.html": {
+      "before": "35a2e56b59f17e9729dc61805bd869aa1e4900e2c805373c113e0055275dac4c",
+      "after": "a8a1e9cd7cb0ded964026ef2bfea8b52bda574df417914d8300ab0555fd153a9",
+      "insert": [
+        [
+          375,
+          "/admin/admin-gate.mjs?build=vanguard1"
+        ]
+      ]
+    },
+    "admin/editor.mjs": {
+      "before": "2ed133e784a091a857fb129614d4de6657dde2927c5ce4ea381a109be6a1c9a5",
+      "after": "56dcd16c9c995512a4ba209e615ef98b181f6d8ee84ee62c0efcb577fd4aee8e",
+      "insert": [
+        [
+          73,
+          "/admin/list.mjs?v=delete1"
+        ]
+      ]
+    },
+    "admin/email-preview/index.html": {
+      "before": "cf0e4019120c09e9cee1764e6b758ac4f6ab898277e53f411db65787eff5658f",
+      "after": "f559dfcc63de31fe457f54dee6316c1c3b2d5eda303f7b7bc305f729f0f9863b",
+      "insert": [
+        [
+          590,
+          "/site.mjs?build=sentinel77a-c1"
+        ],
+        [
+          661,
+          "/admin/admin-gate.mjs?build=vanguard1"
+        ]
+      ]
+    },
+    "admin/email-templates/index.html": {
+      "before": "073fc575f62a8c1caa3748f1357c84a832772ae696c12008c9dd416bd36696af",
+      "after": "76eca9364b9970818e046df027e6e5d3ed937696dc8551c6dd5a0563ca1a8493",
+      "insert": [
+        [
+          550,
+          "/admin/admin-gate.mjs?build=vanguard1"
+        ]
+      ]
+    },
+    "admin/herald/index.html": {
+      "before": "d99ad5ea98153b2fbf9b94df03083751e8fe4d487a08dd35e1d06a89ed1514ec",
+      "after": "260b549bc1c30b653794ba9f03a2535a85f43614ad05d2137b4196d8a0597832",
+      "insert": [
+        [
+          385,
+          "/admin/admin-gate.mjs?build=vanguard1"
+        ]
+      ]
+    },
+    "admin/hub-cms/admin.mjs": {
+      "before": "1b05354abdb9514dcfc08cf4347269ee4329f787407bf286266dd68be70d9b6a",
+      "after": "4962a7bce10fb92ef0206111cef971676bb00c8ca4ed2a18919ebeb023e533e2",
+      "insert": [
+        [
+          71,
+          "/admin/application.mjs?build=unification78b-81b1"
+        ]
+      ]
+    },
+    "admin/hub-cms/index.html": {
+      "before": "3531fde9ec9640be4c4a2b497994e2a3ad03182b6fd21a9b8e2654b0c9eda58d",
+      "after": "aa4b36f60dfe9680260087b218a8746a39270ef3cfa4b81d9cf5e2673d1ac8c1",
+      "insert": [
+        [
+          554,
+          "/admin/admin-gate.mjs?build=vanguard1"
+        ],
+        [
+          611,
+          "/admin/hub-cms/admin.mjs?build=unification78b-81b1"
+        ]
+      ]
+    },
+    "admin/hub-media/index.html": {
+      "before": "25c411d829cce95d0792465de34edea0adaa482a6658cc8150186c2f8f89e757",
+      "after": "13df3d661c54f1d3b013ad4c67dfeb354afd5afe5ee457bae820fb20be26affa",
+      "insert": [
+        [
+          542,
+          "/admin/admin-gate.mjs?build=vanguard1"
+        ]
+      ]
+    },
+    "admin/index.html": {
+      "before": "ea6027f04cd9d71742f4460b9308894501ff401e68cc4e5e00356844e4fa52f7",
+      "after": "e29ab3d2ce3697559c89c810026dce35d8cc819edc5613a21fb362dc0ccdd489",
+      "insert": [
+        [
+          589,
+          "/site.mjs?build=sentinel77a-c1"
+        ],
+        [
+          660,
+          "/admin/admin-gate.mjs?v=refine1"
+        ],
+        [
+          705,
+          "/admin/admin.mjs?build=delete1"
+        ],
+        [
+          770,
+          "/admin/catalogue.css?v=delete1"
+        ]
+      ]
+    },
+    "admin/ironclad/calculator/index.html": {
+      "before": "4c88ded2a1590e7c1fc8bb1c085a97fccc5409d907e1c36c0fd3d9885fc4eb5d",
+      "after": "6a6263d4c3bd100d167bce4f62631a994f73065cb5cb9526ac700bdb8c4a99e2",
+      "insert": [
+        [
+          376,
+          "/admin/admin-gate.mjs?build=vanguard1"
+        ]
+      ]
+    },
+    "admin/ironclad/entry.mjs": {
+      "before": "1aa9fe261436435aab70d0a8e87a5b82a9a344e172e15daa7acde910a20877d4",
+      "after": "86681ffcbd3e3527f21958434f2e70f59de59e0c37f595728de35d25d0783d4f",
+      "insert": [
+        [
+          56,
+          "/admin/ironclad/app.mjs?build=ironclad-vii"
+        ]
+      ]
+    },
+    "admin/ironclad/index.html": {
+      "before": "b480aefe07e45895d757a9a995f20505a9ae9ee21c3f956869b0259f9ca8f92e",
+      "after": "bbf83ce63cd297c7ac5f059aaf15121324932c3df3f4734535853fd4f96ad831",
+      "insert": [
+        [
+          370,
+          "/admin/admin-gate.mjs?build=vanguard1"
+        ],
+        [
+          420,
+          "/admin/ironclad/entry.mjs?build=ironclad-vii"
+        ]
+      ]
+    },
+    "admin/marketplace/index.html": {
+      "before": "c0f0f59f22265702e4c473bbb4db204d36066d32cf5fc42339f70cf5dbca5c50",
+      "after": "7ec1697103ca4783a5d121ebc07372dedb61ac8619a142d2898b40350582e890",
+      "insert": [
+        [
+          622,
+          "/admin/admin-gate.mjs?build=vanguard1"
+        ]
+      ]
+    },
+    "admin/newsletters/app.mjs": {
+      "before": "a54b412a9978b07f25afe36c52ad9de91c200638cb2005f3126fe5a1872832c3",
+      "after": "5624b86bc6dfda4ce5ad4a5665b5b3971f19eef403d0df6741edbc9e36014db4",
+      "insert": [
+        [
+          99,
+          "/admin/application.mjs"
+        ]
+      ]
+    },
+    "admin/newsletters/index.html": {
+      "before": "6a96ca6f2275db7d3f965f6697aa2f91c15ab20f485209c5d0a35cfce23c3a3a",
+      "after": "c9d1394865c1ab5b08b104f6a3aa9bb70af1450cd584a8bc0904cabfd647d036",
+      "insert": [
+        [
+          319,
+          "/admin/newsletters/app.mjs?v=herald3"
+        ]
+      ]
+    },
+    "admin/omniscience/index.html": {
+      "before": "399455ac382adfc02cf37eaff9ce8e301542d1d5fcfe644e396b4236d6269cec",
+      "after": "9ae70c456143636646aea4b370d17db7617aae2b4531f56d0f43d6075ed9e2fb",
+      "insert": [
+        [
+          370,
+          "/admin/admin-gate.mjs?build=vanguard1"
+        ]
+      ]
+    },
+    "admin/orders-admin-gate.mjs": {
+      "before": "43c7491cadc748ffc2c594ea0371bf7907e23925092674a502d5133dec7e4433",
+      "after": "29b0302af4f36172bf7ab466aab8fdb4016c1c725250bb42a606b3e2b40aa3da",
+      "insert": [
+        [
+          223,
+          "/admin/application.mjs?build=vanguard1"
+        ]
+      ]
+    },
+    "admin/orders/app.mjs": {
+      "before": "59d667b83677fba09bdc48bb4e28937e764c04b76cd3b992d98f3bc01498fc9e",
+      "after": "e971c53cf4b7b7bb8a10ba7e93c9f29e7b9b2557f27163ec1869ab27c4322b89",
+      "insert": [
+        [
+          1355,
+          "/admin/orders/detail-presentation.mjs?build=unification78b-81b1"
+        ],
+        [
+          1429,
+          "/admin/application.mjs?build=unification78b-81b1"
+        ]
+      ]
+    },
+    "admin/orders/build-sheet/index.html": {
+      "before": "9456106bc986f65f86da1d97934c777571a5b6e1f89d4821b6ed45985c37e901",
+      "after": "4d7361a16d14d03a62543bef90247d728787c94b0ceb0c0a80a04ffa15b3b544",
+      "insert": [
+        [
+          716,
+          "/site.mjs?build=sentinel77a-c1"
+        ],
+        [
+          799,
+          "/admin/admin-gate.mjs?build=vanguard1"
+        ]
+      ]
+    },
+    "admin/orders/detail-presentation.mjs": {
+      "before": "201d0afb9554d3069fb39e457e97baa411dd18562bb4f03100d97dcbe6dfc428",
+      "after": "93601e133cbd33f1ea9f924b3f5704e0551b22da2b438c7e64ffba2a4e48cc9e",
+      "insert": [
+        [
+          71,
+          "/admin/application.mjs?build=unification78b-81b1"
+        ]
+      ]
+    },
+    "admin/orders/index.html": {
+      "before": "a1b4a71b1134a8e912f19ffdc6219f8d17b477395de04ebbb7226ac60ca85053",
+      "after": "0b1250d5901633b198a5a4698986c07c51c19ec638125fffc420d3a2621c6526",
+      "insert": [
+        [
+          679,
+          "/site.mjs?build=sentinel77a-c1"
+        ],
+        [
+          766,
+          "/admin/orders-admin-gate.mjs?build=vanguard1"
+        ],
+        [
+          811,
+          "/admin/orders/app.mjs?build=vanguard1"
+        ]
+      ]
+    },
+    "admin/orders/invoice/index.html": {
+      "before": "41bd98060ca4a9a3740803e55d925b6253623951cb19b22886dd2fff4cf772d7",
+      "after": "5c71760540bcbd125b690ea15c3db46dd1db08ed64b399380252c2326ed4548b",
+      "insert": [
+        [
+          488,
+          "/admin/orders-admin-gate.mjs?build=vanguard1"
+        ]
+      ]
+    },
+    "admin/overview/index.html": {
+      "before": "9ef5018ec81392e315a7eb23f08d6a93559f1ac2423ce959c8a6e1ea129a1ea4",
+      "after": "b9b91d006ab0ba1bfdce3985b25ed8ef10a73d79e3aa10848e216b79bb344e56",
+      "insert": [
+        [
+          474,
+          "/admin/admin-gate.mjs?build=vanguard1"
+        ]
+      ]
+    },
+    "admin/quartermaster/index.html": {
+      "before": "0babd71b471ff6c66be242f69cf5330cfdd74d77c79a0cfe1273e3df59196eca",
+      "after": "74bdf1d1fb7fb665c5b3d74c07944c48bb9b755a6bc389d19567ba58850b8222",
+      "insert": [
+        [
+          361,
+          "/admin/admin-gate.mjs?build=vanguard1"
+        ]
+      ]
+    },
+    "admin/review.mjs": {
+      "before": "65d7d768c805330da479aaba3db4e9a91e03fb153cefc4caf2032d300536c173",
+      "after": "64d924487633ea8e19aaa9b1371fad39adff41f85dddff4b78b9d964d3c3dfd0",
+      "insert": [
+        [
+          61,
+          "/admin/list.mjs?v=delete1"
+        ]
+      ]
+    },
+    "admin/site-operations/index.html": {
+      "before": "96622f341c5a5b7d5bde4ae3fb03c542e80d1b6224bfc3ef59cb4b039b582ac7",
+      "after": "edb218a7400e6cdfdd031ee0d972c774938bebb3623961408bb82ead50d99275",
+      "insert": [
+        [
+          549,
+          "/admin/admin-gate.mjs?build=vanguard1"
+        ],
+        [
+          611,
+          "/admin/site-operations/operations.mjs?build=unification78b-81b1"
+        ],
+        [
+          664,
+          "/commercial/admin.mjs?build=unification78b-81b1"
+        ]
+      ]
+    },
+    "admin/site-operations/operations.mjs": {
+      "before": "d4fcc3e2e703197f195163b4ab347d1e3d77b8944d28275a3cfcb18c6664567b",
+      "after": "988f3028f4d48fb4315ff463f699eb1bcecb240bd94d4cfe136112c243f1c9a8",
+      "insert": [
+        [
+          145,
+          "/admin/application.mjs?build=unification78b-81b1"
+        ]
+      ]
+    },
+    "admin/specimen-vault/index.html": {
+      "before": "21d5686752a893c70c74f1e9e9dc6fd7914df21f836fc970eaa3f12ff4a13d00",
+      "after": "49bb22aa3237740fb92d49706c78b2569c33a003cbce21509fbce1519e769c9f",
+      "insert": [
+        [
+          486,
+          "/admin/admin-gate.mjs?build=vanguard1"
+        ]
+      ]
+    },
+    "admin/wiring-kit-master/index.html": {
+      "before": "39a8b98339e4b0885cf14cbcea04a97dff62ecfd4b725d335244762485392684",
+      "after": "d7181f62b66decc76aea9a7be06baea8ae7b260b7ce1b6cb3c518704f5cee247",
+      "insert": [
+        [
+          701,
+          "/site.mjs?build=sentinel77a-c1"
+        ],
+        [
+          781,
+          "/admin/admin-gate.mjs?build=vanguard1"
+        ]
+      ]
+    },
+    "admin/workshop/enquiries/index.html": {
+      "before": "8d5e04235dd596e8cda97aafd786197a8ccc0b9a8eab1f99312c9cbcb8da7fa3",
+      "after": "23b56e5716846dc950a4783302ef4917193e40ed737f82db86ee99177666197f",
+      "insert": [
+        [
+          571,
+          "/admin/admin-gate.mjs?build=vanguard1"
+        ]
+      ]
+    },
+    "admin/workshop/index.html": {
+      "before": "c0ef51647f217016d6351444ec5e8a86e8aaee9c3bd80ff65ee29fb53315f834",
+      "after": "dae08adb2dfd82902f53a80284256457132591c74693037eab706fba07cd4815",
+      "insert": [
+        [
+          571,
+          "/admin/admin-gate.mjs?build=vanguard1"
+        ]
+      ]
+    },
+    "admin/workshop/instruments/index.html": {
+      "before": "82d45e0760ad25f6c8ce79f2837099230bf44ed7a07efe34462c5baebb5c077c",
+      "after": "3eb02bd86664e7fd8c9fbf7291ec2f03dbe12357970d6ae93ddd6ff338f0012a",
+      "insert": [
+        [
+          571,
+          "/admin/admin-gate.mjs?build=vanguard1"
+        ]
+      ]
+    },
+    "admin/workshop/jobs/index.html": {
+      "before": "4e05fb292e15939dde92a9355f91ceb18509cf1cf0a13493e4c5b420bea69b15",
+      "after": "2ac4bf28ecbc9b125baef532f9766e6512eec0b2a038fb0f94a3e36bc76e7051",
+      "insert": [
+        [
+          571,
+          "/admin/admin-gate.mjs?build=vanguard1"
+        ]
+      ]
+    },
+    "admin/workshop/pricing/index.html": {
+      "before": "54f4435669b436cbe5139cc322855b11ea363736403974a8f39187d256c5d818",
+      "after": "c7332f93ef2515504ca912e03e21c3ec9f6401444b83795ef5dca7e2f9a9a5cf",
+      "insert": [
+        [
+          570,
+          "/admin/admin-gate.mjs?build=vanguard1"
+        ]
+      ]
+    },
+    "admin/workshop/quotations/index.html": {
+      "before": "c496aeb777dbb16372e42c76edb32c701171c13d2f239047cab927b9dbb7f4ab",
+      "after": "ee06f674ec79be526a2c34e492b8b33bbf3ff8380c9fa3a245c8f18f6bad5e1d",
+      "insert": [
+        [
+          571,
+          "/admin/admin-gate.mjs?build=vanguard1"
+        ]
+      ]
+    },
+    "basket-count.mjs": {
+      "before": "f187c6dd8fa115a8646864fe5dc801cf41624165e9f8d8b5697ea23c5dd896eb",
+      "after": "4da09598fcd55c1973fc524333d2887b496cef3ab2b4851de1b4c4847055d5ad",
+      "insert": [
+        [
+          72,
+          "/basket-storage.mjs?build=sentinel77a-c1"
+        ],
+        [
+          337,
+          "/commerce.mjs?build=sentinel77a-c1"
+        ]
+      ]
+    },
+    "basket-ui.mjs": {
+      "before": "b590fa04cbcc8f308f43d83f4d2e6ef9a24cb87c9285b9519770dda8f87f3551",
+      "after": "ed78bb9e5b4aff21d0cf09337a65d91541ae4561f641062c0ab51bd77562f271",
+      "insert": [
+        [
+          414,
+          "/commerce.mjs?build=coronation122b"
+        ]
+      ]
+    },
+    "basket/basket.mjs": {
+      "before": "74133b8a48f51acb3f0848b6fef2175ff76f30de057d38d2d38eca713db90dca",
+      "after": "5167e23952c8b6d98c864e407ad5052a3b1141b95432e45f462ea1cbbacc4890",
+      "insert": [
+        [
+          70,
+          "/commercial/packs.mjs?build=nightfall-0645"
+        ],
+        [
+          172,
+          "/commerce.mjs?build=coronation122b"
+        ],
+        [
+          286,
+          "/basket-ui.mjs?build=nightfall-0645"
+        ]
+      ]
+    },
+    "basket/index.html": {
+      "before": "969086e2ad4c16bc4d70293594c16113b0875211516516e196ffaa4af62eba42",
+      "after": "02d5211b5b02187e4bea243e21faafbb3c64aad07c20ff11231d4e4ebd2b8ddf",
+      "insert": [
+        [
+          653,
+          "/storefront/entry.mjs?build=coronation122b"
+        ],
+        [
+          749,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ]
+      ]
+    },
+    "checkout/checkout.mjs": {
+      "before": "da6392962127a4efab2bcb332b4874e41bd36d6e8099ff5dcb1e6761ad1e7f0f",
+      "after": "1bde867c3e6ccec4ef3dd0465a84d1e0f190c62dcfc99774de140ee108539d88",
+      "insert": [
+        [
+          370,
+          "/commerce.mjs?build=coronation122b"
+        ],
+        [
+          484,
+          "/basket-ui.mjs?build=nightfall-0645"
+        ]
+      ]
+    },
+    "checkout/index.html": {
+      "before": "3db64f3af522759e8f5d8c89ff71299fd0f6e50a1aab19cbc673df3127eacad3",
+      "after": "20065ddfd09301f3a5704f1cb637c063cac47fda8e9a8ff77f792e76e6125042",
+      "insert": [
+        [
+          580,
+          "/storefront/entry.mjs?build=welcome4"
+        ],
+        [
+          676,
+          "/site.mjs?build=0f4b82d6f618ecc7e661c3b3ff13ca1b58b66ca4"
+        ]
+      ]
+    },
+    "checkout/success/index.html": {
+      "before": "63fa0d9d6fcfdbff48cde2c8e5ecf1b0797d2d342bda4bdc4a7c4692aa6b01a5",
+      "after": "7c5e14f02052c8f684add7c3b0a642a999ffcbda9b51c0d93d87267f9e308019",
+      "insert": [
+        [
+          666,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ]
+      ]
+    },
+    "circuit-forge/architect-830ca0e6a1bc7aa7/paper.mjs": {
+      "before": "6c34d53251ca9b848daf985f29b3c07f1e74502720fcd99e599ae7c94a870db6",
+      "after": "766af8adf0175c86c951cae0049347b4bb1c7a6ef5e55c74f398b7714a8ff806",
+      "insert": [
+        [
+          205,
+          "/circuit-forge/architect-830ca0e6a1bc7aa7/parts.mjs"
+        ]
+      ]
+    },
+    "circuit-forge/architect-830ca0e6a1bc7aa7/parts.mjs": {
+      "before": "0faeab12a006c09faed7edec4716d97e708a0fda0876f74a114ee00ef6ea370d",
+      "after": "6855f40297b8b0c202b9494fea381c33edc34e4292410b9e7700081a9de36761",
+      "insert": [
+        [
+          8203,
+          "/commerce.mjs?build=coronation122"
+        ]
+      ]
+    },
+    "circuit-forge/architect-830ca0e6a1bc7aa7/studio.mjs": {
+      "before": "cfe46a48a08e572c0855000eb280ea086531724d92e882f5b94c72f61366020a",
+      "after": "0e4d3f6efa0cbb83c14957283069138029e59063d968a7b5b466769d5a94c1a7",
+      "insert": [
+        [
+          444,
+          "/circuit-forge/architect-830ca0e6a1bc7aa7/parts.mjs?v=sf3"
+        ],
+        [
+          514,
+          "/circuit-forge/architect-830ca0e6a1bc7aa7/paper.mjs"
+        ]
+      ]
+    },
+    "circuit-forge/index.html": {
+      "before": "3f6120c26c08772793b0d0823feefcfb7a9170d45d07531f7935b142c136d53a",
+      "after": "2f14a980c4fa8cbf9281ff64a7267b271eed5209c56b0c3615f46de72c8c7c9d",
+      "insert": [
+        [
+          1606,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          2538,
+          "/visual/velocity/signal-67/circuit-forge/app.mjs?v=nightfall-0245"
+        ],
+        [
+          3621,
+          "/visual/velocity/signal-67/circuit-forge/app.mjs?v=nightfall-0245"
+        ],
+        [
+          3685,
+          "/circuit-forge/ii/stage.css?v=sf3"
+        ]
+      ]
+    },
+    "circuit-forge/projects/index.html": {
+      "before": "b0c169a5b6ea54c87c414936fe66d75c68940c677b4b457cf043971255482cb6",
+      "after": "8f4679973ed389a6979e6b63d344ee4a7121e93ddb901add583dabfd3c49c969",
+      "insert": [
+        [
+          685,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ]
+      ]
+    },
+    "commerce.mjs": {
+      "before": "ccf58ba109c9da6937229d1887fbf68f8cfe950097db96c36fc0f900a2f1ba82",
+      "after": "c8fa2c573ca8503cadcf07369178d3a9e2f8228540e52c186c6c972a7d5349bb",
+      "insert": [
+        [
+          286,
+          "/basket-storage.mjs?build=sentinel77a-c1"
+        ]
+      ]
+    },
+    "commercial/admin.mjs": {
+      "before": "35f1e70ec5cc94b45e1300d3981342316e35dd161b386cb821063c63c3e51e2f",
+      "after": "8ee3e660fc68e170a34a3c37be5ac0fa20aeb8bc05ceb9453f66ff65eeaa78bc",
+      "insert": [
+        [
+          77,
+          "/admin/application.mjs?build=unification78b-81b1"
+        ]
+      ]
+    },
+    "commercial/packs.mjs": {
+      "before": "0889cfc2867f4d85c1bc253378cc9248c3eaa215bdbdd8f1f8ef1c05ff40b56d",
+      "after": "a1601e0d3e43f86f46c922dd876e453e926106ecb39a8a3c2e595f33725a28ac",
+      "insert": [
+        [
+          234,
+          "/commerce.mjs?build=coronation122b"
+        ],
+        [
+          292,
+          "/basket-ui.mjs?build=nightfall-0645"
+        ]
+      ]
+    },
+    "components/capacitors/index.html": {
+      "before": "c31446b2a8e946448312425566c74e8b0a51610a99589a09232834ea423d2cd4",
+      "after": "6ad6b596f2da92578cce17de6fe197748e08f7bc9d99ebf43ed3bc8e19bddc2f",
+      "insert": [
+        [
+          676,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          748,
+          "/storefront/collection-67.mjs"
+        ],
+        [
+          2677,
+          "/visual/velocity/catalogue-67/listing.mjs"
+        ]
+      ]
+    },
+    "components/index.html": {
+      "before": "f6deaba2b3cce2500fb31980c9d19b9dde3dcb86123bbe981e0788171f406ef8",
+      "after": "b2985908134097d1da74e9081b475bcbb30ea6bcabe9b2f23082ba9d60d090d5",
+      "insert": [
+        [
+          443,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          512,
+          "/storefront/collection-67.mjs"
+        ],
+        [
+          2299,
+          "/visual/velocity/catalogue-67/listing.mjs"
+        ]
+      ]
+    },
+    "components/potentiometers/index.html": {
+      "before": "6c3c58a213bbf26ccef9d4f80d482fb326c7b3f0d480b0b6b951febbee78ec8c",
+      "after": "a2b39134704df5603355edc5e1565cdab842fb74eb2008e9408be5098b97a7df",
+      "insert": [
+        [
+          680,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          752,
+          "/storefront/collection-67.mjs"
+        ],
+        [
+          2756,
+          "/visual/velocity/catalogue-67/listing.mjs"
+        ]
+      ]
+    },
+    "components/treble-bleeds/index.html": {
+      "before": "44aeb9468986cf312c801995f30f93d49c6bc298a49de685108c1480180876f3",
+      "after": "8f996b12637fa89bfc988c194133d7a130f8db742ee478737940347baea08e6c",
+      "insert": [
+        [
+          687,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          759,
+          "/storefront/collection-67.mjs"
+        ],
+        [
+          2779,
+          "/visual/velocity/catalogue-67/listing.mjs"
+        ]
+      ]
+    },
+    "components/value-guide.mjs": {
+      "before": "08f8810494c8dfbeb12891a7bef7c1403992a9c23a173036b5e9d3abe33aa8de",
+      "after": "2b37c68e75f28daf7b515cb655698568d70a9e230693f191f32732239c4db16d",
+      "insert": [
+        [
+          56,
+          "/visual/velocity/catalogue-67/guide.mjs"
+        ]
+      ]
+    },
+    "contact/index.html": {
+      "before": "e67087a231368a55363a89e7b19d0e7dc75c373ffb1eb6082bcf8ceb3432266f",
+      "after": "7e3e3dd41c30659399ca22cee4bb40998a84d7b3d8843356fbe200568b187783",
+      "insert": [
+        [
+          696,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ]
+      ]
+    },
+    "faq/index.html": {
+      "before": "6295e719515f906a9e94c3109d964e2c5634a864f93b0a5e7a70a65bb2ec4282",
+      "after": "78ed636928e5efb0380c820208f6c073413636ab5a7ac7f5f1346ccd62f7cc27",
+      "insert": [
+        [
+          589,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ]
+      ]
+    },
+    "guitar-project/index.html": {
+      "before": "388a240c98a3189cf980e4a6109668c86b51ef933fce5b6e45da45221bed752e",
+      "after": "2f3abda35ada9ee3f6093489a56c98d3946b2e6f039abced241c5ba77e5eed91",
+      "insert": [
+        [
+          586,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ]
+      ]
+    },
+    "index.html": {
+      "before": "f100670e3c4ea9c5185ee8499ca71b70266b885e6f69cb8fe9897cfb40afebe2",
+      "after": "1266d1922cb4fd7f86fa7470851aa12337779a8c09f63aabc03a9ff2a64e8bcd",
+      "insert": [
+        [
+          623,
+          "/site.mjs"
+        ],
+        [
+          3088,
+          "/monolith/home.mjs?v=ascend1"
+        ]
+      ]
+    },
+    "initiation/index.html": {
+      "before": "3a8d292c0306f46f0e028337ea16076b1b8f8dc6bba7ee295cbb0426f9060ceb",
+      "after": "a54cb729c89f98c90849a48b3ef6f7d8de283d8aaf825adfed459093cc58602f",
+      "insert": [
+        [
+          605,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          811,
+          "/luthier-hub/hub.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ]
+      ]
+    },
+    "interactive-tools/index.html": {
+      "before": "dd833f095e2d74a1fb00115167e0b0c6eb80b09065cf402eec453d666572a2f6",
+      "after": "a8752d90fa5fe0020c8195d2ab5fefb19c8231beac92d6f0bcecf09d19dec19d",
+      "insert": [
+        [
+          398,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ]
+      ]
+    },
+    "les-paul-kits/index.html": {
+      "before": "4ed3b195e049c1a7fa69bccccc08506e63f696517c79866d5f5b14b901cba082",
+      "after": "aca27c5514efeb18b44439667f211af01eaede63bbc8f6bbe667123cad1a5b59",
+      "insert": [
+        [
+          509,
+          "/wiring-kits/builder-entry.mjs?build=forge2"
+        ],
+        [
+          605,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          2390,
+          "/wiring-kits/family-repository.mjs?build=forge2"
+        ],
+        [
+          2646,
+          "/les-paul-kits/kits.mjs?build=forge2"
+        ]
+      ]
+    },
+    "les-paul-kits/kits.mjs": {
+      "before": "0ce23742d3fc8f3c2ca17d07e8e0328c3fd3916277ac2eb39cc78186940c1cdf",
+      "after": "91724a7d8448198b854e3387a642e32eaeb28e17218fd3c72db220436a77ea4f",
+      "insert": [
+        [
+          1136,
+          "/commerce.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ]
+      ]
+    },
+    "luthier-hub/022-vs-047-tone-capacitors/index.html": {
+      "before": "7aa4aa75de0622c1559bc398e2ed3e28841a66644ef3d977e9081b91ebba4f7e",
+      "after": "cd565a2cb2af009e14ce1c08c92703f273578c0b94dae68d30044ccea787d80e",
+      "insert": [
+        [
+          3328,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          3851,
+          "/grimoire/library.mjs?v=ascend1"
+        ]
+      ]
+    },
+    "luthier-hub/250k-vs-500k-pots/index.html": {
+      "before": "4e5b6fc3870e16f5f08852704932a0ddef34ccd31fc9436c94d8ff64fe074ac9",
+      "after": "e0873178270452c93b8996912d5627bf50e72483f9c36cb397895a9cddcaa258",
+      "insert": [
+        [
+          3085,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          3608,
+          "/grimoire/library.mjs?v=ascend1"
+        ]
+      ]
+    },
+    "luthier-hub/audio-vs-linear-taper-pots/index.html": {
+      "before": "af48c6b3fc0a7c1b8dd3546fd2586881b7708e037702b8f2d0dc81179981eec0",
+      "after": "10c89a41c6849dbbc6f23f20aefe3156ccfd9e649b61472addb3bae98218913f",
+      "insert": [
+        [
+          3202,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          3725,
+          "/grimoire/library.mjs?v=ascend1"
+        ]
+      ]
+    },
+    "luthier-hub/cable-capacitance/index.html": {
+      "before": "762139c8f77cefcbf24c3b622667b6a6f53fea8da20b48596bad6fc6a74a6786",
+      "after": "180b0afbbe73b564936ff85a3432a1f0a511723666f25062ee6be7adbbad5167",
+      "insert": [
+        [
+          3397,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          3920,
+          "/grimoire/library.mjs?v=ascend1"
+        ]
+      ]
+    },
+    "luthier-hub/capacitors-treble-bleeds/index.html": {
+      "before": "d95e8120e86daf75074db65664fe421107bdac928ffa4e280d175b8b42fab1d5",
+      "after": "fa939d024b1e3ea53419a94076b17481eaf7d3bed571c75d0eb14b2f31b62a49",
+      "insert": [
+        [
+          634,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          4069,
+          "/grimoire/library.mjs?v=ascend1"
+        ]
+      ]
+    },
+    "luthier-hub/categories/pickups/index.html": {
+      "before": "103c1eb56c0381ecf7885fb469c7c23280b4fec110c05168f3be27e6d57d949a",
+      "after": "839ccb47abf90f733efc42d378169dff53ca5811fa58d9106b562bd8ae57fce6",
+      "insert": [
+        [
+          3519,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ]
+      ]
+    },
+    "luthier-hub/categories/potentiometers/index.html": {
+      "before": "a59a7d8ca0320ec22e9cc20dd9d73487faeb5292ca9726869c8a9efd2f8f65b1",
+      "after": "3913948bf3fdb867fec4866153dd022394923bdd0a74b9d8db42ccdce82a00d9",
+      "insert": [
+        [
+          3581,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ]
+      ]
+    },
+    "luthier-hub/categories/tone-controls/index.html": {
+      "before": "103b8834a780a910d6c0b43564ea48e5d4553f17472cc4b89f25c7eef553cc51",
+      "after": "c61d128dbcbd1d8b696d0847b937d876cf2acd7668f6382119fd954ed0925d1c",
+      "insert": [
+        [
+          3435,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ]
+      ]
+    },
+    "luthier-hub/categories/treble-bleeds/index.html": {
+      "before": "95d9cc1ec84412f34830efc77f86e944c31fd3febe9acf45081b5a7b48904a93",
+      "after": "4a2711b7b98ee6ae37962e422703242dc75137782f06ef8a62e2aeac36f80257",
+      "insert": [
+        [
+          2829,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ]
+      ]
+    },
+    "luthier-hub/categories/troubleshooting/index.html": {
+      "before": "08dc0adeee7790da43e57efa8043be225c24c6ddd811a47e12dbb43f6967289d",
+      "after": "cc0043e29361dddfe16f836906a2797a5dfda9e039cc2048e9e27581a23c5309",
+      "insert": [
+        [
+          3115,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ]
+      ]
+    },
+    "luthier-hub/categories/wiring/index.html": {
+      "before": "0144f507ea4d17b114bfcec1fee0a59320140c951475045dbb80f8a6c7816515",
+      "after": "3589728ad84ca122623809029be5d98524757ca1213a1103092f0556ba8ec498",
+      "insert": [
+        [
+          3752,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ]
+      ]
+    },
+    "luthier-hub/coil-splitting-explained/index.html": {
+      "before": "81987a5804bbd30786b6b2564109b6291e0a51d128ce2d5689b1cc5a96acd07a",
+      "after": "6e02b1c851efcbad2b9a99c8beb78873982c3c1ae0c8b40b5ee04559e9aa3456",
+      "insert": [
+        [
+          3216,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          3739,
+          "/grimoire/library.mjs?v=ascend1"
+        ]
+      ]
+    },
+    "luthier-hub/glossary/index.html": {
+      "before": "59d2a93836a4f0bdeb71af18f763222ff77eb2609da7f50dee8b9735458b98be",
+      "after": "c38594bd1506e5b5d8eaa3d771e6dd8e3ec1fc2ea632859b547f5529327b7456",
+      "insert": [
+        [
+          610,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          3490,
+          "/grimoire/library.mjs?v=ascend1"
+        ]
+      ]
+    },
+    "luthier-hub/grounding-output/index.html": {
+      "before": "f0d589c50869a459f2d8aa3af5ae73c2a19907d6c8b1c9dad5f535a48e53f118",
+      "after": "cf7027bfd28f3d01ba393870cbc3398a98c8337837181de7bc57ea8a2879f15b",
+      "insert": [
+        [
+          632,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          3821,
+          "/grimoire/library.mjs?v=ascend1"
+        ]
+      ]
+    },
+    "luthier-hub/guitar-grounding-common-problems/index.html": {
+      "before": "0d2f6e6c19c4cedf808499bb39cca4ca547870c0058886a866a8065bab2345ed",
+      "after": "b3a69e3cb2b863c688cbdd540986855bc801e06cd0d694643265c141413d27d7",
+      "insert": [
+        [
+          3310,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          3833,
+          "/grimoire/library.mjs?v=ascend1"
+        ]
+      ]
+    },
+    "luthier-hub/guitar-pot-lug-numbering-wiring/index.html": {
+      "before": "95105558bf666f461a591da5bbb056f95abda52f765d03419b3f592c6719c20b",
+      "after": "0370f3c2390328cc664f9a182e9590710832cfce6a7a96258bd4a89b068bd2e4",
+      "insert": [
+        [
+          3270,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          3793,
+          "/grimoire/library.mjs?v=ascend1"
+        ]
+      ]
+    },
+    "luthier-hub/guitar-three-way-toggle-switch-wiring/index.html": {
+      "before": "60c0f73fbc01da1eae1bcb3e6804194138dbcdfc966ca6657273ae3d101ead0e",
+      "after": "329b7d454e44e2cdc6ad6670f94d5e5cf07b8073a3800390ad817b0278c04649",
+      "insert": [
+        [
+          3325,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          3848,
+          "/grimoire/library.mjs?v=ascend1"
+        ]
+      ]
+    },
+    "luthier-hub/how-a-guitar-tone-control-works/index.html": {
+      "before": "1c31c94b6b9e2d1476d279bf2b22afad601ffac1efef8d44d84938e28346036e",
+      "after": "7f25c73c8f5fab8de21c4f8da37761833f0ad45b2ba5855d3acf7d6e159e0b4d",
+      "insert": [
+        [
+          3358,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          3881,
+          "/grimoire/library.mjs?v=ascend1"
+        ]
+      ]
+    },
+    "luthier-hub/how-les-paul-controls-work/index.html": {
+      "before": "c997b73be8bffa6b4b09019dec01ce7972511ce09de9c297127249a5a2fdd49f",
+      "after": "d5bcbb732a1d50446df8c4c2bb02670628cffe92377b4202cf4ed9ac8b015215",
+      "insert": [
+        [
+          3149,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          3672,
+          "/grimoire/library.mjs?v=ascend1"
+        ]
+      ]
+    },
+    "luthier-hub/independent-dependent-volumes/index.html": {
+      "before": "fa5900dd6d2f730c82979b64186bdf0a9ee17600a0e429f149859d168ba379cf",
+      "after": "8677ccd6bc73f2843f6aea6e44fc2ee6e2a5b6b5648b6810fc67139982158b40",
+      "insert": [
+        [
+          3431,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          3954,
+          "/grimoire/library.mjs?v=ascend1"
+        ]
+      ]
+    },
+    "luthier-hub/index.html": {
+      "before": "49b06461973793d365ec16fc552d27fd02df25697172b8f90fb2f146335c37a2",
+      "after": "b9eba59422ce788e3193a7ecef5340dce394a3c4c866f139036082d15af3b8cd",
+      "insert": [
+        [
+          609,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ]
+      ]
+    },
+    "luthier-hub/les-paul-installation/index.html": {
+      "before": "b34c5f579389a422042181065558a74cbd2505dca29ec4dad826d2c924c793ba",
+      "after": "61ca4a8fdb27e67fdffb847c4fd57d5504bbd2aef5b2cc1b507530c88f5dba00",
+      "insert": [
+        [
+          612,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          3737,
+          "/grimoire/library.mjs?v=ascend1"
+        ]
+      ]
+    },
+    "luthier-hub/matching-guitar-pots-and-capacitors/index.html": {
+      "before": "2bbd99fabd4bd4e518fe59e43bda5c46810927ce5e846405680b57ad1cafcd80",
+      "after": "1866886f4d34611854cab3450b6eb68b97d9cd144ac7d90fb75584d254c9512b",
+      "insert": [
+        [
+          597,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          803,
+          "/luthier-hub/hub.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          2381,
+          "/grimoire/library.mjs?v=ascend1"
+        ]
+      ]
+    },
+    "luthier-hub/modern-vs-50s-les-paul-wiring/index.html": {
+      "before": "7ba1727bb4f10eaaa372be69f99af0786dd22a601e614c23c38c0297b3861244",
+      "after": "bc9ab20e4a5d53a956fcbf2d6b4737c30b0cbae89bcba0f1b13dfc5884a9abcd",
+      "insert": [
+        [
+          3284,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          3807,
+          "/grimoire/library.mjs?v=ascend1"
+        ]
+      ]
+    },
+    "luthier-hub/output-jack-faults/index.html": {
+      "before": "e076a9e57ec8eba3c136ffb0b5992e63d1f6997ab7d94e0c794e0d523ca9b2fd",
+      "after": "60d434b4c2b3ac10ea9751dce1f6d7abe802842a86954838da2cc5b642a7da26",
+      "insert": [
+        [
+          3337,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          3860,
+          "/grimoire/library.mjs?v=ascend1"
+        ]
+      ]
+    },
+    "luthier-hub/partial-coil-splits/index.html": {
+      "before": "96e44f8c52f3dc7583da92106277f6932e831c65fe7a530933ea093ddd9f07af",
+      "after": "cc4574d0c228bbcf965795e06dee3d53c1024b314e7c6da03c7d1a7562fe91ea",
+      "insert": [
+        [
+          3454,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          3977,
+          "/grimoire/library.mjs?v=ascend1"
+        ]
+      ]
+    },
+    "luthier-hub/pickup-conductors/index.html": {
+      "before": "17d7b80a2ec891ab3c129f7bb7fa200e4da9d733301c3bb5d5c9bc1435fab0fb",
+      "after": "5248d465bc75686d83352eb4a55c46dfaa880dac0687a4989571d820aa0fbee5",
+      "insert": [
+        [
+          623,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          3591,
+          "/grimoire/library.mjs?v=ascend1"
+        ]
+      ]
+    },
+    "luthier-hub/pickup-dc-resistance-output/index.html": {
+      "before": "e137429e7f16ca3f3ba7bbd3c069b76d3ccedfb4bde076e9f69c819723ee0362",
+      "after": "7db565feb63d252faef3e523037079c2bc787a6d33e400b7c16a83972649ce98",
+      "insert": [
+        [
+          3407,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          3930,
+          "/grimoire/library.mjs?v=ascend1"
+        ]
+      ]
+    },
+    "luthier-hub/pickup-inductance/index.html": {
+      "before": "1b34c383fb349efb8a956ab6636b26d66ac667fcdad7a5794718e5a3db2ea4b9",
+      "after": "a966588f38b2f3a89244cdd28b126f0c8e21ac03ce5f8079dc3cf33938735eb4",
+      "insert": [
+        [
+          3361,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          3884,
+          "/grimoire/library.mjs?v=ascend1"
+        ]
+      ]
+    },
+    "luthier-hub/pickup-phase-switching/index.html": {
+      "before": "560a1825801d1ce3ba79fbaa9b96bb61d0a52c2129ebe48b61ae3c421b6e85f4",
+      "after": "637d91b30b21d6493966264f3c9e6f3b8f34deeb3a8c71b79fff4f4f0030ce04",
+      "insert": [
+        [
+          3361,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          3884,
+          "/grimoire/library.mjs?v=ascend1"
+        ]
+      ]
+    },
+    "luthier-hub/potentiometers-explained/index.html": {
+      "before": "459b196afee60fdc5d7b1e4973eb8e2b24f565a675ce281f07ff66748f6c9cfb",
+      "after": "00023915635fa190ee742f8adf6f14e3e0211294bc3e51cbef2e492fe8679e88",
+      "insert": [
+        [
+          613,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          4041,
+          "/grimoire/library.mjs?v=ascend1"
+        ]
+      ]
+    },
+    "luthier-hub/push-pull-dpdt/index.html": {
+      "before": "9c3cc0465ebe941fb8e324a49a92f4a9dfcc789737efac688a09bfc8afa4c13e",
+      "after": "173eef73a430c71909d675eec38682d5e3c98b36362454e8f9d4d6c5fc85f31c",
+      "insert": [
+        [
+          3366,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          3889,
+          "/grimoire/library.mjs?v=ascend1"
+        ]
+      ]
+    },
+    "luthier-hub/reading-a-circuit-model/index.html": {
+      "before": "681dfc6eb50f4f53fe031bb7acaa5ae0c7a78b6c418638d3e34fc6a9e79ae478",
+      "after": "7b78e2a7d3a29888f378622db20bd9f9669e1cdbbedf140db63f93152c9d68ea",
+      "insert": [
+        [
+          3284,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          3807,
+          "/grimoire/library.mjs?v=ascend1"
+        ]
+      ]
+    },
+    "luthier-hub/reading-guitar-capacitor-codes/index.html": {
+      "before": "571b96779b74aea2519efe481fedfe7798a12fe2d24b1de181bcdd75b54ee509",
+      "after": "c0963b4c0145c39bd054226c54d333e7762ed6d80583be691360f34632258b22",
+      "insert": [
+        [
+          592,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          798,
+          "/luthier-hub/hub.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          2359,
+          "/grimoire/library.mjs?v=ascend1"
+        ]
+      ]
+    },
+    "luthier-hub/selectors/index.html": {
+      "before": "1641f6c3b61a069e43f923f99e4d7f47e0afb8a4438160e93e4150cad8e92b37",
+      "after": "74628a46b61b62fa4725794e37d0fe9be43059f91fe6ef68e7222d2a155f81bc",
+      "insert": [
+        [
+          632,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          3981,
+          "/grimoire/library.mjs?v=ascend1"
+        ]
+      ]
+    },
+    "luthier-hub/series-vs-parallel-pickup-wiring/index.html": {
+      "before": "60787ed5ca2cb85dbb12cb246122030ab83511e7051bcba06498b303fe54eff5",
+      "after": "a73aaf1be01bd3058d1844a5b403e847b338892a5915d8290a19ef6e35095112",
+      "insert": [
+        [
+          3307,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          3830,
+          "/grimoire/library.mjs?v=ascend1"
+        ]
+      ]
+    },
+    "luthier-hub/tools/index.html": {
+      "before": "0882234028dc31fda6fce2368e853efdbbc64165f3797bb279c9a411bcfbe019",
+      "after": "b50ab8d8efcfe3be69a32d5b08f4b5d5faf2680b8bda1d0efd85187ef6b2d98e",
+      "insert": [
+        [
+          604,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          3466,
+          "/grimoire/library.mjs?v=ascend1"
+        ]
+      ]
+    },
+    "luthier-hub/treble-bleeds/index.html": {
+      "before": "c82d3a70b1a078eb9bf0a8be359e7aed4aeed4b0f6dbf985be52f4c8cbe0f499",
+      "after": "d90d0ffc7a6caeedd675f0d864c2394ded04274593ee883562c7e0f0cb0fede5",
+      "insert": [
+        [
+          606,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          3702,
+          "/grimoire/library.mjs?v=ascend1"
+        ]
+      ]
+    },
+    "luthier-hub/troubleshooting/index.html": {
+      "before": "fba5bbc3eaf18ca885297cb8ede4af8a7ca7cfd3b4a37cf86a2f07d67e8fb19f",
+      "after": "b68744ed6118008876d53d82811810f5cf02a412d01b1b696a4c7e15c93610a0",
+      "insert": [
+        [
+          613,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          3574,
+          "/grimoire/library.mjs?v=ascend1"
+        ]
+      ]
+    },
+    "luthier-hub/will-a-replacement-guitar-pot-fit/index.html": {
+      "before": "723037bebeb66c33af581a40164b1149ee79ed8c52828c73c896bb44190301a5",
+      "after": "ec15cabb455e704630339e93e0b1a0ae51bd21a78df74d5d292e140e5d410668",
+      "insert": [
+        [
+          592,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          798,
+          "/luthier-hub/hub.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          2359,
+          "/grimoire/library.mjs?v=ascend1"
+        ]
+      ]
+    },
+    "luthier-hub/wiring-circuits-explained/index.html": {
+      "before": "d22b7c21a7a5a084f86c2b0d4bed61efa9a97d2f4c9f8483882b2b7a28be17ad",
+      "after": "9ae218fc40bdcf27b2e73110f3f12660259d2cdc70515da9b3f2af51e228c27f",
+      "insert": [
+        [
+          614,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          3857,
+          "/grimoire/library.mjs?v=ascend1"
+        ]
+      ]
+    },
+    "monolith/home.mjs": {
+      "before": "1c41f7e6d6fad40971855bfee76e6414d194f4ba192e36aaa4a8bf86afe0a741",
+      "after": "6a48f43232e25abf425dce34c0d149c9d06443f40a848d627db38c7c7462ce39",
+      "insert": [
+        [
+          9671,
+          "/backend/site-operations.mjs?build=sentinel77a-c1"
+        ]
+      ]
+    },
+    "news/index.html": {
+      "before": "6347a59ab6f263061e613046be846f58a8ff532c47e467a44dc3f7d7e90a6b9e",
+      "after": "a09f6ce1888b5617b42ca6e789200f6ec2f6d6cd28c2c3f713f1adc53b317a37",
+      "insert": [
+        [
+          294,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ]
+      ]
+    },
+    "news/temporary-store-closure-october-november-2026/index.html": {
+      "before": "b44bc730974f2f26e32170f6aa8f730e6bd00d052036eb46534235a2958d1c9b",
+      "after": "9895e887a0339ac2de9b27baf69cb6261e10459b3a6989beedd77d7a09bf302f",
+      "insert": [
+        [
+          340,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ]
+      ]
+    },
+    "news/workshop-closure/index.html": {
+      "before": "9cc9dcafeed922c670a26aece5e5368b77baabf580e9965c0569b4ff3b899ea1",
+      "after": "9719b8b01ffb6fb2ea5d62dc2db0ee8ea167280cb54eab225bb3d7bcbec1a549",
+      "insert": [
+        [
+          314,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ]
+      ]
+    },
+    "newsletter/index.html": {
+      "before": "578bd5b25090644cee8eda97166889b1e3fb66d6d1b3ec706f7c562660c5f158",
+      "after": "38c528e96ab0fab5fc19c8ac0fdfaddfc67dd2485b760e03e2d403bd9df829b5",
+      "insert": [
+        [
+          411,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ]
+      ]
+    },
+    "operations/public.mjs": {
+      "before": "ccb8d36141c4b6baf12ab44703e46a9216b638347e63d85a9889cbcbce65e88f",
+      "after": "f11fd63fb215314016a32d94f326e571e771c0ea2b461c9c00a9a22b684dfe67",
+      "insert": [
+        [
+          335,
+          "/backend/site-operations.mjs?build=sentinel77a-c1"
+        ]
+      ]
+    },
+    "privacy/index.html": {
+      "before": "29252ffa3b2effd7af999c93d93d969b56f41406c78547c993eb322b71b1f013",
+      "after": "47014f765875b04d928f8c4fac2d7482f899dc75ca3a429f4a16dbd4c55bcb11",
+      "insert": [
+        [
+          581,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ]
+      ]
+    },
+    "products/ai-pot-ss-alphamini-a500k/index.html": {
+      "before": "6b2f69eedd881baed0a64f820dbf20d1ed4bd6bb14a3a24ab2d8890ac49bbff0",
+      "after": "c60c92590217f7d5944181aad3198d5bf1c3eb97e7f121f15ddf9627819591b0",
+      "insert": [
+        [
+          938,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          1005,
+          "/storefront/collection-67.mjs"
+        ],
+        [
+          2665,
+          "/visual/velocity/catalogue-67/detail.mjs"
+        ]
+      ]
+    },
+    "products/ai-pots-bourns-a500k/index.html": {
+      "before": "745dc9fa2de44c02e93fd439dc3956ac6067639ac340ec03f5165d8057cafdbe",
+      "after": "f066b74ad5432bc677577445d8d50a20fb7bb53fad2b77b0327b97e135164dd6",
+      "insert": [
+        [
+          911,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          978,
+          "/storefront/collection-67.mjs"
+        ],
+        [
+          1388,
+          "/visual/velocity/catalogue-67/detail.mjs"
+        ]
+      ]
+    },
+    "products/bleed-cap/index.html": {
+      "before": "61485257d353d1c1530431ff97ba15d4c6eeffc266adfabad97baff53ee11f17",
+      "after": "5ddf276ed318750f75c38512df9b0d6073fbb5226892a3886395aadb83005e62",
+      "insert": [
+        [
+          929,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          996,
+          "/storefront/collection-67.mjs"
+        ],
+        [
+          2609,
+          "/visual/velocity/catalogue-67/detail.mjs"
+        ]
+      ]
+    },
+    "products/bleed-duncan/index.html": {
+      "before": "9f82a8dcbaa40269f91b15a9f3565921a7fd2deefdc26b05cea9373ebcc15499",
+      "after": "8eb0145d8451cdf90db0fab748f946dccf89e9555b0d656fdc1f4f298929056a",
+      "insert": [
+        [
+          926,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          993,
+          "/storefront/collection-67.mjs"
+        ],
+        [
+          2607,
+          "/visual/velocity/catalogue-67/detail.mjs"
+        ]
+      ]
+    },
+    "products/bleed-premium/index.html": {
+      "before": "c1e07aba8cbb0277632ea0d261b76184ac7c92d5389c928bf463213497993bcf",
+      "after": "857290ac30bf4ad53ab297402f231a18114cb78b38f83bebe5c4972ad8a7af1c",
+      "insert": [
+        [
+          982,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          1049,
+          "/storefront/collection-67.mjs"
+        ],
+        [
+          2756,
+          "/visual/velocity/catalogue-67/detail.mjs"
+        ]
+      ]
+    },
+    "products/bleed-prs/index.html": {
+      "before": "772b01fa30b41d166d60b729d6f15abf7d36a21190b7fc67dbe3e96d4cf2430f",
+      "after": "ded5d18c23d2e29623e8bec8a0ef3a97914390c54c452108add2723e15ee40ba",
+      "insert": [
+        [
+          927,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          994,
+          "/storefront/collection-67.mjs"
+        ],
+        [
+          2499,
+          "/visual/velocity/catalogue-67/detail.mjs"
+        ]
+      ]
+    },
+    "products/cde-022/index.html": {
+      "before": "2bf9b19a1af457d1cd3a0df8cede5632a58992036736f568317d82ef20637b92",
+      "after": "06a8e8bc90b43203f373adf94e9ac26d35743f586dca7704848ab7fe6f8687cf",
+      "insert": [
+        [
+          911,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          978,
+          "/storefront/collection-67.mjs"
+        ],
+        [
+          2556,
+          "/visual/velocity/catalogue-67/detail.mjs"
+        ]
+      ]
+    },
+    "products/cde-047/index.html": {
+      "before": "021af2ded081a64d499ead984d5130a706ebcdaf3a74c79bb9922e8a7550dba7",
+      "after": "9f64c96f135b55bcec3bb20032a73ae4abc600da0ddd5dec084715a9f19f30d4",
+      "insert": [
+        [
+          908,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          975,
+          "/storefront/collection-67.mjs"
+        ],
+        [
+          2451,
+          "/visual/velocity/catalogue-67/detail.mjs"
+        ]
+      ]
+    },
+    "products/cde-715p-600/index.html": {
+      "before": "44d9ecd6a195b580e895f1a919c08cf7c05218b5f2fcd6b8d69f9256e46711c9",
+      "after": "ebbb80b0deda4adef9ddf7b6db0d0201e1d391d9ba443037b74fab7505d2814d",
+      "insert": [
+        [
+          926,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          993,
+          "/storefront/collection-67.mjs"
+        ],
+        [
+          2594,
+          "/visual/velocity/catalogue-67/detail.mjs"
+        ]
+      ]
+    },
+    "products/index.html": {
+      "before": "3d6471b5b9771a301ba014b91ae89a5b0c78217db95381ed880398b79fcd12a4",
+      "after": "05e73d5c69c159d4b9107ce43e7e8938e2af7bf860e54be389fc0897ff84bf91",
+      "insert": [
+        [
+          911,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          978,
+          "/storefront/collection-67.mjs"
+        ],
+        [
+          1388,
+          "/visual/velocity/catalogue-67/detail.mjs"
+        ]
+      ]
+    },
+    "products/pot-long-alpha-b/index.html": {
+      "before": "904a77745a8d5e3ee4da624634918acebab393b4e3e29f78ef187acb5570d60d",
+      "after": "dd3b1b446ecfae154d08193966af6c97676deefdde8f1b0ab45dba727a7756e1",
+      "insert": [
+        [
+          907,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          974,
+          "/storefront/collection-67.mjs"
+        ],
+        [
+          1384,
+          "/visual/velocity/catalogue-67/detail.mjs"
+        ]
+      ]
+    },
+    "products/pot-short-alpha-a/index.html": {
+      "before": "519334f7fd7966275a03bdbce58291821dda22602f3a1c9a929ec2a5b939cc97",
+      "after": "97b88bededf00ba893570382094c3b4c9f09e4b316b1f43d17a1408dd3679839",
+      "insert": [
+        [
+          919,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          986,
+          "/storefront/collection-67.mjs"
+        ],
+        [
+          2497,
+          "/visual/velocity/catalogue-67/detail.mjs"
+        ]
+      ]
+    },
+    "products/pot-short-cts-a/index.html": {
+      "before": "7885665dd10a7807dd98958692c216f6414fc3a07685d6c054a7c19f12f1b479",
+      "after": "5909d074c917a7465ea3969db9cc61cbfbcf4133e18f82d1884a79035642457c",
+      "insert": [
+        [
+          911,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          978,
+          "/storefront/collection-67.mjs"
+        ],
+        [
+          2477,
+          "/visual/velocity/catalogue-67/detail.mjs"
+        ]
+      ]
+    },
+    "products/sbe-600/index.html": {
+      "before": "ecbfab3354bb858ff662479567ead69899ca53b27b19d8be3c363f11186740ce",
+      "after": "45ca89d39f8354dd79d94d2057f09104d6811ad6451f691e73ef8f4335ade56f",
+      "insert": [
+        [
+          887,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          954,
+          "/storefront/collection-67.mjs"
+        ],
+        [
+          1364,
+          "/visual/velocity/catalogue-67/detail.mjs"
+        ]
+      ]
+    },
+    "services/index.html": {
+      "before": "45585be09c6d4a4ea7ff530f2ed122821cfdb107f21993e2e691e2df7d371d05",
+      "after": "39517f21b007224e4bd552c972c8bcb73a8adb32263c087df242efefc66358f1",
+      "insert": [
+        [
+          940,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ]
+      ]
+    },
+    "site.mjs": {
+      "before": "e9a2984cf91b1437156d77f2dfbb2232c1ac751156c77daac323479fcde34409",
+      "after": "13f68b0f43577b47fe96ac491d1a636fdcc3f08fb9f2ce2dc13fbf4109c03b2d",
+      "insert": [
+        [
+          74,
+          "/basket-count.mjs?build=sentinel77a-c1"
+        ],
+        [
+          236,
+          "/operations/public.mjs?build=nightfall-0045"
+        ]
+      ]
+    },
+    "specimen-vault/index.html": {
+      "before": "21d5686752a893c70c74f1e9e9dc6fd7914df21f836fc970eaa3f12ff4a13d00",
+      "after": "49bb22aa3237740fb92d49706c78b2569c33a003cbce21509fbce1519e769c9f",
+      "insert": [
+        [
+          486,
+          "/admin/admin-gate.mjs?build=vanguard1"
+        ]
+      ]
+    },
+    "storefront/collection-67.mjs": {
+      "before": "97387ff337ee861784d31b52db5a78b4cdb1c3681f41d6459ec5ce8af581d521",
+      "after": "b495d40558fcc558f1fbfbc693a52b78777ace0368b1cf0f77ec2016fea9ae5a",
+      "insert": [
+        [
+          278,
+          "/visual/velocity/catalogue-67/listing.mjs"
+        ],
+        [
+          366,
+          "/visual/velocity/catalogue-67/detail.mjs"
+        ]
+      ]
+    },
+    "storefront/entry.mjs": {
+      "before": "0e712b7be573cf3a5291ff1866019b2b216b58962839fab07bb40e3242940979",
+      "after": "4fdd8272f6a294355ddb43ec059ba98ee4f156e8d224a7e590f64ac586e110b1",
+      "insert": [
+        [
+          458,
+          "/basket/basket.mjs?build=nightfall-0645"
+        ],
+        [
+          552,
+          "/checkout/checkout.mjs?build=nightfall-0645"
+        ]
+      ]
+    },
+    "terms/index.html": {
+      "before": "f9794c193b56ab0d09286582de8116a7745b918703430ecc48175f95636f2269",
+      "after": "2187095ddd5a66d655ff93fa3e0647a4f72e8fdbde22ecbeeafd0b689ce05cc8",
+      "insert": [
+        [
+          618,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ]
+      ]
+    },
+    "treble-bleed-designer/app.mjs": {
+      "before": "5d15bba5e0b279a348b908836cf800709fdd6eb9f888c22420afae8a5607c057",
+      "after": "7123076acad6e26aec2c6924566d3f1a7c2c7fce9e50428ad0caed7e80a38978",
+      "insert": [
+        [
+          9475,
+          "/commerce.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ]
+      ]
+    },
+    "treble-bleed-designer/index.html": {
+      "before": "c8168d799ff1b9652de0b3eab9ef10979462b93901bcf4c344a965c3168a546f",
+      "after": "2e3a310d01d21332597892c2d47ad799cc1a9c4d6874ff2147819ee72b81807c",
+      "insert": [
+        [
+          718,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          843,
+          "/treble-bleed-designer/app.mjs?v=p11ef&build=afbac1358e782b588d222960eebb03f170a026bb"
+        ]
+      ]
+    },
+    "visual/velocity/catalogue-67/detail.mjs": {
+      "before": "ee257dd87c587a1ac4f7cbeb6a970a0aaefe95a6d72a898f29266852a257e3d8",
+      "after": "ac6a9a2a2ab438eca736f8f5cac423a6021a1c4d3d60374fb105beef3d166d31",
+      "insert": [
+        [
+          132,
+          "/visual/velocity/catalogue-67/part-JBSEKVMV.mjs?v=nightfall-0145"
+        ],
+        [
+          207,
+          "/visual/velocity/catalogue-67/part-YSFZNLP4.mjs"
+        ],
+        [
+          6971,
+          "/visual/velocity/catalogue-67/part-5GOGW7AG.mjs"
+        ]
+      ]
+    },
+    "visual/velocity/catalogue-67/listing.mjs": {
+      "before": "dbd3f93108550873ad40ebbf904360d4834d7171b1a50fe3631197f13a72b49a",
+      "after": "1aa7ed88b1eae382570fe9918e9542209fe77233b3d0e44db38562f7beb26007",
+      "insert": [
+        [
+          76,
+          "/visual/velocity/catalogue-67/part-JBSEKVMV.mjs?v=nightfall-0145"
+        ],
+        [
+          144,
+          "/visual/velocity/catalogue-67/part-YSFZNLP4.mjs"
+        ]
+      ]
+    },
+    "visual/velocity/catalogue-67/part-5GOGW7AG.mjs": {
+      "before": "c50f78c4c1c529e91b424b8dd255859073954d9397fb4d9c79972046fcc1949d",
+      "after": "85c6074d4c40d19634a6ec8c5e4a6c483cfcb036bba311a2c8457532fdf66922",
+      "insert": [
+        [
+          38,
+          "/visual/velocity/catalogue-67/part-YSFZNLP4.mjs"
+        ]
+      ]
+    },
+    "visual/velocity/catalogue-67/part-JBSEKVMV.mjs": {
+      "before": "d44700b8683f1cad2570b084795b0af322af5a25c8dd5e9ee74c401441246206",
+      "after": "02b103c44b14f2b64ff8413226858939cc72feaa6c7dabe9a1c859007f56b922",
+      "insert": [
+        [
+          36150,
+          "/components/value-guide.mjs?build=forge2"
+        ],
+        [
+          39239,
+          "/components/value-guide.mjs?build=forge2"
+        ]
+      ]
+    },
+    "visual/velocity/catalogue-67/part-YSFZNLP4.mjs": {
+      "before": "be919257b8a5e9ccdde86e9e5af4c98ba7b6769f333d0be966a782b52cf031c7",
+      "after": "0ec6a2a9d0e9adc0906181c25254534f96e78a5ed81e36ad1e3e1c37c49c8ac8",
+      "insert": [
+        [
+          17968,
+          "/basket-storage.mjs?build=sentinel77a-c1"
+        ]
+      ]
+    },
+    "visual/velocity/signal-67/circuit-forge/app.mjs": {
+      "before": "437057be021179bf3b4d4768dfb1195379c197682a737a3b68205aec1e9a3398",
+      "after": "84a517782245c6db3f75bcbd7b50c74bce3b3007826f86c1f38bc5c755165b9e",
+      "insert": [
+        [
+          147557,
+          "/circuit-forge/architect-830ca0e6a1bc7aa7/studio.mjs?v=sf3"
+        ]
+      ]
+    },
+    "wiring-generator/index.html": {
+      "before": "57f0ca728b4f1e9260493fd388567dd467d7388891ee2c6c88dbb74cfae93799",
+      "after": "f16b35533b2cff6004e2c3c3075de062735a61d1b05b1e892861ec626d0561ec",
+      "insert": [
+        [
+          679,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ]
+      ]
+    },
+    "wiring-kits/build/index.html": {
+      "before": "73f8e611545cd1b0c35b50a28ac053b062690d55613efbd70ced5724f480df0f",
+      "after": "73b2248e40bbc4409fb63828f14831b0c603a64a1afab6f3b1a613df58379566",
+      "insert": [
+        [
+          505,
+          "/wiring-kits/builder-entry.mjs?build=sentinel77a-c1"
+        ],
+        [
+          604,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ]
+      ]
+    },
+    "wiring-kits/builder-entry.mjs": {
+      "before": "f631fc4d60dfc39055f0a622d50182d3614b0cef867bf03186583ec254f2e5ba",
+      "after": "2e3c15b36b7c5bdba093d60ee9118b954f0ccaaf0196d0e426959c8bb4b4dfa0",
+      "insert": [
+        [
+          82,
+          "/wiring-kits/builder-shell.mjs?build=velocity-393d6678be88b245"
+        ],
+        [
+          162,
+          "/wiring-kits/family-repository.mjs?build=forge2"
+        ]
+      ]
+    },
+    "wiring-kits/builder-shell.mjs": {
+      "before": "5f24edb6276580c0d25a657647ec56d153836c91d1faff9bf3c3d6ace0e81e70",
+      "after": "a06e30f4da474846295a810fc49e1e352bf4b75b2000e99da8da7a5fccb87e14",
+      "insert": [
+        [
+          85,
+          "/wiring-kits/family-repository.mjs?build=sentinel77a-c1"
+        ]
+      ]
+    },
+    "wiring-kits/family-repository.mjs": {
+      "before": "cbd945729c74f8a9243ae2f85141c93fd9eca54978f9185c7b8f5f4e0cfcb82e",
+      "after": "c57ac0fa63091c217d2f996d859823ccef15a0c1118062846c351fbca379903f",
+      "insert": [
+        [
+          876,
+          "/les-paul-kits/kits.mjs?build=forge2"
+        ]
+      ]
+    },
+    "wiring-kits/help-me-choose/index.html": {
+      "before": "3aa230eccc773cf817e95fb3accdbad2887a2bafabc54732c7ca3842c1a459e6",
+      "after": "329f24ba2d9821e4a0ff98b03ba65c819be00ac200162acd1d55f68a464346a6",
+      "insert": [
+        [
+          682,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ]
+      ]
+    },
+    "wiring-kits/index.html": {
+      "before": "e5f82deb3761b2e7f25da2ce8dc5665778c7799f93044351462ac6fcf74abfa3",
+      "after": "bf41136531955ccb83d5d08249bba3643e5f6d456708ac142124296b3493c8d5",
+      "insert": [
+        [
+          663,
+          "/wiring-kits/landing.mjs?v=vc1&build=sentinel77a-c1"
+        ],
+        [
+          759,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ]
+      ]
+    },
+    "wiring-kits/landing.mjs": {
+      "before": "bb9c17d3bf5b9caada6c85de03cb8da752196bf7582b2dbbc8e2e484d7c36191",
+      "after": "a39783c2e50af20c3abd6776417352b997ef9ab32b75f7a09767b4fdb74db6a9",
+      "insert": [
+        [
+          179,
+          "/wiring-kits/family-repository.mjs?build=sentinel77a-c1"
+        ]
+      ]
+    },
+    "wiring-kits/prs-custom-24/index.html": {
+      "before": "51db97a520c3e10efb84bda6f37568f4ee96591b384d0895c941fcc7b86751d4",
+      "after": "2cc7550bbd35b11ba76d895c36b341af2d177584d0f27208fc9fed06f7822952",
+      "insert": [
+        [
+          573,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ]
+      ]
+    },
+    "wiring-kits/prs-se-594/index.html": {
+      "before": "0032131c3868b54efb39c1f5b5f1073526d0f3fe70b345f217e6e9f3e7d99e56",
+      "after": "501c155c2c590c05cb63fff675737a45109d257816f05c2ce289ae1eb61ed987",
+      "insert": [
+        [
+          570,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ]
+      ]
+    },
+    "wiring-kits/prs-se-custom-24/index.html": {
+      "before": "90dd1c5d21d133c502ca533f4d3ead4c8e5fb07b345bc48088e1f9a2c98f8d81",
+      "after": "7644ef0d5e08e12f427fbb07458f8406ca5d700a327a184331ecd0f955981190",
+      "insert": [
+        [
+          576,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ]
+      ]
+    },
+    "wiring-kits/sg/index.html": {
+      "before": "712c9189d6c076c477bed9513e50a15851be5c223e0f5056b555969ebfaa8a3d",
+      "after": "a75fb755f234f535b32b40d17514aec041a13f3a9cd7d12e8fe73173a3d75af3",
+      "insert": [
+        [
+          569,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ]
+      ]
+    },
+    "wiring-kits/specification/index.html": {
+      "before": "843eea54bc1996946812988975561d4a84c43aa5452fc623c1a0f28c4df06266",
+      "after": "19d49719979544b64eddebdbd713e3c74250927ec95048661e5801c53377226b",
+      "insert": [
+        [
+          862,
+          "/site.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ],
+        [
+          988,
+          "/wiring-kits/specification/sheet.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ]
+      ]
+    },
+    "wiring-kits/specification/sheet.mjs": {
+      "before": "2a7cebec0b7d4b990f1ca09caef04e8f55a18443a8819a3e46fa6e02bd8f0ffb",
+      "after": "c08cb73e617933ffe26ab30b81d04e3c257b09683dd0b91feb3623036611eb56",
+      "insert": [
+        [
+          91,
+          "/commerce.mjs?build=afbac1358e782b588d222960eebb03f170a026bb"
+        ]
+      ]
+    }
+  }
+}
