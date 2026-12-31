@@ -1,0 +1,49 @@
+/* Pickup response sheet in Tone Explorer */
+#tone-lab .t74 .br-sheet{max-width:940px;margin:0 auto;padding:6px 0 18px;overflow-wrap:anywhere}
+#tone-lab .t74 .br-sheet :is(.br-top,.br-fields){display:grid;gap:16px;align-items:end;margin:18px 0}
+#tone-lab .t74 .br-sheet .br-top{grid-template-columns:1fr 1fr;align-items:center;border-block:1px solid var(--t74-line);padding:15px 0}
+#tone-lab .t74 .br-sheet .br-caption{margin:0;color:var(--t74-gold);font:500 14px/1.6 var(--t74-mono)}
+#tone-lab .t74 .br-fields{grid-template-columns:repeat(3,1fr)}
+#tone-lab .t74 .br-sheet label{display:grid;gap:5px;font:500 14px/1.4 Inter,system-ui,sans-serif;color:var(--t74-text)}
+#tone-lab .t74 .br-sheet label span{display:block;position:relative}
+#tone-lab .t74 .br-sheet input[type=text]{display:block;width:100%;height:46px;border:1px solid #857663;border-radius:6px;background:#101110;color:#b3f5e3;padding:0 10px;font:400 16px/1.4 var(--t74-mono)}
+#tone-lab .t74 .br-sheet input[data-reading]{padding-right:36px}
+#tone-lab .t74 .br-sheet input::placeholder{opacity:1;color:#b6aca1}
+#tone-lab .t74 .br-sheet small{position:absolute;right:10px;top:50%;transform:translateY(-50%);font:400 13px var(--t74-mono);color:var(--t74-sub);pointer-events:none}
+#tone-lab .t74 .br-sheet .br-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;align-items:center}
+#tone-lab .t74 .br-sheet .br-actions button{padding:10px 15px;min-height:44px;font-size:14px;text-align:center;border:1px solid #9b8258;color:var(--t74-text);border-radius:6px;background:#28241d}
+#tone-lab .t74 .br-sheet .br-actions button:nth-of-type(3){background:var(--t74-gold);color:#191612;font-weight:600}
+#tone-lab .t74 .br-sheet .br-actions button:hover{border-color:var(--t74-text)}
+#tone-lab .t74 .br-sheet .br-actions button:disabled{opacity:.56;cursor:default}
+#tone-lab .t74 .br-sheet .br-feedback{color:var(--t74-a)}
+#tone-lab .t74 .br-sheet .br-plot{display:flex;gap:10px 20px;align-items:center;flex-wrap:wrap;background:#121412;padding:16px 10px 8px;border-radius:7px;border:1px solid var(--t74-line);font:500 13px/1.4 var(--t74-mono)}
+#tone-lab .t74 .br-sheet .br-model{color:var(--t74-gold)}
+#tone-lab .t74 .br-sheet .br-dot{color:var(--t74-a)}
+#tone-lab .t74 .br-sheet .br-plot span::before{content:"";display:inline-block;vertical-align:middle;width:21px;height:3px;background:currentColor;margin:0 8px}
+#tone-lab .t74 .br-sheet .br-plot .br-dot::before{width:9px;height:9px;border-radius:100%}
+#tone-lab .t74 .br-sheet .br-plot svg{display:block;width:100%;height:auto}
+#tone-lab .t74 .br-sheet .br-plot text{font:400 16px var(--t74-mono);fill:var(--t74-sub)}
+#tone-lab .t74 .br-sheet .br-summary{padding:12px 14px;margin-top:12px;border-left:2px solid var(--t74-gold);background:#ebc8990b;color:var(--t74-text);font-variant-numeric:tabular-nums}
+#tone-lab .t74 .br-sheet :is(.br-head,.br-row){display:grid;grid-template-columns:2.5fr repeat(3,1fr);gap:8px;align-items:center;text-align:right;font:400 14px/1.4 var(--t74-mono);border-bottom:1px solid var(--t74-line);padding:8px 0}
+#tone-lab .t74 .br-sheet .br-head{color:var(--t74-faint)}
+#tone-lab .t74 .br-sheet .br-head span:first-child{text-align:left}
+#tone-lab .t74 .br-sheet .br-row label{grid-template-columns:85px minmax(0,1fr);align-items:center}
+#tone-lab .t74 .br-sheet .br-row div:first-of-type{color:var(--t74-gold)}
+#tone-lab .t74 .br-sheet .br-row div:nth-of-type(2){color:var(--t74-a)}
+#tone-lab .t74 .br-sheet .br-grid{margin-bottom:16px}
+@container(max-width:740px){
+ #tone-lab .t74 .br-sheet .br-fields{grid-template-columns:repeat(2,1fr)}
+ #tone-lab .t74 .br-sheet .br-row label{grid-template-columns:1fr}
+ #tone-lab .t74 .br-sheet :is(.br-head,.br-row){grid-template-columns:1.8fr repeat(3,1fr)}
+ #tone-lab .t74 .br-sheet .br-plot text{font-size:20px}
+}
+@container(max-width:510px){
+ #tone-lab .t74 .br-sheet :is(.br-top,.br-fields){grid-template-columns:1fr;gap:12px}
+ #tone-lab .t74 .br-sheet .br-actions button{flex:1 1 135px}
+ #tone-lab .t74 .br-sheet :is(.br-head,.br-row){grid-template-columns:minmax(90px,2fr) repeat(3,1fr);gap:4px;font-size:12px}
+ #tone-lab .t74 .br-sheet .br-row input[data-reading]{padding-left:6px;padding-right:26px}
+ #tone-lab .t74 .br-sheet .br-row small{right:6px;font-size:11px}
+ #tone-lab .t74 .br-sheet .br-plot{padding:12px 2px 6px}
+ #tone-lab .t74 .br-sheet .br-plot text{font-size:22px}
+}
+

@@ -2,9 +2,10 @@
 
 The deployed web application follows the Cloudflare Pages release series. The repository's older dist/ folder does not reproduce the December production build. This isolated branch leaves the existing release workflows and their protected branches untouched.
 
-From this directory use Python 3 with the retained private R235 ZIP to recover the verified site and its fallback into two new local folders.
+From this directory use Python 3 with the retained private R235 ZIP to recover the verified site and its fallback into new local folders. The seven web files under changes/ add the R240 pickup bench to R235. The R240 archive can also recover R240 and R235 directly.
 
 ```sh
+python3 recover.py 240 /path/to/Apparition-Release-235.zip /tmp/checked-r240
 python3 recover.py 235 /path/to/Apparition-Release-235.zip /tmp/checked-r235
 python3 recover.py 214 /path/to/Apparition-Release-235.zip /tmp/checked-r214
 ```
