@@ -21,20 +21,31 @@ def tree(path,release):
   tag=fingerprint(files)
   origin=next((k for k,v in PINS.items() if v['sha256']==tag),None)
   require(origin,'unrecognised site')
-  if origin!=release:
-   d=json.loads(z.read('delta.json'));before=data(z,'previous/')
-   require(d['candidate']==tag,'archive metadata')
-   def reverse():
-    out=files.copy()
+  require(len(files)==PINS[origin]['files'],'source count')
+  source=origin
+  if int(origin)>int(release):
+   previous={'245':'240','240':'235','235':'214','214':'213','213':'212','212':'211'}
+   while origin!=release:
+    older=previous.get(origin)
+    require(older,'no rollback available for '+origin)
+    prefix='' if origin==source else 'engineering/r'+origin+'/'
+    require(prefix+'delta.json' in names,'use an archive that contains this rollback step')
+    d=json.loads(z.read(prefix+'delta.json'));before=data(z,prefix+'previous/')
+    require(d['candidate']==fingerprint(files) and d['base']==PINS[older]['sha256'],'archive metadata')
     for name,item in d['files'].items():
-     if item['operation']=='add':out.pop(name)
-     else:out[name]=before[name]
-    require(fingerprint(out)==d['base'],'reconstructed tree')
-    return out
-   if d['base']==PINS[release]['sha256']:files=reverse()
-   elif origin=='235' and release=='240':
-    files.update({p.relative_to(HOME/'changes').as_posix():p.read_bytes() for p in (HOME/'changes').rglob('*') if p.is_file()})
-   else:raise ValueError('Choose the deployment archive or the immediately following release')
+     require(item['after']==sha(files[name]),'current '+name)
+     if item['operation']=='add':files.pop(name)
+     else:
+      require(item['before']==sha(before[name]),'previous '+name)
+      files[name]=before[name]
+    require(fingerprint(files)==d['base'],'reconstructed tree')
+    origin=older
+  else:
+   for parent,child,overlay in [('235','240','changes'),('240','245','changes245')]:
+    if origin!=parent or origin==release:continue
+    files.update(get(HOME/overlay))
+    require(fingerprint(files)==PINS[child]['sha256'] and len(files)==PINS[child]['files'],'overlay '+child)
+    origin=child
   require(all(safe(p) for p in files),'paths')
   require(len(files)==PINS[release]['files'] and fingerprint(files)==PINS[release]['sha256'],'requested deployment')
   return files

@@ -1,0 +1,220 @@
+<!doctype html><html lang="en-GB"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guitar Studio | Apparition Instruments</title>
+<meta name="description" content="Choose a guitar mod, compare the tone and wiring, price your parts and follow the connections at the bench.">
+<meta name="theme-color" content="#100f0e"><link rel="icon" href="/favicon.svg"><link rel="canonical" href="https://apparitioninstruments.co.uk/workshop/studio/">
+<link rel="preload" href="/monolith/Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/monolith/Regular_Italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/visual/velocity/85b2298e46e444e2.css">
+<link rel="stylesheet" href="/visual/velocity/r92/c00e536107c55020.css">
+
+
+
+
+
+<link rel="stylesheet" href="/visual/velocity/r92/40f510280e3251fa.css">
+<script type="importmap">{"scopes":{"/":{"/admin/data.mjs?v=115d":"/admin/data.mjs?build=sentinel77a-c1","/admin/electrical-specs.mjs?build=afbac1358e782b588d222960eebb03f170a026bb":"/admin/electrical-specs.mjs?build=sentinel77a-c1","/deployment.mjs?build=afbac1358e782b588d222960eebb03f170a026bb":"/deployment.mjs?build=sentinel77a-c1","/electronics/instrument/circuit.mjs?build=afbac1358e782b588d222960eebb03f170a026bb":"/electronics/instrument/circuit.mjs?build=sentinel77a-c1","/electronics/instrument/circuit.mjs?v=sf3":"/electronics/instrument/circuit.mjs?build=sentinel77a-c1","/electronics/instrument/configuration.mjs?build=afbac1358e782b588d222960eebb03f170a026bb":"/electronics/instrument/configuration.mjs?build=sentinel77a-c1","/electronics/instrument/configuration.mjs?v=sf3":"/electronics/instrument/configuration.mjs?build=sentinel77a-c1","/electronics/response/assumptions.mjs?v=sf3":"/electronics/response/assumptions.mjs?build=sentinel77a-c1","/electronics/response/circuit.mjs?v=118":"/electronics/response/circuit.mjs?build=sentinel77a-c1","/electronics/state/circuit-state.mjs?v=sf3":"/electronics/state/circuit-state.mjs?build=afbac1358e782b588d222960eebb03f170a026bb","/electronics/state/project.mjs?v=sf3":"/electronics/state/project.mjs?build=afbac1358e782b588d222960eebb03f170a026bb","/les-paul-kits/config.mjs?build=afbac1358e782b588d222960eebb03f170a026bb":"/les-paul-kits/config.mjs?build=sentinel77a-c1","/wiring-generator/colours.mjs?build=afbac1358e782b588d222960eebb03f170a026bb":"/wiring-generator/colours.mjs?build=sentinel77a-c1","/wiring-generator/model.mjs?build=afbac1358e782b588d222960eebb03f170a026bb":"/wiring-generator/model.mjs?build=sentinel77a-c1","/wiring-generator/model.mjs?v=sf3":"/wiring-generator/model.mjs?build=sentinel77a-c1","/wiring-generator/physical.mjs?build=afbac1358e782b588d222960eebb03f170a026bb":"/wiring-generator/physical.mjs?build=sentinel77a-c1","/workshop/studio/state.mjs?v=77a&cx=88":"/workshop/studio/state.mjs?v=231","/workshop/studio/bench-transfer.mjs?v=81a&cx=88":"/workshop/studio/bench-transfer.mjs?v=211","/workshop/studio/state.mjs?v=74a&cx=88":"/workshop/studio/state.mjs?v=231","/workshop/studio/inspect.mjs?v=78a&cx=88":"/workshop/studio/inspect.mjs?v=214","/workshop/studio/models.mjs?v=78a&cx=88":"/workshop/studio/models.mjs?v=214"}}}</script>
+<script type="module" src="/site.mjs?nf=71c1"></script>
+<script type="module" src="/visual/unity/3adacb86068fecc3/navigation.mjs"></script>
+<link rel="modulepreload" href="./studio.mjs?v=245">
+<script type="module" src="./boot.mjs?v=245"></script>
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/visual/velocity/r92/a891d567a209f19e.css">
+
+
+<style id="velocity-mobile">
+@media screen and (max-width:1180px){
+ body[data-unity].site-ui>.site-header :is(.menu-button,.basket-link){min-height:44px;min-width:44px}
+ body[data-unity].site-ui>#mobile-nav:not([hidden]){gap:4px;align-content:start;overscroll-behavior-y:contain;scroll-padding-block:8px max(16px,env(safe-area-inset-bottom));padding-bottom:max(16px,env(safe-area-inset-bottom))}
+ body[data-unity].site-ui>#mobile-nav :is(a,summary){min-height:44px;display:flex;align-items:center}
+ body[data-unity].site-ui>#mobile-nav .components-menu a{padding-block:6px}
+}
+@media screen and (max-width:760px){
+ body.site-ui main :is(input[type=search],input[type=email],input[type=text],input[type=number],textarea,select){font-size:16px;scroll-margin-block:5rem}
+ body.site-ui main :is(.architect-modes button,.u-inspect,#tool-finder button,#tf-query,.installation-action,#installation-passport){min-height:44px;touch-action:manipulation}
+ body.kit-page .kit-main .installation-action{white-space:normal;overflow-wrap:anywhere}
+ html:has(>body.kit-page){scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
+ #monolith #ph-home .mn-viewbar button{min-width:44px;min-height:44px;width:44px;height:44px;touch-action:manipulation}
+}
+@media screen and (max-width:365px){
+ body[data-unity].site-ui>.site-header{padding-inline:3.5%;gap:7px}
+ body[data-unity].site-ui>.site-header .brand-logo{width:clamp(100px,33vw,118px);min-width:0}
+}
+</style>
+<style data-release="210">
+@media screen{
+ #rs74 .rs-rail:not([role])~section:not(#design),#rs74 .rs-wrap>section[data-inactive]{display:none!important}
+ #rs74 .rs-wrap>.rs-rail{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;background:#141310fa;padding:9px 0;border-block:1px solid #ddbc7d57;margin:0 0 16px}
+ #rs74 .rs-wrap>.rs-rail a[href]{display:flex;justify-content:center;gap:.25em;align-items:center;border-radius:4px;border:1px solid #b7966180;color:#f4e5c9;background:linear-gradient(#332d24,#26211c);font:600 clamp(13px,1.02vw,15px)/1.2 Inter,system-ui,sans-serif;min-height:46px;padding:7px 2px;letter-spacing:0;white-space:normal;text-align:center}
+ #rs74 .rs-wrap>.rs-rail a[href]:hover{border-color:#ffde9c;background:#473722}
+ #rs74 .rs-wrap>.rs-rail a[href][aria-current]{background:linear-gradient(#f8deaa,#d8b474);color:#201a12;border-color:#ffe5ad;box-shadow:0 1px 12px #dbb87424}
+ #rs74 .rs-wrap>.rs-rail a[href]:focus-visible{outline:3px double currentColor;outline-offset:-5px}
+ #rs74 .rs-wrap>.rs-rail a[href] span{display:none}
+ #rs74 .rs-rail+section~.rs-local{margin-top:24px}
+ #rs74 .rs-wrap>section[role=tabpanel]{scroll-margin-top:var(--rs-clear)}
+}
+@media screen and (min-width:1400px){
+ #rs74 .rs-wrap>.rs-rail{grid-template-columns:.8fr 1.4fr 1.1fr 1.55fr 1.13fr repeat(5,.85fr)}
+ #rs74 .rs-wrap>.rs-rail a[href] span{display:inline}
+}
+@media screen and (max-width:940px){
+ #rs74 .rs-wrap>.rs-rail{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:6px 0}
+ #rs74 .rs-wrap>.rs-rail a[href]{min-height:44px;font-size:clamp(12px,3.25vw,14px);letter-spacing:-.02em}
+}
+@media screen and (max-width:359px){
+ #rs74 .rs-wrap>.rs-rail{gap:3px}
+ #rs74 .rs-wrap>.rs-rail a[href]{font-size:11px;letter-spacing:-.035em}
+}
+@media screen and (min-width:800px) and (max-width:940px) and (max-height:530px){
+ #rs74 .rs-wrap>.rs-rail{grid-template-columns:repeat(10,minmax(0,1fr));position:sticky}
+ #rs74 .rs-wrap>.rs-rail a[href]{font-size:12px}
+}
+@media screen and (max-width:799px) and (max-height:530px){
+ #rs74 .rs-wrap>.rs-rail{position:static}
+}
+</style>
+<style>#rs74 #rs-account [hidden],#rs74 .rs-examples [hidden],#rs74 #rs-gallery [hidden]{display:none!important}
+#rs74 #rs-account a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:#f2ce91}
+#rs74 #rs-account #rs-signup,#rs74 #rs-account #rs-keep{padding:10px 16px;border-radius:5px;border:1px solid #f1d49e;background:#dec28e;color:#1a1611;font-weight:600}
+#rs74 #rs-account a:hover{text-decoration:underline}
+#rs74 .rs-examples{display:flex;position:relative;align-items:center;padding:6px clamp(14px,2vw,32px);gap:8px;flex-wrap:wrap}
+#rs74 .rs-examples:has([hidden]+[hidden]){display:none}
+#rs74 #rs-tele-body,#rs74 #rs-gallery-options{display:flex;gap:5px;flex-wrap:wrap}
+#rs74 .rs-examples button,#rs74 #rs-gallery button{font-size:14px;line-height:1.4;min-height:42px;padding:8px 14px;color:#f5d798;background:#191813;border:1px solid #756344;border-radius:5px}
+#rs74 .rs-examples button:hover,#rs74 #rs-gallery button:hover{border-color:#efd899}
+#rs74 .rs-examples [aria-pressed=true],#rs74 #rs-gallery [aria-pressed=true]{background:#ddc18b;color:#171510}
+#rs74 #rs-gallery{width:min(1050px,95vw);max-height:92dvh;overflow:auto;margin:auto;padding:clamp(14px,2vw,28px);background:#171612;color:#f5eedc;border:1px solid #746449;border-radius:10px}
+#rs74 #rs-gallery::backdrop{background:rgb(0 0 0/.76)}
+#rs74 #rs-gallery :is(header,footer){position:static;display:flex;align-items:center;justify-content:space-between;gap:15px;background:none;height:auto;padding:0;margin:0;border:0;flex-wrap:wrap}
+#rs74 #rs-gallery h2{font:400 clamp(26px,4vw,46px)/1.12 Georgia,serif;margin:5px 0 0}
+#rs74 #rs-gallery p{font:400 15px/1.55 Arial,sans-serif;max-width:68ch;margin:0;color:#dfd5bf}
+#rs74 #rs-gallery-options{margin-top:16px}
+#rs74 #rs-gallery-stage{overflow:auto;background:radial-gradient(ellipse at 40% 50%,#4a4137,#23201c);border-radius:6px;margin:16px 0;max-height:55dvh}
+#rs74 #rs-gallery-stage img{width:100%;height:auto;max-width:none;display:block}
+#rs74 #rs-gallery-stage.detail img{width:max(160%,1100px)}
+@media(max-width:480px){#rs74 .rs-examples button,#rs74 #rs-gallery button{padding:8px 10px;font-size:13px}}
+</style><link rel="stylesheet" href="./frame.css?v=214"><link rel="stylesheet" href="/workshop/studio/journey.css?v=233">
+<link rel="stylesheet" href="/workshop/studio/bench-sheet.css?v=245">
+</head><body data-unity="monolith" class="commercial-page site-ui ui-commercial">
+<a class="skip" href="#rs74">Skip to Guitar Studio</a><header class="site-header"><a class="brand-logo" href="/" aria-label="Apparition Instruments home"><img srcset="/visual/ascension/fb60bdcd5d1d0c5b/apparition-logo.webp 1x" src="/assets/apparition-logo.png" alt="Apparition Instruments" width="2048" height="2048" decoding="async"></a><nav aria-label="Main navigation"><details class="nav-components"><summary>Components</summary><div class="components-menu"><a href="/components/potentiometers/"><span class="nav-category-number">01</span><span><strong>Potentiometers</strong><small>Control starts here.</small></span></a><a href="/components/capacitors/"><span class="nav-category-number">02</span><span><strong>Capacitors</strong><small>Choose the value.</small></span></a><a href="/components/treble-bleeds/"><span class="nav-category-number">03</span><span><strong>Treble Bleeds</strong><small>Keep the clarity.</small></span></a><a href="/components/">View All Components →</a></div></details><a href="/wiring-kits/">Wiring Kits</a><a href="/services/">Services</a><a href="/interactive-tools/">Interactive Tools</a><a href="/luthier-hub/">Luthier Hub</a><a href="/account/">Account</a></nav><a class="basket-link" href="/basket/"><svg width="18" height="20" viewBox="0 0 20 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35"><path d="M2.5 6.5h15L19 20H1z"/><path d="M6 9V6a4 4 0 0 1 8 0v3"/></svg>Basket <span data-basket-count>0</span></a><button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-nav">Menu <span aria-hidden="true">+</span></button></header><nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden><details class="nav-components"><summary>Components</summary><div class="components-menu"><a href="/components/potentiometers/"><span class="nav-category-number">01</span><span><strong>Potentiometers</strong><small>Control starts here.</small></span></a><a href="/components/capacitors/"><span class="nav-category-number">02</span><span><strong>Capacitors</strong><small>Choose the value.</small></span></a><a href="/components/treble-bleeds/"><span class="nav-category-number">03</span><span><strong>Treble Bleeds</strong><small>Keep the clarity.</small></span></a><a href="/components/">View All Components →</a></div></details><a href="/wiring-kits/">Wiring Kits</a><a href="/services/">Services</a><a href="/interactive-tools/">Interactive Tools</a><a href="/luthier-hub/">Luthier Hub</a><a href="/account/">Account</a><a href="/basket/">Basket</a></nav>
+
+<main id="rs74">
+ <div class="rs-wrap">
+  <div class="rs-intro rs-ui">
+   <div><div class="rs-label"><a href="/workshop/">Guitar Bench</a><i></i>Virtual workshop</div><h1>Guitar <em>Studio.</em></h1></div>
+   <div class="rs-actions">
+    <button type="button" id="rs-resume" hidden>Reopen device copy</button>
+    <button type="button" id="rs-advice" aria-haspopup="dialog" disabled>Find my mod</button>
+    <button type="button" id="rs-mod" aria-haspopup="dialog" disabled><svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 5h6m4 0h6M2 15h2m4 0h10M2 10h10m4 0h2"/><circle cx="10" cy="5" r="2"/><circle cx="14" cy="10" r="2"/><circle cx="6" cy="15" r="2"/></svg>Try a mod</button>
+   </div>
+  </div>
+  <nav class="rs-rail" aria-label="Studio">
+   <a href="#design" aria-current="location">Guitar</a>
+   <a href="#tone-lab">Tone<span> Explorer</span></a>
+   <a href="#build-plan"><span>Build </span>Plan</a>
+   <a href="#build-steps">Wiring<span> checklist</span></a>
+   <a href="#bench-tests"><span>Bench </span>Tests</a>
+   <a href="#guitar-doctor">Doctor</a>
+   <a href="#setup-lab">Setup</a>
+   <a href="#guitar-tuner">Tuner</a>
+   <a href="#rs-projects">Projects</a>
+   <a href="#vault">Vault</a>
+  </nav>
+  <div class="rs-context" hidden><b></b><a href="#design">Edit guitar</a><a href="/circuit-forge/" rel="noopener noreferrer" target="_blank">Signal Forge ↗</a><a href="/workshop/fretboard/" target="_blank" rel="noopener noreferrer">Fretboard ↗</a></div>
+  <section id="design" class="rs-ui" aria-label="Design your guitar" tabindex="-1">
+   <noscript>Enable JavaScript for the interactive studio. You can also <a href="/luthier-hub/">browse the wiring guides</a>.</noscript>
+   <p id="rs-notice" role="alert" hidden></p>
+   <div class="rs-families" id="rs-family" role="group" aria-label="Guitar style"></div>
+   <div id="rs-product" hidden></div>
+   <div id="rs-loading" role="status"><span>Opening the studio…</span> <a href="/workshop/studio/" hidden>Try again ↗</a></div><div id="rs-bench" hidden>
+    <div class="rs-panel">
+     <div class="rs-top"><span class="rs-label" id="rs-type">Select a guitar</span><span id="rs-spec"></span>
+      <button id="rs-zoom" type="button" aria-label="Inspect guitar" title="Inspect guitar" aria-haspopup="dialog" aria-controls="rs-inspect" disabled>
+       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6M10 7v6"/></svg>
+      </button></div>
+     <div class="rs-examples">
+      <div id="rs-tele-body" role="group" aria-label="Telecaster body" hidden><button type="button" data-body="classic">Classic pickguard</button><button type="button" data-body="figured">Figured top</button></div>
+      <button type="button" id="rs-gallery-open" aria-haspopup="dialog" hidden>View guitars</button>
+     </div>
+     <div class="rs-stage"><div id="rs-art"></div><div id="rs-targets" role="group" aria-label="Select a pickup on the guitar"></div></div>
+     <div class="rs-bottom">
+      <div class="rs-finishes"><div id="rs-swatches" aria-label="Body finish" role="group"></div><span id="rs-colour"></span></div>
+      <span class="rs-small">Tap a pickup to select it</span>
+     </div>
+    </div>
+    <div class="rs-desk">
+     <div id="rs-tabs" role="group" aria-label="Guitar controls">
+      <button type="button" data-panel="voice" aria-pressed="true">Pickups</button>
+      <button type="button" data-panel="controls" aria-pressed="false">Pots &amp; caps</button>
+     </div>
+     <div class="rs-inputs" id="rs-voice"></div>
+     <div class="rs-inputs" id="rs-controls" hidden></div>
+     <div class="rs-links"><a href="#tone-lab" class="rs-cta"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8v4M6 5v10M10 2v16M14 6v8M18 8v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Compare tones</a><a href="#build-plan">View parts →</a></div>
+    </div>
+   </div>
+   <div class="rs-utils">
+     <span id="rs-selection" aria-live="polite"></span>
+     <div><a href="#setup-lab">Setup Lab →</a><a href="#guitar-tuner">Guitar tuner →</a><a href="/workshop/fretboard/" id="rs-board" target="_blank" rel="noopener">Fretboard Explorer ↗</a><a class="gd-jump" href="#guitar-doctor">Guitar Doctor →</a><a href="#rs-projects" id="rs-project-link">Save project →</a><button type="button" id="rs-reset">Reset guitar</button><button type="button" id="rs-link">Copy setup link</button><a id="rs-forge" href="/circuit-forge/" target="_blank" rel="noopener">Signal Forge ↗</a></div>
+   </div>
+   <p role="status" id="rs-message"></p>
+   <label id="rs-manual" hidden>Copy this setup link<input readonly aria-label="Setup link"></label>
+  </section>
+  <section id="tone-lab" aria-label="Tone Explorer"></section>
+  <section id="build-plan" aria-label="Build plan"></section>
+  <section id="build-steps" aria-label="Wiring checklist"></section>
+  <section id="bench-tests" aria-labelledby="bt-title"></section>
+  <section id="guitar-doctor" aria-label="Guitar Doctor"><p role="status">Opening Guitar Doctor…</p></section>
+  <section id="setup-lab" aria-label="Setup Lab"><p role="status">Opening Setup Lab…</p></section>
+  <section id="guitar-tuner" aria-label="Guitar tuner"><p role="status">Opening guitar tuner…</p></section>
+  <section id="rs-projects" aria-label="Saved projects"></section>
+  <section id="vault" aria-label="Guitar Vault"></section>
+  <div class="rs-local rs-ui" id="rs-account">
+   <div><b>Save your setup</b><p id="rs-kept" role="status">Sign in to keep this guitar in your account.</p></div>
+   <div>
+    <a id="rs-signup" href="/account/?studio=signup" target="_blank" rel="noopener noreferrer">Create an account</a>
+    <a id="rs-signin" href="/account/" target="_blank" rel="noopener noreferrer">Sign in</a>
+    <button type="button" id="rs-keep" hidden disabled>Save setup to account</button>
+    <a id="rs-my-guitars" hidden href="/account/#instrument-collection" target="_blank" rel="noopener noreferrer">My guitars</a>
+    <button type="button" id="rs-remove" hidden>Remove device copy</button>
+    <div id="rs-confirm" hidden>Remove the previous setup from this browser?<button type="button" id="rs-yes">Remove</button><button type="button" id="rs-no">Cancel</button></div>
+   </div>
+  </div>
+  <dialog id="rs-gallery" aria-labelledby="rs-gallery-title">
+   <header><div><span class="rs-label">Guitar studies</span><h2 id="rs-gallery-title"></h2></div><button type="button" id="rs-gallery-close" aria-label="Close guitar studies">Close ×</button></header>
+   <div id="rs-gallery-options" role="group" aria-label="Choose a guitar"></div>
+   <div id="rs-gallery-stage" tabindex="0" aria-label="Guitar detail. Scroll to pan when enlarged."><img alt="" id="rs-gallery-image" width="2000" height="764"></div>
+   <footer><p id="rs-gallery-caption" role="status"></p><button id="rs-gallery-detail" type="button" aria-pressed="false">Zoom in</button></footer>
+  </dialog>
+  <dialog id="rs-inspect" aria-labelledby="rs-inspect-title">
+   <div class="rs-inspect-bar">
+    <div><h2 id="rs-inspect-title">Guitar detail</h2><span id="rs-inspect-finish"></span></div>
+    <button id="rs-inspect-close" type="button" autofocus aria-label="Close guitar detail"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+   </div>
+   <div class="rs-inspect-window" role="region" tabindex="0" aria-label="Guitar close-up" aria-describedby="rs-inspect-hint"></div>
+   <div class="rs-inspect-tools">
+    <div role="group" aria-label="View guitar details">
+     <button type="button" data-detail="fit">Fit</button>
+     <button type="button" data-detail="body">Body</button>
+     <button type="button" data-detail="pickups">Pickups</button>
+     <button type="button" data-detail="controls">Controls</button>
+     <button type="button" data-detail="neck">Neck</button>
+    </div>
+    <p id="rs-inspect-hint">Drag to explore, or focus the guitar and use the arrow keys.</p>
+   </div>
+  </dialog>
+  <dialog id="wa-finder" aria-labelledby="wa-name"></dialog>
+  <dialog id="rm-trial"></dialog>
+  <div class="rs-ui rs-end"><a href="#design">Back to your guitar →</a><a href="/workshop/">Explore parts in 3D ↗</a><a href="/luthier-hub/">Luthier Hub ↗</a></div>
+ </div>
+</main>
+<footer><a class="brand-logo" href="/" aria-label="Apparition Instruments home"><img srcset="/visual/ascension/fb60bdcd5d1d0c5b/apparition-logo.webp 1x" src="/assets/apparition-logo.png" alt="Apparition Instruments" width="2048" height="2048" decoding="async"></a><p>© <span data-year>2026</span> Apparition Instruments Ltd.<br>Nottingham, United Kingdom.</p><div class="footer-links"><a href="/news/">News</a><a href="/contact/">Contact Us</a><a href="/faq/">FAQ</a><a href="/terms/">Terms and Conditions</a><a href="/privacy/">Privacy Policy</a><a href="/admin/">Admin</a></div></footer></body></html>
