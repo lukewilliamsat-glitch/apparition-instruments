@@ -27,8 +27,10 @@ function draw(svg,result){
  for(const {hz,measured} of result.rows)if(measured!==null)add('circle',{cx:x(hz),cy:y(measured),r:6,fill:'#97d9cd',stroke:'#101914','stroke-width':2});
 }
 export function mountSheet(box,get){
- let sheet;
- try{sheet=fromGuitar(get())}catch{sheet=blank()}
+ let sheet,notice='';
+ try{sheet=fromGuitar(get())}catch{
+  sheet=blank();notice='Showing a generic reference. Choose a single full pickup on the Guitar tab and select “Use current pickup” to bring it here.';
+ }
  const node=(tag,text,cls)=>{const el=document.createElement(tag);if(text)el.textContent=text;if(cls)el.className=cls;return el};
  const label=(text,extra)=>node('label',text,extra);
  const button=(text,fn)=>{const b=node('button',text);b.type='button';b.onclick=fn;return b};
@@ -62,7 +64,7 @@ export function mountSheet(box,get){
  let valid=false,dirty=false,ticket=0;
  const apply=candidate=>{
   evaluateSheet(candidate);sheet=candidate;ticket++;dirty=false;
-  title.value=sheet.pickup;caption.textContent='Reference · '+sheet.base.name+' · both controls at 10';
+  title.value=sheet.pickup;caption.textContent='Reference · '+sheet.base.name+(sheet.base.toneCap?' · both controls at 10':' · volume at 10');
   for(const [key,n] of elements){
    n.value=sheet.inputs[key];n.placeholder=key in parameters?String(sheet.base[key]??'—'):'—';
   }
@@ -101,18 +103,21 @@ export function mountSheet(box,get){
   for(const cells of results.values())for(const c of cells)c.textContent='—';
   let data;
   try{data=evaluateSheet(sheet)}catch(e){status.textContent=e.message;measured.hidden=true;return}
+  const tone=elements.get('tonePot'),disconnected=data.circuit.toneCap===0;
+  tone.disabled=disconnected;
+  tone.placeholder=disconnected?'Off':String(sheet.base.tonePot);
   draw(chart,data);valid=true;save.disabled=false;
   for(const {hz,model,measured,difference} of data.rows){
    const [m,o,d]=results.get(hz);m.textContent=fmt(model);o.textContent=fmt(measured);d.textContent=fmt(difference);
   }
   measured.hidden=!data.rows.some(r=>r.measured!==null);
   const coverage=data.used.length+' entered circuit values · '+data.assumed.length+' assumed. ';
-  status.textContent=coverage+(data.count?data.count+(data.count===1?' comparison':' comparisons')+' · RMS error '+data.rms.toFixed(2)+' dB. Largest difference '+fmt(data.largest.difference)+' dB at '+freq(data.largest.hz)+' Hz.':
+  status.textContent=coverage+(disconnected?'The tone branch is disconnected. ':'')+(data.count?data.count+(data.count===1?' comparison':' comparisons')+' · RMS error '+data.rms.toFixed(2)+' dB. Largest difference '+fmt(data.largest.difference)+' dB at '+freq(data.largest.hz)+' Hz.':
    data.needsBaseline?'Enter the 100 Hz level to compare readings.':'Enter 100 Hz and another level to compare the sweep.');
  }
  actions.append(reset,clear,save,load,file);
  const introduction=node('p','Compare a single passive pickup at full volume and tone. Your A/B settings stay separate. To start again after changing guitars, choose “Use current pickup”.');
- const hint=node('p','Grey values are assumptions. Enter known values to replace them here. DC resistance alone cannot tell you inductance. Supply the LCR test frequency with any inductance reading.');
+ const hint=node('p','Grey values are assumptions. Enter known values to replace them here. DC resistance alone cannot tell you inductance. Give the LCR test frequency with any inductance reading. Set the tone capacitor to 0 to remove the tone branch.');
  const explanation=node('p','Use output levels in mV from a sweep with constant equivalent source voltage and the same load. The 100 Hz reading sets 0 dB. A normal pluck or an uncorrected driver-coil sweep cannot provide this reference.');
  const heads=node('div',null,'br-head');heads.append(node('span','Output'),node('span','Model'),node('span','Read'),node('span','Δ dB'));
  const link=node('div',null,'br-top');link.append(caption,name);
@@ -125,5 +130,5 @@ export function mountSheet(box,get){
   sheet.pickup=title.value;for(const [key,el] of elements)sheet.inputs[key]=el.value;
   refresh();
  });
- apply(sheet);
+ apply(sheet);info.textContent=notice;
 }

@@ -29,13 +29,13 @@ export function fromGuitar(i){
  const selected=sounding(i);
  const p=i.pickups.find(x=>x.position===selected[0]);
  const fail='Choose a single pickup in full-coil mode on the Guitar tab, then try again.';
- ok(selected.length===1&&p&&p.modification==='full'&&!i.switching?.some(x=>x.pickup===p.position&&x.position==='up'),fail);
+ ok(selected.length===1&&p&&p.modification==='full'&&!i.switching?.some(x=>[p.position,'both'].includes(x.pickup)&&x.position==='up'),fail);
  const controls=role=>i.controls.filter(c=>c.role===role&&c.assignments.includes(p.position));
  const [v]=controls('volume'),[t]=controls('tone');
  const spec=pickupPresets[p.assumption];
- ok(spec&&v&&t&&controls('volume').length===1&&controls('tone').length===1,fail);
- return blank({...spec,name:p.position.charAt(0).toUpperCase()+p.position.slice(1)+' · '+spec.label,
-  volumePot:v.pot,tonePot:t.pot,toneCap:Number((Number(t.capacitor)*1000).toFixed(5)),cableC:i.load.cableC,loadR:i.load.loadR});
+ ok(spec&&v&&controls('volume').length===1&&controls('tone').length<=1,fail);
+ return blank({...spec,name:p.position.charAt(0).toUpperCase()+p.position.slice(1)+' · '+spec.label+(t?'':' · no tone control'),
+  volumePot:v.pot,tonePot:t?.pot??v.pot,toneCap:t?Number((Number(t.capacitor)*1000).toFixed(5)):0,cableC:i.load.cableC,loadR:i.load.loadR});
 }
 function value(s,min,max,label){
  ok(typeof s==='string'&&s.length<=16);
@@ -61,6 +61,10 @@ export function evaluateSheet(sheet){
   circuit[key]=x??fallback;
  }
  ok(used.includes('pickupL')===(testHz!==null),'For an inductance reading, enter both henries and the LCR test frequency.');
+ if(circuit.toneCap===0){
+  const group=used.includes('tonePot')?used:assumed;
+  group.splice(group.indexOf('tonePot'),1);
+ }
  const level=f=>20*Math.log10(Math.hypot(...responseAt(circuit,f)));
  const levels=points.map(f=>value(sheet.inputs[f],.000001,1000000,f+' Hz level in mV'));
  const ref=level(100),baseline=levels[0];
