@@ -1,7 +1,7 @@
 {
   "base": "0220ca2356d5c6bfed08e17036664d7733d2471d487d813502cfa30de8ddcaaf",
   "base_tag": "R245",
-  "candidate": "090fea4463769a6f30549518580dc1b85b3d6b1c8b2eaa7eb725df00784f80d7",
+  "candidate": "1193f43cb504915b0d7df1bdaa40bc41b71c3b42a8a6d97b59523851984e0043",
   "files": {
     "account/collection.mjs": {
       "after": "4ca69817e2980b22de54b0cdf3a0b3ee58970b058b8d3cf10dec4ed500179f74",
@@ -134,12 +134,12 @@
       "operation": "add"
     },
     "listening-room/entry.mjs": {
-      "after": "23838ea6bc6b36f1321099b80c2d7ab45868c02ab4be52913463072c22e563ad",
+      "after": "1225a85a72df20abf6bb7c2636ecb730bdf27d2c83e0f38ae94056b093424602",
       "before": "00c68b2d7a2ac5acebfab1430941e8d3138e504a5bcc0b2a949d4943e6b9c580",
       "operation": "replace"
     },
     "listening-room/index.html": {
-      "after": "474c1769be8ece5f36bf1ff3d383aacdc1a11600ef9b20603427f4e5f2cf5445",
+      "after": "de7785d4e62e8d21eeec38a19d75e3894baa7d9da2a533b0100500bc1d12b39d",
       "before": "656622a62d000dae1a374564917710b9a2f372dff4eb7b1aa4fa8e494945d4af",
       "operation": "replace"
     },
@@ -154,7 +154,7 @@
       "operation": "replace"
     },
     "listening-room/room.mjs": {
-      "after": "faa31cd1d81e8f9f2e745861d61de9d5ad39eee27728415a91dda26e6f70fc20",
+      "after": "d66ce507ed09fd7c6401a37d1764baa3f825c7c6fce718b5f83b628c7e3d737c",
       "before": "9b7bff22c5bf6eb18012069a77a6dbe8c32c6a08b70c6d396044533daabd0a2a",
       "operation": "replace"
     },
@@ -171,6 +171,11 @@
     "luthier-hub/reference.css": {
       "after": "a1aeee42fc07bf3f5be45efd3ad6a7eeb3e3e69e4d0bb4a01503981f19d0b2f2",
       "before": "5e6663d6dcfd4c8dec018a070e0841e63f61b486cbf4c8ca0861b01112a5321d",
+      "operation": "replace"
+    },
+    "wiring-generator/index.html": {
+      "after": "ceb4d5b48b79d05ad01897119406859d195348450559a306feb9019ad5f126ed",
+      "before": "c83abd5c18fd015664061056f70db0faff25d1c295bb865450a5a44507a722c0",
       "operation": "replace"
     },
     "workshop/bench.mjs": {
@@ -489,5 +494,5 @@
       "operation": "replace"
     }
   },
-  "tag": "R257"
+  "tag": "R258"
 }

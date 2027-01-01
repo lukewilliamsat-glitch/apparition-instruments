@@ -9,5 +9,5 @@ if(location.hash.startsWith('#pickups')){
   const back=document.createElement('a');back.href='/circuit-forge/#pickups';back.textContent='Pickup Lab';
   note.append(back);document.querySelector('#room').replaceChildren(note);
  }
-}else await import('./room.mjs?v=249');
+}else await import('./room.mjs?v=258');
 

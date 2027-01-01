@@ -46,7 +46,7 @@ function mark(noteIndex){
  keys.forEach((key,index)=>{
   const t=note(index);
   key.querySelector('b').textContent=t.label;
-  key.setAttribute('aria-label','Pluck string '+(index+1)+', '+t.label+t.octave);
+  key.setAttribute('aria-label','Pluck string '+(index+1)+' '+t.label+t.octave);
   key.classList.toggle('chosen',index===selected);
  });
 }
