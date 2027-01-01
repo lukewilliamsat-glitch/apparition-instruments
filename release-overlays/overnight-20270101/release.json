@@ -1,0 +1,83 @@
+{
+  "base": "0220ca2356d5c6bfed08e17036664d7733d2471d487d813502cfa30de8ddcaaf",
+  "base_tag": "R245",
+  "candidate": "772b1b06891a279dee3f265ec6d6b16f166a1aeb546256289ab4349496a0aa59",
+  "files": {
+    "account/collection.mjs": {
+      "after": "4ca69817e2980b22de54b0cdf3a0b3ee58970b058b8d3cf10dec4ed500179f74",
+      "before": "55486d7ad1ac64dce0c306bcb9683c948eae2986ba92c6b94d169d8423f9185c",
+      "operation": "replace"
+    },
+    "account/index.html": {
+      "after": "70afff2125447a7e2add4f60a32d059812d5e08a61dd9d843aaca83dc7952099",
+      "before": "92fddecbcbb2ee716064722524182a6686a7fd2acf9bfc3b28f266d290c774cc",
+      "operation": "replace"
+    },
+    "account/workshop.css": {
+      "after": "93f1131ef320bf04e8279c7cec81d49c86fe3146898f203508d5b6e65ad4da59",
+      "before": "6592eb390a5f62dd550934dbe03324d727ea9547e87184c9ab7d9c96d6e12d7e",
+      "operation": "replace"
+    },
+    "forge-pro/guitar-editor.mjs": {
+      "after": "6655b63502bbfc0580273c559afcb46f7486f428cc8e219676c844752d4df98f",
+      "before": "bf7a339ddc20229d2bdbd6344ce6809b54888c746283099766d335ea1a1cfcb8",
+      "operation": "replace"
+    },
+    "forge-pro/guitar-record.mjs": {
+      "after": "73b01dcdf63a38d0db404db21c9020473389e839c6e5372405e3b467c5ae9432",
+      "before": "b07215438579c8038d6f80ca04b1cdbbdc1885b00dbaf1b7b33f70d27189db6b",
+      "operation": "replace"
+    },
+    "forge-pro/repository.mjs": {
+      "after": "1673b61b1acb147ec1b84314e6f5122980ac02fd5939dbc16ec364797cd6a5fc",
+      "before": "9a08157f2baa5ef92397f03b830be12d73b5b61e9e4e907fd0ce04aa76dc0c84",
+      "operation": "replace"
+    },
+    "forge-pro/revision-review.mjs": {
+      "after": "87ba245c6eb4b2f341b47c32a4a045138da556a12f1459e8021d8df65260cefd",
+      "before": null,
+      "operation": "add"
+    },
+    "workshop/studio/bench-sheet.css": {
+      "after": "781a265d342dc1628d4a70f0a2df58205c9b5035221c628526301be9ac352d41",
+      "before": "f4ccbfed7fbcf3df3cfd969fffa681aaa11c91cc70a4840095960f4e5da18256",
+      "operation": "replace"
+    },
+    "workshop/studio/bench-sheet.mjs": {
+      "after": "ba61aa42a3d0094eb075086d5536099a4a5b8d7689a6cdf9f93e6ecb4c1c89b3",
+      "before": "c4cecd8ae42946f958ce4adbe004c809f4d584af40e22387bc1abbfe759ae11c",
+      "operation": "replace"
+    },
+    "workshop/studio/index.html": {
+      "after": "6a856ac1290ed1c7a6aa11ff36f10c508d5c530753dcba7250bf19c27dc37ff3",
+      "before": "c5027f5c96dbe5f27d58792d442fb8bcc45edf3292c07e5431cb2637b9345026",
+      "operation": "replace"
+    },
+    "workshop/studio/pickup-session.mjs": {
+      "after": "70483b53cd8979b079dfd9cfec50eb767a26bb20ea6b1ec7d22aecbf428f6b4d",
+      "before": null,
+      "operation": "add"
+    },
+    "workshop/studio/studio.mjs": {
+      "after": "d5ba839097fa14e26a3c642251cef38b0cc26f6c94e4fd29f9aa5de0a332e3aa",
+      "before": "80af4ae988c44a63ef1a59eacccb2efc0b6342d15aa097fb9b26f6d85d905de4",
+      "operation": "replace"
+    },
+    "workshop/studio/tone.mjs": {
+      "after": "63ac6630bc38513073b90054d6865fa902e004a6d65c9139af62576060a46814",
+      "before": "65dbfea63bb6d8608e87df3209f075368db3c98542a64d0290cd4caaf9206091",
+      "operation": "replace"
+    },
+    "workshop/vault-editor.mjs": {
+      "after": "bba441cbbc9ee325d2aa7284f5192321ce0afda5b7d642913372634253fc770a",
+      "before": "2d76c2a25aafb25bb43c70e836c81a183181cbd92cbbbcb061769ac539f2d005",
+      "operation": "replace"
+    },
+    "workshop/vault.mjs": {
+      "after": "b6373515d8f86517c9ec3ba08816de78ead3c1312a6c0800a6140a3dba5649f9",
+      "before": "b23a6f1e6c70f547c1db2e75dc34251e4794967fd6254f9d2ee5d68d66d3f5e0",
+      "operation": "replace"
+    }
+  },
+  "tag": "R247"
+}
