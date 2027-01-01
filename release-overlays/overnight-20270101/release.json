@@ -1,7 +1,7 @@
 {
   "base": "0220ca2356d5c6bfed08e17036664d7733d2471d487d813502cfa30de8ddcaaf",
   "base_tag": "R245",
-  "candidate": "0f9e472c13ce9434575bd48579c626e9ab536c8c79155037270cda9f20a75af9",
+  "candidate": "bbdb12582b12a06a231ceb4e46f07193c15e1305c41c89b034b2fd7257e9b296",
   "files": {
     "account/collection.mjs": {
       "after": "4ca69817e2980b22de54b0cdf3a0b3ee58970b058b8d3cf10dec4ed500179f74",
@@ -158,8 +158,28 @@
       "before": "f1b6870ecaeb9d8af565c97814c388824c385bd9d9bd1c9d99290ae49edfb499",
       "operation": "replace"
     },
+    "workshop/bench.mjs": {
+      "after": "c0617cb5bb1d5f40771898c57a2ffbb5885c5ac9af295d810cbfebc828b4c965",
+      "before": "5415745f8cd7467c5f8d59b7e792fe086c8191d80fe23360c80721515d5aee6e",
+      "operation": "replace"
+    },
+    "workshop/index.html": {
+      "after": "72aee7ad22078e730250709fafac633991cefbd111b7ad6fb22578f951caf50b",
+      "before": "a769485da06ff504904b48b3c0c20231910fb3f06c312ab435e951a4dc7f7349",
+      "operation": "replace"
+    },
+    "workshop/notebook-files.mjs": {
+      "after": "9cb3faacba9eaf86e83136c158775deb33c44174b66a8c025ad43f008b72565a",
+      "before": null,
+      "operation": "add"
+    },
+    "workshop/notebook.css": {
+      "after": "e4b3697ca4aae8223e44866ecb843207277e4fbdc7c6a6cbef1d670c59df0479",
+      "before": "878675b84c4f2f671d08b9347d54598de5c2b1cf42585051c00a589dcd5030d8",
+      "operation": "replace"
+    },
     "workshop/notebook.mjs": {
-      "after": "1c860be422fa61411f744c0c9d3508ef19bf9c3f98472fb04babf4848f32e516",
+      "after": "24c18b6f7d6491dee8346afd8020cf27bbcb8f8f070d4f8567d1bfc7d03983e1",
       "before": "fe288dc33a7e27ae5fd687bd88cd0550ad94152dff2e34e0ac7251a4c0f0b678",
       "operation": "replace"
     },
@@ -409,7 +429,7 @@
       "operation": "replace"
     },
     "workshop/tone-form.mjs": {
-      "after": "495fc0c939a14fb3ebfce45f2e57e3294f0e9d408ad643aaf01eaa601b63aca1",
+      "after": "4d516d94a3d29b0b9ab534e44f28fe693f1c787b376419c10ede8b627dc3b0e5",
       "before": "7692c24104ef900fc9115c0a9c014b441bf5003b45dd88a78ab0c25ef2fef24a",
       "operation": "replace"
     },
@@ -429,5 +449,5 @@
       "operation": "replace"
     }
   },
-  "tag": "R254"
+  "tag": "R255"
 }

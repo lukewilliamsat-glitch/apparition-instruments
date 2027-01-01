@@ -12,7 +12,8 @@ export function mountBook(root,{read,tryControls}){
  const head=node('div',null,'tn-head'),heading=node('h2','Tone '),open=button('Plan a change',()=>plan(guitar.value));
  heading.append(node('em','notebook.'));heading.id='tn-title';root.setAttribute('aria-labelledby',heading.id);
  const intro=node('div');intro.append(node('span','Signal Forge  /  Listening Room','tn-label'),heading);
- open.className='tn-gold';open.dataset.planChange='';head.append(intro,open);
+ const files=button('Backup & import',manage);files.dataset.bookFiles='';
+ const tools=node('div',null,'tn-actions');open.className='tn-gold';open.dataset.planChange='';tools.append(files,open);head.append(intro,tools);
  const filters=node('div',null,'tn-fields'),guitar=field(filters,'My guitars','select'),phase=field(filters,'Stage','select'),search=field(filters,'Find a comparison','search');
  options(phase,[['','All stages'],...Object.entries(phases)]);search.placeholder='Pickup, name or note';
  const overview=node('div',null,'tn-overview');overview.hidden=true;
@@ -34,6 +35,27 @@ export function mountBook(root,{read,tryControls}){
   body.replaceChildren();
   if(pending)refresh();
  });
+ let tries=0;
+ async function manage(){
+  if(dialog.open)return;
+  refresh();show('Notebook files');
+  const activePanel=node('div','Opening file tools…');
+  body.append(activePanel);
+  const active=()=>dialog.open&&body.contains(activePanel);
+  if(book.error){activePanel.textContent=book.error;return}
+  const base=book;
+  try{
+   const {mountFiles}=await import('./notebook-files.mjs?v=255'+(tries?'&try='+tries:''));
+   if(!active())return;
+   mountFiles(activePanel,base,active,(next,count)=>{
+    if(!active())return;
+    finish(next,'import');
+    status.textContent='Added '+count+(count===1?' comparison.':' comparisons.')+' Use Edit notes to link a guitar.';
+   });
+  }catch{
+   tries++;if(active())activePanel.textContent='Could not open the file tools. Close and try again.';
+  }
+ }
  function finish(next,kind){
   book=next;dialog.close();guitar.value='';phase.value='';search.value='';
   refresh();status.textContent=kind==='remove'?'Comparison removed. Your saved guitar is unchanged.':kind==='edit'?'Listening notes updated.':'Saved to your tone notebook.';

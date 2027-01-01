@@ -1,0 +1,135 @@
+<!doctype html><html lang="en-GB"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Guitar Bench | Apparition Instruments</title>
+<meta name="description" content="Inspect guitar parts in 3D, trace the wiring and compare tone circuits. Keep your own guitar setups on this device.">
+<meta name="theme-color" content="#100f0e"><link rel="icon" href="/favicon.svg"><link rel="canonical" href="https://apparitioninstruments.co.uk/workshop/">
+<link rel="preload" href="/monolith/Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/monolith/Regular_Italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/visual/velocity/85b2298e46e444e2.css">
+<link rel="stylesheet" href="/visual/velocity/r92/c1d363ac358e756b.css">
+
+
+
+
+<script type="module" src="/site.mjs?nf=71c1"></script>
+<script type="module" src="/visual/unity/3adacb86068fecc3/navigation.mjs"></script>
+<script type="module" src="./bench.mjs?v=255"></script>
+<style id="velocity-mobile">
+@media screen and (max-width:1180px){
+ body[data-unity].site-ui>.site-header :is(.menu-button,.basket-link){min-height:44px;min-width:44px}
+ body[data-unity].site-ui>#mobile-nav:not([hidden]){gap:4px;align-content:start;overscroll-behavior-y:contain;scroll-padding-block:8px max(16px,env(safe-area-inset-bottom));padding-bottom:max(16px,env(safe-area-inset-bottom))}
+ body[data-unity].site-ui>#mobile-nav :is(a,summary){min-height:44px;display:flex;align-items:center}
+ body[data-unity].site-ui>#mobile-nav .components-menu a{padding-block:6px}
+}
+@media screen and (max-width:760px){
+ body.site-ui main :is(input[type=search],input[type=email],input[type=text],input[type=number],textarea,select){font-size:16px;scroll-margin-block:5rem}
+ body.site-ui main :is(.architect-modes button,.u-inspect,#tool-finder button,#tf-query,.installation-action,#installation-passport){min-height:44px;touch-action:manipulation}
+ body.kit-page .kit-main .installation-action{white-space:normal;overflow-wrap:anywhere}
+ html:has(>body.kit-page){scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
+ #monolith #ph-home .mn-viewbar button{min-width:44px;min-height:44px;width:44px;height:44px;touch-action:manipulation}
+}
+@media screen and (max-width:365px){
+ body[data-unity].site-ui>.site-header{padding-inline:3.5%;gap:7px}
+ body[data-unity].site-ui>.site-header .brand-logo{width:clamp(100px,33vw,118px);min-width:0}
+}
+</style>
+<link rel="preload" href="/workshop/notebook.css?v=255" as="style">
+</head><body data-unity="monolith" class="commercial-page site-ui ui-commercial">
+<a class="skip" href="#obs">Skip to the instrument</a><header class="site-header"><a class="brand-logo" href="/" aria-label="Apparition Instruments home"><img srcset="/visual/ascension/fb60bdcd5d1d0c5b/apparition-logo.webp 1x" src="/assets/apparition-logo.png" alt="Apparition Instruments" width="2048" height="2048" decoding="async"></a><nav aria-label="Main navigation"><details class="nav-components"><summary>Components</summary><div class="components-menu"><a href="/components/potentiometers/"><span class="nav-category-number">01</span><span><strong>Potentiometers</strong><small>Control starts here.</small></span></a><a href="/components/capacitors/"><span class="nav-category-number">02</span><span><strong>Capacitors</strong><small>Choose the value.</small></span></a><a href="/components/treble-bleeds/"><span class="nav-category-number">03</span><span><strong>Treble Bleeds</strong><small>Keep the clarity.</small></span></a><a href="/components/">View All Components →</a></div></details><a href="/wiring-kits/">Wiring Kits</a><a href="/services/">Services</a><a href="/interactive-tools/">Interactive Tools</a><a href="/luthier-hub/">Luthier Hub</a><a href="/account/">Account</a></nav><a class="basket-link" href="/basket/"><svg width="18" height="20" viewBox="0 0 20 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35"><path d="M2.5 6.5h15L19 20H1z"/><path d="M6 9V6a4 4 0 0 1 8 0v3"/></svg>Basket <span data-basket-count>0</span></a><button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-nav">Menu <span aria-hidden="true">+</span></button></header><nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden><details class="nav-components"><summary>Components</summary><div class="components-menu"><a href="/components/potentiometers/"><span class="nav-category-number">01</span><span><strong>Potentiometers</strong><small>Control starts here.</small></span></a><a href="/components/capacitors/"><span class="nav-category-number">02</span><span><strong>Capacitors</strong><small>Choose the value.</small></span></a><a href="/components/treble-bleeds/"><span class="nav-category-number">03</span><span><strong>Treble Bleeds</strong><small>Keep the clarity.</small></span></a><a href="/components/">View All Components →</a></div></details><a href="/wiring-kits/">Wiring Kits</a><a href="/services/">Services</a><a href="/interactive-tools/">Interactive Tools</a><a href="/luthier-hub/">Luthier Hub</a><a href="/account/">Account</a><a href="/basket/">Basket</a></nav>
+
+<main id="obs">
+ <div class="ob-wrap">
+  <div class="ob-intro">
+   <div><div class="ob-kicker"><a href="/interactive-tools/">Interactive tools</a><i></i><a href="/workshop/studio/">Guitar Studio ↗</a></div>
+   <h1>The Guitar <em>Bench.</em></h1></div>
+   <nav aria-label="Workshop"><a href="#signal-trail">Follow the signal ↓</a><a href="#my-guitars">My guitars ↓</a><a href="#tone-notebook">Tone notebook ↓</a><button type="button" class="ob-gold" data-ob-save>＋ Save setup</button></nav>
+  </div>
+  <noscript>Turn on JavaScript to use the bench, or <a href="/luthier-hub/">open the guitar guides</a>.</noscript>
+  <section id="workbench" class="ob-bench" aria-label="Explore a twin-humbucker guitar" tabindex="-1">
+   <div class="ob-desk">
+    <div class="ob-topline">
+     <div class="ob-views" role="group" aria-label="View">
+      <button type="button" data-view73="front" aria-pressed="true">Guitar</button>
+      <button type="button" data-view73="back" aria-pressed="false">Backplate</button>
+      <button type="button" data-view73="specimen" aria-pressed="false">Part in 3D</button>
+     </div>
+     <span class="ob-id">HH <i>/</i> 2V 2T</span>
+    </div>
+    <div class="ob-field" data-face="front">
+     <div class="ob-compass" aria-hidden="true"><div></div></div>
+     <div class="ob-map" id="ob-front">
+      <div class="ob-instrument" data-stain="honey">
+        <img alt="Flame maple single-cut guitar, viewed from the front" width="1260" height="840" src="/visual/mastercraft/sv-017-1435cdc03c48e65d/lp.webp" fetchpriority="high">
+        <img aria-hidden="true" alt="" width="1260" height="840" src="/visual/mastercraft/sv-017-1435cdc03c48e65d/lp.webp">
+      </div>
+      <svg viewBox="0 0 950 633" aria-hidden="true" class="ob-marks">
+       <defs><clipPath id="ob-wood" clipPathUnits="objectBoundingBox"><path clip-rule="evenodd" transform="scale(.001052632 .001579)" d="M55 317C56 167 153 104 260 104C361 104 408 168 462 172C512 176 525 144 572 144C627 144 670 189 685 231L593 230L585 211L524 213L545 301L467 305L448 215L384 217L404 338L405 396Q408 421 439 415L464 404L479 417C417 481 354 524 273 524C135 523 54 441 55 317Z M485 397L611 341Q621 337 625 324Q629 355 653 376C670 391 689 387 682 410C630 440 575 384 519 396L493 405Z M282 219Q283 207 296 209Q310 208 309 229L319 325Q318 343 294 337Z M341 224Q342 209 359 217L380 310Q382 330 362 326Z M583 187Q582 170 604 171L607 164L615 165L613 175Q637 205 606 203Q589 202 583 187ZM185 361C190 331 223 331 229 361C232 390 181 390 185 361ZM297 378C302 348 335 348 341 378C344 407 293 407 297 378ZM172 433C177 403 210 403 216 433C219 462 168 462 172 433ZM287 450C292 420 325 420 331 450C334 479 283 479 287 450Z"/></clipPath></defs>
+       <path class="ob-leader" d="M568 266L523 196V130 M317 377L384 442L410 486 M207 357L133 330L115 292 M307 359L271 323V170 M601 182L704 120H754 M146 503L85 446"/>
+       <g class="ob-end"><circle cx="568" cy="266" r="5"/><circle cx="317" cy="377" r="5"/><circle cx="207" cy="357" r="5"/><circle cx="307" cy="359" r="5"/><circle cx="601" cy="182" r="5"/><circle cx="146" cy="503" r="5"/></g>
+      </svg>
+      <div id="ob-pins" aria-label="Guitar parts" role="group"></div>
+     </div>
+     <div class="ob-map" id="ob-back" hidden>
+      <img class="ob-rear" width="1260" height="840" alt="Open control cavity with two volume pots, two tone pots and two capacitors" data-src="/visual/mastercraft/sv-017-1435cdc03c48e65d/rear.webp">
+      <svg viewBox="0 0 760 507" aria-hidden="true" class="ob-marks"><path class="ob-leader" d="M454 172L516 112H559 M362 167L313 82H271 M420 190L390 242H330"/></svg>
+      <div id="ob-rear-pins" aria-label="Inside the cavity" role="group"></div>
+     </div>
+     <div id="ob-inspect" hidden></div>
+    </div>
+    <div class="ob-bottom">
+     <div class="ob-swatches" role="group" aria-label="Guitar finish"></div>
+     <span id="ob-finish">Honey burst</span>
+     <span id="ob-figure">Fig. 01 <i>/</i> Front</span>
+    </div>
+   </div>
+   <div class="ob-pane">
+    <div class="ob-head"><span class="ob-kicker">Component <b id="ob-num">01 / 06</b></span>
+     <div class="ob-step"><button type="button" data-ob-step="-1" aria-label="Previous component">←</button><button type="button" data-ob-step="1" aria-label="Next component">→</button></div>
+    </div>
+    <div id="ob-info" aria-live="polite" aria-atomic="true">
+     <h2 id="ob-part">The pickup</h2>
+     <p id="ob-spec"></p>
+     <p id="ob-copy">Choose a numbered point on the instrument to see what it does.</p>
+    </div>
+    <div class="ob-actions">
+     <button type="button" id="ob-turn"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M12 2 22 7V17L12 22 2 17V7ZM2 7l10 5 10-5M12 22V12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Inspect in 3D</span></button>
+     <a id="ob-guide" href="/luthier-hub/">Read the guide</a>
+    </div>
+   </div>
+  </section>
+  <div id="ob-parts" role="group" aria-label="Component index"></div>
+  <section id="ob-mixer" aria-labelledby="ob-mix-title">
+   <div class="ob-cap">
+    <div><div class="ob-kicker">Modern wiring <i></i> Neck humbucker</div><h2 id="ob-mix-title">Dial in your <em>tone.</em></h2></div>
+    <div class="ob-secondary"><button type="button" id="ob-reset">Reset setup</button><button type="button" id="ob-print">Print bench sheet ↗</button></div>
+   </div>
+   <div class="ob-console">
+    <div class="ob-controls">
+     <div class="ob-pots"><label class="ob-dial"><span>Volume</span><span class="ob-dial-face" aria-hidden="true"><i></i><output for="ob-volume">7</output></span><input type="range" id="ob-volume" aria-label="Neck volume" min="0" max="10" step="1" value="7" data-field="volume"></label><label class="ob-dial"><span>Tone</span><span class="ob-dial-face" aria-hidden="true"><i></i><output for="ob-tone">10</output></span><input type="range" id="ob-tone" aria-label="Neck tone" min="0" max="10" step="1" value="10" data-field="tone"></label></div>
+     <div class="ob-options">
+      <label>Tone capacitor<select id="ob-cap" data-field="cap"><option value="10">10 nF</option><option value="15">15 nF</option><option value="22" selected>22 nF</option><option value="33">33 nF</option><option value="47">47 nF</option></select></label>
+      <label>Treble bleed<select id="ob-bleed" data-field="bleed"><option value="none">None</option><option value="prs">180 pF</option><option value="cap">1 nF</option><option value="duncan" selected>1 nF ∥ 150 kΩ</option></select></label>
+      <label>Tuning<select id="ob-tuning" data-field="tuning"><option value="standard">Standard E</option><option value="half">E♭ standard</option><option value="whole">D standard</option><option value="cSharp">C♯ standard</option><option value="cStandard">C standard</option><option value="bStandard">B standard</option><option value="dropD">Drop D</option><option value="dropCs">Drop C♯</option><option value="dropC">Drop C</option><option value="dropB">Drop B</option><option value="dropA">Drop A</option><option value="openC">Open C</option><option value="openD">Open D</option><option value="openG">Open G</option><option value="dadgad">DADGAD</option></select></label>
+      <label>String<select id="ob-string"></select></label>
+     </div>
+    </div>
+    <div class="ob-output">
+     <div class="ob-head"><span class="ob-kicker">B relative to A</span><span id="ob-meter" aria-live="off"></span></div>
+     <div class="ob-bars" id="ob-bars" role="img" aria-label="Frequency response difference"></div>
+     <div class="ob-play">
+      <button type="button" data-play73="a"><b>Play A</b><small>Stock · 22 nF</small></button>
+      <button type="button" data-play73="b"><b>Play B</b><small>Your setup</small></button>
+      <button type="button" id="ob-stop" aria-label="Stop note">■</button>
+     </div>
+     <div id="ob-hear" role="status">Start with your sound low. Both circuits share the dial settings.</div>
+    </div>
+   </div>
+   <div class="ob-transfers"><a id="ob-studio" href="/workshop/studio/" style="color:#f3ce92">Take setup to Guitar Studio ↗</a><button class="ob-gold" type="button" data-ob-save>＋ Save setup</button><a id="ob-room" href="/listening-room/">Open in the Listening Room ↗</a><a id="ob-forge" href="/circuit-forge/" target="_blank" rel="noopener">Continue in Signal Forge ↗</a></div>
+  </section>
+  <section id="signal-trail"></section>
+  <section id="my-guitars"></section>
+  <section class="tn" id="tone-notebook" aria-label="Tone notebook"><h2>Tone notebook</h2><p>Open <a href="/circuit-forge/#pickups">Pickup Lab</a> to compare pickup circuits.</p></section>
+ </div>
+ <aside id="ob-sheet" aria-hidden="true"></aside>
+</main>
+<footer><a class="brand-logo" href="/" aria-label="Apparition Instruments home"><img srcset="/visual/ascension/fb60bdcd5d1d0c5b/apparition-logo.webp 1x" src="/assets/apparition-logo.png" alt="Apparition Instruments" width="2048" height="2048" decoding="async"></a><p>© <span data-year>2026</span> Apparition Instruments Ltd.<br>Nottingham, United Kingdom.</p><div class="footer-links"><a href="/news/">News</a><a href="/contact/">Contact Us</a><a href="/faq/">FAQ</a><a href="/terms/">Terms and Conditions</a><a href="/privacy/">Privacy Policy</a><a href="/admin/">Admin</a></div></footer></body></html>

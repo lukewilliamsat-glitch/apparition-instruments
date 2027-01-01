@@ -6,7 +6,7 @@ import {caption} from '../circuit-forge/iv/profiles.mjs';
 // Load the instrument UI when mounted, outside the storefront's critical CSS.
 export function ensureStudyStyles(){
  if(document.querySelector('link[rel="stylesheet"][href^="/workshop/notebook.css"]'))return;
- const style=node('link');style.rel='stylesheet';style.href='/workshop/notebook.css?v=205';document.head.append(style);
+ const style=node('link');style.rel='stylesheet';style.href='/workshop/notebook.css?v=255';document.head.append(style);
 }
 export function node(tag,text,cls){
  const n=document.createElement(tag);

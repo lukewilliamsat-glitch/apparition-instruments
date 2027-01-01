@@ -1,0 +1,175 @@
+/* Shared circuit studies. Keep styles within the instrument or the notebook. */
+:is(#pickups,#obs,#tone-lessons,#room) .tn {
+ --nt-paper:#f5eddd;--nt-brass:#efc387;--nt-jade:#8ddcc8;--nt-quiet:#c9c1b5;--nt-line:#584b3d;
+ --nt-title:var(--display,ApparitionDisplay),Georgia,serif;
+ color-scheme:dark;color:var(--nt-paper);font:400 15px/1.52 Inter,system-ui,sans-serif;
+ min-width:0;overflow-wrap:anywhere;text-align:left;text-transform:none;letter-spacing:0
+}
+:is(#pickups,#obs,#tone-lessons,#room) .tn *{box-sizing:border-box;min-width:0}
+:is(#pickups,#obs,#tone-lessons,#room) .tn :is(h2,h3,p,label,strong,summary,details,form,small,output){
+ margin:0;letter-spacing:normal;line-height:inherit;text-transform:none;font-family:inherit;text-align:left;max-width:100%
+}
+:is(#pickups,#obs,#tone-lessons,#room) .tn :is(p,small){color:var(--nt-quiet);font-size:1em;margin-block:.6em}
+:is(#pickups,#obs,#tone-lessons,#room) .tn :is(small,.tn-note){display:block;font-size:13px;line-height:1.55}
+:is(#pickups,#obs,#tone-lessons,#room) .tn .tn-label{
+ display:block;font:600 11px/1.55 ui-monospace,monospace;color:var(--nt-brass);letter-spacing:.1em;text-transform:uppercase
+}
+:is(#obs,#tone-lessons) .tn :is(h2,h3){font:400 clamp(25px,2.4vw,36px)/1.15 var(--nt-title);color:var(--nt-paper)}
+:is(#obs,#tone-lessons) .tn h2{font-size:clamp(39px,5vw,74px);letter-spacing:-.035em}
+:is(#obs,#tone-lessons) .tn h2 em{font-style:italic;color:var(--nt-brass)}
+:is(#pickups,#obs,#tone-lessons,#room) .tn :is(button,summary,a,select,input,textarea),
+.lr79 :is(.lr-switch select,.lr-tally button){
+ position:relative;width:auto;max-width:100%;min-height:44px;height:auto;margin:0;padding:10px 14px;
+ background:#24221e;color:#f5eddd;border:1px solid #655643;border-radius:6px;box-shadow:none;
+ font:550 14px/1.38 Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none;
+ white-space:normal;touch-action:manipulation;text-decoration:none;cursor:pointer;overflow-wrap:anywhere
+}
+:is(#pickups,#obs,#tone-lessons,#room) .tn :is(input,select,textarea):not([type=range]){
+ display:block;width:100%;padding:10px 9px;background:#141513;font-weight:400;appearance:auto;cursor:auto;font-size:16px
+}
+:is(#pickups,#obs,#tone-lessons,#room) .tn textarea{resize:vertical;min-height:96px}
+:is(#pickups,#obs,#tone-lessons,#room) .tn a{display:inline-flex;align-items:center;color:var(--nt-brass)}
+:is(#pickups,#obs,#tone-lessons,#room) .tn summary{list-style:revert;display:list-item;list-style-position:inside;color:var(--nt-brass)}
+:is(#pickups,#obs,#tone-lessons,#room) .tn :is(a,button,summary):hover,.lr79 .lr-tally button:hover{
+ color:white;background:#353025;border-color:var(--nt-brass,#ecc590)
+}
+:is(#pickups,#obs,#tone-lessons,#room) .tn :is(.tn-gold,button[aria-pressed=true]){background:#efc387;color:#1a1916;border-color:transparent}
+:is(#pickups,#obs,#tone-lessons,#room) .tn button:disabled{cursor:default;opacity:.65}
+:is(#pickups,#obs,#tone-lessons,#room) .tn :focus-visible,.lr79 :is(.lr-tally button,.lr-switch select):focus-visible{
+ outline:3px solid #9ce9d4;outline-offset:2px;scroll-margin-block:115px 65px
+}
+:is(#pickups,#obs,#tone-lessons,#room) .tn :is([hidden],p:empty),#room .tn[hidden],.lr79 .lr-tally[hidden]{display:none!important}
+.tn .tn-head,.tn .tn-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tn .tn-actions{justify-content:flex-start;gap:9px;margin-top:16px}
+.tn .tn-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:13px;margin:16px 0}
+:is(#pickups,#obs,#tone-lessons,#room) .tn .tn-fields label{display:grid;align-content:start;gap:5px;color:#ded5c8;font-size:14px}
+.tn .tn-form .tn-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tn .tn-form .tn-fields label:last-child{grid-column:1/-1}
+.tn .tn-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-block:15px}
+.tn .tn-pair>*{padding:12px;border:1px solid var(--nt-line);border-top:2px solid;border-radius:5px;background:#151613;color:var(--nt-jade)}
+.tn .tn-pair>*+*{color:var(--nt-brass)}
+.tn .tn-pair>[data-picked]{border-color:currentColor}
+:is(#pickups,#obs,#tone-lessons,#room) .tn [role=status]:not(:empty){color:var(--nt-jade);margin:10px 0;font-size:14px}
+#tone-notebook{border-top:1px solid #504335;padding-block:clamp(38px,5.8vw,82px);scroll-margin-top:105px}
+#tone-notebook .tn-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:18px}
+#tone-notebook article,.tn-prompt{
+ border:1px solid #574836;border-radius:8px;padding:clamp(15px,2.4vw,28px);background:linear-gradient(140deg,#25241f,#171714 68%)
+}
+#tone-notebook article{display:flex;flex-direction:column}
+#tone-notebook article .tn-actions{margin-top:auto;padding-top:16px}
+#tone-notebook article .tn-head,.tn-prompt output{color:var(--nt-brass);font-variant-numeric:tabular-nums}
+#tone-notebook article details{margin-bottom:12px}
+#tone-notebook .tn-comment{white-space:pre-wrap}
+#tone-notebook .tn-dialog{
+ width:min(94vw,660px);max-width:94vw;max-height:90vh;max-height:90dvh;padding:0 clamp(14px,3vw,30px) 24px;
+ margin:auto;background:#1b1b18;border:1px solid #92754d;border-radius:10px;overscroll-behavior:contain
+}
+#tone-notebook .tn-dialog::backdrop{background:#050503dc}
+#tone-notebook .tn-dialog .tn-head{position:sticky;top:0;z-index:2;background:#1b1b18;border-bottom:1px solid #584b3d;padding-block:14px}
+#tone-notebook .tn-dialog h3{flex:1}
+#pickups .tn{font-size:14px}
+#pickups .tn-lab{display:grid;grid-template-columns:1.13fr 1fr 1fr;align-items:start;gap:9px;margin:6px 0 18px}
+#pickups .tn-lab :is(details[open],.tn-save-row:has(details[open])){grid-column:1/-1}
+#pickups .tn-lab .tn-save-row>a,#pickups .tn-insights>a{
+ background:none;border:none;font-size:13px;text-decoration:underline;text-underline-offset:4px;padding:6px 3px
+}
+#pickups .tn-lab .tn-save-row{display:grid;gap:0}
+#pickups .tn-exercises,#pickups .tn-pickups{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:9px;
+ max-height:min(48dvh,460px);overflow:auto;overscroll-behavior:contain;padding:6px
+}
+#pickups .tn :is(.tn-pickups,.tn-exercises) button{display:block;text-align:left;width:100%;min-height:76px}
+#pickups .tn :is(.tn-pickups,.tn-exercises,.tn-bands) small{margin:2px 0}
+#pickups .tn-bands{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+#pickups .tn-bands button{padding:7px 4px;font-variant-numeric:tabular-nums}
+#pickups .tn-bands strong{display:block;color:var(--nt-jade)}
+#pickups .tn-insights>button{width:100%;margin:8px 0;color:#ecd0a5}
+#pickups .tn-insights{margin-block:14px;border-top:1px solid var(--nt-line);padding-top:10px}
+#pickups .tn-delta>div{padding-block:10px;border-bottom:1px solid var(--nt-line);display:grid;grid-template-columns:.8fr 1fr 1fr;gap:6px;font-size:13px}
+#pickups .tn-delta span:nth-child(2){color:var(--nt-jade)}
+#pickups .tn-delta span:last-child{color:var(--nt-brass)}
+#room .tn-room{padding:16px 0;border-top:1px solid var(--nt-line);margin-top:18px}
+#room .tn-room>a{margin-top:10px}
+.lr79 .lr-switch,.lr79 .lr-tally{font:500 14px/1.42 Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none;color:#e1d8c9}
+.lr79 .lr-switch{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin:10px 0}
+.lr79 .lr-switch select{min-width:0;max-width:100%;appearance:auto;padding:7px;font-size:16px}
+.lr79 .lr-tally{border-block:1px solid #584b3d;padding:14px 0;display:grid;gap:8px}
+.lr79 .lr-tally strong{color:#f4c480}
+.lr79 .lr-tally div{display:flex;gap:8px;flex-wrap:wrap}
+#tone-lessons{background:linear-gradient(110deg,#201e19,#121310 80%);padding:clamp(30px,5vw,70px) 0;scroll-margin-top:95px}
+#tone-lessons .tn-head>.tn-fields{flex:0 1 330px}
+#tone-lessons .tn-lesson{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,4vw,60px);align-items:start;margin-top:18px}
+#tone-lessons .tn-prompt svg{width:100%;display:block;background:#141412;border:1px solid #594d3e;margin:15px 0 6px}
+#tone-lessons .tn-prompt output{display:block;font-size:14px}
+#tone-lessons .tn-prompt input[type=range]{display:block;width:100%;padding:0;touch-action:pan-y;accent-color:var(--nt-brass);appearance:auto}
+#tone-lessons .tn-prompt [data-guess]{flex:1}
+@media(max-width:860px){
+ #pickups .tn-lab,#tone-lessons .tn-lesson{grid-template-columns:1fr}
+ #pickups .tn-lab summary{font-size:14px}
+}
+@media(max-width:560px){
+ :is(#pickups,#obs,#tone-lessons,#room) .tn .tn-form .tn-fields,.tn .tn-pair{grid-template-columns:1fr}
+ .tn .tn-actions>*{flex:1 1 132px;justify-content:center}
+ #pickups .tn-delta>div{grid-template-columns:1fr 1fr}
+ #pickups .tn-delta b{grid-column:1/-1}
+ #pickups .tn-bands small{font-size:12px}
+ #pickups .tn-bands strong{font-size:13px}
+ #tone-lessons .tn-prompt [data-guess]:last-child{flex:1 1 95px}
+}
+@media(forced-colors:active){
+ .tn :focus-visible,.lr79 :focus-visible{outline:3px solid Highlight!important}
+ #tone-lessons .tn-prompt polyline{stroke:CanvasText}
+}
+#pickups .tn-lab{padding-inline:var(--pad)}
+#pickups .tn-lab summary{display:flex;justify-content:space-between;gap:6px;align-items:center}
+#pickups .tn-lab summary::after{flex:none}
+#pickups .tn-lab .tn-save-row:has(details:not([open])):not(:has([role=status]:not(:empty)))>a{display:none}
+#pickups .tn-insights summary{list-style:none}
+#pickups .tn-lab .tn-save-row details{margin-bottom:0}
+#pickups .tn-lab details{border:none}
+#pickups .tn-bands button{min-height:58px}
+#pickups .tn-lab :is(input,summary,button,select,textarea,a){scroll-margin-top:125px}
+#pickups :is(.iv-acts,.iv-examples,.iv-state,.iv-head,.iv-jump,.iv-mode) :is(a,button){min-height:44px}
+#pickups .iv-acts [data-close]{width:44px;min-width:44px;min-height:44px}
+#pickups .iv-examples [data-try]{font-size:13px}
+#pickups .iv-examples [data-back]{min-width:48px}
+#pickups .iv-state span{font-size:13px}
+:is(#room,.lr79) .lr-switch{margin:12px 0 6px}
+#room .lr79 .lr-switch select{flex:1 1 130px;width:auto;max-width:215px}
+#tone-lessons .tn-prompt .tn-axis{display:flex;justify-content:space-between;padding:0 3%;font-size:12px;color:#d5cabb;margin-bottom:12px}
+#tone-lessons .tn-prompt svg{margin-bottom:0}
+#tone-lessons .tn-prompt .tn-actions{align-items:stretch}
+@media(max-width:650px){
+ #pickups .iv-top>div:first-child{min-height:36px;padding-right:46px}
+ #pickups .iv-top [data-close]{top:6px}
+ #pickups .iv-acts{margin-top:6px}
+ #pickups .iv-acts :is(a,button):not([data-close]){padding-inline:5px}
+ #pickups .iv-jump{padding-block:5px}
+ #pickups .iv-examples{gap:2px;padding-block:5px}
+ #pickups .iv-examples .iv-label{display:none}
+ #pickups .iv-examples [data-try]{padding-inline:6px}
+ #pickups :is(.iv-sides,.iv-response,.iv-wiring,button,input,summary,select){scroll-margin-top:128px}
+}
+@media(max-height:525px){#pickups :is(.tn-lab,.iv-acts,.iv-layout) :is(button,a,input,select,summary,textarea){scroll-margin-top:8px}}
+:is(#room,.lr79-modal) .lr79 .lr-tally button{padding:9px 13px;border:1px solid #766043;border-radius:6px;background:#25231e;color:#f5eddd;font-size:14px}
+:is(#room,.lr79-modal) .lr79 :is(button,select):not([data-side]),#room .lr-modes button{min-height:44px}
+:is(#room,.lr79-modal) .lr79 .lr-switch select{padding:8px;font-size:16px;max-width:100%;appearance:auto}
+:is(#room,.lr79-modal) .lr79 .lr-tally button:hover{background:#443824}
+
+@media(max-width:1000px){
+ #main #hub-stations .edition-wrap a:last-child{grid-column:1/-1;border-top:1px solid #574938}
+}
+
+#tone-notebook .tn-overview{margin:20px 0;padding:clamp(16px,3vw,32px);border:1px solid var(--nt-line);border-left:3px solid var(--nt-jade);border-radius:7px;background:#191c19}
+#tone-notebook .tn-overview>p:nth-child(3){color:var(--nt-jade)}
+#tone-notebook [data-try-tone]{color:var(--nt-jade)}
+#my-guitars.osrack .osrack-controls button{min-height:44px}
+
+#tone-notebook .tn-picks{max-height:clamp(140px,33vh,420px);overflow:auto;border-block:1px solid var(--nt-line);overscroll-behavior:contain}
+#tone-notebook .tn-picks label{display:flex;gap:14px;align-items:flex-start;padding:14px 9px;cursor:pointer;overflow-wrap:anywhere}
+#tone-notebook .tn-picks label+label{border-top:1px solid var(--nt-line)}
+#tone-notebook .tn-picks label:focus-within{background:#30291d}
+#tone-notebook .tn-picks input[type=checkbox]{appearance:auto;flex:0 0 21px;width:21px;height:21px;min-height:0;padding:0;margin:3px 0 0;accent-color:var(--nt-brass)}
+#tone-notebook .tn-dialog input[type=file]{max-width:100%;margin-top:6px}
+#tone-notebook .tn-dialog [role=status]{overflow-wrap:anywhere}
+#tone-notebook .tn-dialog [role=status]+h3{margin-top:22px}
