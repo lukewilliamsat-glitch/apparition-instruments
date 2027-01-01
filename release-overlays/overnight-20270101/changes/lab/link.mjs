@@ -19,7 +19,10 @@ if(/^\/(components|products)\//.test(location.pathname)){
    link=document.createElement('a');link.href='/lab/upgrade/';link.dataset.labLink='upgrade';
    link.textContent=location.pathname.startsWith('/products/')?'Check fit, save or review →':'Check fit & build a package →';
   }
-  follow();const block=title.parentElement.querySelector('p')||title;block.after(link);
+  follow();
+  // The product heading is inside the live detail panel. Ignore the loading title.
+  if(title.closest('#product-detail'))(title.closest('.product-identity')||title).after(link);
+  else (title.parentElement.querySelector('p')||title).after(link);
  };
  attach();
  const main=document.querySelector('main');if(main)new MutationObserver(attach).observe(main,{childList:true,subtree:true})

@@ -1,7 +1,7 @@
 {
   "base": "0220ca2356d5c6bfed08e17036664d7733d2471d487d813502cfa30de8ddcaaf",
   "base_tag": "R245",
-  "candidate": "a203c5494e8c02ba96b27a424a700d7517d7c13d6290dc6dd62f61cbcf095990",
+  "candidate": "4e2ca174d45c6bbbed1ab5166d66dc36dd55828adb19d9144ffe2ae9a4a28db3",
   "files": {
     "account/collection.mjs": {
       "after": "4ca69817e2980b22de54b0cdf3a0b3ee58970b058b8d3cf10dec4ed500179f74",
@@ -99,7 +99,7 @@
       "operation": "replace"
     },
     "components/capacitors/index.html": {
-      "after": "418c0665f17a87a2dc86962e7a20ae66009222035c606d24f6c4cc1d8290c122",
+      "after": "bb6da735641a41b55db2643eac6529b7443a9539932f08e1c81fba7c89d0c0fb",
       "before": "5b0fb0b272c8296715f31bfbd4e0a85bc12425b2de336e043b7a3bc307910671",
       "operation": "replace"
     },
@@ -129,12 +129,12 @@
       "operation": "replace"
     },
     "components/potentiometers/index.html": {
-      "after": "91d3561f04a2e9ca96adf730be8e6badcc3026941480e33e5464d1f941ec375a",
+      "after": "2b399775a3c7ef2a1c47f5bbefa58dc3d5ed78779fb28f4ead560d0fb54d81c2",
       "before": "275eb09d4b7468d73798c9ad78be1185868e5e6895a7add66e37abbd531c78ff",
       "operation": "replace"
     },
     "components/treble-bleeds/index.html": {
-      "after": "b7a824d281aa45e9eebe2ac97866dc58f3cd860d027c5471329046bab4c3a616",
+      "after": "aadf8534493ce85ca14f480d014c30dbe7398274867559518ec59afb91cbaad1",
       "before": "a84526872679b63da9cf448f6e6e279113000d04c2f3a8a4dac9782c941c5179",
       "operation": "replace"
     },
@@ -234,12 +234,12 @@
       "operation": "add"
     },
     "lab/link.css": {
-      "after": "b4a0cb1f785adb9769ea9744ee53b2618db28aff1a8e8fa460e2b13dab7c7388",
+      "after": "8b1fcfe2e8551ba35b7a159b0f0dec9f48280e7c1b9403c4b7ced9ee743d6b3e",
       "before": null,
       "operation": "add"
     },
     "lab/link.mjs": {
-      "after": "09e0b90a5fab1dfbc0114aae5ddeb2c6031769bb1382c5404ad45834f668f833",
+      "after": "f6a9026b59bb2d499550614c544f0b238c20ef7343a977d6837dc11b4af73c17",
       "before": null,
       "operation": "add"
     },
@@ -398,9 +398,74 @@
       "before": "08108b62e665b82f3c52582623e1d562c4e5870ff3f16d60e273df930127ad59",
       "operation": "replace"
     },
+    "products/ai-pot-ss-alphamini-a500k/index.html": {
+      "after": "e894ab2ceac62c9bcda16697aabc85e501f700511a591406abeefa18e53f51d4",
+      "before": "53d18521779752d13132cea8ffc952b416d83d15d63fe1a460e3d0eb9dac21e6",
+      "operation": "replace"
+    },
+    "products/ai-pots-bourns-a500k/index.html": {
+      "after": "7cd71b00d9e6c43e7139653ce7f40c354256b352b2c5ca4e71fa80c3bf7bd20d",
+      "before": "44e88771a29d2ff993e15a3f3e1a8d2e2f7ee5ab7c6226ed6b1d684bd6e74f6a",
+      "operation": "replace"
+    },
+    "products/bleed-cap/index.html": {
+      "after": "8d3dafb26161c98bb5d2a3c6fa8f5ca9bf54d65aaced5911a0d4f2572c655940",
+      "before": "f53e7c6f979fb127ef15e5c385cbb94a3ea99de944fcd62e5e2cbec125d3a1ab",
+      "operation": "replace"
+    },
+    "products/bleed-duncan/index.html": {
+      "after": "c6d839824eb59002901f32bfa26e47e0b9a17dc583a857841581fc1b3f5dc51f",
+      "before": "a312fd3856eb70c338bcaa68d5280e5e87894b9963635553dc6858c3adb015be",
+      "operation": "replace"
+    },
+    "products/bleed-premium/index.html": {
+      "after": "99a62eadc57b783171797bca5a198d96efeea053236467209a77362bd3283ada",
+      "before": "41ab0196ceb687c4be959f71345bf83ac2dbffffa3068bc2db6c019aa46417dd",
+      "operation": "replace"
+    },
+    "products/bleed-prs/index.html": {
+      "after": "11d6b78f93f816ec7b116a972f28b7b772f3ef6edeeb39d56c5eb03bf434d0ac",
+      "before": "104e1dd4a098032221daaa520994073447b07424da6edcb3ad69cd5122058221",
+      "operation": "replace"
+    },
+    "products/cde-022/index.html": {
+      "after": "2ce8532ca5b1f226431255fa2995ce69ae55a1ae8c185d0bcd4f80ebd3ee3d66",
+      "before": "18c9ec3e5d90dbc8c3fb53782965293c70088c38ea77df73b42a4e33ed380e85",
+      "operation": "replace"
+    },
+    "products/cde-047/index.html": {
+      "after": "3906b2cf928013517c37b8981ce37f64f0345bb4af469ba76c82a8c575973e78",
+      "before": "e3ef171b45b6586e0c73662f6dd7f07dcf3bb3376ffb9ed68bf7851c636a5cc0",
+      "operation": "replace"
+    },
+    "products/cde-715p-600/index.html": {
+      "after": "44de1641da07a2b9fa43354e2fbd426c42319cc7bea76a918eea0a193cbc0b21",
+      "before": "f9d3b820a26e76b35c72ada2b695a3cd59c532d95c18289ad277ee23d11227ca",
+      "operation": "replace"
+    },
     "products/index.html": {
       "after": "565589f0f6029159a4a72b15af3476240b8d7ca48e312ebd6227acde4b8f5dd1",
       "before": "14c59faa854f5a82493bfab30a6ad0f006155d53952df3cf416fb36f13914ab8",
+      "operation": "replace"
+    },
+    "products/pot-long-alpha-b/index.html": {
+      "after": "708e738e92e6edfb739f5a191c453e60fd0df35d45fdc22c833b3a0408f5971d",
+      "before": "64e3f1b926eeb33d31cbb6317430a74156b8753aaf4546925ce647c4bd057d86",
+      "operation": "replace"
+    },
+    "products/pot-short-alpha-a/index.html": {
+      "after": "472a1d5ee73b39ecc78f17b4b6f959c398e720416beae1f7efcff3c07ef823a6",
+      "before": "2fcb2bbfaf4265d4e5e582ae8b9c0290c6a6643fc1d482aee7b1767e131053df",
+      "operation": "replace"
+    },
+    "products/pot-short-cts-a/index.html": {
+      "after": "dd2608e1eb10b357a27d5550882a480abbe211b923e21808639651ae9066ee4d",
+      "before": "1088b9acf4dd3105b7f845249f1dae9160a3e8a01c6d4fc9719c85b513d67e70",
+      "operation": "replace"
+    },
+    "products/sbe-600/index.html": {
+      "after": "cf86a52be9b3486ffab346ec913557da211ea0994834babbb073e5aec383fffa",
+      "before": "2af66a62c5cfa3560fc5da0344646ff9783b2aeb9b83741654a1ecb5507b25b7",
       "operation": "replace"
     },
     "sitemap.xml": {
@@ -749,5 +814,5 @@
       "operation": "replace"
     }
   },
-  "tag": "R262"
+  "tag": "R263"
 }

@@ -1,2 +1,21 @@
 a[data-lab-link]{display:inline-flex;align-items:center;min-height:38px;font:600 14px/1.45 system-ui,sans-serif;letter-spacing:.01em;text-decoration:underline;text-underline-offset:5px;color:#f3ce90;background:#191813;padding:6px 12px;border-radius:6px;margin:5px 0;max-width:100%;box-sizing:border-box;white-space:normal}
 a[data-lab-link]:focus-visible,a[data-lab-link]:hover{color:white;outline:2px solid #f3ce90;outline-offset:2px}
+
+/* Keep the action legible on the cream product panel and compact in its grid. */
+#main #product-detail .product-info a[data-lab-link]{
+  justify-self:start;
+  align-self:start;
+  width:fit-content;
+  min-height:44px;
+  margin:10px 0;
+  padding:8px 14px;
+  color:#f3ce90;
+  background:#191813;
+  border:1px solid #735020;
+  font:600 14px/1.45 system-ui,sans-serif;
+}
+#main #product-detail .product-info a[data-lab-link]:is(:focus-visible,:hover){
+  color:#fff;
+  outline:2px solid #68491f;
+  outline-offset:2px;
+}
