@@ -68,6 +68,7 @@ export function mountComparison({rows,tools},electricalValue,modelURL){
    strip.append(node('span','',families[key].label+' · '+set.size+' of 4'));
    if(set.size>=2){
     const review=button('Compare '+set.size,()=>open(key,review),'cp-review');
+    review.setAttribute('aria-label','Compare '+set.size+' '+families[key].label.toLowerCase());
     strip.append(review);
    }else strip.append(node('span','cp-next','Choose another from this family.'));
    const clearBtn=button('Clear',()=>{clear(key);const t=tools.querySelector('input');t?.focus({preventScroll:true})});
@@ -79,6 +80,8 @@ export function mountComparison({rows,tools},electricalValue,modelURL){
    const set=byFamily.get(items.get(id).category),selected=set.has(id);
    choice.textContent=selected?'✓ Selected':'Compare';
    choice.setAttribute('aria-pressed',String(selected));
+   choice.setAttribute('aria-label',(selected?'Selected for comparison · ':'Compare ')+items.get(id).name);
+   show.setAttribute('aria-label','Compare '+set.size+' '+families[items.get(id).category].label.toLowerCase());
    show.hidden=!selected||set.size<2;
    show.textContent='Compare '+set.size+' →';msg.textContent='';
   }
@@ -87,7 +90,6 @@ export function mountComparison({rows,tools},electricalValue,modelURL){
   if(counts.get(item.category)<2)continue;
   const block=node('div','cp-row');
   const choice=button('',()=>toggle(item),'cp-choice');
-  choice.setAttribute('aria-label','Compare '+item.name);
   const show=button('',()=>open(item.category,show),'cp-open');
   const msg=node('span','cp-limit');msg.setAttribute('role','status');
   buttons.set(item.id,{choice,show,msg});block.append(choice,show,msg);
@@ -124,7 +126,13 @@ export function mountComparison({rows,tools},electricalValue,modelURL){
    const th=node('th');th.scope='col';
    const remove=button('Remove',()=>{
     set.delete(item.id);removeParam();update();
-    if(set.size<2){dialog.close();return}
+    if(set.size<2){
+     // The opener is hidden when only one part remains. Return to its toggle
+     // or to the remaining selection in the same family.
+     const toggles=[buttons.get(item.id),...[...set].map(id=>buttons.get(id))];
+     focus=toggles.find(x=>x.choice.isConnected&&x.choice.getClientRects().length)?.choice;
+     dialog.close();return;
+    }
     draw();dialog.querySelector('.cp-close').focus();
    });
    remove.setAttribute('aria-label','Remove '+item.name);
@@ -158,7 +166,7 @@ export function mountComparison({rows,tools},electricalValue,modelURL){
   ++revision;removeParam();dialog.replaceChildren();
   const fallback=[...buttons.values()].find(x=>x.choice.isConnected&&x.choice.getClientRects().length)?.choice;
   const target=focus?.isConnected&&focus.getClientRects().length?focus:tray.querySelector('button')||fallback;
-  if(target)target.focus({preventScroll:true});
+  if(target)target.focus();
  });
  dialog.addEventListener('keydown',e=>e.stopPropagation());
  update();

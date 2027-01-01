@@ -5,7 +5,7 @@ export function mountValueGuide(args){
  // Comparison is independent of browsing, filtering and purchase controls.
  // It receives the existing catalogue once, without a second price request.
  if(args.tools?.isConnected&&args.rows?.length>1){
-  import('./compare.mjs?v=252').then(m=>{
+  import('./compare.mjs?v=259').then(m=>{
    if(args.tools.isConnected)m.mountComparison(args,electricalValue,modelURL);
   }).catch(()=>{});
  }

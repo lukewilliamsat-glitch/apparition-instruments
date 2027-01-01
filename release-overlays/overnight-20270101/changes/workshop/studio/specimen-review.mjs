@@ -27,6 +27,7 @@ function show(data,example){
  const title=flags.length?'All runs sit on the same side of the model beyond the meter limit at '+flags.map(unit).join(', ')+'. Review the fixture at those frequencies.':
   !common?'There are no shared points above 100 Hz. Compare the same frequencies on every run.':
   warnings.length?'Resolve the setup checks before comparing direction across units.':'No shared frequency passed all the checks for a common offset.';
+ heading.tabIndex=-1;
  host.append(heading,node('p',title));
  if(example)host.append(node('p','These are generated numbers for practice. Look for opposite offsets at 4 and 6 kHz, a poor repeat at 8 kHz and a missing point at 15 kHz.','br-warn'));
  for(const text of warnings)host.append(node('p',text,'br-warn'));
@@ -89,6 +90,11 @@ export function mountUnits(container,download){
   out.replaceChildren(view);data=next;synthetic=example;
   status.textContent=example?'Practice data loaded.':'Compared '+files.length+' sessions. The current sheet has not changed.';
   reset();
+  // Closing the example button would otherwise return focus to the document.
+  if(example||document.activeElement===load||document.activeElement===input){
+   const title=view.querySelector('.br-title');
+   title.focus({preventScroll:true});title.scrollIntoView({block:'center',behavior:'instant'});
+  }
  }
  input.onchange=async()=>{
   const files=[...input.files];input.value='';if(!files.length)return;

@@ -1,7 +1,7 @@
 {
   "base": "0220ca2356d5c6bfed08e17036664d7733d2471d487d813502cfa30de8ddcaaf",
   "base_tag": "R245",
-  "candidate": "1193f43cb504915b0d7df1bdaa40bc41b71c3b42a8a6d97b59523851984e0043",
+  "candidate": "8cf08011e269079df3b70d252dba48710906432b2e2bab99ca1818a0d3200655",
   "files": {
     "account/collection.mjs": {
       "after": "4ca69817e2980b22de54b0cdf3a0b3ee58970b058b8d3cf10dec4ed500179f74",
@@ -16,6 +16,11 @@
     "account/workshop.css": {
       "after": "93f1131ef320bf04e8279c7cec81d49c86fe3146898f203508d5b6e65ad4da59",
       "before": "6592eb390a5f62dd550934dbe03324d727ea9547e87184c9ab7d9c96d6e12d7e",
+      "operation": "replace"
+    },
+    "circuit-forge/index.html": {
+      "after": "665c912ffe367558c12d14cfe94675c69e0f08e24a3441e4a39f75af248c1420",
+      "before": "90c09c3a6acbb005bf248bfd93269f588b94ce381614950ddfb1983738577ef1",
       "operation": "replace"
     },
     "circuit-forge/iv/bench.mjs": {
@@ -48,6 +53,16 @@
       "before": "7da571ab63fe1c5511a7c0d83bcf25053d2662704c98e40ae5894d9a3d56632f",
       "operation": "replace"
     },
+    "collection/design.css": {
+      "after": "fa796b89419faf44224a5fc78c25f495d1f1933d5f8ba65ed0eb26518eae0f53",
+      "before": "2bd7f58070f871cc0b7564ce71d48097bea0cf80064ddc289d7af3914605977b",
+      "operation": "replace"
+    },
+    "components/capacitors/index.html": {
+      "after": "418c0665f17a87a2dc86962e7a20ae66009222035c606d24f6c4cc1d8290c122",
+      "before": "5b0fb0b272c8296715f31bfbd4e0a85bc12425b2de336e043b7a3bc307910671",
+      "operation": "replace"
+    },
     "components/compare-model.mjs": {
       "after": "8a55d44500a341f9739730221c77d88b830936becbe832807517482d2e548fbe",
       "before": null,
@@ -59,12 +74,32 @@
       "operation": "add"
     },
     "components/compare.mjs": {
-      "after": "b45db7f6f15fb162028385335434f0b0fa901136364de1535e26bc1a8f1c0f79",
+      "after": "9326eacdc9ad689085dc18b7cb1e513810976dbf76f3bc11f55c5caa18fc70f6",
       "before": null,
       "operation": "add"
     },
+    "components/facet-counts.css": {
+      "after": "614cc17d1b4d82b64e07b12f528f61c7e8bf0e1748f22a957ae3f92f9163b001",
+      "before": null,
+      "operation": "add"
+    },
+    "components/index.html": {
+      "after": "45c6df3064477eb2031494e224ba7aa04ffd5a1168899b14cabd186124574f5e",
+      "before": "f2929a75cdb6d854735ac5724c01de767a3f692ca8f41ecf25e6d08b564bf01b",
+      "operation": "replace"
+    },
+    "components/potentiometers/index.html": {
+      "after": "91d3561f04a2e9ca96adf730be8e6badcc3026941480e33e5464d1f941ec375a",
+      "before": "275eb09d4b7468d73798c9ad78be1185868e5e6895a7add66e37abbd531c78ff",
+      "operation": "replace"
+    },
+    "components/treble-bleeds/index.html": {
+      "after": "b7a824d281aa45e9eebe2ac97866dc58f3cd860d027c5471329046bab4c3a616",
+      "before": "a84526872679b63da9cf448f6e6e279113000d04c2f3a8a4dac9782c941c5179",
+      "operation": "replace"
+    },
     "components/value-guide.mjs": {
-      "after": "a753ec1f8fcfd2d27f20cd8be687d58adbda2bba5308ea5842e90d890adf5271",
+      "after": "0e2d9fa1e9fe6df861f53d33bc92c517c2da4306e61e5e6c87f3ae1acd0bcf13",
       "before": "2b37c68e75f28daf7b515cb655698568d70a9e230693f191f32732239c4db16d",
       "operation": "replace"
     },
@@ -92,6 +127,11 @@
       "after": "87ba245c6eb4b2f341b47c32a4a045138da556a12f1459e8021d8df65260cefd",
       "before": null,
       "operation": "add"
+    },
+    "forge-shell/shell.mjs": {
+      "after": "5db547b255ed355cf9d9b39539fc076dfc0854b09c00d8723463057222a8e45d",
+      "before": "107aa2dcdab495d771697c95cd4bff8349c9f2217b0dd00a465c2f5cf572fbcb",
+      "operation": "replace"
     },
     "grimoire/batch-forge.mjs": {
       "after": "5781adb9e621c1a05068edb19441755909b1e754a1629f76d389147d19f08a56",
@@ -173,6 +213,16 @@
       "before": "5e6663d6dcfd4c8dec018a070e0841e63f61b486cbf4c8ca0861b01112a5321d",
       "operation": "replace"
     },
+    "visual/unity/3adacb86068fecc3/shop.mjs": {
+      "after": "50157d9dc1360a224d7b1706ef48a9310c00712d5613e911f8b6acab26591a7d",
+      "before": "8b48cf5bc29eedb187df5cc6f8fdb3487036697cc2e261c88a30950b4396f361",
+      "operation": "replace"
+    },
+    "visual/velocity/signal-67/circuit-forge/app.mjs": {
+      "after": "b2fa5dba5fecf57cd2629c6463fd1912a1d99e7fc800e6dc6ea83f590f3d8fb5",
+      "before": "83a401c68d3e00da5a3fde4ef81e3318fe01e17284995dafaf55523bb24c29df",
+      "operation": "replace"
+    },
     "wiring-generator/index.html": {
       "after": "ceb4d5b48b79d05ad01897119406859d195348450559a306feb9019ad5f126ed",
       "before": "c83abd5c18fd015664061056f70db0faff25d1c295bb865450a5a44507a722c0",
@@ -224,7 +274,7 @@
       "operation": "replace"
     },
     "workshop/studio/bench-sheet.mjs": {
-      "after": "5be187a78c199bc3bba6730b0a1446829f2bad5588711418fdaf606f35c5edf6",
+      "after": "d529e9cd0e0810ef31cd115ecd369d86cc0cbb9c4b01e115e7016cea326a992a",
       "before": "c4cecd8ae42946f958ce4adbe004c809f4d584af40e22387bc1abbfe759ae11c",
       "operation": "replace"
     },
@@ -454,7 +504,7 @@
       "operation": "replace"
     },
     "workshop/studio/specimen-review.mjs": {
-      "after": "b844694b7074b78c8b345ab3b8c17263e8faf6421b8cf841ccfccc619fc59e2c",
+      "after": "193503b16f439a328d14dae21c31232c6e1317203ed5a1125bb5b937f642ad5f",
       "before": null,
       "operation": "add"
     },
@@ -494,5 +544,5 @@
       "operation": "replace"
     }
   },
-  "tag": "R258"
+  "tag": "R259"
 }

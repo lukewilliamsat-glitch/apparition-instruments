@@ -286,7 +286,7 @@ export function mountSheet(box,get){
   if(mounted||loading||!units.open)return;
   loading=true;unitPanel.textContent='Opening comparison…';
   try{
-   const {mountUnits}=await import('./specimen-review.mjs?v=257'+(tries?'&retry='+tries:''));
+   const {mountUnits}=await import('./specimen-review.mjs?v=259'+(tries?'&retry='+tries:''));
    mountUnits(unitPanel,download);mounted=true;
   }catch{
    tries++;unitPanel.replaceChildren(node('p','Comparison could not load. Your sheet is unchanged.'),button('Try again',loadReview));
