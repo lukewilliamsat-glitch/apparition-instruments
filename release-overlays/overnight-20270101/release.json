@@ -1,7 +1,7 @@
 {
   "base": "0220ca2356d5c6bfed08e17036664d7733d2471d487d813502cfa30de8ddcaaf",
   "base_tag": "R245",
-  "candidate": "05ffbe05a9c497e933fb5cc3a81b9527d41dae4629f94a1720bda253b5b84bfa",
+  "candidate": "032c06874f7546d1442affb193218010b325e92258845341e05c73b33b4cd567",
   "files": {
     "account/collection.mjs": {
       "after": "4ca69817e2980b22de54b0cdf3a0b3ee58970b058b8d3cf10dec4ed500179f74",
@@ -94,7 +94,7 @@
       "operation": "add"
     },
     "workshop/studio/index.html": {
-      "after": "6a856ac1290ed1c7a6aa11ff36f10c508d5c530753dcba7250bf19c27dc37ff3",
+      "after": "bb2d696c07363fd06885be820b4426abccf9f36a1503fcaccbb2dd6946c624f5",
       "before": "c5027f5c96dbe5f27d58792d442fb8bcc45edf3292c07e5431cb2637b9345026",
       "operation": "replace"
     },
@@ -123,6 +123,186 @@
       "before": "673d193aa873e4e14ee2b95b8ba663dbd7ce637ab89ae398c7deadc41c1cb2b8",
       "operation": "replace"
     },
+    "workshop/studio/rs250-33RK5YT4.mjs": {
+      "after": "0bc0e2b5f55ac09eb5676fc656fe4146949da60ee2bb7d0d2eb83790acbe4565",
+      "before": null,
+      "operation": "add"
+    },
+    "workshop/studio/rs250-4HAYZBPZ.mjs": {
+      "after": "e5ddb6d8eac6dd442dc0c01f7f0037b8697fe1e26cf3e3cd3a793fe92696a797",
+      "before": null,
+      "operation": "add"
+    },
+    "workshop/studio/rs250-5NOPKK6R.mjs": {
+      "after": "d26fee78da9484bf8f458d2c3e39109b414727b3c08e091b33fbfca7ec28586e",
+      "before": null,
+      "operation": "add"
+    },
+    "workshop/studio/rs250-5ZU4I6PC.mjs": {
+      "after": "ec2a5c33eca6aa9e48f756812eb1d5b734f60390bdc445c31def19bfcc377f62",
+      "before": null,
+      "operation": "add"
+    },
+    "workshop/studio/rs250-6SR6D5AC.mjs": {
+      "after": "2e0d5468540b3504d4792ad00828e187f61a90750dbde712e8f5053856db0afc",
+      "before": null,
+      "operation": "add"
+    },
+    "workshop/studio/rs250-CZC3FCB5.mjs": {
+      "after": "97e10faffd2cba62aa4b12e9aa773695f04e00147df62f927b2afb54e83f2db0",
+      "before": null,
+      "operation": "add"
+    },
+    "workshop/studio/rs250-DYKTRHNF.mjs": {
+      "after": "39f141966d07df14e66bf318fc2e7b6e746a8662ccffc6ea95facb36a3f02dc8",
+      "before": null,
+      "operation": "add"
+    },
+    "workshop/studio/rs250-E3BBBF4C.mjs": {
+      "after": "96cb73d449757d73b357c58d1cff59f8fe1bce1861faef97fe9993e99b98c2fe",
+      "before": null,
+      "operation": "add"
+    },
+    "workshop/studio/rs250-FRVIUNVU.mjs": {
+      "after": "3dd533055a41d2335efc14aabf148e0c0394c5e8abc3ef43d4e494f2fb8d5135",
+      "before": null,
+      "operation": "add"
+    },
+    "workshop/studio/rs250-HC6KI6ZZ.mjs": {
+      "after": "3752a15ab5105ebb46457b5b3a6e51f87b40d01ed39dfb4426f6716dd1beb6e1",
+      "before": null,
+      "operation": "add"
+    },
+    "workshop/studio/rs250-NFFU6TSW.mjs": {
+      "after": "999a01e933942b25459309e2b5901a07bbd31363639bbda10598468b86756111",
+      "before": null,
+      "operation": "add"
+    },
+    "workshop/studio/rs250-NJLJGECB.mjs": {
+      "after": "8215d3a90a7e6aac165b849aeb299f1379c42c3b45e71ff9599953247562481d",
+      "before": null,
+      "operation": "add"
+    },
+    "workshop/studio/rs250-O3O3PMJU.mjs": {
+      "after": "2396b230733937b5ab7b1bcc3789fefbb10414d8f04abea8bc76642096867364",
+      "before": null,
+      "operation": "add"
+    },
+    "workshop/studio/rs250-OIDIYKBI.mjs": {
+      "after": "078ef5ed50f821bb6d367ae7df50d82d5b0fe5a507f0803ae71a0c825cfacc66",
+      "before": null,
+      "operation": "add"
+    },
+    "workshop/studio/rs250-RL6JMUSX.mjs": {
+      "after": "6aa17a8475faafaea21b8e7ea10d7cb3ae10bf7df15430bab83b8483519d0540",
+      "before": null,
+      "operation": "add"
+    },
+    "workshop/studio/rs250-TKNKRNRD.mjs": {
+      "after": "2a68e249a5daa256c03923db8992ea79ba7dd30df7d710039749f553c2ff3e5c",
+      "before": null,
+      "operation": "add"
+    },
+    "workshop/studio/rs250-UHRWTYJU.mjs": {
+      "after": "e64d58750263b930db730110c38729d639221fb70ae0276680b6ce8ea74d0e39",
+      "before": null,
+      "operation": "add"
+    },
+    "workshop/studio/rs250-XXNJ3QT5.mjs": {
+      "after": "2b208a3e13065d62ae79e3aa9775118cd3e64aeb54e52935626d42298f02be62",
+      "before": null,
+      "operation": "add"
+    },
+    "workshop/studio/rs250-ZFERVCLZ.mjs": {
+      "after": "697c91f081917a29c75133a3f126b32e2069945296442e5e1ffe81d251e2ef15",
+      "before": null,
+      "operation": "add"
+    },
+    "workshop/studio/rs250-assembly-AIS3OHQS.mjs": {
+      "after": "9994e74dd50712474654b8552040e6d117b4cc4b09f54689c64deeee54d49cee",
+      "before": null,
+      "operation": "add"
+    },
+    "workshop/studio/rs250-catalogue-YOFBWZ5Y.mjs": {
+      "after": "1eb1b116480ce6cd4a2971f6abf3ab31a3cdcfc610558f9d4bcb35459aa32047",
+      "before": null,
+      "operation": "add"
+    },
+    "workshop/studio/rs250-circuit-MKQI2UKA.mjs": {
+      "after": "90bd0a6689b58857e62682e6551e3cace5348c3580c95934a9567c67eacb7872",
+      "before": null,
+      "operation": "add"
+    },
+    "workshop/studio/rs250-components-CAH5SRUF.mjs": {
+      "after": "1021b389bec6c0bf8e970cfcc8cd30ed2a85b86b363b701b7e1680d4ea681c93",
+      "before": null,
+      "operation": "add"
+    },
+    "workshop/studio/rs250-config-ULEZ2KGX.mjs": {
+      "after": "007c4b7d408eb0ba135071d4479250c5cf5b1962f56dba055b0ff4436fc7d8c1",
+      "before": null,
+      "operation": "add"
+    },
+    "workshop/studio/rs250-guide-HSV6YPG5.mjs": {
+      "after": "cab99861d9ddaf0703dfc63d38eebfc40e8de9c2a325e3ef6d58f69d25edfeaf",
+      "before": null,
+      "operation": "add"
+    },
+    "workshop/studio/rs250-guidePanel-2GTHGDBR.mjs": {
+      "after": "c06b8ef57e6e713669d86fcc90ed885eb6c208f1f53240bad6b424572e40e1dd",
+      "before": null,
+      "operation": "add"
+    },
+    "workshop/studio/rs250-instrument-WCDTF7I7.mjs": {
+      "after": "2b1923b7d3ea5a14f48b7fae8b37e95053f86923aa7b1a87bbfc1931601a17bc",
+      "before": null,
+      "operation": "add"
+    },
+    "workshop/studio/rs250-main-FJV74Z2Y.mjs": {
+      "after": "c93491259a4695c50300f622f0aeceeb5b2ec898490a202b9f474b8bc9c4c955",
+      "before": null,
+      "operation": "add"
+    },
+    "workshop/studio/rs250-models-MODNT6JA.mjs": {
+      "after": "91bb307f2deb95ae90aa8189e45dd34f5c784adf031c51b84658299399da1dba",
+      "before": null,
+      "operation": "add"
+    },
+    "workshop/studio/rs250-plan-JDS5N5CN.mjs": {
+      "after": "458206912d495a76ccecf5341b20613595cf2509298295fe3cb851333035f6ec",
+      "before": null,
+      "operation": "add"
+    },
+    "workshop/studio/rs250-planPanel-BJARQUXE.mjs": {
+      "after": "bd69145a8e5d2ca2b9a5dadd93abebc70171b96488c719b7f4187c006ff0250c",
+      "before": null,
+      "operation": "add"
+    },
+    "workshop/studio/rs250-projects-C5JZ4WJ4.mjs": {
+      "after": "931c0550689a88ce1d687942e2365fdbda127c6dcbc11f3e9ac53e6bce9c5f88",
+      "before": null,
+      "operation": "add"
+    },
+    "workshop/studio/rs250-state-GZIFNJ5D.mjs": {
+      "after": "efa5a58bc76cd672447ae6cbc5ff56cbab2c34ccd6f822513273d412636a628a",
+      "before": null,
+      "operation": "add"
+    },
+    "workshop/studio/rs250-vault-2VKOCAFK.mjs": {
+      "after": "f73b60b9d6a2057e1040d53e40ee90ce40ecf3bba9ba784c15b57ef2178fb6e8",
+      "before": null,
+      "operation": "add"
+    },
+    "workshop/studio/rs250-voice-6HY5RDWF.mjs": {
+      "after": "d479e2fe8fab0ce88334cc22b295f64f6b0c332bcf6d4ec995de566ce084ac13",
+      "before": null,
+      "operation": "add"
+    },
+    "workshop/studio/rs250-wiring-C6Q2FWMQ.mjs": {
+      "after": "e7365c872eb1ca7f9aad476616d742a28880bacc405b13e01439dbe0fd315fb3",
+      "before": null,
+      "operation": "add"
+    },
     "workshop/studio/setup-lab.mjs": {
       "after": "d398cf467c36307a76febbf654a962634356302eda647557c4b4fa00a1ba4703",
       "before": "bccdd0e81a06c8bc67999b42b977e42ba36ff1bb86e2416c9506f57f1b24d97e",
@@ -134,7 +314,7 @@
       "operation": "replace"
     },
     "workshop/studio/tone.mjs": {
-      "after": "63ac6630bc38513073b90054d6865fa902e004a6d65c9139af62576060a46814",
+      "after": "f9ed7abc08025ab4347bcb78b576b327734df5a12f3add5c1c4a47200c969a35",
       "before": "65dbfea63bb6d8608e87df3209f075368db3c98542a64d0290cd4caaf9206091",
       "operation": "replace"
     },
@@ -149,5 +329,5 @@
       "operation": "replace"
     }
   },
-  "tag": "R249"
+  "tag": "R250"
 }

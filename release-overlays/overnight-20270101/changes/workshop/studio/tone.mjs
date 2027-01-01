@@ -78,7 +78,8 @@ export function mountTone(host){
   benchStarted=true;
   const sheet=q('.br-sheet');
   try{
-   const {mountSheet}=await (benchAttempt++===0?import('./bench-sheet.mjs?v=247'):import('./bench-sheet.mjs?v=247&retry='+benchAttempt));
+   const route='./bench-sheet.mjs?v=247'+(benchAttempt++===0?'':'&retry='+benchAttempt);
+   const {mountSheet}=await import(route);
    if(!dead)mountSheet(sheet,()=>input);
   }catch{
    benchStarted=false;
