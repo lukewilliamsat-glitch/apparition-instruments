@@ -1,7 +1,7 @@
 {
   "base": "0220ca2356d5c6bfed08e17036664d7733d2471d487d813502cfa30de8ddcaaf",
   "base_tag": "R245",
-  "candidate": "032c06874f7546d1442affb193218010b325e92258845341e05c73b33b4cd567",
+  "candidate": "f638a7fce276c8f913f521159b4a1aae0c88d882bc395e100699aa76e547c314",
   "files": {
     "account/collection.mjs": {
       "after": "4ca69817e2980b22de54b0cdf3a0b3ee58970b058b8d3cf10dec4ed500179f74",
@@ -16,6 +16,31 @@
     "account/workshop.css": {
       "after": "93f1131ef320bf04e8279c7cec81d49c86fe3146898f203508d5b6e65ad4da59",
       "before": "6592eb390a5f62dd550934dbe03324d727ea9547e87184c9ab7d9c96d6e12d7e",
+      "operation": "replace"
+    },
+    "components/compare-model.mjs": {
+      "after": "8a55d44500a341f9739730221c77d88b830936becbe832807517482d2e548fbe",
+      "before": null,
+      "operation": "add"
+    },
+    "components/compare.css": {
+      "after": "9d956bfda0e9833b87747fd39ebad9171f80749e3ca896d46ee0c45f12428b05",
+      "before": null,
+      "operation": "add"
+    },
+    "components/compare.mjs": {
+      "after": "b45db7f6f15fb162028385335434f0b0fa901136364de1535e26bc1a8f1c0f79",
+      "before": null,
+      "operation": "add"
+    },
+    "components/value-guide.mjs": {
+      "after": "a753ec1f8fcfd2d27f20cd8be687d58adbda2bba5308ea5842e90d890adf5271",
+      "before": "2b37c68e75f28daf7b515cb655698568d70a9e230693f191f32732239c4db16d",
+      "operation": "replace"
+    },
+    "find/directory.mjs": {
+      "after": "cdc611c9c3a73fa3aab8985ef94170ebe55d4ff0ec42945d2c00a32e134de826",
+      "before": "5cd1aca04f0ff3929b491589c99103b8a07bd5db977340a6a038f30bc8bac05e",
       "operation": "replace"
     },
     "forge-pro/guitar-editor.mjs": {
@@ -37,6 +62,26 @@
       "after": "87ba245c6eb4b2f341b47c32a4a045138da556a12f1459e8021d8df65260cefd",
       "before": null,
       "operation": "add"
+    },
+    "grimoire/batch-model.mjs": {
+      "after": "f87caecbdc58184bc2274c89872ee9b4bcfbbbd859ca5f144e6909033e9a0959",
+      "before": null,
+      "operation": "add"
+    },
+    "grimoire/batch.css": {
+      "after": "b4287b6e0e89c39c93429c4af35b1429f2e6bfe2f5512f4d6116559c22531bb3",
+      "before": null,
+      "operation": "add"
+    },
+    "grimoire/batch.mjs": {
+      "after": "0779f1960a944e34894f9d720aa60cf9825daa9a4bb8fc62bcaf2d60dd8e9c62",
+      "before": null,
+      "operation": "add"
+    },
+    "interactive-tools/index.html": {
+      "after": "9a459c54d82dfed5e6f83c2ec2971e7db8019c8e8516d21755cb66a61447f37e",
+      "before": "67c08eea3d88013fafb4e1ecb11b4e3e153a8e41338d2f68655c812647f02e5d",
+      "operation": "replace"
     },
     "listening-room/abx.css": {
       "after": "ea1b5581b5596718764d48e39d7a1393a02afcd47df961bd8cd3278fd256d226",
@@ -71,6 +116,11 @@
     "listening-room/room.mjs": {
       "after": "faa31cd1d81e8f9f2e745861d61de9d5ad39eee27728415a91dda26e6f70fc20",
       "before": "9b7bff22c5bf6eb18012069a77a6dbe8c32c6a08b70c6d396044533daabd0a2a",
+      "operation": "replace"
+    },
+    "luthier-hub/matching-guitar-pots-and-capacitors/index.html": {
+      "after": "75d75a96fcd28286241e6467bd69840476d03366854bb64cf99cb861ea8be104",
+      "before": "f1b6870ecaeb9d8af565c97814c388824c385bd9d9bd1c9d99290ae49edfb499",
       "operation": "replace"
     },
     "workshop/studio/bench-sheet.css": {
@@ -329,5 +379,5 @@
       "operation": "replace"
     }
   },
-  "tag": "R250"
+  "tag": "R252"
 }

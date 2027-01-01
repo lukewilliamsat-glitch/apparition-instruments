@@ -1,0 +1,51 @@
+/* Catalogue comparison. The selection follows the existing card through
+   filter changes, independently of the customer's basket. */
+#main.wc .component-card .cp-row,#main.wc .cp-group{display:flex;align-items:center;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;min-width:0}
+#main.wc .component-card .cp-row{padding:0;margin:10px 0 0;border-top:1px solid #85643c42;align-self:stretch;grid-column:1 / -1}
+#main.wc .cp-row button,#main.wc .cp-tray button,#compare-parts button{font:600 14px/1.35 var(--u-sans,"Inter",sans-serif);letter-spacing:normal;text-transform:none;color:#62431b;min-width:0;min-height:42px;width:auto;height:auto;padding:6px 2px;display:inline-flex;justify-content:center;align-items:center;gap:7px;border:0;background:none;cursor:pointer;box-shadow:none;white-space:normal;text-align:left}
+#main.wc .cp-row .cp-choice[aria-pressed=false]::before{content:"";width:14px;height:14px;border:1px solid #785f40;border-radius:3px;background:#fff9e9}
+#main.wc .cp-row .cp-choice[aria-pressed=true]{color:#224c3a}
+#main.wc .cp-row :is(button:hover,.cp-open),#main.wc .cp-tray button:hover{text-decoration:underline;text-underline-offset:4px}
+#main.wc .cp-row button[hidden],#main.wc .cp-tray[hidden],#compare-parts [hidden],#main.wc :is(.cp-status,.cp-limit):empty{display:none!important}
+#main.wc .cp-tray{margin:0 0 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:8px}
+#main.wc .cp-group{justify-content:flex-start;gap:3px 12px;color:#241e15;background:#fffbf2;border-left:3px solid #916329;padding:5px 14px;font:600 14px/1.4 var(--u-sans)}
+#main.wc .cp-next{font-weight:400}
+#main.wc .cp-tray button.cp-review{background:#2a2115;color:#fff4e0;padding:8px 13px;border-radius:3px}
+#main.wc .cp-status,#main.wc .cp-limit{display:block;width:100%;padding:8px 0;font:500 14px/1.45 var(--u-sans);color:#732614}
+#compare-parts{inset:0;margin:auto;position:fixed;isolation:isolate;width:min(96vw,1200px);max-width:96vw;max-height:90vh;max-height:90dvh;border:1px solid #9e8259;border-radius:8px;padding:0;overflow:auto;overscroll-behavior:contain;box-shadow:0 26px 75px #0d080663;background:#faf5ea;color:#221e17;font:400 16px/1.5 Inter,Arial,sans-serif;letter-spacing:normal;text-transform:none;color-scheme:light}
+#compare-parts:not([open]){display:none!important}
+#compare-parts::backdrop{background:#100d09bd}
+#compare-parts :is(*,::before,::after){box-sizing:border-box}
+#compare-parts :focus-visible,#main.wc :is(.cp-row,.cp-tray) button:focus-visible{outline:3px solid #99590c;outline-offset:2px}
+#compare-parts .cp-head{position:sticky;top:0;display:flex;gap:16px;justify-content:space-between;align-items:center;color:#fff4e1;background:#241f19;padding:14px clamp(14px,3vw,32px);z-index:3}
+#compare-parts h2{font:400 clamp(25px,3vw,40px)/1.12 var(--u-serif,Georgia,serif);letter-spacing:-.02em;color:inherit;text-transform:none;margin:0}
+#compare-parts .cp-close{border:1px solid #bea67c;color:#fff3dd;border-radius:4px;padding:8px 16px;flex:none}
+#compare-parts .cp-close:focus-visible{outline-color:#fff}
+#compare-parts .cp-body{padding:18px clamp(12px,3vw,32px) 25px}
+#compare-parts p{font:400 16px/1.55 Inter,sans-serif;letter-spacing:normal;color:#483c2c;margin:0 0 12px;max-width:80ch}
+#compare-parts p.cp-fine{font-size:14px;margin:16px 0}
+#compare-parts .cp-toolbar,#compare-parts .cp-links{display:flex;align-items:center;flex-wrap:wrap;gap:8px 22px;padding:2px 0 14px}
+#compare-parts .cp-toolbar label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font:600 14px/1.35 Inter,sans-serif;text-transform:none;letter-spacing:normal}
+#compare-parts input[type=checkbox]{accent-color:#57411c;appearance:auto;width:18px;height:18px;margin:0}
+#compare-parts input.cp-url{min-width:0;flex:1 1 100%;font:400 16px/1.4 Inter,sans-serif;padding:8px;background:white;border:1px solid #996724;color:#2c251c}
+#compare-parts .cp-copied{font-size:14px;color:#254c37}
+#compare-parts .cp-frame{overflow:auto;max-width:100%;border:1px solid #b69f7a;border-radius:3px}
+#compare-parts table{width:100%;min-width:calc(140px + var(--parts)*190px);border-spacing:0;border-collapse:separate;table-layout:fixed;font:400 15px/1.4 Inter,sans-serif;letter-spacing:normal;color:#221e17;background:#fffdf6}
+#compare-parts tr>*{padding:10px 15px;text-align:left;vertical-align:top;white-space:normal;overflow-wrap:anywhere;border:0;border-right:1px solid #a68b614d;border-bottom:1px solid #a68b614d}
+#compare-parts tr>:first-child{position:sticky;left:0;background:#f0e4cf;z-index:1;width:140px;font-size:14px;letter-spacing:0;text-transform:none}
+#compare-parts tr>:last-child{border-right:0}
+#compare-parts tbody tr:last-child>*{border-bottom:0}
+#compare-parts thead th{background:#f7efdf}
+#compare-parts thead a{display:block;font-size:16px;line-height:1.4;min-height:42px}
+#compare-parts a,#compare-parts button:not(.cp-close){font:600 14px/1.4 Inter,sans-serif;letter-spacing:normal;color:#65451b;text-decoration:underline;text-underline-offset:4px;text-transform:none}
+#compare-parts thead a{font-size:16px;color:#241f19}
+#compare-parts thead button{min-height:35px;margin-top:4px;font-weight:500}
+#compare-parts .cp-links{padding-bottom:0}
+@media(max-width:720px){
+ #compare-parts tr>:first-child{width:100px}
+ #compare-parts tr>*{padding:9px 8px}
+ #compare-parts table{min-width:calc(100px + var(--parts)*158px);font-size:14px}
+ #compare-parts thead a{font-size:15px}
+}
+
+html:has(#compare-parts[open]){overflow:hidden;scroll-behavior:auto}
