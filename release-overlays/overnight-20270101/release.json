@@ -1,7 +1,7 @@
 {
   "base": "0220ca2356d5c6bfed08e17036664d7733d2471d487d813502cfa30de8ddcaaf",
   "base_tag": "R245",
-  "candidate": "bbdb12582b12a06a231ceb4e46f07193c15e1305c41c89b034b2fd7257e9b296",
+  "candidate": "6cbc6b63604ef7fffa405113b652a52e72d511f58d53e63d9a50cf20344aeba0",
   "files": {
     "account/collection.mjs": {
       "after": "4ca69817e2980b22de54b0cdf3a0b3ee58970b058b8d3cf10dec4ed500179f74",
@@ -118,6 +118,11 @@
       "before": "67c08eea3d88013fafb4e1ecb11b4e3e153a8e41338d2f68655c812647f02e5d",
       "operation": "replace"
     },
+    "knowledge.css": {
+      "after": "f2f17c9fa317b8c79ab334214a2e5aefc896e2bca01e802720c43a8f44a621b5",
+      "before": "1ea29429bf5602bbcc563052646bab11a024e556a300ffc07f0e582df6b4196b",
+      "operation": "replace"
+    },
     "listening-room/abx.css": {
       "after": "ea1b5581b5596718764d48e39d7a1393a02afcd47df961bd8cd3278fd256d226",
       "before": null,
@@ -153,18 +158,43 @@
       "before": "9b7bff22c5bf6eb18012069a77a6dbe8c32c6a08b70c6d396044533daabd0a2a",
       "operation": "replace"
     },
+    "luthier-hub/glossary/index.html": {
+      "after": "bf3ab709b7813b33532169d347c46c9ce8e53a9808cf2d6b434e37dc1a847ab0",
+      "before": "b9a2710d5382e2c741609d9b07a4953f645eec65b22ed3ad8aab214492e73473",
+      "operation": "replace"
+    },
     "luthier-hub/matching-guitar-pots-and-capacitors/index.html": {
       "after": "14259bfa9b8b4a24848f753d0241789161340331b564578d1b756b12787e0cca",
       "before": "f1b6870ecaeb9d8af565c97814c388824c385bd9d9bd1c9d99290ae49edfb499",
       "operation": "replace"
     },
+    "luthier-hub/reference.css": {
+      "after": "a1aeee42fc07bf3f5be45efd3ad6a7eeb3e3e69e4d0bb4a01503981f19d0b2f2",
+      "before": "5e6663d6dcfd4c8dec018a070e0841e63f61b486cbf4c8ca0861b01112a5321d",
+      "operation": "replace"
+    },
     "workshop/bench.mjs": {
-      "after": "c0617cb5bb1d5f40771898c57a2ffbb5885c5ac9af295d810cbfebc828b4c965",
+      "after": "dced5adef53f516fb0147a73c1323804470233c82b79f8e7265eb989642b5a38",
       "before": "5415745f8cd7467c5f8d59b7e792fe086c8191d80fe23360c80721515d5aee6e",
       "operation": "replace"
     },
+    "workshop/fretboard/board.mjs": {
+      "after": "d737a342ee73573cf09de645831dcc1f036b5ec8a65d082122425e13b94a8ce5",
+      "before": "abf6c4852210e62bff9c5856e8b55b2b2da99a5bb61794bccdbab1626ac36af8",
+      "operation": "replace"
+    },
+    "workshop/fretboard/boot.mjs": {
+      "after": "f95635febe1acefb38104adef4884afe7f369849ecbf93334b9981f5aea1e78d",
+      "before": "f2d59efa82290e197fcc38c455c2bc291a7b8980b4c8437643e9c385595e7684",
+      "operation": "replace"
+    },
+    "workshop/fretboard/index.html": {
+      "after": "7a4acaf83eb8f3b76fb1358a8ab9063231b855e2550dcfbb00d8835032206c64",
+      "before": "57aa9079b9141006168e2a53694d3ffd8aa0090e87925cd2f578a0410cadde85",
+      "operation": "replace"
+    },
     "workshop/index.html": {
-      "after": "72aee7ad22078e730250709fafac633991cefbd111b7ad6fb22578f951caf50b",
+      "after": "a281e38b561e2b66869e95ef4236cf8938c01f8d7aafedeca086a7c166285914",
       "before": "a769485da06ff504904b48b3c0c20231910fb3f06c312ab435e951a4dc7f7349",
       "operation": "replace"
     },
@@ -449,5 +479,5 @@
       "operation": "replace"
     }
   },
-  "tag": "R255"
+  "tag": "R256"
 }

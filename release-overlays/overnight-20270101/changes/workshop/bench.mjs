@@ -30,12 +30,12 @@ function pin(back,i,x,y){
 pin(true,1,73.55,22.1);pin(true,2,35.66,16.17);pin(true,3,43.42,47.73);
 const names=['Pickup','Volume','Tone cap','Treble bleed','Selector','Jack'];
 for(const [i,p] of parts.entries()){
- const b=button('#ob-parts',p.label,()=>{
+ const b=button('#ob-parts',num(i)+' '+names[i]+(names[i]===p.label?'':' · '+p.label),()=>{
   select(p.id);
   if(q('.ob-field').getBoundingClientRect().top<65)laterScroll(q('#workbench'));
  });
  b.dataset.part73=p.id;
- const n=document.createElement('span');n.textContent=num(i);b.append(n,names[i]);
+ const n=document.createElement('span');n.textContent=num(i)+' ';b.append(n,names[i]);
 }
 for(const [k,label] of Object.entries(finishes)){
  const b=button('.ob-swatches',label,()=>{apply({...settings,finish:k});if(face!=='front')view('front')});
