@@ -1,7 +1,7 @@
 {
   "base": "0220ca2356d5c6bfed08e17036664d7733d2471d487d813502cfa30de8ddcaaf",
   "base_tag": "R245",
-  "candidate": "5bb83a680c7eb8ac078a0dad8c37e34aa717941e6edd72c8ae165ad4b059bb4b",
+  "candidate": "4ce357a2f7fa116a9b8d309c958ad4bb97534d259dd2403e133f598943163dc7",
   "files": {
     "account/collection.mjs": {
       "after": "4ca69817e2980b22de54b0cdf3a0b3ee58970b058b8d3cf10dec4ed500179f74",
@@ -19,7 +19,7 @@
       "operation": "replace"
     },
     "circuit-forge/index.html": {
-      "after": "665c912ffe367558c12d14cfe94675c69e0f08e24a3441e4a39f75af248c1420",
+      "after": "97775a63a2acf7893d900e911c284d587c9985942feca0072bd77640c55d1f4b",
       "before": "90c09c3a6acbb005bf248bfd93269f588b94ce381614950ddfb1983738577ef1",
       "operation": "replace"
     },
@@ -103,6 +103,11 @@
       "before": "2b37c68e75f28daf7b515cb655698568d70a9e230693f191f32732239c4db16d",
       "operation": "replace"
     },
+    "electronics/ui/workbench-console.mjs": {
+      "after": "3811441265433e412913b11df6c68df2dddbf967dd07bbf1cbdf6017402db5de",
+      "before": "eb27ea07bab023825ea5de3a5a75522dbb9475a548506a8f3b9e85e0873dcb42",
+      "operation": "replace"
+    },
     "find/directory.mjs": {
       "after": "cdc611c9c3a73fa3aab8985ef94170ebe55d4ff0ec42945d2c00a32e134de826",
       "before": "5cd1aca04f0ff3929b491589c99103b8a07bd5db977340a6a038f30bc8bac05e",
@@ -163,6 +168,11 @@
       "before": "1ea29429bf5602bbcc563052646bab11a024e556a300ffc07f0e582df6b4196b",
       "operation": "replace"
     },
+    "les-paul-kits/index.html": {
+      "after": "6ea977da67c880e86bbf2d281445d2daef7d7330ff3a286346833efc925fd1f5",
+      "before": "b01a0d84a37848a5f85127f38543a5a637af2e75fae8943cefe7305318278d30",
+      "operation": "replace"
+    },
     "listening-room/abx.css": {
       "after": "ea1b5581b5596718764d48e39d7a1393a02afcd47df961bd8cd3278fd256d226",
       "before": null,
@@ -219,12 +229,17 @@
       "operation": "replace"
     },
     "visual/velocity/signal-67/circuit-forge/app.mjs": {
-      "after": "b2fa5dba5fecf57cd2629c6463fd1912a1d99e7fc800e6dc6ea83f590f3d8fb5",
+      "after": "f8775ddf1a310bc3512596c92101a5267da59e324292ad7f04facdaeba635b69",
       "before": "83a401c68d3e00da5a3fde4ef81e3318fe01e17284995dafaf55523bb24c29df",
       "operation": "replace"
     },
+    "wiring-generator/app.mjs": {
+      "after": "ee8485452729ecec83edac1120c8fcb560cb8e3e926fa64219c7fb9ab65183e3",
+      "before": "6f00ede09aee9d32b0c9877bdc9d3f3c95ca86bef11493bf00b2700b977eb5b4",
+      "operation": "replace"
+    },
     "wiring-generator/index.html": {
-      "after": "ceb4d5b48b79d05ad01897119406859d195348450559a306feb9019ad5f126ed",
+      "after": "0f3c55ef872ae1d085aa89ee06f94beb54646020c706ebc051256711f0193c00",
       "before": "c83abd5c18fd015664061056f70db0faff25d1c295bb865450a5a44507a722c0",
       "operation": "replace"
     },
@@ -544,5 +559,5 @@
       "operation": "replace"
     }
   },
-  "tag": "R260"
+  "tag": "R261"
 }
