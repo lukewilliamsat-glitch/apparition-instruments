@@ -1,7 +1,7 @@
-import {savePanel,node} from '../workshop/tone-form.mjs';
+import {savePanel,node} from '../workshop/tone-form.mjs?v=253';
 import {tally} from './rounds.mjs';
-import {differences} from '../circuit-forge/iv/experiments.mjs';
-import {compare,encode,decode,pots} from '../circuit-forge/iv/model.mjs';
+import {differences} from '../circuit-forge/iv/experiments.mjs?v=253';
+import {compare,encode,decode,pots} from '../circuit-forge/iv/model.mjs?v=253';
 import {profiles,modeList,modes} from '../circuit-forge/iv/profiles.mjs';
 import {mountDeck} from './player.mjs?v=249';
 export function listen(hash){
@@ -34,7 +34,7 @@ export function listen(hash){
  }
  const b=pair.b,m=modeList(profiles[b.id]);
  const options=m.length>1?[{key:'mode',label:'B · Coils',value:b.mode,values:Object.fromEntries(m.map(x=>[x,modes[x]]))}]:[];
- options.push({key:'volPot',label:'B · Volume pot',value:b.volPot,values:Object.fromEntries(pots.map(v=>[v,v+' kΩ']))});
+ options.push({key:'volPot',label:'B · Volume pot',value:b.volPot,values:Object.fromEntries([...new Set([...pots,b.volPot])].map(v=>[v,v+' kΩ'+(pots.includes(v)?'':' · Entered')]))});
  const session={
   title:'Adjust B',side:pair.side,tuning:pair.tuning,
   dials:[['volume','Volume'],...(b.cap?[['tone','Tone']]:[])].map(([key,label])=>({key,label:'B · '+label,value:b[key],step:.1})),options,

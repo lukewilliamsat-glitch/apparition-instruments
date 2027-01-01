@@ -1,7 +1,7 @@
 // Activate the Forge comparison only for a recognised, strictly decoded link.
 if(location.hash.startsWith('#pickups')){
  try{
-  const {listen}=await import('./pickups.mjs?v=249');
+  const {listen}=await import('./pickups.mjs?v=253');
   listen(location.hash);
  }catch{
   const note=document.createElement('p');note.setAttribute('role','alert');

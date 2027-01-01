@@ -70,3 +70,9 @@
  body.bm-print #batch-match thead{display:table-header-group}
  body.bm-print #batch-match .bm-plot{print-color-adjust:exact}
 }
+
+#batch-match .bm-handoff:not(:empty){padding:16px;border:1px solid var(--rule);background:#ede0c4a3}
+#batch-match .bm-pickers{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;margin-bottom:15px}
+#batch-match .bm-handoff a{font:600 15px/1.5 var(--sans);color:#63350e;text-decoration:underline;text-underline-offset:4px;padding:5px 0;margin-right:12px}
+@media(max-width:600px){#batch-match .bm-pickers{grid-template-columns:minmax(0,1fr)}}
+@media print{#batch-match .bm-handoff{display:none!important}}

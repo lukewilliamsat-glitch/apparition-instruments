@@ -1,7 +1,7 @@
 {
   "base": "0220ca2356d5c6bfed08e17036664d7733d2471d487d813502cfa30de8ddcaaf",
   "base_tag": "R245",
-  "candidate": "f638a7fce276c8f913f521159b4a1aae0c88d882bc395e100699aa76e547c314",
+  "candidate": "0f9e472c13ce9434575bd48579c626e9ab536c8c79155037270cda9f20a75af9",
   "files": {
     "account/collection.mjs": {
       "after": "4ca69817e2980b22de54b0cdf3a0b3ee58970b058b8d3cf10dec4ed500179f74",
@@ -16,6 +16,36 @@
     "account/workshop.css": {
       "after": "93f1131ef320bf04e8279c7cec81d49c86fe3146898f203508d5b6e65ad4da59",
       "before": "6592eb390a5f62dd550934dbe03324d727ea9547e87184c9ab7d9c96d6e12d7e",
+      "operation": "replace"
+    },
+    "circuit-forge/iv/bench.mjs": {
+      "after": "e6fd9fcb3f4256ae91051638e6449d674dafc78c524766e602f829ca050981e8",
+      "before": "e0cdb85c165332c387428b2eb7336665ae43dbb8f982fed60ebeed1a2f817bc6",
+      "operation": "replace"
+    },
+    "circuit-forge/iv/experiments.mjs": {
+      "after": "8a5c5b8b1346b5d75b64f92a8e7ee754df42fcb662c33c0a6e83c2fbc5c85bac",
+      "before": "076e32792debb376f12d188bf264f2b36070d8546d7413c1b06a59889cebe0ce",
+      "operation": "replace"
+    },
+    "circuit-forge/iv/launch.mjs": {
+      "after": "e9280fde1ef77aa7ded39469212b24092f88c1b02a44f917cfec0888abd19404",
+      "before": "7e21b913881dea900a762a0ffc7ec94dae79632d89b7fa29b194cc2bea19b696",
+      "operation": "replace"
+    },
+    "circuit-forge/iv/model.mjs": {
+      "after": "c35ac2b411dba2afb0f80e9ba1cf3ddd115bed997a1820f21a1b482f0c9bf97a",
+      "before": "b263258f1c37e4ea400807e8d90c18ae96d626ce556504c8324c31a4af080a7b",
+      "operation": "replace"
+    },
+    "circuit-forge/iv/study-panel.mjs": {
+      "after": "b16e71b350f9a6617e449c28de47ae7788798a2d52fe4f02086ca8e180ea589e",
+      "before": "04b2729e99a3218ce7bbaf4c62af5330c895d8679ec5f3627f9dd91e5b09b2b3",
+      "operation": "replace"
+    },
+    "circuit-forge/iv/wiring.mjs": {
+      "after": "188c910e37334a9d8370362de1aa5ca413af94b42211218c04c9b49cc4664bb0",
+      "before": "7da571ab63fe1c5511a7c0d83bcf25053d2662704c98e40ae5894d9a3d56632f",
       "operation": "replace"
     },
     "components/compare-model.mjs": {
@@ -63,18 +93,23 @@
       "before": null,
       "operation": "add"
     },
+    "grimoire/batch-forge.mjs": {
+      "after": "5781adb9e621c1a05068edb19441755909b1e754a1629f76d389147d19f08a56",
+      "before": null,
+      "operation": "add"
+    },
     "grimoire/batch-model.mjs": {
       "after": "f87caecbdc58184bc2274c89872ee9b4bcfbbbd859ca5f144e6909033e9a0959",
       "before": null,
       "operation": "add"
     },
     "grimoire/batch.css": {
-      "after": "b4287b6e0e89c39c93429c4af35b1429f2e6bfe2f5512f4d6116559c22531bb3",
+      "after": "f0d47a6be9fe21762757d1a260e73aa097b2a06fe5cca4727d69a7726ec7b8e8",
       "before": null,
       "operation": "add"
     },
     "grimoire/batch.mjs": {
-      "after": "0779f1960a944e34894f9d720aa60cf9825daa9a4bb8fc62bcaf2d60dd8e9c62",
+      "after": "f9b47ce669e290703c0f3f712df96017cd076fa10a0e1be417a34c8feffb3415",
       "before": null,
       "operation": "add"
     },
@@ -94,17 +129,17 @@
       "operation": "add"
     },
     "listening-room/entry.mjs": {
-      "after": "f93fbecc4d8ce125e2b86c6eec3daa3dfc3a8157ecab1ac734a548578874abf3",
+      "after": "23838ea6bc6b36f1321099b80c2d7ab45868c02ab4be52913463072c22e563ad",
       "before": "00c68b2d7a2ac5acebfab1430941e8d3138e504a5bcc0b2a949d4943e6b9c580",
       "operation": "replace"
     },
     "listening-room/index.html": {
-      "after": "acb21448fbca5ed57247b7181bedec1f01ffde1ab6f17cbc79cb32bbb38480c3",
+      "after": "474c1769be8ece5f36bf1ff3d383aacdc1a11600ef9b20603427f4e5f2cf5445",
       "before": "656622a62d000dae1a374564917710b9a2f372dff4eb7b1aa4fa8e494945d4af",
       "operation": "replace"
     },
     "listening-room/pickups.mjs": {
-      "after": "ffbf9f2a7d70ce80a77f14b2f76311e5c57321f688a89f391ada6721e3172628",
+      "after": "766c5af31de02d7705eaf78ef86d5c41d26394dbe0ab98476f5b5d5d37a9230b",
       "before": "47c2133b376258b02312c5cc720326f163484d068ee63786b66dd433471886e8",
       "operation": "replace"
     },
@@ -119,8 +154,13 @@
       "operation": "replace"
     },
     "luthier-hub/matching-guitar-pots-and-capacitors/index.html": {
-      "after": "75d75a96fcd28286241e6467bd69840476d03366854bb64cf99cb861ea8be104",
+      "after": "14259bfa9b8b4a24848f753d0241789161340331b564578d1b756b12787e0cca",
       "before": "f1b6870ecaeb9d8af565c97814c388824c385bd9d9bd1c9d99290ae49edfb499",
+      "operation": "replace"
+    },
+    "workshop/notebook.mjs": {
+      "after": "1c860be422fa61411f744c0c9d3508ef19bf9c3f98472fb04babf4848f32e516",
+      "before": "fe288dc33a7e27ae5fd687bd88cd0550ad94152dff2e34e0ac7251a4c0f0b678",
       "operation": "replace"
     },
     "workshop/studio/bench-sheet.css": {
@@ -368,6 +408,16 @@
       "before": "65dbfea63bb6d8608e87df3209f075368db3c98542a64d0290cd4caaf9206091",
       "operation": "replace"
     },
+    "workshop/tone-form.mjs": {
+      "after": "495fc0c939a14fb3ebfce45f2e57e3294f0e9d408ad643aaf01eaa601b63aca1",
+      "before": "7692c24104ef900fc9115c0a9c014b441bf5003b45dd88a78ab0c25ef2fef24a",
+      "operation": "replace"
+    },
+    "workshop/tone-store.mjs": {
+      "after": "5fdbb455aa19c3bf5aa36f336cddc24c5a9d95156ca8df2e585e5c08c77eaf1c",
+      "before": "ff60c4b584cb46fc8d233581557b6ca7a09ccfcf70702f04d67641c36ce98a8f",
+      "operation": "replace"
+    },
     "workshop/vault-editor.mjs": {
       "after": "bba441cbbc9ee325d2aa7284f5192321ce0afda5b7d642913372634253fc770a",
       "before": "2d76c2a25aafb25bb43c70e836c81a183181cbd92cbbbcb061769ac539f2d005",
@@ -379,5 +429,5 @@
       "operation": "replace"
     }
   },
-  "tag": "R252"
+  "tag": "R254"
 }

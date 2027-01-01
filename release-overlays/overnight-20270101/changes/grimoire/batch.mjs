@@ -11,12 +11,30 @@ function add(parent,tag,s,cls){
 }
 const percent=v=>v!==0&&Math.abs(v)<.0005?(v<0?'−':'')+'<0.001%':(v<0?'−':'')+Math.abs(v).toFixed(3)+'%';
 const display=n=>Number(n.toPrecision(12)).toString();
+const model=document.createElement('button'),holder=document.createElement('div');
+model.type='button';model.textContent='Model a set in Signal Forge';holder.className='bm-handoff';
+q('.bm-export').append(model);q('.bm-export').after(holder);
+let attempts=0;
+model.onclick=async()=>{
+ const batch=result,token=generation;
+ if(!batch?.groups.length)return;
+ model.disabled=true;
+ try{
+  const name='./batch-forge.mjs?v=253'+(attempts?'&retry='+attempts:'');
+  const {mountStudy}=await import(name);
+  if(batch!==result||token!==generation)return;
+  mountStudy(holder,batch);model.hidden=true;
+ }catch{
+  attempts++;
+  if(batch===result&&token===generation)holder.textContent='Signal Forge could not load. Try again or export the readings.';
+ }finally{model.disabled=false}
+};
 const drafts=new Map(),histories=new Map();
 let unit='nF',generation=0,result=null;
 const defaults=u=>({unit:u,size:2,ideal:['22','0.022','180','500','500000'][units.indexOf(u)],spec:['kΩ','Ω'].includes(u)?'10':'5',limit:'2',raw:''});
 const read=()=>({unit,size:Number(f.size.value),ideal:f.ideal.value.trim(),spec:f.spec.value.trim(),limit:f.limit.value.trim(),raw:f.raw.value});
 function invalidate(){
- generation++;result=null;note('');q('.bm-output').hidden=true;
+ generation++;result=null;holder.replaceChildren();model.disabled=false;model.hidden=true;note('');q('.bm-output').hidden=true;
  action('table').replaceChildren();action('chart').replaceChildren();
 }
 function apply(model){
@@ -67,7 +85,7 @@ function draw(r){
  action('title').textContent=tally+' matched '+term+(tally===1?'':'s')+' from '+r.total+' parts';
  action('summary').textContent=ideal+' '+unit+' ±'+spec+'% · Match limit '+limit+'%'+(tally?' · Widest set '+percent(r.worst):'')+
   ' · '+r.held.length+' in tolerance, left over · '+r.outside.length+' outside tolerance';
- chart(r);
+ model.hidden=!tally;chart(r);
  const host=action('table');
  function block(title){
   const table=add(host,'table');add(table,'caption',title);
