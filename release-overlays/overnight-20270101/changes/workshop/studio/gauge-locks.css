@@ -1,0 +1,27 @@
+#setup-lab .gl-frame{margin-top:18px;background:linear-gradient(105deg,#28231c,#1b1a18);border:1px solid var(--sl-edge);border-radius:14px}
+#setup-lab .gl-frame>summary{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px;cursor:pointer;list-style:none;text-decoration:none;padding:var(--sl-pad)}
+#setup-lab .gl-frame>summary::-webkit-details-marker{display:none}
+#setup-lab .gl-frame>summary::after{content:'+';font:400 24px/1 var(--rs-mono);color:var(--sl-gold)}
+#setup-lab .gl-frame[open]>summary::after{content:'−'}
+#setup-lab .gl-frame>summary strong{font:500 clamp(19px,2cqw,26px)/1.25 Inter,system-ui,sans-serif;letter-spacing:-.025em;margin-right:auto;color:var(--sl-gold)}
+#setup-lab .gl-summary{font:400 14px/1.5 var(--rs-mono);color:var(--rs-muted);overflow-wrap:anywhere;flex:0 1 auto}
+#setup-lab .gl-inner{padding:0 var(--sl-pad) var(--sl-pad)}
+#setup-lab .gl-inner p{font-size:15px}
+#setup-lab .gl-strings{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:18px 0}
+#setup-lab .gl-strings button{display:flex;flex-direction:column;align-items:center;gap:4px;background:#151510;padding:10px 3px;color:var(--rs-muted)}
+#setup-lab .gl-strings button[aria-pressed=true]{border-color:#a2ecd4;color:#b2f3db;background:#1a352a}
+#setup-lab .gl-strings span{font-size:13px;font-weight:500;text-align:center}
+#setup-lab .gl-strings strong{font:600 clamp(20px,2cqw,25px)/1.4 var(--rs-mono);color:var(--rs-ink)}
+#setup-lab .gl-strings button[aria-pressed=true] strong{color:inherit}
+#setup-lab .gl-tools,#setup-lab .gl-select{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+#setup-lab .gl-tools{justify-content:space-between;gap:12px 24px}
+#setup-lab .gl-tools label{min-width:min(215px,100%)}
+#setup-lab .gl-note{margin-top:14px;font-size:14px}
+#setup-lab .gl-tools [data-choice=clear]{background:transparent;border-color:transparent;text-decoration:underline;text-underline-offset:4px}
+#setup-lab .gl-jump{margin:5px 0 12px;padding:7px 10px;max-width:100%;text-align:left;font-size:14px}
+#setup-lab .gl-jump[hidden]{display:none}
+@container slab (max-width:740px){
+ #setup-lab .gl-strings{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #setup-lab .gl-tools label{width:100%}
+ #setup-lab .gl-frame>summary .gl-summary{order:3;flex-basis:100%}
+}

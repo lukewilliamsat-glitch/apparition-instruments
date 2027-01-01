@@ -346,7 +346,7 @@ doctorHost.addEventListener('click',event=>{
  setupHost.dispatchEvent(new Event('studio:reveal',{bubbles:true}));
  if(lab)lab.trouble();else requestTrouble=true;
 });
-function loadSetup(){setupModule??=loadPart('./setup-lab.mjs?v=210').then(({mountSetupLab})=>{
+function loadSetup(){setupModule??=loadPart('./setup-lab.mjs?v=248').then(({mountSetupLab})=>{
  setupHost.removeAttribute('aria-busy');
  lab=mountSetupLab(setupHost,{
   applyStrings:b=>{

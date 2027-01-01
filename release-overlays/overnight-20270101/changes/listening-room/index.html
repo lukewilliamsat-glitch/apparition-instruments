@@ -1,0 +1,123 @@
+<!doctype html><html lang="en-GB"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Listening Room | Apparition Instruments</title>
+<meta name="description" content="Compare a guitar riff or your own recording through passive or active pickup loads. Switch live, take a blind test or pluck six virtual strings.">
+<meta name="theme-color" content="#100f0e"><link rel="icon" href="/favicon.svg"><link rel="canonical" href="https://apparitioninstruments.co.uk/listening-room/">
+<link rel="preload" href="/monolith/Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/monolith/Regular_Italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/visual/velocity/85b2298e46e444e2.css">
+<link rel="stylesheet" href="/visual/velocity/r92/be3f86c80c61df87.css">
+
+<script type="module" src="/site.mjs?nf=71c1"></script>
+<script type="module" src="/visual/unity/3adacb86068fecc3/navigation.mjs"></script>
+<script type="module" src="./entry.mjs?v=249"></script>
+
+
+<style id="velocity-mobile">
+@media screen and (max-width:1180px){
+ body[data-unity].site-ui>.site-header :is(.menu-button,.basket-link){min-height:44px;min-width:44px}
+ body[data-unity].site-ui>#mobile-nav:not([hidden]){gap:4px;align-content:start;overscroll-behavior-y:contain;scroll-padding-block:8px max(16px,env(safe-area-inset-bottom));padding-bottom:max(16px,env(safe-area-inset-bottom))}
+ body[data-unity].site-ui>#mobile-nav :is(a,summary){min-height:44px;display:flex;align-items:center}
+ body[data-unity].site-ui>#mobile-nav .components-menu a{padding-block:6px}
+}
+@media screen and (max-width:760px){
+ body.site-ui main :is(input[type=search],input[type=email],input[type=text],input[type=number],textarea,select){font-size:16px;scroll-margin-block:5rem}
+ body.site-ui main :is(.architect-modes button,.u-inspect,#tool-finder button,#tf-query,.installation-action,#installation-passport){min-height:44px;touch-action:manipulation}
+ body.kit-page .kit-main .installation-action{white-space:normal;overflow-wrap:anywhere}
+ html:has(>body.kit-page){scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
+ #monolith #ph-home .mn-viewbar button{min-width:44px;min-height:44px;width:44px;height:44px;touch-action:manipulation}
+}
+@media screen and (max-width:365px){
+ body[data-unity].site-ui>.site-header{padding-inline:3.5%;gap:7px}
+ body[data-unity].site-ui>.site-header .brand-logo{width:clamp(100px,33vw,118px);min-width:0}
+}
+</style>
+</head><body data-unity="monolith" class="commercial-page site-ui ui-commercial">
+<a class="skip" href="#room">Skip to the instrument</a><header class="site-header"><a class="brand-logo" href="/" aria-label="Apparition Instruments home"><img srcset="/visual/ascension/fb60bdcd5d1d0c5b/apparition-logo.webp 1x" src="/assets/apparition-logo.png" alt="Apparition Instruments" width="2048" height="2048" decoding="async"></a><nav aria-label="Main navigation"><details class="nav-components"><summary>Components</summary><div class="components-menu"><a href="/components/potentiometers/"><span class="nav-category-number">01</span><span><strong>Potentiometers</strong><small>Control starts here.</small></span></a><a href="/components/capacitors/"><span class="nav-category-number">02</span><span><strong>Capacitors</strong><small>Choose the value.</small></span></a><a href="/components/treble-bleeds/"><span class="nav-category-number">03</span><span><strong>Treble Bleeds</strong><small>Keep the clarity.</small></span></a><a href="/components/">View All Components →</a></div></details><a href="/wiring-kits/">Wiring Kits</a><a href="/services/">Services</a><a href="/interactive-tools/">Interactive Tools</a><a href="/luthier-hub/">Luthier Hub</a><a href="/account/">Account</a></nav><a class="basket-link" href="/basket/"><svg width="18" height="20" viewBox="0 0 20 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35"><path d="M2.5 6.5h15L19 20H1z"/><path d="M6 9V6a4 4 0 0 1 8 0v3"/></svg>Basket <span data-basket-count>0</span></a><button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-nav">Menu <span aria-hidden="true">+</span></button></header><nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden><details class="nav-components"><summary>Components</summary><div class="components-menu"><a href="/components/potentiometers/"><span class="nav-category-number">01</span><span><strong>Potentiometers</strong><small>Control starts here.</small></span></a><a href="/components/capacitors/"><span class="nav-category-number">02</span><span><strong>Capacitors</strong><small>Choose the value.</small></span></a><a href="/components/treble-bleeds/"><span class="nav-category-number">03</span><span><strong>Treble Bleeds</strong><small>Keep the clarity.</small></span></a><a href="/components/">View All Components →</a></div></details><a href="/wiring-kits/">Wiring Kits</a><a href="/services/">Services</a><a href="/interactive-tools/">Interactive Tools</a><a href="/luthier-hub/">Luthier Hub</a><a href="/account/">Account</a><a href="/basket/">Basket</a></nav>
+
+<main id="room">
+ <div class="room-head">
+  <div><div class="legend"><a href="/interactive-tools/">Interactive tools</a><i></i>Signal Forge</div>
+  <h1>The Listening <em>Room.</em></h1></div>
+  <p>One performance, two circuits. Switch as you play to hear what a treble bleed or tone cap changes.</p>
+ </div>
+ <noscript>Turn on JavaScript for the playable instrument, or <a href="/luthier-hub/">browse the guitar guides</a>.</noscript>
+ <div class="lr-modes" role="group" aria-label="Listening mode" hidden>
+  <button type="button" data-loops aria-pressed="true">Riff player</button>
+  <button type="button" data-strings aria-pressed="false">Single strings</button>
+ </div>
+ <section id="lr-player" aria-label="Live circuit comparison" hidden></section>
+ <section class="deck" tabindex="-1" aria-label="Playable guitar and circuit comparison">
+  <div class="stage">
+   <div class="strip">
+    <span><i class="lamp"></i> <b id="now">Pick a string</b></span>
+    <label><span class="sr">Guitar tuning</span><select id="tuning"><option value="standard">Standard E</option><option value="half">E♭ standard</option><option value="whole">D standard</option><option value="cSharp">C♯ standard</option><option value="cStandard">C standard</option><option value="bStandard">B standard</option><option value="dropD">Drop D</option><option value="dropCs">Drop C♯</option><option value="dropC">Drop C</option><option value="dropB">Drop B</option><option value="dropA">Drop A</option><option value="openC">Open C</option><option value="openD">Open D</option><option value="openG">Open G</option><option value="dadgad">DADGAD</option></select></label>
+   </div>
+   <div class="instrument" role="group" aria-label="Pluck a string from high to low">
+    <div class="timber" aria-hidden="true"></div>
+    <div class="board" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="pickup" aria-hidden="true"><div class="coils"><div><i></i><i></i><i></i><i></i><i></i><i></i></div><div><i></i><i></i><i></i><i></i><i></i><i></i></div></div><i></i><i></i><i></i><i></i></div>
+    <div class="bridge" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="keys"><button type="button" data-index="0" style="--g:1.1px" aria-label="Pluck string 1, E" aria-keyshortcuts="1"><span class="tag"><small>1</small><b>E</b></span><span class="steel"></span></button><button type="button" data-index="1" style="--g:1.4px" aria-label="Pluck string 2, B" aria-keyshortcuts="2"><span class="tag"><small>2</small><b>B</b></span><span class="steel"></span></button><button type="button" data-index="2" style="--g:1.75px" aria-label="Pluck string 3, G" aria-keyshortcuts="3"><span class="tag"><small>3</small><b>G</b></span><span class="steel"></span></button><button type="button" data-index="3" style="--g:2.3px" aria-label="Pluck string 4, D" aria-keyshortcuts="4"><span class="tag"><small>4</small><b>D</b></span><span class="steel"></span></button><button type="button" data-index="4" style="--g:3.1px" aria-label="Pluck string 5, A" aria-keyshortcuts="5"><span class="tag"><small>5</small><b>A</b></span><span class="steel"></span></button><button type="button" data-index="5" style="--g:3.7px" aria-label="Pluck string 6, E" aria-keyshortcuts="6"><span class="tag"><small>6</small><b>E</b></span><span class="steel"></span></button>
+    </div>
+   </div>
+   <div class="rail"><span class="hint">Focus guitar · <kbd>1</kbd> – <kbd>6</kbd></span><span class="touchhint">Tap any string</span>
+    <span id="speaker" role="status">Start with your sound low</span>
+    <button type="button" id="mute" aria-label="Stop sound"><i></i> Stop</button>
+   </div>
+  </div>
+  <div class="mix">
+    <div class="legend">Compare circuits</div>
+    <div class="pair">
+     <button type="button" data-slot="a" aria-pressed="true"><i></i><b>Play A</b><small>Stock</small></button>
+     <button type="button" data-slot="b" aria-pressed="false"><i></i><b>Play B</b><small>Modified</small></button>
+    </div>
+    <div class="shared"><label class="control"><span>Volume</span><output for="volume">7</output><input aria-label="Volume" id="volume" type="range" min="0" max="10" step="1" value="7"></label><label class="control"><span>Tone</span><output for="tone">10</output><input aria-label="Tone" id="tone" type="range" min="0" max="10" step="1" value="10"></label>
+    </div>
+    <div class="edit"><label>B · Treble bleed<select id="bleed"><option value="none">None</option><option value="prs">180 pF</option><option value="cap">1 nF</option><option value="duncan" selected>1 nF ∥ 150 kΩ</option></select></label>
+    <label>B · Tone cap<select id="cap"><option>10 nF</option><option>15 nF</option><option selected>22 nF</option><option>33 nF</option><option>47 nF</option></select></label></div>
+    <div class="stock">A · 22 nF, no treble bleed <button type="button" id="reset">Reset</button></div>
+  </div>
+ </section>
+ <div id="lr-bridge" hidden>
+  <div>
+   <div class="legend">Les Paul · Neck controls</div>
+   <div id="lr-spec"></div>
+   <p>Use Bench tests to check your finished wiring. Audio and blind results stay here.</p>
+  </div>
+  <a id="lr-studio" target="_blank" rel="noopener noreferrer" aria-describedby="lr-spec" title="Open the selected circuit in a new tab">
+   <span></span>
+   <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M5 4h11v11"/></svg>
+  </a>
+ </div>
+ <div class="presets" role="group" aria-label="Listening examples"><span class="legend">Try a comparison</span>
+  <button type="button" data-preset="rollback" aria-pressed="true">Treble bleed</button>
+  <button type="button" data-preset="subtle" aria-pressed="false">180 pF lift</button>
+  <button type="button" data-preset="dark" aria-pressed="false">22 vs 47 nF</button>
+  <button type="button" data-preset="wide" aria-pressed="false">Full volume</button>
+ </div>
+ <section class="readout" aria-labelledby="read-title">
+  <div class="explain"><div class="legend">Neck humbucker <i></i> Modern wiring</div>
+   <h2 id="read-title">Behind the <em>sound.</em></h2>
+   <p id="listen"></p>
+   <div class="room-actions"><a class="forge-link" id="handoff" href="/circuit-forge/?mode=signal" target="_blank" rel="noopener">Open B in Signal Forge ↗</a>
+   <button type="button" id="share">Copy comparison link</button></div>
+   <span class="sr" id="shared" role="status"></span>
+   <input id="manual" readonly hidden aria-label="Select and copy this comparison link">
+  </div>
+  <div class="scope">
+   <div class="headings"><span>A &nbsp; Stock</span><span>B &nbsp; Modified</span><b id="delta"></b></div>
+   <svg id="plot72" viewBox="0 0 530 185" role="img" aria-label="Modelled pickup response in decibels from 20 Hz to 20 kHz" xmlns="http://www.w3.org/2000/svg"></svg>
+   <label class="probe">Inspect frequency <input type="range" min="0" max="1000" id="inspect" value="725" aria-label="Inspect frequency on logarithmic axis"><output for="inspect"></output></label>
+   <div class="values" id="readings"></div>
+  </div>
+ </section>
+ <details class="model"><summary>How the listening model works</summary>
+ <p>The riff player loops one performance through both modelled responses. It switches with a short crossfade, keeping the level difference between circuits. The lines show circuit gain. The moving bars show relative output energy by frequency on a separate scale. Reduced motion keeps the lines and removes the animation.</p>
+ <p>The blind test shuffles the two circuits and hides their names and graphs. Pick a favourite or choose no difference. Shared links include the circuit settings and tuning only, with no audio or blind results.</p>
+ <p>In ABX, identify the hidden sample by ear. A and B stay fixed and X is assigned independently on each round. Match at 1 kHz reduces one response to match the other at that frequency. Overall loudness may still differ.</p>
+ <p>In single-string mode, each note starts as the same synthesised pluck for the string you chose. Signal Forge sets the level of each harmonic using a passive neck humbucker model. A and B share the volume and tone positions, so a treble bleed can change loudness as well as brightness. Pluck again after adjusting a control.</p>
+ <p>The model uses an 8.2 kΩ, 4.5 H, 120 pF pickup, two 500 kΩ audio pots, 500 pF of cable and a 1 MΩ input. The graph shows output relative to the pickup source. The sound also depends on your speakers. It’s an illustration of the circuit, without an amp, cabinet or microphone.</p>
+ <p>With the single-string guitar or its play buttons focused, use the number keys 1 to 6 to pluck the open strings. Press Escape to stop. A and B replay the last string. No microphone, account or recording is required.</p></details>
+ <nav class="room-next" aria-label="Guitar resources"><a href="/circuit-forge/#pickups">Pickup Lab ↗</a><a id="to-bench" href="/workshop/">Take this setup to the bench ↗</a><a href="/luthier-hub/treble-bleeds/">Treble bleed guide ↗</a><a href="/interactive-tools/#pickup-check">Check your pickups ↗</a><a href="/components/capacitors/">Browse capacitors ↗</a></nav>
+</main><footer><a class="brand-logo" href="/" aria-label="Apparition Instruments home"><img srcset="/visual/ascension/fb60bdcd5d1d0c5b/apparition-logo.webp 1x" src="/assets/apparition-logo.png" alt="Apparition Instruments" width="2048" height="2048" decoding="async"></a><p>© <span data-year>2026</span> Apparition Instruments Ltd.<br>Nottingham, United Kingdom.</p><div class="footer-links"><a href="/news/">News</a><a href="/contact/">Contact Us</a><a href="/faq/">FAQ</a><a href="/terms/">Terms and Conditions</a><a href="/privacy/">Privacy Policy</a><a href="/admin/">Admin</a></div></footer></body></html>

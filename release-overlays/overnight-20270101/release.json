@@ -1,7 +1,7 @@
 {
   "base": "0220ca2356d5c6bfed08e17036664d7733d2471d487d813502cfa30de8ddcaaf",
   "base_tag": "R245",
-  "candidate": "772b1b06891a279dee3f265ec6d6b16f166a1aeb546256289ab4349496a0aa59",
+  "candidate": "05ffbe05a9c497e933fb5cc3a81b9527d41dae4629f94a1720bda253b5b84bfa",
   "files": {
     "account/collection.mjs": {
       "after": "4ca69817e2980b22de54b0cdf3a0b3ee58970b058b8d3cf10dec4ed500179f74",
@@ -38,6 +38,41 @@
       "before": null,
       "operation": "add"
     },
+    "listening-room/abx.css": {
+      "after": "ea1b5581b5596718764d48e39d7a1393a02afcd47df961bd8cd3278fd256d226",
+      "before": null,
+      "operation": "add"
+    },
+    "listening-room/abx.mjs": {
+      "after": "7d74e36b5a87ecc3d85b8f11a2766be3fc45d0a33e79ce3b3fcd68575f29dc4e",
+      "before": null,
+      "operation": "add"
+    },
+    "listening-room/entry.mjs": {
+      "after": "f93fbecc4d8ce125e2b86c6eec3daa3dfc3a8157ecab1ac734a548578874abf3",
+      "before": "00c68b2d7a2ac5acebfab1430941e8d3138e504a5bcc0b2a949d4943e6b9c580",
+      "operation": "replace"
+    },
+    "listening-room/index.html": {
+      "after": "acb21448fbca5ed57247b7181bedec1f01ffde1ab6f17cbc79cb32bbb38480c3",
+      "before": "656622a62d000dae1a374564917710b9a2f372dff4eb7b1aa4fa8e494945d4af",
+      "operation": "replace"
+    },
+    "listening-room/pickups.mjs": {
+      "after": "ffbf9f2a7d70ce80a77f14b2f76311e5c57321f688a89f391ada6721e3172628",
+      "before": "47c2133b376258b02312c5cc720326f163484d068ee63786b66dd433471886e8",
+      "operation": "replace"
+    },
+    "listening-room/player.mjs": {
+      "after": "a93625d51c953aad2fd5d28fc7bf9db7a276ddf83ae77d488fd5c83a4e034837",
+      "before": "437a2edefb378cdad181c39faf3348f9d08cd104e1830bf68d820a0fb9b237ee",
+      "operation": "replace"
+    },
+    "listening-room/room.mjs": {
+      "after": "faa31cd1d81e8f9f2e745861d61de9d5ad39eee27728415a91dda26e6f70fc20",
+      "before": "9b7bff22c5bf6eb18012069a77a6dbe8c32c6a08b70c6d396044533daabd0a2a",
+      "operation": "replace"
+    },
     "workshop/studio/bench-sheet.css": {
       "after": "781a265d342dc1628d4a70f0a2df58205c9b5035221c628526301be9ac352d41",
       "before": "f4ccbfed7fbcf3df3cfd969fffa681aaa11c91cc70a4840095960f4e5da18256",
@@ -48,9 +83,34 @@
       "before": "c4cecd8ae42946f958ce4adbe004c809f4d584af40e22387bc1abbfe759ae11c",
       "operation": "replace"
     },
+    "workshop/studio/gauge-locks.css": {
+      "after": "9ceb29315c1a52977c98c03c57dbefc464c3d8ee35b21b9f7b7ae93d2171289c",
+      "before": null,
+      "operation": "add"
+    },
+    "workshop/studio/gauge-locks.mjs": {
+      "after": "b11ecae5aafb3045664a7451b50e6a161416b0df551e79131346c1249f324a06",
+      "before": null,
+      "operation": "add"
+    },
     "workshop/studio/index.html": {
       "after": "6a856ac1290ed1c7a6aa11ff36f10c508d5c530753dcba7250bf19c27dc37ff3",
       "before": "c5027f5c96dbe5f27d58792d442fb8bcc45edf3292c07e5431cb2637b9345026",
+      "operation": "replace"
+    },
+    "workshop/studio/launch.mjs": {
+      "after": "52615ada8c792410d2e882c379cd165b9f15a6334bf45931fbffa9b9ebb0a79a",
+      "before": "f3f85c6c54e31589c61d7c3e4ed9236e4ce57c3493444cd9ff55b83f5dfb4c68",
+      "operation": "replace"
+    },
+    "workshop/studio/matcher-model.mjs": {
+      "after": "fe44a7db10727004773a686b380ca2193321e38490e6cfefafbc424184cab084",
+      "before": "ede833ccd799f49b8bd645ddb656dccbbd0fef5d0e3be2863a0ecbc199e3f11c",
+      "operation": "replace"
+    },
+    "workshop/studio/matcher.mjs": {
+      "after": "f3d2c5b67703ac72560276bbf249196f73111c042155a6cefef1d39664aa72eb",
+      "before": "54c32ab72cbf8834dee476d0991b9a8e9c07ce03fcb4b6245ae794b7cad2e82f",
       "operation": "replace"
     },
     "workshop/studio/pickup-session.mjs": {
@@ -58,8 +118,18 @@
       "before": null,
       "operation": "add"
     },
+    "workshop/studio/rotation.mjs": {
+      "after": "0a37d9da9337467ec7dc7a30836882bff830ededd420bad501702416d3484881",
+      "before": "673d193aa873e4e14ee2b95b8ba663dbd7ce637ab89ae398c7deadc41c1cb2b8",
+      "operation": "replace"
+    },
+    "workshop/studio/setup-lab.mjs": {
+      "after": "d398cf467c36307a76febbf654a962634356302eda647557c4b4fa00a1ba4703",
+      "before": "bccdd0e81a06c8bc67999b42b977e42ba36ff1bb86e2416c9506f57f1b24d97e",
+      "operation": "replace"
+    },
     "workshop/studio/studio.mjs": {
-      "after": "d5ba839097fa14e26a3c642251cef38b0cc26f6c94e4fd29f9aa5de0a332e3aa",
+      "after": "c1cd55f56358870b03bc52f9a0f76a76a9185676c352eaf44bdcf8b60c18c924",
       "before": "80af4ae988c44a63ef1a59eacccb2efc0b6342d15aa097fb9b26f6d85d905de4",
       "operation": "replace"
     },
@@ -79,5 +149,5 @@
       "operation": "replace"
     }
   },
-  "tag": "R247"
+  "tag": "R249"
 }
