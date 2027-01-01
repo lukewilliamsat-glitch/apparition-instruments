@@ -1,6 +1,6 @@
 import {esc,select,num,input,btn,money,today,fmt} from '../../lab/ui.mjs';
 import {assigned,receipts,stage,stages,statuses,kinds,landed,buildCost,forecast,insight,priorities,ticketStages} from './model.mjs';
-export const names={summary:'Overview',purchasing:'Purchasing',trace:'Traceability',assembly:'Assembly',history:'Build history',finance:'Forecasts',support:'Support',moderate:'Reviews'};
+export const names={summary:'Overview',purchasing:'Purchasing',trace:'Traceability',assembly:'Assembly',history:'Build history',finance:'Forecasts',production:'Production',support:'Support',moderate:'Reviews'};
 const menu=rows=>Object.fromEntries(rows.map(r=>[r.id,r.name])),choices=a=>Object.fromEntries(a.map(k=>[k,k]));
 const list=(rows,view,none='Nothing recorded.')=>rows.length?rows.map(x=>`<div class="row">${view(x)}</div>`).join(''):`<p>${none}</p>`;
 const entry=(key,fields,title)=>`<form class="stack" data-do="${key}">${fields}<button class="primary">${title}</button></form>`;

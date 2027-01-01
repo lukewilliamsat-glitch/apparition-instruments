@@ -1,3 +1,4 @@
+import {workspace} from './planner.mjs';
 import {projection} from './pricing.mjs';
 import {assemble,search,finder,results,handover} from './thread.mjs';
 import {empty,validate,stages} from './model.mjs';
@@ -11,10 +12,11 @@ export async function mountAdminWorkspace({document,auth}){
  const root=document.querySelector('#desk'),events=new AbortController(),{signal}=events;
  let data=empty(),rev=null,dirty=false,tab='summary',focus='',session=null,locked=false,busy=false,queue=[],timer;
  let index=[],position=0,chosen='';
- const warn=e=>{if(dirty&&!locked){e.preventDefault();e.returnValue=''}};
+ const planner=workspace({show,board:()=>data,available:()=>tab==='production'&&!locked&&!busy,authorise:()=>refresh()});
+ const warn=e=>{if((dirty||planner.dirty)&&!locked){e.preventDefault();e.returnValue=''}};
  const lock=()=>{
   if(locked)return;
-  locked=true;events.abort();clearTimeout(timer);dirty=false;data=empty();session=null;queue=[];index=[];chosen="";
+  locked=true;planner.clear();events.abort();clearTimeout(timer);dirty=false;data=empty();session=null;queue=[];index=[];chosen="";
   root.replaceChildren();root.textContent='Workspace locked. Reload and verify access.';
   $('#notice')?.replaceChildren();
  };
@@ -50,7 +52,7 @@ export async function mountAdminWorkspace({document,auth}){
   <div class="actions">${btn('open','Open shared board')+(rev!==null&&dirty?btn('save','Save board','','primary'):'')+btn('export','Export private copy')}</div></div>
   <p>Planning records only. No supplier messages, order changes, stock postings or dispatch. Open the shared board before editing to save online.</p>
   <div class="actions lab-nav">${Object.entries(names).map(([k,n])=>`<button data-do="tab" data-key="${k}" aria-pressed="${tab===k}">${n}</button>`).join('')}</div>
-  <div class="stack">${tab==='history'?finder():panel(data,tab,focus)}</div>`;
+  <div class="stack">${tab==='history'?finder():tab==='production'?planner.view():panel(data,tab,focus)}</div>`;
   if(tab==='history'){
    index=assemble(data,today());
    const pos=index.findIndex(r=>r.build.id===chosen);
@@ -99,6 +101,7 @@ export async function mountAdminWorkspace({document,auth}){
   tell('Decision recorded.');await queueList(r.status)
  }
  actions(root,{
+  ...planner.handlers,
   tab(k){tab=k;focus=k==='support'?'active':'';show();$('[data-key="'+k+'"]',root)?.focus()},
   inspect(id){chosen=id;match();$('#build-view h3')?.focus()},
   range(n){position=Number(n);chosen='';match();$('#chains button[data-do=inspect]')?.focus()},

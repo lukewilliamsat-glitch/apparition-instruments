@@ -264,7 +264,7 @@ export function mountCollection(root,auth,owner){
    const head=el('div',null,'gc-title'),title=el('h3','Guitar Vault');
    title.append(el('span',String(projects.length).padStart(2,'0')));
    const add=el('div',null,'rv-add');
-   add.append(link('Start in Studio ↗','/workshop/studio/'),button('+ Add guitar',()=>edit(),'gc-primary'));
+   add.append(link('Start in Studio ↗','/workshop/studio/'),link('Guitar projects ↗','/lab/projects/'),button('+ Add guitar',()=>edit(),'gc-primary'));
    head.append(title,add);
    root.replaceChildren(head);
    if(!projects.length){

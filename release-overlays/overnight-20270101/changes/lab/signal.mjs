@@ -61,7 +61,7 @@ function draw(){
   ${s.combined?'<p>Both adds '+esc(pickups[extra])+' in parallel on B’s shared controls. Equal in-phase excitation, no string-position cancellation. Graph only.</p>':extra?'<p>Parallel overlay requires passive sources.</p>':''}
   <small>Electrical model with nominal or edited inputs. Pickup output, playing position and preamp voicing can differ.</small>`;
   $('#plot').innerHTML=grid;
-  $('#out').innerHTML=`<div class="actions"><a class="btn primary" href="/listening-room/${hash}" target="_blank" rel="noopener">Listen to A / B →</a>${btn('print','Print report')+btn('csv','Export CSV')}</div>`;
+  $('#out').innerHTML=`<div class="actions"><a class="btn primary" href="/listening-room/${hash}" target="_blank" rel="noopener">Listen to A / B →</a><a href="/lab/projects/${hash}">Save to project →</a><a href="/lab/response/${hash}">Response lab</a><a href="/lab/build/${hash}">Plan controls</a>${btn('print','Print report')+btn('csv','Export CSV')}</div>`;
   recs=suggest(state.b,goal);
   $('#tips').innerHTML=`<p>Relative change in 3.2 kHz vs 320 Hz${goal==='retain'?' with both volumes at 5':''}. Ranked by proximity to a 2 dB change.</p>`+(recs.slice(0,3).map((r,i)=>`<div class="line row"><b>${r.label} · ${r.change>0?'+':''}${r.change.toFixed(2)} dB</b>${btn('apply','Try on B',i)}</div>`).join('')||'<p>No meaningful passive change at these settings. Try another goal, open the volume or adjust the tone.</p>');
   prices();

@@ -132,6 +132,24 @@ async function main(){
    form.reset();tell('Review submitted for moderation.')
   }
  });
+ const incoming=new URLSearchParams(location.search).get('plan');
+ if(incoming){
+  try{
+   const {receive,stagingKey}=await import('./build/model.mjs');
+   const pending=sessionStorage.getItem(stagingKey);
+   if(!pending)throw Error('Reopen your list from the parts planner.');
+   const {catalogue:fresh}=await import('../workshop/studio/shop-io.mjs');
+   const latest=listed((await fresh(false)).records);
+   receive(pending,incoming,latest,Date.now());
+   const transfer=receive(pending,incoming,rows,Date.now());
+   sessionStorage.removeItem(stagingKey);
+   Object.assign(rig,transfer.targets);
+   for(const [name,value] of Object.entries(rig))$('#rig').elements.namedItem(name).value=value;
+   lines=transfer.lines;selected=find(lines[0].id);epoch++;
+   tell('Controls loaded. Review physical fit and total before adding to your basket.')
+  }catch(e){tell('Transfer stopped. '+e.message)}
+  history.replaceState(null,'',location.pathname)
+ }
  inspect();
  if(requested&&selected?.id.toLowerCase()!==requested)tell('The linked listing is unavailable. Showing the first available part.')
 }

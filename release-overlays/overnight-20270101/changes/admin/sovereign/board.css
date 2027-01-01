@@ -16,3 +16,14 @@
 #sovereign .sensitivity th:first-child{text-align:left}
 #sovereign .pair>*{min-width:0}
 #sovereign #build-view h3{margin-top:20px}
+
+#sovereign #batch{display:grid;gap:16px;min-width:0}
+#sovereign #batch .split{grid-template-columns:minmax(310px,1fr) minmax(0,1.34fr)}
+#sovereign #batch .scroll{width:100%;max-width:100%;overflow:auto}
+#sovereign #batch caption{color:#f7d3a1;text-align:left;padding:10px 0;font-weight:600}
+#sovereign #batch table{font-size:14px;font-variant-numeric:tabular-nums}
+#sovereign #batch :is(th,td){padding:9px 7px;min-width:74px;max-width:220px;overflow-wrap:anywhere;white-space:normal}
+#sovereign #batch th{color:#edce8b}
+#sovereign #batch .fields{grid-template-columns:repeat(auto-fit,minmax(min(147px,100%),1fr))}
+#sovereign #batch :is(select,input){max-width:100%}
+@media(max-width:1020px){#sovereign #batch .split{grid-template-columns:1fr}}
