@@ -1,7 +1,7 @@
 {
   "base": "0220ca2356d5c6bfed08e17036664d7733d2471d487d813502cfa30de8ddcaaf",
   "base_tag": "R245",
-  "candidate": "8cf08011e269079df3b70d252dba48710906432b2e2bab99ca1818a0d3200655",
+  "candidate": "5bb83a680c7eb8ac078a0dad8c37e34aa717941e6edd72c8ae165ad4b059bb4b",
   "files": {
     "account/collection.mjs": {
       "after": "4ca69817e2980b22de54b0cdf3a0b3ee58970b058b8d3cf10dec4ed500179f74",
@@ -209,7 +209,7 @@
       "operation": "replace"
     },
     "luthier-hub/reference.css": {
-      "after": "a1aeee42fc07bf3f5be45efd3ad6a7eeb3e3e69e4d0bb4a01503981f19d0b2f2",
+      "after": "f5472b892f2b6623e1eec528ed7dae2a62d566f83e43b2cec1e3043d0e8c3caa",
       "before": "5e6663d6dcfd4c8dec018a070e0841e63f61b486cbf4c8ca0861b01112a5321d",
       "operation": "replace"
     },
@@ -544,5 +544,5 @@
       "operation": "replace"
     }
   },
-  "tag": "R259"
+  "tag": "R260"
 }

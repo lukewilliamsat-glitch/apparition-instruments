@@ -125,9 +125,72 @@
 @media(max-width:768px){.hub-reference-surface.hub-reference-supplement{padding:20px}}
 
 /* Keep inline article references distinct even when their colours are similar. */
-#main.knowledge-main .article-copy :is(dd,p,li) a[href]:not([class]){
+#main:is(.knowledge-main,.hub-reference-surface) .article-copy :is(dd,p,li) a[href]:not([class]){
  text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.18em;
 }
-#main.knowledge-main .article-copy :is(dd,p,li) a[href]:not([class]):is(:hover,:focus-visible){
+#main:is(.knowledge-main,.hub-reference-surface) .article-copy :is(dd,p,li) a[href]:not([class]):is(:hover,:focus-visible){
  text-decoration-thickness:.14em;
+}
+
+/* Keep related guides, tools and a specific Forge example easy to tell apart
+   in both article templates. Never depend on a font containing an arrow glyph. */
+#main .hub-next .hub-next-grid {
+ display:flex;flex-wrap:wrap;gap:clamp(22px,3vw,40px);
+ margin:24px 0 12px;
+}
+#main .hub-next .hub-next-grid>div {
+ flex:1 1 16rem;min-width:0;border-top:1px solid #bcae93;padding-top:18px;
+}
+#main .hub-next .hub-next-grid h3 {
+ font-size:1.12rem;line-height:1.35;margin:0 0 14px;
+}
+#main .hub-next .hub-next-grid :is(ul,p){margin:0 0 16px}
+#main .hub-next .hub-next-grid li+li{margin-top:6px}
+#main .hub-next .hub-next-grid a[href] {
+ color:#614619;text-decoration:underline;text-decoration-thickness:1px;
+ text-underline-offset:.21em;text-decoration-skip-ink:auto;
+}
+#main .hub-next .hub-next-grid a[href]:is(:hover,:focus-visible){
+ color:#201d17;text-decoration-thickness:2px;
+}
+#main .hub-next .hub-next-grid a[href]:focus-visible {
+ outline:2px solid #775319;outline-offset:3px;
+}
+#main aside.hub-reference-wrap[data-forge-journey] {
+ box-sizing:border-box;padding:clamp(22px,3.4vw,42px);margin-block:36px;
+ background:#f3f0e8;color:#28251f;border-left:4px solid #ac8345;
+}
+#main aside[data-forge-journey] h2 {
+ font-size:clamp(1.4rem,2.25vw,1.95rem);line-height:1.22;
+ margin:0;max-width:32ch;text-wrap:balance;color:inherit;
+}
+#main aside[data-forge-journey] p {margin:18px 0 0;max-width:68ch;line-height:1.65}
+#main aside[data-forge-journey] p:last-child{color:#504938;font-size:.96rem}
+#main aside[data-forge-journey] a[href] {
+ display:inline-block;max-width:100%;box-sizing:border-box;
+ padding:13px 18px;color:#fff3d9;background:#28251e;
+ font-weight:600;line-height:1.5;border-radius:3px;text-decoration:none;
+}
+#main aside[data-forge-journey] a[href]:is(:hover,:focus-visible) {
+ background:#513c19;text-decoration:underline;text-underline-offset:.2em;
+}
+#main aside[data-forge-journey] a[href]:focus-visible{
+ outline:2px solid #775319;outline-offset:4px;
+}
+#main .g-bench .g-more a span[aria-hidden=true] {
+ position:relative;display:inline-block;width:12px;height:12px;
+ margin-inline-start:4px;vertical-align:middle;line-height:0;font-size:0;color:inherit;
+}
+#main .g-bench .g-more a span[aria-hidden=true]::before,
+#main .g-bench .g-more a span[aria-hidden=true]::after {
+ content:"";position:absolute;right:1px;top:1px;
+}
+#main .g-bench .g-more a span[aria-hidden=true]::before {
+ width:7px;height:7px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;
+}
+#main .g-bench .g-more a span[aria-hidden=true]::after {
+ width:12px;border-top:1.5px solid currentColor;transform-origin:100% 0;transform:rotate(-45deg);
+}
+@media (forced-colors:active) {
+ #main aside[data-forge-journey] a[href]{border:1px solid LinkText;text-decoration:underline}
 }
