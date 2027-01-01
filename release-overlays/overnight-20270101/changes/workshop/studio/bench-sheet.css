@@ -96,3 +96,25 @@
 }
 #tone-lab .t74 .br-sheet .br-source-note:empty{display:none}
 #tone-lab .t74 .br-sheet .br-source-note{color:var(--t74-gold)}
+#tone-lab .t74 .br-sheet .br-units{padding-bottom:0;overflow-wrap:anywhere}
+#tone-lab .t74 .br-sheet .br-units .br-actions [hidden]{display:none}
+#tone-lab .t74 .br-sheet .br-units[open]{padding-bottom:14px}
+#tone-lab .t74 .br-sheet .br-units :is(button,summary,input){scroll-margin-block:calc(var(--rs-clear,100px) + 55px) 15px}
+#tone-lab .t74 .br-sheet .br-units .bu-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,196px),1fr));gap:8px;margin:18px 0}
+#tone-lab .t74 .br-sheet .bu-cards div{display:grid;align-content:start;gap:6px;border:1px solid var(--t74-line);background:#1f2320;padding:14px;line-height:1.45;border-radius:5px;font-size:14px}
+#tone-lab .t74 .br-sheet .bu-cards b{color:var(--t74-gold)}
+#tone-lab .t74 .br-sheet .bu-cards span{font-size:13px;color:#d4cec2}
+#tone-lab .t74 .br-sheet .br-units table{width:100%;table-layout:fixed;border-collapse:collapse;font:400 14px/1.35 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#tone-lab .t74 .br-sheet .br-units :is(td,th){padding:10px 4px;text-align:left;border-bottom:1px solid var(--t74-line);vertical-align:middle;color:#eee9df}
+#tone-lab .t74 .br-sheet .br-units .bu-summary :is(td,th):nth-child(1){width:16%}
+#tone-lab .t74 .br-sheet .br-units .bu-summary :is(td,th):nth-child(2){width:10%}
+#tone-lab .t74 .br-sheet .br-units .bu-summary :is(td,th):nth-child(3){width:26%}
+#tone-lab .t74 .br-sheet .br-units [data-state=repeat] td:last-child{color:#e3a8ff}
+#tone-lab .t74 .br-sheet .br-units :is([data-state=high],[data-state=low]) td:last-child{color:#f1c277;font-weight:bold}
+#tone-lab .t74 .br-sheet .bu-summary svg{display:block;width:100%;height:auto}
+@container(max-width:580px){
+ #tone-lab .t74 .br-sheet .br-units .bu-summary :is(td,th):nth-child(3){display:none}
+ #tone-lab .t74 .br-sheet .br-units .bu-summary :is(td,th):nth-child(1){width:25%}
+ #tone-lab .t74 .br-sheet .br-units .bu-summary :is(td,th):nth-child(2){width:16%}
+ #tone-lab .t74 .br-sheet .br-units table{font-size:12px}
+}

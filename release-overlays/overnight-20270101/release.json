@@ -1,7 +1,7 @@
 {
   "base": "0220ca2356d5c6bfed08e17036664d7733d2471d487d813502cfa30de8ddcaaf",
   "base_tag": "R245",
-  "candidate": "6cbc6b63604ef7fffa405113b652a52e72d511f58d53e63d9a50cf20344aeba0",
+  "candidate": "090fea4463769a6f30549518580dc1b85b3d6b1c8b2eaa7eb725df00784f80d7",
   "files": {
     "account/collection.mjs": {
       "after": "4ca69817e2980b22de54b0cdf3a0b3ee58970b058b8d3cf10dec4ed500179f74",
@@ -214,12 +214,12 @@
       "operation": "replace"
     },
     "workshop/studio/bench-sheet.css": {
-      "after": "781a265d342dc1628d4a70f0a2df58205c9b5035221c628526301be9ac352d41",
+      "after": "4ce0a343d193a13f3614d4f78538767f48549089a4d40ea312b0f2dbbf183a7f",
       "before": "f4ccbfed7fbcf3df3cfd969fffa681aaa11c91cc70a4840095960f4e5da18256",
       "operation": "replace"
     },
     "workshop/studio/bench-sheet.mjs": {
-      "after": "ba61aa42a3d0094eb075086d5536099a4a5b8d7689a6cdf9f93e6ecb4c1c89b3",
+      "after": "5be187a78c199bc3bba6730b0a1446829f2bad5588711418fdaf606f35c5edf6",
       "before": "c4cecd8ae42946f958ce4adbe004c809f4d584af40e22387bc1abbfe759ae11c",
       "operation": "replace"
     },
@@ -234,7 +234,7 @@
       "operation": "add"
     },
     "workshop/studio/index.html": {
-      "after": "bb2d696c07363fd06885be820b4426abccf9f36a1503fcaccbb2dd6946c624f5",
+      "after": "d220860f6dd2a685e05dc8ad76a6312256e5589c08edf285fd3cbf911f6e061c",
       "before": "c5027f5c96dbe5f27d58792d442fb8bcc45edf3292c07e5431cb2637b9345026",
       "operation": "replace"
     },
@@ -448,6 +448,16 @@
       "before": "bccdd0e81a06c8bc67999b42b977e42ba36ff1bb86e2416c9506f57f1b24d97e",
       "operation": "replace"
     },
+    "workshop/studio/specimen-review.mjs": {
+      "after": "b844694b7074b78c8b345ab3b8c17263e8faf6421b8cf841ccfccc619fc59e2c",
+      "before": null,
+      "operation": "add"
+    },
+    "workshop/studio/specimens.mjs": {
+      "after": "33e4404563fae1302b019e66ae4311890be0ec653223b4cc315326bd67f90e93",
+      "before": null,
+      "operation": "add"
+    },
     "workshop/studio/studio.mjs": {
       "after": "c1cd55f56358870b03bc52f9a0f76a76a9185676c352eaf44bdcf8b60c18c924",
       "before": "80af4ae988c44a63ef1a59eacccb2efc0b6342d15aa097fb9b26f6d85d905de4",
@@ -479,5 +489,5 @@
       "operation": "replace"
     }
   },
-  "tag": "R256"
+  "tag": "R257"
 }

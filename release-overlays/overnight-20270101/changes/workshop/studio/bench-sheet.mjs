@@ -277,8 +277,24 @@ export function mountSheet(box,get){
  const hint=node('p','Grey values are assumptions. Enter known values to replace them here. DC resistance alone cannot tell you inductance. Give the LCR test frequency with any inductance reading. Set the tone capacitor to 0 to remove the tone branch.');
  const explanation=node('p','Use output levels in mV from a sweep with constant equivalent source voltage and the same load. The 100 Hz reading sets 0 dB. A normal pluck or an uncorrected driver-coil sweep cannot provide this reference.');
  const heads=node('div',null,'br-head');heads.append(node('span','Output'),node('span','Model'),node('span','Read'),node('span','Δ dB'));
+ const units=node('details',null,'br-session br-units'),unitPanel=node('div');
+ units.append(node('summary','Compare several pickup units'),unitPanel);
+ // Selecting files for the independent review must not dirty, cancel or replace this sheet.
+ unitPanel.addEventListener('input',e=>e.stopPropagation());
+ let mounted=false,loading=false,tries=0;
+ async function loadReview(){
+  if(mounted||loading||!units.open)return;
+  loading=true;unitPanel.textContent='Opening comparison…';
+  try{
+   const {mountUnits}=await import('./specimen-review.mjs?v=257'+(tries?'&retry='+tries:''));
+   mountUnits(unitPanel,download);mounted=true;
+  }catch{
+   tries++;unitPanel.replaceChildren(node('p','Comparison could not load. Your sheet is unchanged.'),button('Try again',loadReview));
+  }finally{loading=false}
+ }
+ units.ontoggle=loadReview;
  const link=node('div',null,'br-top');link.append(caption,name);
- box.replaceChildren(introduction,link,actions,tools,confirmBox,info,sourceNote,lab,hint,details,plot,status,repeatInfo,table,back,explanation,heads,levels,
+ box.replaceChildren(introduction,link,actions,tools,confirmBox,info,sourceNote,lab,units,hint,details,plot,status,repeatInfo,table,back,explanation,heads,levels,
   node('p','Δ is measured minus model in dB. The error excludes the 100 Hz reference. A winding model with constant inductance cannot capture every pickup loss.'),
   node('p','Readings stay on this page. Use Download sheet above to keep them. Your account and shared tool links exclude this sheet.'));
  box.addEventListener('input',event=>{
