@@ -10,3 +10,9 @@
 #sovereign .lab-nav button{flex:1}
 #sovereign :is(.box,.row){overflow-wrap:anywhere}
 #sovereign .stack{gap:12px}
+
+#sovereign .sensitivity{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
+#sovereign .sensitivity :is(th,td){padding:10px 5px;border-bottom:1px solid #ffffff26;overflow-wrap:anywhere;text-align:right;font-size:clamp(12px,1.05vw,15px)}
+#sovereign .sensitivity th:first-child{text-align:left}
+#sovereign .pair>*{min-width:0}
+#sovereign #build-view h3{margin-top:20px}

@@ -1,6 +1,6 @@
 import {esc,select,num,input,btn,money,today,fmt} from '../../lab/ui.mjs';
 import {assigned,receipts,stage,stages,statuses,kinds,landed,buildCost,forecast,insight,priorities,ticketStages} from './model.mjs';
-export const names={summary:'Overview',purchasing:'Purchasing',trace:'Traceability',assembly:'Assembly',finance:'Forecasts',support:'Support',moderate:'Reviews'};
+export const names={summary:'Overview',purchasing:'Purchasing',trace:'Traceability',assembly:'Assembly',history:'Build history',finance:'Forecasts',support:'Support',moderate:'Reviews'};
 const menu=rows=>Object.fromEntries(rows.map(r=>[r.id,r.name])),choices=a=>Object.fromEntries(a.map(k=>[k,k]));
 const list=(rows,view,none='Nothing recorded.')=>rows.length?rows.map(x=>`<div class="row">${view(x)}</div>`).join(''):`<p>${none}</p>`;
 const entry=(key,fields,title)=>`<form class="stack" data-do="${key}">${fields}<button class="primary">${title}</button></form>`;
@@ -45,7 +45,7 @@ export function panel(b,tab,focus){
  ${list(b.builds,x=>`<div class="line"><b>${esc(x.name)} · ${esc(x.type)}</b><span class="gold">${stages[x.record.length]}</span></div>
  <p>${x.parts.map(p=>p.qty+' × '+esc(lotName(lot(p)))).join('<br>')}</p><p>${money(buildCost(b,x))} allocated parts · ${btn('cost','Use in forecast',x.id)}</p>
  ${x.record.map((r,j)=>`<small>${fmt(r.date)} · ${stages[j+1]} · ${esc(r.note)}</small><br>`).join('')}
- ${x.record.length<stages.length-1?btn('step','Record · '+stages[x.record.length+1],x.id):''}`)}
+ ${x.record.length<stages.length-1?btn('step','Record · '+stages[x.record.length+1],x.id):btn('history','History & handover',x.id)}`)}
  </section></div>`;
  if(tab==='support')return `<div class="pair"><section class="box"><h2>Open a case</h2><p>Use a reference and issue summary. Keep contact details and message transcripts out of the board.</p>
  ${entry('ticket',input('name','Case reference')+input('topic','Issue summary')+select('priority','Priority',choices(priorities))+day('due','Follow up by')+select('build','Related assembly',{'':'Unlinked',...menu(b.builds)}),'Open case')}
@@ -58,8 +58,10 @@ export function panel(b,tab,focus){
   const selected=find(b.builds,focus);
   return `<div class="pair"><section class="box"><h2>Scenario</h2><p>Enter GBP figures on a consistent tax basis. Assumes the fee percentage applies to price plus postage charged. No external fee rates are assumed.</p>
   ${entry('scenario',input('name','Scenario',selected?.name||'')+`<div class="fields">${[['price','Selling price'],['delivery','Delivery charged'],['parts','Parts cost'],['pack','Packaging'],['postage','Postage cost'],['fixed','Fixed fee'],['hourly','Hourly labour'],['overhead','Period overhead']].map(([k,t])=>num(k,t,k==='parts'&&selected?buildCost(b,selected)/100:0)).join('')}
-  ${num('rate','Variable fee %',0,0,100)+num('minutes','Minutes per unit',0,0,1440,1)+num('volume','Period units',10,1,50000,1)}</div><div id="live"></div>`,'Save scenario')}</section>
-  <section class="box"><h2>Compare scenarios</h2>${list(b.scenarios,s=>`<h3>${esc(s.name)}</h3>${forecastView(s)}<p>Period with parts −10% · ${money(forecast(s,-10).period)}<br>Period with parts +10% · ${money(forecast(s,10).period)}</p>${btn('removeScenario','Delete scenario',s.id)}`)}</section></div>`
+  ${num('rate','Variable fee %',0,0,100)+num('minutes','Minutes per unit',0,0,1440,1)+num('volume','Period units',10,1,50000,1)}</div><div id="live"></div>`,'Save scenario')}
+  <div class="row"><h2>Target calculator</h2>${num('target','Target for the period · £',0,0,1000000)}
+  <div id="projection"></div></div></section>
+  <section class="box"><h2>Compare scenarios</h2>${list(b.scenarios,s=>`<h3>${esc(s.name)}</h3>${forecastView(s)}<p>Period with parts −10% · ${money(forecast(s,-10).period)}<br>Period with parts +10% · ${money(forecast(s,10).period)}</p>${btn('reuse','Use figures',s.id)}${btn('removeScenario','Delete scenario',s.id)}`)}</section></div>`
  }
  return `<section class="box"><h2>Review queue</h2><p>Read the full review before publishing. Decline personal details, spam or inappropriate content. Only the rating and text become public. Decisions apply immediately when connected.</p>
  <div class="actions">${btn('queue','Pending','pending')+btn('queue','Published','approved')+btn('queue','Declined','declined')}</div><div id="queue"></div></section>`

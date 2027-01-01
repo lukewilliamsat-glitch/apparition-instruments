@@ -1,0 +1,42 @@
+.lab .choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-block:16px}
+.lab .choices button{display:grid;justify-items:center;align-content:center;gap:10px;padding:14px 4px;min-height:132px;background:linear-gradient(115deg,#21211d,#131612);border:1px solid var(--line);color:var(--ink);font-size:15px}
+.lab .choices svg{max-width:102px;color:var(--gold)}
+.lab .choices button[aria-pressed=true],.lab .choices button:hover{background:#342d20;border-color:var(--gold);color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.lab .file{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(296px,1fr);gap:18px;align-items:start}
+.lab .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:22px 0}
+.lab .steps button{min-height:64px;font:500 14px Space;display:grid;text-align:left;justify-content:stretch;gap:5px;padding:11px 9px}
+.lab .steps button span{font:12px Jet;display:flex;justify-content:space-between}
+.lab .tick{display:flex;gap:14px;align-items:flex-start;min-height:44px;cursor:pointer;line-height:1.6;padding:12px 0}
+.lab .tick input{flex:0 0 21px;padding:0;margin:1px 0}
+.lab .tick:has(:checked){color:var(--mint)}
+.lab .rail{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px}
+.lab .clipboard{display:grid;grid-template-columns:90px 1fr;gap:18px;align-items:center}
+.lab .clipboard svg{color:var(--gold)}
+.lab .qr img{width:min(232px,100%);display:block;margin:16px auto}
+.lab .qr p{font:13px/1.6 Jet;overflow-wrap:anywhere}
+.lab .fault{border-left:2px solid #dd916c;padding-left:14px}
+.lab .notes{white-space:pre-wrap;overflow-wrap:anywhere}
+.lab .metric{font:500 17px/1.4 Jet;color:var(--mint);font-variant-numeric:tabular-nums}
+.lab .progress{height:6px;width:100%;accent-color:var(--mint)}
+.lab .textlink{min-height:42px;display:inline-flex;align-items:center}
+.lab .paper .stub{display:flex;gap:16px;align-items:center;margin-bottom:18px;break-inside:avoid}
+.lab .paper img{max-width:34mm}
+.lab .paper p{margin:6px 0}
+.lab .paper section{break-inside:avoid}
+.lab .paper h2{margin-bottom:6px}
+.lab .paper .row{padding:5px 0}
+@media(max-width:870px){.lab .file{grid-template-columns:1fr}}
+@media(max-width:570px){.lab .choices{grid-template-columns:repeat(2,1fr);gap:8px}.lab .choices button{font-size:14px}.lab .steps{grid-template-columns:1fr 1fr}.lab .clipboard{grid-template-columns:64px 1fr}.lab .clipboard h2{font-size:23px}.lab .metric{font-size:14px}}
+@media print{.lab .paper{font-size:10pt;line-height:1.4}.lab .paper .stub{margin-bottom:4px}}
+.lab .meter{display:grid;gap:7px;align-items:center;grid-template-columns:50px 1fr 1fr}
+.lab .meter span{font:14px Jet;text-align:center}
+.lab .meter input{padding:9px 7px;min-height:39px}
+.lab .taper .stats{margin:14px 0}
+.lab .taper #trace{min-height:110px}
+.lab .taper .scroll{overflow:auto}
+.lab .taper .scroll table{min-width:410px}
+.lab .taper caption{text-align:left;margin:12px 0}
+.lab .taper [type=range]{min-height:32px}
+.lab #readout .metric{font-size:24px}
+@media(min-width:871px){.lab .taper>aside{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;scrollbar-gutter:stable}}
+@media(max-width:870px){.lab .taper>.stack{display:contents}.lab .taper>aside{order:1}.lab .taper>.stack>.box:last-child{order:2}.lab .taper .trio,.lab .taper .pair{grid-template-columns:1fr 1fr}}

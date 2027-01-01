@@ -1,7 +1,7 @@
 {
   "base": "0220ca2356d5c6bfed08e17036664d7733d2471d487d813502cfa30de8ddcaaf",
   "base_tag": "R245",
-  "candidate": "4e2ca174d45c6bbbed1ab5166d66dc36dd55828adb19d9144ffe2ae9a4a28db3",
+  "candidate": "c670cd5705dc6ef98ed6ddbd2291eaeded1e08c9e4ae327f6711114d4e9ee959",
   "files": {
     "account/collection.mjs": {
       "after": "4ca69817e2980b22de54b0cdf3a0b3ee58970b058b8d3cf10dec4ed500179f74",
@@ -24,12 +24,17 @@
       "operation": "replace"
     },
     "admin/sovereign/board.css": {
-      "after": "79eb01364a544332cbf02d027f3367553d34459daedbf45c01f4e51f3b737957",
+      "after": "3f6adb7612fd90250e302913526d6ec94da178fc216b250b03aa022f74123bd3",
       "before": null,
       "operation": "add"
     },
     "admin/sovereign/board.mjs": {
-      "after": "7b502dd7279e774f8bf53353a241491d06a3f1058cb91df5e4bda6e08ae8ade7",
+      "after": "0c6441551db4d3151006f33735fe7afebcb4d7bcaea4fd2bd17ddfb0c7f1245d",
+      "before": null,
+      "operation": "add"
+    },
+    "admin/sovereign/card.mjs": {
+      "after": "8e2639f961bbbaa4b8352e1bb87d00569ed24b716eea4e5a6ebb7a2a57883a03",
       "before": null,
       "operation": "add"
     },
@@ -43,8 +48,18 @@
       "before": null,
       "operation": "add"
     },
+    "admin/sovereign/pricing.mjs": {
+      "after": "4725834471e524b9cfb580aadc3141368765fdd5eb9dd39eedbf4acac4461ac4",
+      "before": null,
+      "operation": "add"
+    },
+    "admin/sovereign/thread.mjs": {
+      "after": "53af7646df3f3eff4dbaf3db008c0e4ea8f4bcf62c26d0a26a6341de62ca52dd",
+      "before": null,
+      "operation": "add"
+    },
     "admin/sovereign/views.mjs": {
-      "after": "bdec3672d524d3377f6e203b31f507e5e82271fa1882903d8863a9d16e193d58",
+      "after": "56932d9b779cfcc45d20538abf187b18bbb88b461f36a7eb07f0ee255347238f",
       "before": null,
       "operation": "add"
     },
@@ -149,7 +164,7 @@
       "operation": "replace"
     },
     "find/directory.mjs": {
-      "after": "cdc611c9c3a73fa3aab8985ef94170ebe55d4ff0ec42945d2c00a32e134de826",
+      "after": "6f3741efa7a93c2a3f96525f6f25b22550494a1021011e69a9e3aa653b6b4de4",
       "before": "5cd1aca04f0ff3929b491589c99103b8a07bd5db977340a6a038f30bc8bac05e",
       "operation": "replace"
     },
@@ -199,7 +214,7 @@
       "operation": "add"
     },
     "interactive-tools/index.html": {
-      "after": "23d3dc37e631e36ce8449efd6bb64da0c32e0ceb14b017dd82878784043f7651",
+      "after": "9b2c96dd7a82c7c7867b3c957fb2fcd13d5af5babdcad9f31d99ef9fc2ba193e",
       "before": "67c08eea3d88013fafb4e1ecb11b4e3e153a8e41338d2f68655c812647f02e5d",
       "operation": "replace"
     },
@@ -208,8 +223,43 @@
       "before": "1ea29429bf5602bbcc563052646bab11a024e556a300ffc07f0e582df6b4196b",
       "operation": "replace"
     },
+    "lab/aftercare/app.mjs": {
+      "after": "5d31bba1916a257e3169b05555660fba7579e1a8f1f59ae47cac8f15851f1ef2",
+      "before": null,
+      "operation": "add"
+    },
+    "lab/aftercare/art.mjs": {
+      "after": "8a0110efe29aa42793d5faa6b27db33bbe49a1ae24e26ad8fdfe3cde3b99c011",
+      "before": null,
+      "operation": "add"
+    },
+    "lab/aftercare/index.html": {
+      "after": "83647053b307b835b89d6b4ab4d2a0d65c2f5048fee6fef71ab36de6b9937b80",
+      "before": null,
+      "operation": "add"
+    },
+    "lab/aftercare/model.mjs": {
+      "after": "1c8adcfaacfbb88d89e3056bf730376f1f682aded47fc15f373f038fcae31e29",
+      "before": null,
+      "operation": "add"
+    },
     "lab/calibration.mjs": {
       "after": "bdc6279d3db45dfeae7a3965570438cd1ce10ca60a2bf34eb04da51d224dd195",
+      "before": null,
+      "operation": "add"
+    },
+    "lab/desk/app.mjs": {
+      "after": "73075f188927586ae34f18b39535f13d14e0e003ce06fe3d40b107f479bbf5cb",
+      "before": null,
+      "operation": "add"
+    },
+    "lab/desk/index.html": {
+      "after": "6b1517b5408811d6d28caf78705e23dd2fe9d718582d529b1fadd1de3a1da0dc",
+      "before": null,
+      "operation": "add"
+    },
+    "lab/desk/model.mjs": {
+      "after": "bb5e55b640633428439eb3764a6c7334e9d3706b5f95d36847a3708da423d75a",
       "before": null,
       "operation": "add"
     },
@@ -253,13 +303,38 @@
       "before": null,
       "operation": "add"
     },
+    "lab/pending.mjs": {
+      "after": "6bf8fa03b06a1f6ad2b71d67efb7c73afd2d8799e0dcf3e53a33143cddd15a08",
+      "before": null,
+      "operation": "add"
+    },
+    "lab/photos/app.mjs": {
+      "after": "7b8ddaede615b2a7a7fa909e2ac2a27635947b190c799f9775ac4c888e5e3115",
+      "before": null,
+      "operation": "add"
+    },
+    "lab/photos/index.html": {
+      "after": "79ce54581e601c5ae6ddf8012f79b4f16e80fe1405f1dc99b82ab1b269e4dc04",
+      "before": null,
+      "operation": "add"
+    },
+    "lab/photos/photos.css": {
+      "after": "739513af8a7a07265ded6a51e33f2d3316a3194a4a5f768c024763c182c8d7c0",
+      "before": null,
+      "operation": "add"
+    },
+    "lab/photos/store.mjs": {
+      "after": "aa994e568db32594f7b39e9bd127c0161a30597bf0f9a82c19a3c98508d5c692",
+      "before": null,
+      "operation": "add"
+    },
     "lab/service-model.mjs": {
       "after": "75272f7a5948409a4d839229fdc41ee80db212af20333e39f890d7a82ee4bbc6",
       "before": null,
       "operation": "add"
     },
     "lab/service.mjs": {
-      "after": "13a31179f57c12ef1a5a534e22ad0cf851959506fc02c48b5c7d2ff6690da0fa",
+      "after": "5e05b67e6561f99dfd013c41f1fe3eafe1fd400a61c4404ba5d85b12a2b62cb3",
       "before": null,
       "operation": "add"
     },
@@ -269,7 +344,7 @@
       "operation": "add"
     },
     "lab/shelf.mjs": {
-      "after": "d8411034654f1295c62e0e63c673cb6e44d21a5b6b5259b8eb2934f78a92db67",
+      "after": "93018f04a1d59048905908581f35c41a0a82a61606127c257f2735b95a13bcfb",
       "before": null,
       "operation": "add"
     },
@@ -288,6 +363,26 @@
       "before": null,
       "operation": "add"
     },
+    "lab/taper/app.mjs": {
+      "after": "d51dc227d45197f6bda52e90fc4b7f520215b323f619a52a6ed78f30dd0b8a98",
+      "before": null,
+      "operation": "add"
+    },
+    "lab/taper/index.html": {
+      "after": "7d47ba3cfe79fb019b99ca079f95aad9fb9788afb333c84a6bcf2f4b7e47d511",
+      "before": null,
+      "operation": "add"
+    },
+    "lab/taper/listen.mjs": {
+      "after": "4459323292c7936d783c0a8f96cf0add642635016682476c0f3e7b0e64f89a3e",
+      "before": null,
+      "operation": "add"
+    },
+    "lab/taper/model.mjs": {
+      "after": "98316ee21da10ec9e72ed392a5242a2d92f2ecf1ca3d2c3f0f83f6bb907d3933",
+      "before": null,
+      "operation": "add"
+    },
     "lab/ui.mjs": {
       "after": "dfb019f9f4731188677da815ed2f468f098a5d5a589c3cded779bf708538c6ad",
       "before": null,
@@ -299,12 +394,17 @@
       "operation": "add"
     },
     "lab/upgrade.mjs": {
-      "after": "b0fc41d12dd045ce461e1e3e27200e9f8b78885338af5a5d4826a49f69d517bc",
+      "after": "a60974f6088a3fb5f99f36449e7e45d1111b1b7d163d94847eb256dd5f7553fa",
       "before": null,
       "operation": "add"
     },
     "lab/upgrade/index.html": {
       "after": "80fb934c6182a57c28dd7fefcfdfecfcb9955e1504dc143665840defa69e5bf1",
+      "before": null,
+      "operation": "add"
+    },
+    "lab/work.css": {
+      "after": "fb122583514bcd70460cd688d8adf2e2fcfff8bf31a21ae7806048bca9afdea9",
       "before": null,
       "operation": "add"
     },
@@ -379,7 +479,7 @@
       "operation": "replace"
     },
     "luthier-hub/index.html": {
-      "after": "ddce9bc0723807c4dcaaac19b9b885ddcf24b524e3aa803b13262ad06a8a6970",
+      "after": "d1d40b19044abc4b4a8e1a90c562f17026c7a066c89a75677429dd0c95c589d1",
       "before": "4ab030cd5ad872f0f7822d82154ef35d8bc465f656ef19b0c802214bd3f7651d",
       "operation": "replace"
     },
@@ -394,7 +494,7 @@
       "operation": "replace"
     },
     "privacy/index.html": {
-      "after": "7933c046cbedfc59ead4befc4a8e711dcf7d2057ecd85607abe0f826c77bbcb8",
+      "after": "cd8d379725d4396e72e71eb81d0144279932cb3f6c2b8f73b5a0cb429c2ab491",
       "before": "08108b62e665b82f3c52582623e1d562c4e5870ff3f16d60e273df930127ad59",
       "operation": "replace"
     },
@@ -469,7 +569,7 @@
       "operation": "replace"
     },
     "sitemap.xml": {
-      "after": "02fff2762ffce1f04e0e24e89667ca2e5df405c48672ba7d165b6b6fc11ea578",
+      "after": "3b1e3f2639f82eba2350a573643458abe12fac1e18b02a56c8b7cdf82407bf3e",
       "before": "8ff7afc9585fdc4b3fce097732e64378a6fd1680656bee57c3124f90d8dfd583",
       "operation": "replace"
     },
@@ -514,7 +614,7 @@
       "operation": "replace"
     },
     "workshop/index.html": {
-      "after": "0600b66db67650e85183068ed06fac917b8f3c326f1e620437533eff2aa5a280",
+      "after": "e9a9dcca6676f1b2c73ea48760d0aa6e37f7189bf8f80e406b9eb485a0fae5fa",
       "before": "a769485da06ff504904b48b3c0c20231910fb3f06c312ab435e951a4dc7f7349",
       "operation": "replace"
     },
@@ -554,7 +654,7 @@
       "operation": "add"
     },
     "workshop/studio/index.html": {
-      "after": "f9a2379446af6ee785106b5271a376b713818e3e077128235e377216f095bb9b",
+      "after": "2a4304a204de0e36c1efee9b1bac7f934353ba648385595cb70e971d6044984a",
       "before": "c5027f5c96dbe5f27d58792d442fb8bcc45edf3292c07e5431cb2637b9345026",
       "operation": "replace"
     },
@@ -814,5 +914,5 @@
       "operation": "replace"
     }
   },
-  "tag": "R263"
+  "tag": "R264"
 }

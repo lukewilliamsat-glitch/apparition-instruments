@@ -1,3 +1,5 @@
+import {projection} from './pricing.mjs';
+import {assemble,search,finder,results,handover} from './thread.mjs';
 import {empty,validate,stages} from './model.mjs';
 import {panel,names,forecastView} from './views.mjs';
 import {$,esc,btn,actions,uid,today,tell,download} from '../../lab/ui.mjs';
@@ -8,10 +10,11 @@ const scenario=d=>({id:uid(),name:d.name,bps:pennies(d.rate),minutes:+d.minutes,
 export async function mountAdminWorkspace({document,auth}){
  const root=document.querySelector('#desk'),events=new AbortController(),{signal}=events;
  let data=empty(),rev=null,dirty=false,tab='summary',focus='',session=null,locked=false,busy=false,queue=[],timer;
+ let index=[],position=0,chosen='';
  const warn=e=>{if(dirty&&!locked){e.preventDefault();e.returnValue=''}};
  const lock=()=>{
   if(locked)return;
-  locked=true;events.abort();clearTimeout(timer);dirty=false;data=empty();session=null;queue=[];
+  locked=true;events.abort();clearTimeout(timer);dirty=false;data=empty();session=null;queue=[];index=[];chosen="";
   root.replaceChildren();root.textContent='Workspace locked. Reload and verify access.';
   $('#notice')?.replaceChildren();
  };
@@ -34,6 +37,12 @@ export async function mountAdminWorkspace({document,auth}){
    return result;
   }finally{busy=false;root.inert=false}
  };
+ function match(){
+  if(locked||tab!=='history')return;
+  const rows=search(index,$('[name=match]',root).value,$('[name=progress]',root).value);
+  $('#hits').textContent=rows.length+' of '+index.length+' builds'+(rows.length>12?' · page '+(position+1)+' of '+Math.ceil(rows.length/12):'');
+  $('#chains').innerHTML=results(rows,position,chosen,today(),rev!==null&&!dirty)
+ }
  function show(){
   if(locked)return;
   const state=rev===null?'Offline draft · memory only':'Board revision '+rev;
@@ -41,11 +50,24 @@ export async function mountAdminWorkspace({document,auth}){
   <div class="actions">${btn('open','Open shared board')+(rev!==null&&dirty?btn('save','Save board','','primary'):'')+btn('export','Export private copy')}</div></div>
   <p>Planning records only. No supplier messages, order changes, stock postings or dispatch. Open the shared board before editing to save online.</p>
   <div class="actions lab-nav">${Object.entries(names).map(([k,n])=>`<button data-do="tab" data-key="${k}" aria-pressed="${tab===k}">${n}</button>`).join('')}</div>
-  <div class="stack">${panel(data,tab,focus)}</div>`;
+  <div class="stack">${tab==='history'?finder():panel(data,tab,focus)}</div>`;
+  if(tab==='history'){
+   index=assemble(data,today());
+   const pos=index.findIndex(r=>r.build.id===chosen);
+   position=pos<0?0:Math.floor(pos/12);match()
+  }else{chosen='';index=[]}
   if(tab==='finance')preview()
  }
- function preview(){const form=$('form[data-do=scenario]',root);if(form)$('#live').innerHTML=form.checkValidity()||form.elements.name.validity.valueMissing?forecastView(scenario(Object.fromEntries(new FormData(form)))):'Check all amounts.'}
+ function preview(){
+  const form=$('form[data-do=scenario]',root);
+  if(!form)return;
+  const valid=[...form.elements].every(el=>!el.name||el.name==='name'||el.validity.valid);
+  const row=scenario(Object.fromEntries(new FormData(form))),target=$('[name=target]',root);
+  $('#live').innerHTML=valid?forecastView(row):'Check all amounts.';
+  $('#projection').innerHTML=valid&&target.validity.valid?projection(row,pennies(target.value)):'Enter valid figures and a period target.'
+ }
  root.addEventListener('input',e=>{
+  if(['match','progress'].includes(e.target.name)){position=0;chosen='';match();return}
   if(e.target.name==='search')for(const row of root.querySelectorAll('.row'))row.hidden=!row.textContent.toLowerCase().includes(e.target.value.trim().toLowerCase());
   if(tab==='finance')preview()
  },{signal});
@@ -78,6 +100,25 @@ export async function mountAdminWorkspace({document,auth}){
  }
  actions(root,{
   tab(k){tab=k;focus=k==='support'?'active':'';show();$('[data-key="'+k+'"]',root)?.focus()},
+  inspect(id){chosen=id;match();$('#build-view h3')?.focus()},
+  range(n){position=Number(n);chosen='';match();$('#chains button[data-do=inspect]')?.focus()},
+  history(id){tab='history';chosen=id;show();$('#build-view h3')?.focus()},
+  async handover(d,form){
+   if(locked||dirty||busy||rev===null)throw Error('Open a saved board before creating a card.');
+   const x=get(data.builds,d.build),expected=rev;
+   if(!x||!d.kind||!d.family)throw Error('Choose a guide and layout.');
+   const value=handover(x,d.kind,d.family,today());
+   const {render}=await import('./card.mjs');
+   const blob=await render(value);
+   if(locked||dirty||rev!==expected||!root.contains(form))return;
+   // Recheck authorisation and the remote revision before releasing the file.
+   const rows=await request('ai_lab_board?select=revision&id=eq.1');
+   if(locked||dirty||rev!==expected||!root.contains(form))return;
+   if(!Array.isArray(rows)||rows.length!==1||rows[0]?.revision!==expected)throw Error('Shared board changed. Reopen it before downloading.');
+   const a=document.createElement('a');
+   a.href=URL.createObjectURL(blob);a.download='Apparition-aftercare.png';
+   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),20000);tell('Customer card prepared. Check the guide and dates before sharing.')
+  },
   async open(){
    if(dirty&&!confirm('Replace unsaved edits with the shared board?'))return;
    const rows=await request('ai_lab_board?select=revision,payload&id=eq.1');
@@ -111,6 +152,20 @@ export async function mountAdminWorkspace({document,auth}){
   cost(id){focus=id;tab='finance';show()},
   ticket(d){add('tickets',{...d,status:'Open',notes:[]})},
   update(d){change(b=>{const t=get(b.tickets,d.id);t.notes.push({date:today(),body:d.note});t.status=d.status;t.due=d.due})},
+  useFloor(value){
+   const n=Number(value);
+   if(!Number.isSafeInteger(n)||n<0||n>10000000)return;
+   const price=$('form[data-do=scenario] [name=price]',root);price.value=(n/100).toFixed(2);preview();price.focus()
+  },
+  reuse(id){
+   const row=get(data.scenarios,id),form=$('form[data-do=scenario]',root);
+   if(!row||!form||!confirm('Replace the figures in the calculator? Saved scenarios will stay unchanged.'))return;
+   for(const el of form.elements){
+    if(!el.name)continue;
+    el.value=el.name==='name'?'':el.name==='rate'?row.bps/100:['minutes','volume'].includes(el.name)?row[el.name]:row[el.name]/100
+   }
+   preview();form.elements.name.focus();tell('Figures loaded. Use a new name to save a second scenario.')
+  },
   scenario(d){add('scenarios',scenario(d))},
   removeScenario(id){change(b=>b.scenarios=b.scenarios.filter(s=>s.id!==id))},
   queue:queueList,approve(i){return decide(i,'approved')},decline(i){return decide(i,'declined')}

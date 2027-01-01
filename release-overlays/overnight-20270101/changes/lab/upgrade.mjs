@@ -36,7 +36,7 @@ async function main(){
   $('[name=product]').value=p.id;
   const art=diagram(p.kind==='pot'?'pot':p.kind==='cap'?'cap':'bleed');
   $('#part').innerHTML=`<div class="line row"><b>${esc(p.sku)}</b><span class="stat">${money(p.price)}</span></div>
-  <div id="photo" class="photo">${art}</div><div class="actions row">${btn('zoom','Inspect photograph')}<a href="/products/${encodeURIComponent(p.id.toLowerCase())}/">Product details</a><span id="wish"></span></div>
+  <div id="photo" class="photo">${art}</div><div class="actions row">${btn('zoom','Inspect photograph')}<a href="/products/${encodeURIComponent(p.id.toLowerCase())}/">Product details</a><a href="/lab/aftercare/?job=${p.kind==='cap'?'cap':p.kind==='pot'?'pot':'bleed'}">Installation guide</a>${p.kind==='pot'?'<a href="/lab/taper/">Compare pot tapers</a>':''}<span id="wish"></span></div>
   <details><summary>Technical sketch and specifications</summary>${art}<p>Concept only. Check the manufacturer drawing for dimensions and terminal orientation.</p>
   <table><tbody>${Object.entries(p.specs).map(([key,value])=>`<tr><th>${esc(key)}</th><td>${esc(value)}</td></tr>`).join('')}</tbody></table></details>
   <div id="fit"></div><form data-do="add" class="fields">${num('qty','Quantity',1,1,99,1)}<button style="align-self:end" class="primary">Add to package</button></form>

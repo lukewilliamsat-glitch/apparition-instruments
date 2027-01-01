@@ -14,7 +14,7 @@ export async function api(path,auth,body,signal){
  return res.status===204?null:res.json();
 }
 export const shelfView=`<details class="box"><summary>Account backup</summary><p>This device copy is shared with anyone using this browser profile. Sign in to keep a separate backup on your Apparition account. Check the account before transferring. Replacing a copy overwrites its previous contents.</p><div class="actions"><a href="/account/" target="_blank" rel="noopener">Sign in →</a>${btn('inspect','Check account copy')}</div><div id="transfer"></div></details>`;
-export function shelf(kind,store,paint){
+export function shelf(kind,store,paint,allowRestore=()=>true){
  let previous;
  return {
   async inspect(){
@@ -35,7 +35,7 @@ export function shelf(kind,store,paint){
    }else{
     const [row]=await api('ai_lab_books?select=payload&owner_id=eq.'+u.subject+'&kind=eq.'+kind+'&revision=eq.'+prev.rev,u);
     if(!row||prev.raw!==JSON.stringify(store.data)||(await customer()).subject!==prev.owner)throw Error('Data changed. Check the account again.');
-    store.save(row.payload);paint();tell('Device copy restored.');
+    if(!allowRestore())return;store.save(row.payload);paint();tell('Device copy restored.');
    }
   }
  };
