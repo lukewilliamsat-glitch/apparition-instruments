@@ -1,0 +1,11 @@
+.lr79 .lr-takes{padding:16px 4px;border-top:1px solid #76664e;color:#e8dfcd;font:14px/1.6 system-ui;overflow-wrap:anywhere}
+.lr79 .lr-takes[hidden]{display:none!important}
+.lr79 .lr-takes>div{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.lr79 .lr-takes :is(a,summary){color:#f2ca89;cursor:pointer}
+.lr79 .lr-takes :is(select,button){background:#171714;color:#fff3df;border:1px solid #857457;border-radius:6px;padding:8px;min-height:40px}
+.lr79 .lr-takes details{margin:12px 0}.lr79 .lr-takes li{padding:6px 0}
+.lr79 .lr-takes [data-peak]{color:#99e7d5;font-variant-numeric:tabular-nums;min-height:1.6em;margin:5px 0}
+:is(#room,.lr79-modal) .lr79 .lr-takes [data-remember]{appearance:auto;accent-color:#efc278;min-height:20px;height:20px;width:20px;vertical-align:middle;margin-right:6px}
+:is(#room,.lr79-modal) .lr79 .lr-takes [data-touch]{width:auto;appearance:auto;padding:5px 10px;max-width:100%}
+:is(#room,.lr79-modal) .lr79 .lr-takes [data-erase]{padding:8px 14px}
+.lr79 .lr-takes summary{min-height:36px;line-height:36px}

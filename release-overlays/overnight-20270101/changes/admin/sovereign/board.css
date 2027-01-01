@@ -1,0 +1,12 @@
+#sovereign{padding:clamp(12px,2vw,28px);border-radius:12px;margin:18px 0;max-width:100%;min-height:60vh}
+#sovereign h1{font-size:clamp(26px,3vw,42px)}
+#sovereign .box{padding:18px}
+#sovereign .actions{gap:8px}
+#sovereign :is(input,textarea,select){height:auto;min-height:45px;background:#111512;color:#faf5e8}
+#sovereign :is(label,h2,h3){color:#fcf5e3}
+#sovereign button[aria-pressed=true],#sovereign button.primary{background:#efc987;color:#111}
+#sovereign .row button{min-height:35px}
+#sovereign #desk>div{margin-bottom:14px}
+#sovereign .lab-nav button{flex:1}
+#sovereign :is(.box,.row){overflow-wrap:anywhere}
+#sovereign .stack{gap:12px}

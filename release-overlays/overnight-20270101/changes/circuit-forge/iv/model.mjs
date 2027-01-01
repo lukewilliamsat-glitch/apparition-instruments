@@ -83,10 +83,16 @@ export function equivalent(s,w){
  return {z:add(z,mul([m*m,0],y)),e:add([.5,0],mul([0,-.5*m],y)),c:2*c};
 }
 export const dc=s=>profiles[s.id].active?null:s.r/(s.mode==='parallel'?4:s.mode.startsWith('split')?2:1);
-function solve(s,f){
+function solve(s,f,second=null){
  if(s.volume===0)return [0,0];
  const w=2*Math.PI*f,x=audioTaper(s.volume),rv=s.volPot*1000;
- const {z,e,c}=equivalent(s,w);
+ let {z,e,c}=equivalent(s,w);
+ // Two passive Thevenin sources in parallel on one shared harness.
+ // Combine source currents, then apply the shared terminal load exactly once.
+ if(second){
+  const other=equivalent(second,w),y=inv(z),y2=inv(other.z);
+  z=inv(add(y,y2));e=mul(z,add(mul(y,e),mul(y2,other.e)));c+=other.c;
+ }
  const tone=s.cap?inv([s.tonePot*1000*audioTaper(s.tone),-1/(w*s.cap*1e-9)]):[0,0];
  const modern=s.wire!=='50s';
  const load=add([1/(s.amp*1e6)+1/(rv*x),0],cap(w,s.cable));
@@ -115,3 +121,9 @@ export function compare(pair){
  return {curves,labels,topic:'Signal Forge IV',hint,identical,muted};
 }
 
+
+export function bothOnHarness(s,second){
+ check(s);check(second);
+ need(!profiles[s.id].active&&!profiles[second.id].active);
+ return Array.from({length:301},(_,k)=>magnitudeDB(solve(s,frequency(k),second)));
+}

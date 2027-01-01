@@ -1,7 +1,8 @@
+import {takes,historyLog,extras,peakLabel} from './session-log.mjs';
 import {identification,referenceCurves,results as displayScore,markup as identifyMarkup} from './abx.mjs?v=249';
 import {rounds,tally,alternator,sameComparison} from './rounds.mjs';
 import {createDeck} from './engine.mjs?v=79a';
-import {phrases,renderPhrase,importClip} from './sources.mjs?v=79a&cx=88';
+import {phrases,renderPhrase,importClip} from './sources.mjs?v=262';
 import {trial,readCurves,chartLine,waveform} from './compare.mjs?v=79a';
 
 const icon=path=>'<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>';
@@ -83,7 +84,13 @@ export function mountDeck(root,session){
  if(!document.querySelector('link[href^="/workshop/notebook.css"]')){
   const style=document.createElement('link');style.rel='stylesheet';style.href='/workshop/notebook.css?v=205';document.head.append(style);
  }
- root.classList.add('lr79');root.innerHTML=markup;
+ if(!document.querySelector('link[href="/listening-room/takes.css"]')){
+  const css=document.createElement('link');css.rel='stylesheet';css.href='/listening-room/takes.css';document.head.append(css);
+ }
+ root.classList.add('lr79');root.innerHTML=markup+extras;
+ const record=historyLog(root,listen),touch=root.querySelector('[data-touch]');
+ const logResult=detail=>record([detail,source.selectedOptions[0]?.textContent, ...(touch.disabled?[]:[touch.selectedOptions[0]?.textContent,activeTuning]),...current.labels].join(' · '));
+ let peakTime=0;
  const q=s=>root.querySelector(s),all=s=>Array.from(root.querySelectorAll(s));
  const source=q('[data-source]'),tuning=q('[data-tuning]'),transport=q('[data-transport]'),file=q('[data-audio]');
  const lines=all('[data-line]'),sides=all('[data-side]'),vote=all('[data-vote]'),canvas=q('canvas');
@@ -177,6 +184,8 @@ export function mountDeck(root,session){
  }
  function paintBlind(){
   const hidden=blind();
+  q('.lr-takes').hidden=hidden;
+  q('[data-peak]').textContent='';
   root.classList.toggle('lr-blind',hidden);
   root.classList.toggle('lr-abx',quiz.active);
   session.blind?.(hidden);
@@ -271,6 +280,8 @@ export function mountDeck(root,session){
   options.push(v=>{el.value=String(v)});
  }
  for(const phrase of phrases)source.add(new Option(phrase.label,phrase.id));
+ for(const [id,label] of Object.entries(takes))source.add(new Option(label,id));
+ listen(touch,'change',()=>prepare());
  for(const [k,v] of Object.entries(tunes))tuning.add(new Option(v,k));
  tuning.value=activeTuning;
  function sync(){
@@ -308,6 +319,9 @@ export function mountDeck(root,session){
    if(!motion.matches)q('.lr-wave').style.setProperty('--head',(deck.progress()*100)+'%');
    canvas.hidden=motion.matches||blind();
    if(!canvas.hidden)spectra();
+   if(!blind()&&time-peakTime>450){
+    const frame=deck.spectrum();if(frame)text(q('[data-peak]'),peakLabel(frame));peakTime=time;
+   }
    text(q('[data-indicator]'),motion.matches?'Response · dB':'Output spectrum');
   }
   raf=requestAnimationFrame(animate);
@@ -315,7 +329,7 @@ export function mountDeck(root,session){
  function stop(note){
   timer.stop();++run;clearTimeout(hearing);cancelAnimationFrame(raf);
   starting=playing=false;deck.stop();
-  canvas.hidden=true;transport.innerHTML=play;
+  text(q('[data-peak]'),'');canvas.hidden=true;transport.innerHTML=play;
   transport.setAttribute('aria-label','Play loop');transport.setAttribute('aria-pressed','false');
   q('.lr-wave').style.setProperty('--head','0%');
   text(q('[data-indicator]'),'Response · dB');
@@ -347,7 +361,7 @@ export function mountDeck(root,session){
   for(const path of all('.lr-wave path'))path.setAttribute('d',line);
   text(q('[data-length]'),clip?seconds(clip.samples.length/clip.sampleRate):'—');
   q('[data-blind]').disabled=!clip||!current||current.muted.some(Boolean);
-  q('.lr-tune').hidden=source.value==='local';
+  touch.disabled=q('.lr-tune').hidden=source.value==='local'||Object.hasOwn(takes,source.value);
   if(clip&&current)paintBlind();else validComparison()
  }
  async function prepare(recording){
@@ -368,7 +382,11 @@ export function mountDeck(root,session){
     source.value='local';
     fileMessage(next.truncated?'First 12 seconds · On device':'On this device only');
    }else if(id==='local')next=imported;
-   else next=await renderPhrase(id,activeTuning,abort.signal);
+   else if(Object.hasOwn(takes,id)){
+    const response=await fetch('/listening-room/'+id+'.wav',{signal:abort.signal});
+    if(!response.ok)throw Error('Take unavailable');
+    next=await importClip(await response.blob(),abort.signal);
+   }else next=await renderPhrase(id,activeTuning,abort.signal,touch.value);
    if(!abort.signal.aborted)showClip(next);
   }catch(error){
    if(abort.signal.aborted)return;
@@ -428,6 +446,7 @@ export function mountDeck(root,session){
   }
   stop();paintBlind();
   displayScore(report,result,aligned,current.labels);
+  logResult('ABX '+result.correct+'/'+result.count+(aligned?' · 1 kHz match':' · modelled levels'));
   plan.open=false;report.focus({preventScroll:true});report.scrollIntoView({block:'nearest'});
  });
  listen(q('[data-blind]'),'click',()=>{
@@ -442,7 +461,7 @@ export function mountDeck(root,session){
   const answer=result.choice==null?'No preference.':'You chose '+letters[test.channel]+'.';
   const describe=n=>letters[n]+' · '+current.labels[n];
   paintBlind();session.select?.(test.channel);
-  setVerdict(answer+' X was '+describe(result.order[0])+'. Y was '+describe(result.order[1])+'.');
+  logResult(answer);setVerdict(answer+' X was '+describe(result.order[0])+'. Y was '+describe(result.order[1])+'.');
   q('[data-blind]').focus({preventScroll:true});
   q('[data-verdict]').scrollIntoView({block:'nearest'});
  });

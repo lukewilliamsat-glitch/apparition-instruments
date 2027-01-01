@@ -48,6 +48,10 @@ export function attach(api){
  if(tab&&!root.querySelector('.iv-tab'))tab.after(button('Pickups','Open Pickup Lab · compare wiring and listen','iv-tab'));
  const source=root.querySelector('.sf-source');
  if(source&&!source.querySelector('.iv-trigger'))source.append(button('Pickup Lab · split, parallel & active ↗','Open Pickup Lab','iv-trigger'));
+ if(source&&!source.querySelector('[data-v-study]')){
+  const v=document.createElement('a');v.href='/lab/signal/';v.dataset.vStudy='';v.className='iv-trigger';
+  v.target='_blank';v.rel='noopener';v.textContent='Signal Forge V · Compare circuits →';source.append(v);
+ }
  if(bench){bench.sources();bench.refreshURL()}
 }
 window.addEventListener('hashchange',()=>{

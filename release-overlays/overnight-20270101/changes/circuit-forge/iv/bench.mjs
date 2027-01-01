@@ -22,7 +22,7 @@ const sourceNote=p=>p.active?'Published output impedance. The preamp’s interna
 const intro=`<header class="iv-top">
  <div><span class="iv-label">Signal Forge IV</span><h2 id="iv-title">Pickup <em>Lab.</em></h2></div>
  <div class="iv-acts"><button data-copy>Copy link</button><button data-print>Wiring sheet</button>
- <a data-listen class="iv-gold" target="_blank" rel="noopener">Listen A / B ↗</a><button aria-label="Close Pickup Lab" data-close>×</button></div>
+ <a data-study target="_blank" rel="noopener">Circuit study V →</a><a data-listen class="iv-gold" target="_blank" rel="noopener">Listen A / B ↗</a><button aria-label="Close Pickup Lab" data-close>×</button></div>
  </header>
  <nav aria-label="Pickup Lab sections" class="iv-jump"><button data-move=".iv-sides">Edit</button><button data-move=".iv-response">Response</button><button data-move=".iv-wiring">Wiring</button></nav>
  <input type="text" hidden readonly aria-label="Copy this comparison link" data-manual>
@@ -213,7 +213,7 @@ export function mount(root,{current,write}){
  function render(message='',commit=true){
   revision++;q('[data-manual]').hidden=true;
   const s=selected(),p=profiles[s.id],hash=encode(pair);
-  if(commit)write(hash);q('[data-listen]').href='/listening-room/'+hash;
+  if(commit)write(hash);q('[data-listen]').href='/listening-room/'+hash;q('[data-study]').href='/lab/signal/'+hash;
   q('[data-invalid]').textContent='';
   status(message||note);q('[data-back]').disabled=!history.length;
   for(const b of all('[data-side]')){

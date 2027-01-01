@@ -1,0 +1,26 @@
+let link=document.querySelector('[data-lab-link]');
+function follow(){
+ if(!link)return;
+ const slug=location.pathname.match(/^\/products\/([a-z0-9_-]+)\/?$/i)?.[1];
+ if(slug)link.href='/lab/upgrade/?part='+encodeURIComponent(slug);
+ if(link.dataset.labLink==='signal')link.href='/lab/signal/'+(/^#pickups[12]\//.test(location.hash)?location.hash:'');
+}
+follow();
+window.addEventListener('hashchange',follow);
+link?.addEventListener('click',follow);
+
+// The catalogue and product renderers rebuild the main region after data arrives.
+if(/^\/(components|products)\//.test(location.pathname)){
+ const attach=()=>{
+  if(document.querySelector('main [data-lab-link]'))return;
+  const title=document.querySelector('main h1');
+  if(!title)return;
+  if(!link){
+   link=document.createElement('a');link.href='/lab/upgrade/';link.dataset.labLink='upgrade';
+   link.textContent=location.pathname.startsWith('/products/')?'Check fit, save or review →':'Check fit & build a package →';
+  }
+  follow();const block=title.parentElement.querySelector('p')||title;block.after(link);
+ };
+ attach();
+ const main=document.querySelector('main');if(main)new MutationObserver(attach).observe(main,{childList:true,subtree:true})
+}

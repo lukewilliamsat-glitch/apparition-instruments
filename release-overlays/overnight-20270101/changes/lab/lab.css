@@ -1,0 +1,46 @@
+@font-face{font-family:Space;src:url('/visual/velocity/space-grotesk.woff2')}@font-face{font-family:Inter;src:url('/visual/velocity/inter.woff2')}@font-face{font-family:Jet;src:url('/visual/velocity/jetbrains-mono.woff2')}
+.lab{--ink:#fbf6e8;--muted:#c2bfb6;--gold:#f0c785;--mint:#9de6d6;--line:#45463f;--panel:#191b19;--dark:#101210;font:15px/1.55 Inter,system-ui,sans-serif;letter-spacing:0;color:var(--ink);background:radial-gradient(ellipse 60% 400px at 76% 0,#2a251b,transparent),var(--dark);color-scheme:dark;margin:0;overflow-wrap:anywhere}
+.lab *{box-sizing:border-box;min-width:0}
+.lab header{background:#0d0e0deb;border-bottom:1px solid var(--line)}
+.lab .bar,.lab main,.lab footer{width:min(1200px,92%);margin:auto}
+.lab .bar,.lab .intro,.lab .actions,.lab nav,.lab footer,.lab .line{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.lab .bar,.lab .intro,.lab .line{justify-content:space-between}
+.lab .bar{padding:12px 0;font-size:14px}
+.lab .brand{width:146px;height:50px;display:grid;align-items:center;overflow:hidden}
+.lab .brand img{width:100%;margin-top:-48px}
+.lab nav a,.lab .minor{color:var(--muted);text-decoration:none;padding:9px;border-bottom:2px solid transparent}
+.lab nav a[aria-current],.lab nav a:hover,.lab .minor:hover{border-color:var(--gold);color:var(--gold)}
+.lab .intro{padding:38px 0 24px}.lab .intro p{max-width:66ch;margin-bottom:0}
+.lab h1,.lab h2,.lab h3,.lab h4{font-family:Space,system-ui,sans-serif;font-weight:600;line-height:1.1;text-wrap:balance;color:var(--ink);margin:0 0 .6em;letter-spacing:-.035em}
+.lab h1{font-size:clamp(40px,5vw,68px);margin:9px 0}.lab h2{font-size:clamp(24px,2.3vw,32px)}.lab h3{font-size:21px;margin-top:14px}.lab h4{font-size:18px}
+.lab em,.lab a,.lab .gold{color:var(--gold);font-style:normal;text-underline-offset:4px}
+.lab .mint,.lab output{color:var(--mint)}.lab p,.lab li{color:var(--muted);margin:.55em 0 1em}.lab small{font-size:13px;color:var(--muted)}
+.lab .stamp{font:600 12px/1.5 Jet,monospace;letter-spacing:.105em;text-transform:uppercase;color:var(--gold);text-decoration:none}
+.lab .box{border:1px solid #393c35;border-radius:14px;background:linear-gradient(125deg,#1d201d,#171917);padding:clamp(16px,2.1vw,28px)}
+.lab .stack{display:grid;gap:18px;align-content:start}.lab .split,.lab .pair,.lab .fields,.lab .trio{display:grid;gap:16px;align-items:start}
+.lab .split{grid-template-columns:minmax(280px,1fr) minmax(0,1.75fr)}.lab .pair{grid-template-columns:1fr 1fr}.lab .trio{grid-template-columns:repeat(3,1fr)}.lab .fields{grid-template-columns:repeat(auto-fit,minmax(min(153px,100%),1fr));gap:12px;margin:14px 0}
+.lab label,.lab legend{display:grid;gap:5px;color:#e3dfd5;font-size:14px;font-weight:500}
+.lab :is(button,input,select,textarea,.btn){border:1px solid #65665c;border-radius:7px;padding:10px 12px;background:#101210;color:var(--ink);font:inherit;min-height:44px;max-width:100%}
+.lab :is(input,select,textarea){width:100%;font-size:16px}.lab input[type=range]{accent-color:var(--gold);padding:0}.lab input[type=checkbox]{width:20px;min-height:20px;accent-color:var(--gold)}
+.lab :is(button,.btn){display:inline-flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none;font-size:14px;font-weight:600;text-align:center;background:#242822}
+.lab :is(.primary,button[aria-pressed=true]){background:var(--gold);color:#1b1710;border-color:var(--gold)}
+.lab :is(button,.btn):hover{background:#ffe2ac;color:#181609}.lab button:disabled{opacity:.65;cursor:not-allowed}
+.lab :focus-visible{outline:3px solid var(--mint);outline-offset:4px}.lab .skip{position:absolute;top:-100px;background:#000;padding:10px}.lab .skip:focus{top:0;z-index:2}
+.lab .note,.lab #notice:not(:empty){border-left:3px solid var(--gold);padding:12px 16px;background:#27251e;color:#ffe3af;margin:12px 0}
+.lab #notice:not(:empty){position:sticky;z-index:5;bottom:12px;box-shadow:0 4px 18px #0008;cursor:pointer}
+.lab .rule,.lab details,.lab footer{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}.lab summary{color:var(--gold);cursor:pointer;padding:4px 0;font-weight:600}
+.lab footer{gap:24px;padding:22px 0 60px;margin-top:40px}
+.lab .row{padding:13px 0;border-bottom:1px solid var(--line)}.lab .row:last-child{border:0}
+.lab svg{display:block;width:100%;height:auto}.lab figure{margin:0}.lab table{border-collapse:collapse;width:100%;font-size:14px;text-align:left;font-variant-numeric:tabular-nums}.lab th,.lab td{border-bottom:1px solid var(--line);padding:8px 5px}.lab th{color:var(--gold);font-weight:500}
+.lab .plot{background:#101411;border:1px solid #343b34;border-radius:10px;margin:16px 0;padding:10px}
+.lab .stat{font:600 clamp(20px,2.3vw,32px)/1.3 Space;color:var(--mint)}
+.lab .photo{display:grid;place-items:center;overflow:hidden;border-radius:10px;background:#101210;aspect-ratio:1.55}.lab .photo img,.lab .photo>div{width:100%;height:100%;min-height:0;object-fit:contain;display:grid;place-items:center}.lab .photo.close img{transform:scale(1.85);transform-origin:var(--centre,50% 50%)}
+.lab .paper{display:none}
+@media(max-width:860px){.lab .bar nav{width:100%;order:3;gap:2px;justify-content:space-between}.lab nav a{padding:7px 2px;font-size:13px}.lab .intro{padding:22px 0}.lab .intro .minor{display:none}.lab .split,.lab .trio{grid-template-columns:1fr}.lab .bar{gap:4px}}
+@media(max-width:580px){.lab .pair{grid-template-columns:1fr}.lab .bar nav{display:grid;grid-template-columns:1fr 1fr}.lab .fields{grid-template-columns:1fr 1fr}.lab .fields label:only-child{grid-column:1/-1}.lab .actions{gap:8px}.lab .plot{padding:2px}.lab .bar{padding:6px 0}.lab td,.lab th{font-size:12px}}
+@media print{.lab{--ink:#111;--gold:#533500;--mint:#064838;--muted:#222;--line:#ddd;background:white;color:black;font-size:11pt;color-scheme:light}.lab header,.lab footer,.lab .skip,.lab #notice,.lab .intro,.lab #lab,.lab button{display:none}.lab .paper{display:block}.lab h1{font-size:28pt}.lab h2{font-size:17pt;margin-top:1em}.lab .plot{print-color-adjust:exact;-webkit-print-color-adjust:exact}.lab .row,.lab table,.lab figure,.lab svg{break-inside:avoid}.lab .paper{margin:0;width:100%}.lab main{width:98%}}
+
+.lab #package>a,.lab .actions>a,.lab footer>a{display:inline-flex;align-items:center;min-height:42px}
+.lab #package>a{margin-top:6px}
+.lab :is(input,textarea):user-invalid{border-color:#ffac95}
+.lab .stack .stack form{max-width:100%}
