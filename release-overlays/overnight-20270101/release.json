@@ -1,7 +1,7 @@
 {
   "base": "0220ca2356d5c6bfed08e17036664d7733d2471d487d813502cfa30de8ddcaaf",
   "base_tag": "R245",
-  "candidate": "2571daafe9c80babf0a5df8fd3af37d15c23118570f9ca8d994509314e6babc9",
+  "candidate": "953c6a5870cf0f1b6549d6cce5af6edafd5e99ec5319ab99caed3119885e832e",
   "files": {
     "account/collection.mjs": {
       "after": "791f7451331aa24c1112bbf6a1928590372fedf0e150c615bddc7e9518efccbb",
@@ -29,7 +29,7 @@
       "operation": "add"
     },
     "admin/sovereign/bench.mjs": {
-      "after": "97a66e22ca7499e09b4824dd1b012dea7e4388742e4d28a6f4ea9d0668c0fe8c",
+      "after": "46f49b80bb7022fe8cfaf32d9a7ebe6b6dfd341c1064122e762220f41b6c3474",
       "before": null,
       "operation": "add"
     },
@@ -53,13 +53,18 @@
       "before": null,
       "operation": "add"
     },
+    "admin/sovereign/label-art.mjs": {
+      "after": "6d00d43f1b39dcc2a1749ac27494bfd4e9c7b09c19a95a81ccf2e05d4ea87d0c",
+      "before": null,
+      "operation": "add"
+    },
     "admin/sovereign/model.mjs": {
       "after": "7f7e381535256ae6571c214cf61aeda40cddd84744bebc33ea8a6857ec892fcc",
       "before": null,
       "operation": "add"
     },
     "admin/sovereign/planner.mjs": {
-      "after": "5f7659b6d6a0a49ff58179a9e34fd3ab8585732f85d577e670e514c5caa24aa6",
+      "after": "f6143c0e1001f3c2c508980cddef90a304e6ba7e1888965243f24636fca9988f",
       "before": null,
       "operation": "add"
     },
@@ -1159,5 +1164,5 @@
       "operation": "replace"
     }
   },
-  "tag": "R266"
+  "tag": "R267"
 }

@@ -98,6 +98,12 @@ export function workspace({show,board,available,authorise,request}){
  const pending=new Set();
  function edited(el){
   library.inputChanged(el);
+  if(el.name==='sheetChoice'){
+   const count=document.querySelectorAll('#registered266 input[name="sheetChoice"]:checked').length;
+   const status=$('#label-count');
+   if(status)status.textContent=count+' selected'+(count>12?' · Choose up to 12':'');
+   return
+  }
   const key=el.closest('form')?.dataset.do;
   if(!['batchSet','batchOffer','batchSelect','batchLine','runTargets','runIssue'].includes(key))return;
   pending.add(key);
@@ -109,7 +115,7 @@ export function workspace({show,board,available,authorise,request}){
   if(['runSave','runCopy','runIssue','runDiff','runPaper','batchDownload','runBackup','tierCSV','batchCSV'].includes(k)){
    tell('Apply edited sections or discard the draft inputs first.');return false
   }
-  if(['copyBags','applyLimit','batchVendor','runCard'].includes(k))return true;
+  if(['copyBags','applyLimit','batchVendor','runCard','sheetLabels','measuredLabel','labelTest','sheetTest'].includes(k))return true;
   return confirm('Leave the section and discard unapplied inputs? Applied values stay in the working plan.')
  }
  const library=archive({show,plan:()=>p,replace(next,changes){
@@ -125,7 +131,12 @@ export function workspace({show,board,available,authorise,request}){
   <p>Private working copy · ${dirty?'changes in memory':'no pending changes'}. Apply each section before switching. Save to the production library to retain quotes and inspection targets. The shared board and simple plan file are separate.</p>
   <div class="actions">${btn('batchDownload','Download costs only')}${btn('batchCSV','Planning CSV')}
   <form data-do="batchLoad" class="actions"><label>Restore private plan<input type="file" name="upload" required accept=".json"></label><button>Restore</button></form></div></section>
-  ${library.view()}<section class="box">${compareBatches(p,today())}</section>
+  ${library.view()}
+  <details class="box"><summary>Try a 50 mm label</summary>
+   <p>Make a test print before issuing a certificate. Use the PNG for a label printer or the PDF on plain A4. Both lead to the verification page without opening a record.</p>
+   <div class="actions">${btn('labelTest','Test PNG')}${btn('sheetTest','Test PDF')}</div>
+   <p>Set the PNG to 50 × 50 mm with no cropping. Print the A4 PDF at 100% and measure the line. Scan a test label before printing a batch. Open Certificate history for measured labels.</p>
+  </details><section> class="box">${compareBatches(p,today())}</section>
   <div class="split"><div class="stack">${assumptions(p,b)}${materials(p,r,current(),edit,b)}</div>${results(p,r)}</div></div>`
  }
  function update(fn,focus='materials'){
@@ -140,8 +151,40 @@ export function workspace({show,board,available,authorise,request}){
  function open(next){
   simulate(next,today());library.clear();p=next;selected=p.items[0]?.id??'';edit='';dirty=false;revision++;show()
  }
+ let preparing=false;
+ async function labels(button,format,codes){
+  const proof=codes===null;
+  if(preparing)throw Error('Finish the current label download first.');
+  if(!proof&&(!codes.length||codes.length>12||new Set(codes).size!==codes.length))throw Error('Choose one to twelve different certificates on this page.');
+  const rev=revision;
+  const check=()=>{
+   if(!available()||rev!==revision||!button.isConnected)throw Error('Reopen the production planner and check the selection.');
+   if(!proof&&format==='pdf'&&choices().join()!==codes.join())throw Error('Selection changed. Try again.')
+  };
+  preparing=true;
+  try{
+   const {marks,png,sheet}=await import('./label-art.mjs');
+   check();const lists=[];
+   if(proof)lists.push(marks(null,null));
+   else for(const code of codes){
+    check();const data=await request('rpc/ai266_verify',{code});check();
+    if(data?.status!=='issued')throw Error('A label is unavailable or withdrawn. Refresh certificate history.');
+    lists.push(marks(data,code))
+   }
+   const file=format==='pdf'?sheet(lists,proof):await png(lists[0]);
+   check();await authorise();check();
+   const slug=proof?'Test':format==='pdf'?'Labels-'+lists.length:codes[0];
+   download('Apparition-50mm-'+slug+'.'+format,file,file.type);
+   tell(proof?'Test artwork ready. No certificate issued.':'Labels ready. Scan each code and compare the readings before use.')
+  }finally{preparing=false}
+ }
+ const choices=()=>Array.from(document.querySelectorAll('#registered266 input[name="sheetChoice"]:checked'),el=>el.value);
  const handlers={
   ...library.handlers,
+  sheetLabels:(_,el)=>labels(el,'pdf',choices()),
+  measuredLabel:(code,el)=>labels(el,'png',[code]),
+  labelTest:(_,el)=>labels(el,'png',null),
+  sheetTest:(_,el)=>labels(el,'pdf',null),
   cancelInspection(){show();tell('Unapplied inputs discarded.')},
   discardPending(){show();tell('Unapplied inputs discarded.')},
   batchReset(d){if(!dirty||confirm('Reset this private plan? Unsaved estimates will be lost.'))open(fresh(d.type,today()))},

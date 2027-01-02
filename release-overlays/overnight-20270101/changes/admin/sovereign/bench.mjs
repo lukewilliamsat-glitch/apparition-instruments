@@ -67,11 +67,14 @@ export function preview(form,meta){
  }catch{host.textContent='Complete the measurements and limits to see deviations and pair results.'}
 }
 export function cardLink(code){
- return `<a href="${url(code)}" target="_blank" rel="noopener noreferrer">Check &amp; print ↗</a>`+btn('runCard','QR card',code)+btn('runWithdraw','Withdraw',code)
+ return `<a href="${url(code)}" target="_blank" rel="noopener noreferrer">Check &amp; print ↗</a>`+btn('runCard','QR card',code)+btn('measuredLabel','50 mm PNG',code)+btn('runWithdraw','Withdraw',code)
 }
 export function register(rows){
  if(!rows)return '';
- return rows.length?rows.slice(0,50).map(r=>`<div class="row"><b>Unit ${esc(r.unit)} · V${esc(r.revision)} · ${esc(r.issued.slice(0,10))}</b>
+ const controls=rows.slice(0,50).some(r=>!r.revoked)?`<fieldset class="box"><legend>Round labels · 50 mm</legend>
+  <p>Tick up to 12 active certificates on this page. The PDF places them in the order shown. Print at actual size on plain A4 or full-sheet sticker paper and cut to the outer circle.</p>
+  <div class="actions">${btn('sheetLabels','Download selected PDF')}<span role="status" id="label-count">0 selected</span></div></fieldset>`:'';
+ return rows.length?controls+rows.slice(0,50).map(r=>`<div class="row"><b>Unit ${esc(r.unit)} · V${esc(r.revision)} · ${esc(r.issued.slice(0,10))}</b>
  <p>${esc(r.trace)} · <code>${esc(r.code)}</code></p>
- <div class="actions">${r.revoked?'Withdrawn · '+esc(r.reason):cardLink(r.code)}</div></div>`).join(''):'<p>No certificates in this run.</p>'
+ <div class="actions">${!r.revoked?`<label class="line"><input type="checkbox" name="sheetChoice" value="${esc(r.code)}"> Label for unit ${esc(r.unit)}</label>`:''}${r.revoked?'Withdrawn · '+esc(r.reason):cardLink(r.code)}</div></div>`).join(''):'<p>No certificates in this run.</p>'
 }
