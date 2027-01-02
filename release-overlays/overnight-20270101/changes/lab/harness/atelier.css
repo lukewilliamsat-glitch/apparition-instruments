@@ -1,0 +1,26 @@
+.lab .atelier{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(330px,1fr);gap:22px;align-items:start}
+.lab .tabs266{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:18px}
+.lab .tabs266 button{font-weight:550;gap:8px}
+.lab .tabs266 [aria-current]{border-color:var(--gold);color:var(--gold);background:#322b20}
+.lab .tabs266 button:hover{background:#ffe2ac;color:#171612}
+.lab .layout-map{background:radial-gradient(ellipse at top,#32392e,#101411);border-radius:10px;overflow:hidden;margin:15px 0}
+.lab .layout-map svg{max-height:228px}
+.lab .spec-line{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;border-top:1px solid var(--line);padding:10px 0;font-size:14px}
+.lab .spec-line strong{font-family:Jet,monospace;font-size:13px;color:var(--gold)}
+.lab .arrange{display:grid;gap:12px}
+.lab .branch{background:#121511;border:1px solid var(--line);border-radius:10px;padding:16px}
+.lab .branch legend{display:block;color:var(--mint);padding:0 6px;font-family:Space;font-size:18px}
+.lab .branch label{align-content:end}
+.lab .branch .pair{align-items:end}
+.lab .branch select,.lab .branch input{background-color:#1a1c18}
+.lab .steps-end{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:18px}
+.lab .stamp strong{color:var(--mint)}
+.lab .buyline{padding:14px 0;border-top:1px solid var(--line)}
+.lab .buyline details{margin-top:6px;padding-top:0;border:0}
+.lab .buyline summary{font-size:14px}
+.lab .buyline ol{margin:5px 0}
+.lab .atelier .summary266{align-self:start}
+@media(min-width:971px) and (min-height:840px){.lab .summary266{position:sticky;top:10px}}
+@media(max-width:970px){.lab .atelier{grid-template-columns:1fr}.lab .summary266{order:-1}.lab .summary266 .layout-map{margin:6px 0}.lab .summary266 svg{max-height:155px}.lab .summary266 .summary-details{display:none}.lab .summary266 h2{font-size:22px;margin:0}}
+@media(max-width:610px){.lab .tabs266{grid-template-columns:1fr 1fr}.lab .tabs266 button{font-size:14px}.lab .branch .pair{grid-template-columns:1fr 1fr;gap:9px}.lab .branch{padding:10px}.lab .branch input,.lab .branch select{padding-inline:6px}.lab .summary266{padding-block:12px}.lab .summary266 svg{max-height:125px}}
+@media print{.lab #project-strip,.lab .project-bar{display:none!important}.lab .paper table{break-inside:auto}.lab .paper :is(td,th){white-space:normal;max-width:45mm;overflow-wrap:anywhere;padding:4px}.lab .paper p{margin:4px 0}}

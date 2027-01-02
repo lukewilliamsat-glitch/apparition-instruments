@@ -14,13 +14,13 @@ const pickup=()=>pair.side?pair.b:pair.a;
 const side=()=>pair.side?'b':'a';
 const wire={modern:'Modern','50s':'50s','60s':'60s'};
 const details={
- lp:'Map the two pairs of controls first. Check whether the top is carved and measure each mounting depth. For different neck and bridge values, prepare each circuit separately.',
+ lp:'Map the two pairs of controls first. Check whether the top is carved and measure each mounting depth. Use Full harness to plan different neck and bridge values together.',
  st:'This starting plan shares one tone capacitor. Confirm how your switch routes the middle and bridge positions. Change the count if the tones have separate capacitors.',
  te:'Allow for the plate, switch depth and lever clearance. Confirm the position of a reversed control plate before ordering.',
  pr:'Check the selector and coil switching. A push-pull or a partial split may require a dedicated switch, resistors or extra lugs.',
  other:'Count each control and trace shared tone capacitors. Take measurements at the tightest location or plan the positions separately.'
 };
-root.innerHTML=`<div class="workbench"><div class="stack"><form data-do="configure" class="box stack" id="controls"></form>
+root.innerHTML=`<div class="project-bar"><div><b>Building a complete harness?</b><br><small>Set different neck and bridge values and include the switch, jack, wire and fittings.</small></div><a class="btn primary" href="/lab/harness/">Full harness →</a></div><div class="workbench"><div class="stack"><form data-do="configure" class="box stack" id="controls"></form>
  <section class="box"><span class="stamp">Before you order</span><h3>Fit comes first</h3><p id="guide"></p>
  <p>Listings match nominal values. Check bushing, spline, taper, knob fit, shaft and wiring clearance against the actual parts.</p>
  <a href="/lab/reference/">Read the component guide →</a></section></div>

@@ -1,7 +1,7 @@
 {
   "base": "0220ca2356d5c6bfed08e17036664d7733d2471d487d813502cfa30de8ddcaaf",
   "base_tag": "R245",
-  "candidate": "dd19ea441b6fa71327c83a1be10e11eb6fa88b91958099abc56669502b7431f7",
+  "candidate": "2571daafe9c80babf0a5df8fd3af37d15c23118570f9ca8d994509314e6babc9",
   "files": {
     "account/collection.mjs": {
       "after": "791f7451331aa24c1112bbf6a1928590372fedf0e150c615bddc7e9518efccbb",
@@ -23,13 +23,23 @@
       "before": "feacc17e2dd245e61dbbc60d85c8eda69d1f7587b53a2a33ef495f6879e9ee7b",
       "operation": "replace"
     },
+    "admin/sovereign/bags.mjs": {
+      "after": "e98664a3b434c48e9f1f9481e1ce832fe721037b070f142b18f6f44f1c3f824b",
+      "before": null,
+      "operation": "add"
+    },
+    "admin/sovereign/bench.mjs": {
+      "after": "97a66e22ca7499e09b4824dd1b012dea7e4388742e4d28a6f4ea9d0668c0fe8c",
+      "before": null,
+      "operation": "add"
+    },
     "admin/sovereign/board.css": {
-      "after": "6de3bbcbdef5339485d1130c2fe4d27bc3ed3e04dfd900ebd77c04e8de6a0ec5",
+      "after": "379370a452f437c07fff79edb759be73c85471c547c2d19e9c45e7cd095ce6d4",
       "before": null,
       "operation": "add"
     },
     "admin/sovereign/board.mjs": {
-      "after": "e1c08ed632b6e9ad65498a338d197a70185cccf2b39f9627fbd1f661279015ff",
+      "after": "77424507ed04e5c4f5e503f0344807bb3106abd03754e20849c034223bdab7fd",
       "before": null,
       "operation": "add"
     },
@@ -49,7 +59,7 @@
       "operation": "add"
     },
     "admin/sovereign/planner.mjs": {
-      "after": "9189b63a21f68c57f50dd884783c12d35028b0cf07fe822136b5377406e99390",
+      "after": "5f7659b6d6a0a49ff58179a9e34fd3ab8585732f85d577e670e514c5caa24aa6",
       "before": null,
       "operation": "add"
     },
@@ -59,7 +69,22 @@
       "operation": "add"
     },
     "admin/sovereign/production.mjs": {
-      "after": "06fb22e12cc9bfbb11bc7533484f3457c7bb708f866ef949fcab32a46e1d3585",
+      "after": "5790e06912ceab7307d7de7b749a5f17f8bcf03c6383f22863bf525b08deded9",
+      "before": null,
+      "operation": "add"
+    },
+    "admin/sovereign/qr-card.mjs": {
+      "after": "c297cabe83b471af9db867728dc8e8faf26690bc940699cc1c185832a2a5c804",
+      "before": null,
+      "operation": "add"
+    },
+    "admin/sovereign/run-ui.mjs": {
+      "after": "a5180a66c143e26ea5e9a0eae84e454de269151409a0326cd77a77ee7e9d4632",
+      "before": null,
+      "operation": "add"
+    },
+    "admin/sovereign/runs.mjs": {
+      "after": "4b13b95e7baf4f9e1edac2eb6d973b92c254f53bedb8ac154df5e69831582757",
       "before": null,
       "operation": "add"
     },
@@ -70,6 +95,11 @@
     },
     "admin/sovereign/views.mjs": {
       "after": "b0bb791c3f28bb2fad5fdcf93127b298327c5b6c5589670d6f79a9c18899a0fe",
+      "before": null,
+      "operation": "add"
+    },
+    "admin/sovereign/volume.mjs": {
+      "after": "afb4bca6fe6d896935bc96c4d4877ebe2c6226db2bb16db66c47a621b8d2c77a",
       "before": null,
       "operation": "add"
     },
@@ -174,7 +204,7 @@
       "operation": "replace"
     },
     "find/directory.mjs": {
-      "after": "9dd3b306ae446778bc3496e2795698ef2e620caeb698321d1566bd67912cd375",
+      "after": "275d0cf81ded27574d35953354710ffe02c1b83fb6bf98a53e86ec83a446c0ac",
       "before": "5cd1aca04f0ff3929b491589c99103b8a07bd5db977340a6a038f30bc8bac05e",
       "operation": "replace"
     },
@@ -224,7 +254,7 @@
       "operation": "add"
     },
     "interactive-tools/index.html": {
-      "after": "c24c489c6af2523b874679101d3741372fef9562771d5d3b214b47df3186ecbd",
+      "after": "05fc2b95d91653d57ebbbb43c30de8ca7992353e991221a911b10a54d4d3dc4c",
       "before": "67c08eea3d88013fafb4e1ecb11b4e3e153a8e41338d2f68655c812647f02e5d",
       "operation": "replace"
     },
@@ -279,7 +309,7 @@
       "operation": "add"
     },
     "lab/build/app.mjs": {
-      "after": "3a08293183513aea6e6b6f52b64cce3517c0270f4a52fe9f2758f1cb39d6943c",
+      "after": "26a53382583e537a8f3d8c8353b4de90c002c5bd4567a5f49aee0d2fbad6f5ca",
       "before": null,
       "operation": "add"
     },
@@ -299,7 +329,7 @@
       "operation": "add"
     },
     "lab/connect.mjs": {
-      "after": "2b88c1fb01ea2feea0adbfe051f6ca4e83286d434445127047b56f25edd57095",
+      "after": "8ddec88ab6af04589cce972540af58a320452d0ef958a5841cf9fb07303612a4",
       "before": null,
       "operation": "add"
     },
@@ -309,12 +339,42 @@
       "operation": "add"
     },
     "lab/desk/index.html": {
-      "after": "73cd8313f88b065ba43879108fa6003c5060f817854f9fc7ef1cf6cd242eb5c5",
+      "after": "52a9744e54e090d987c03bcc07b90359b45e5149459a5ec51dfcad3b36d43a2f",
       "before": null,
       "operation": "add"
     },
     "lab/desk/model.mjs": {
       "after": "bb5e55b640633428439eb3764a6c7334e9d3706b5f95d36847a3708da423d75a",
+      "before": null,
+      "operation": "add"
+    },
+    "lab/harness/app.mjs": {
+      "after": "18efb91a3e82355d4bf1fa6aa1cc825857affc4983bd21cbbe3109cd35bea28a",
+      "before": null,
+      "operation": "add"
+    },
+    "lab/harness/atelier.css": {
+      "after": "c68cb5896f272cbdcded325892cf38591007fbb41b2298724ce633a60113cd62",
+      "before": null,
+      "operation": "add"
+    },
+    "lab/harness/diagram.mjs": {
+      "after": "7542c33bfd0d2450daebb5d85060644fcf4d595caa31d36877976eeda596bf5b",
+      "before": null,
+      "operation": "add"
+    },
+    "lab/harness/index.html": {
+      "after": "b6ad1dd9c00ac2adcebca9015e2141f8931400f30b4d126e65e6a6dffceaf697",
+      "before": null,
+      "operation": "add"
+    },
+    "lab/harness/match.mjs": {
+      "after": "ac388ed858fdeca4c0af7ba7e7466ba9232606629c28fedff91467e599253cc4",
+      "before": null,
+      "operation": "add"
+    },
+    "lab/harness/spec.mjs": {
+      "after": "dbfe65d68480f770d3bd38c019f61c34ff70b47f700e486c82a710f683ef37ec",
       "before": null,
       "operation": "add"
     },
@@ -369,7 +429,7 @@
       "operation": "add"
     },
     "lab/package.mjs": {
-      "after": "08ef1f9b4592ef2802f4111ba44d0f891853633963a99117c68a1bd9619814e5",
+      "after": "ed3a8ff6768fe83ac52f56dc61c79b8d1e1807c0c52925a34b297ba8ed3ce460",
       "before": null,
       "operation": "add"
     },
@@ -404,7 +464,7 @@
       "operation": "add"
     },
     "lab/projects/app.mjs": {
-      "after": "e696f5ea02d46b162ed3db2b10bc5e2c7589b69f8473810989db47a453ed2d73",
+      "after": "ac429e7fc6178f3ff00ab3dfcec052bb9667a7a65dfeaa6125a9edb0bafa65f7",
       "before": null,
       "operation": "add"
     },
@@ -414,7 +474,12 @@
       "operation": "add"
     },
     "lab/projects/cloud.mjs": {
-      "after": "4c5c9d5ad03565fa0bb248b4b9e69cc0b2b4907ce0ab40781e7060c4e193a6af",
+      "after": "ce1152f03890988f58033aca7ae26608c86e3ecdd72426a6e6daa63f18b9790c",
+      "before": null,
+      "operation": "add"
+    },
+    "lab/projects/gaps.mjs": {
+      "after": "624027363c16b4a50c81ef0e8c9d6f1ac50420bc1cfb4e411179b95cf86573f2",
       "before": null,
       "operation": "add"
     },
@@ -424,12 +489,17 @@
       "operation": "add"
     },
     "lab/projects/model.mjs": {
-      "after": "6347351de4f1b45ab61728be5f69424f565539825d077887bf2057ee5e968d3b",
+      "after": "d08101b661de2a97d2734bbd241357f59a2204c8338e8994e7f926bd01f390dd",
+      "before": null,
+      "operation": "add"
+    },
+    "lab/projects/reconcile.mjs": {
+      "after": "d0c60c95497dbca3ec0f12f0ff00f5f4abc6b3caa9c6e0e8221ace4fc0d1d264",
       "before": null,
       "operation": "add"
     },
     "lab/reference/app.mjs": {
-      "after": "9bf1ae9508de1e6108add882e4b0afe8c2744cd1d011f78045db298840e62e56",
+      "after": "405b33e71b37ed06b13b50c4a83e782dcbb0d37f3f73d2f15ec251c9422a0e90",
       "before": null,
       "operation": "add"
     },
@@ -444,7 +514,7 @@
       "operation": "add"
     },
     "lab/response/app.mjs": {
-      "after": "acc21ed3a7e4cb88ee94341ff33a3abd18641811b5395f1b6b359fd06b9cf5e3",
+      "after": "9b53409ac9fdd95e5a73debb43ca4f0daa05c054a3a3dfc3b953bd635c424b74",
       "before": null,
       "operation": "add"
     },
@@ -639,7 +709,7 @@
       "operation": "replace"
     },
     "privacy/index.html": {
-      "after": "d22513d0dc345bada717c9ea78d356d8c7be7d4728612b506fb7bcde5d32d870",
+      "after": "ca25cb92f90d0bfa4a966ec364546ddd8957046f2213b0b00a29376d338b2d61",
       "before": "08108b62e665b82f3c52582623e1d562c4e5870ff3f16d60e273df930127ad59",
       "operation": "replace"
     },
@@ -714,9 +784,34 @@
       "operation": "replace"
     },
     "sitemap.xml": {
-      "after": "7e81b05adf5ae75246897409ea2e115ea1d6291009e6f790281363532a0f7aab",
+      "after": "9ae3eaf49129cfb2b8b86040272d6b7b1b896515bb9109ce87ada2e95ece513f",
       "before": "8ff7afc9585fdc4b3fce097732e64378a6fd1680656bee57c3124f90d8dfd583",
       "operation": "replace"
+    },
+    "verified/compare.mjs": {
+      "after": "397d2979bc0556ee0c53516eb2b7d3718cd09c314a79429642b7ab32a68bccfb",
+      "before": null,
+      "operation": "add"
+    },
+    "verified/index.html": {
+      "after": "9cd13454951c258ea6ec4b7b84e91043818eceb3001788465f7651722f21dad9",
+      "before": null,
+      "operation": "add"
+    },
+    "verified/measurement.mjs": {
+      "after": "7a5aaa3273c8860fbc7c9ff6cd03c2d224e92c2cc6452fcd1f6b8bac6782ac25",
+      "before": null,
+      "operation": "add"
+    },
+    "verified/verified.css": {
+      "after": "f403d97335cf4fc8b669bad598ae9c848002d2346c95d6ff69d322b41c2bd442",
+      "before": null,
+      "operation": "add"
+    },
+    "verified/verify.mjs": {
+      "after": "8c97e62e76dfb10bb222a64aa93a865e23a102ffffad5d04d6870c9ecb031bdc",
+      "before": null,
+      "operation": "add"
     },
     "visual/unity/3adacb86068fecc3/shop.mjs": {
       "after": "50157d9dc1360a224d7b1706ef48a9310c00712d5613e911f8b6acab26591a7d",
@@ -1064,5 +1159,5 @@
       "operation": "replace"
     }
   },
-  "tag": "R265"
+  "tag": "R266"
 }

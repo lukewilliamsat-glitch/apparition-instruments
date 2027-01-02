@@ -1,4 +1,6 @@
 
+import {compareBatches,tierCSV} from './volume.mjs';
+import {archive} from './run-ui.mjs';
 import {$,esc,btn,num,select,input,money,today,fmt,download,tell,uid} from '../../lab/ui.mjs';
 import {table,csv} from '../../lab/tables.mjs';
 import {fresh,templates,item,simulate,currencies,validate} from './production.mjs';
@@ -91,16 +93,39 @@ function sheet(p,r){
  for(const l of r.materials)for(const q of l.quotes)rows.push(order(q,l.m.name));
  return csv(rows)
 }
-export function workspace({show,board,available,authorise}){
+export function workspace({show,board,available,authorise,request}){
  let p=null,selected='',edit='',dirty=false,revision=0;
+ const pending=new Set();
+ function edited(el){
+  library.inputChanged(el);
+  const key=el.closest('form')?.dataset.do;
+  if(!['batchSet','batchOffer','batchSelect','batchLine','runTargets','runIssue'].includes(key))return;
+  pending.add(key);
+  const note=$('#draft-note');
+  if(note){note.hidden=false;note.className='note';note.textContent=key==='runIssue'?'Inspection in progress. Finish it before leaving this view.':'Unapplied fields. Apply the section before saving or comparing plans.'}
+ }
+ function acknowledge(k){
+  if(!pending.size||pending.size===1&&pending.has(k))return true;
+  if(['runSave','runCopy','runIssue','runDiff','runPaper','batchDownload','runBackup','tierCSV','batchCSV'].includes(k)){
+   tell('Apply edited sections or discard the draft inputs first.');return false
+  }
+  if(['copyBags','applyLimit','batchVendor','runCard'].includes(k))return true;
+  return confirm('Leave the section and discard unapplied inputs? Applied values stay in the working plan.')
+ }
+ const library=archive({show,plan:()=>p,replace(next,changes){
+  simulate(next,today());p=next;selected=p.items[0]?.id??'';edit='';dirty=changes;revision++
+ },dirty:()=>dirty,mark:value=>{dirty=value;revision++},request,authorise,available});
  const current=()=>p.items.find(m=>m.id===selected);
  function view(){
+  pending.clear();
   if(!p){p=fresh('lp',today());selected=p.items[0].id}
   const r=simulate(p,today()),b=board();
   return `<div id="batch"><section class="box"><h2>Production planner</h2>
-  <p>Private working copy · ${dirty?'changes in memory':'no pending changes'}. Apply each section before switching. Export a plan before leaving. Saving the shared board excludes this working copy.</p>
-  <div class="actions">${btn('batchDownload','Save private plan')}${btn('batchCSV','Planning CSV')}
+  <div class="line"><b>Applied settings</b>${btn('discardPending','Reset unapplied fields')}</div>
+  <p>Private working copy · ${dirty?'changes in memory':'no pending changes'}. Apply each section before switching. Save to the production library to retain quotes and inspection targets. The shared board and simple plan file are separate.</p>
+  <div class="actions">${btn('batchDownload','Download costs only')}${btn('batchCSV','Planning CSV')}
   <form data-do="batchLoad" class="actions"><label>Restore private plan<input type="file" name="upload" required accept=".json"></label><button>Restore</button></form></div></section>
+  ${library.view()}<section class="box">${compareBatches(p,today())}</section>
   <div class="split"><div class="stack">${assumptions(p,b)}${materials(p,r,current(),edit,b)}</div>${results(p,r)}</div></div>`
  }
  function update(fn,focus='materials'){
@@ -108,14 +133,17 @@ export function workspace({show,board,available,authorise}){
   const next=structuredClone(p);
   const move=fn(next,next.items.find(m=>m.id===selected));
   simulate(next,today());
-  p=next;dirty=true;revision++;edit='';
+  library.verifyChange(next);p=next;dirty=true;revision++;edit='';
   if(typeof move==='string')selected=move;
   show();$('#'+focus)?.scrollIntoView({block:'nearest'})
  }
  function open(next){
-  simulate(next,today());p=next;selected=p.items[0]?.id??'';edit='';dirty=false;revision++;show()
+  simulate(next,today());library.clear();p=next;selected=p.items[0]?.id??'';edit='';dirty=false;revision++;show()
  }
  const handlers={
+  ...library.handlers,
+  cancelInspection(){show();tell('Unapplied inputs discarded.')},
+  discardPending(){show();tell('Unapplied inputs discarded.')},
   batchReset(d){if(!dirty||confirm('Reset this private plan? Unsaved estimates will be lost.'))open(fresh(d.type,today()))},
   batchUse(d){
    const row=board().scenarios.find(s=>s.id===d.scenario);if(!row)return;
@@ -153,7 +181,11 @@ export function workspace({show,board,available,authorise}){
   batchDrop(id){if(confirm('Remove this quote?'))update((n,m)=>{m.quotes=m.quotes.filter(q=>q.id!==id);if(m.preferred===id)m.preferred=''})},
   async batchDownload(){
    const r=revision;await authorise();if(!available()||revision!==r)return;
-   download('Apparition-plan-private.json',JSON.stringify(p,null,2));dirty=false;show()
+   download('Apparition-plan-private.json',JSON.stringify(p,null,2));if(!library.linked)dirty=false;show()
+  },
+  async tierCSV(){
+   const r=revision;await authorise();if(!available()||revision!==r)return;
+   download('Apparition-batch-comparison.csv',tierCSV(p,today()),'text/csv')
   },
   async batchCSV(){
    const r=revision;await authorise();if(!available()||revision!==r)return;
@@ -167,5 +199,5 @@ export function workspace({show,board,available,authorise}){
    if(!dirty||confirm('Replace the private plan with this file?')){open(next);tell('Private plan loaded for this session.')}
   }
  };
- return {view,handlers:Object.fromEntries(Object.entries(handlers).map(([k,fn])=>[k,(...args)=>{if(p&&available())return fn(...args)}])),clear(){p=null;dirty=false;edit=selected='';revision++},get dirty(){return dirty}}
+ return {view,acknowledge,inputChanged:edited,handlers:Object.fromEntries(Object.entries(handlers).map(([k,fn])=>[k,(...args)=>{if(p&&available()&&acknowledge(k))return fn(...args)}])),clear(){pending.clear();library.clear();p=null;dirty=false;edit=selected='';revision++},get dirty(){return dirty||pending.size>0}}
 }

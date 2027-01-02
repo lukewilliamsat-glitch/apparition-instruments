@@ -1,3 +1,5 @@
+import {validateReadings,retain,gapChanges} from './gaps.mjs';
+import {verifySpec,targets,settingsDiff,sync} from '../harness/spec.mjs';
 import {encode,decode,example} from '../../circuit-forge/iv/model.mjs';
 import {layouts} from '../aftercare/model.mjs';
 import {labels} from '../../workshop/tunings.mjs';
@@ -13,12 +15,15 @@ const id=x=>typeof x==='string'&&/^[a-zA-Z0-9-]{1,80}$/.test(x);
 const unique=a=>Array.isArray(a)&&a.every(v=>id(v?.id))&&new Set(a.map(v=>v.id)).size===a.length;
 export const pick=(k,v)=>({family:layouts,tuning:labels,set:packs})[k]?.[v]??String(v);
 export function validate(cfg){
- if(!only(cfg,[...Object.keys(names),'rig','studio'])||!Object.hasOwn(layouts,cfg.family)||!Object.hasOwn(labels,cfg.tuning)||!Object.hasOwn(packs,cfg.set)||!['family','tuning','set'].every(k=>typeof cfg[k]==='string'))throw Error('Check the layout, tuning and strings.');
+ const linked=Object.hasOwn(cfg,'harness');
+ if(!only(cfg,[...Object.keys(names),'rig','studio',...(linked?['harness']:[]),...(Object.hasOwn(cfg,'measurements')?['measurements']:[])])||!Object.hasOwn(layouts,cfg.family)||!Object.hasOwn(labels,cfg.tuning)||!Object.hasOwn(packs,cfg.set)||!['family','tuning','set'].every(k=>typeof cfg[k]==='string'))throw Error('Check the layout, tuning and strings.');
  for(const [k,[min,max]] of Object.entries(bounds))if(!Number.isFinite(cfg[k])||cfg[k]<min||cfg[k]>max)throw Error(names[k]+' must be between '+min+' and '+max+'.');
  if(!Number.isInteger(cfg.frets)||!Number.isInteger(cfg.neutral)||cfg.neutral>cfg.frets)throw Error('Choose a whole fret in the layout for the neutral position.');
  if(cfg.spread>cfg.nut-3)throw Error('Allow at least 1.5 mm from each outer string centre to the nut edge.');
  const pair=decode(cfg.rig);
  if(!pair||pair.tuning!==cfg.tuning)throw Error('Use a valid pickup comparison in the selected tuning.');
+ if(Object.hasOwn(cfg,'measurements'))validateReadings(cfg.measurements,pair);
+ if(linked)verifySpec(cfg.harness,targets(pair));
  if(cfg.studio!==''&&!(typeof cfg.studio==='string'&&/^#rs1\.[A-Za-z0-9_-]{1,7195}$/.test(cfg.studio)))throw Error('Choose a valid Studio setup.');
  return cfg
 }
@@ -36,6 +41,14 @@ export function valid(rows){
  }catch{return false}
 }
 export function version(config,label,stage='plan',notes=''){
+ if(config.measurements){
+  config={...config,measurements:retain(decode(config.rig),config.measurements)};
+  if(!config.measurements)delete config.measurements
+ }
+ if(config.harness){
+  config={...config,harness:sync(config.harness,decode(config.rig))};
+  if(!config.harness)delete config.harness
+ }
  return {id:crypto.randomUUID(),time:new Date().toISOString(),label:label.trim(),stage,notes:notes.trim(),config:validate(config)}
 }
 export function append(rows,id,rev){
@@ -47,7 +60,7 @@ export function append(rows,id,rev){
  return out
 }
 export function compare(a,b){
- const result=[];
+ const result=[...settingsDiff(a.harness,b.harness),...gapChanges(a.measurements,b.measurements)];
  for(const k of Object.keys(names))if(a[k]!==b[k])result.push([names[k],pick(k,a[k]),pick(k,b[k])]);
  if(a.studio!==b.studio)result.push(['Studio setup',a.studio?'Attached':'None',b.studio?'Different setup':'None']);
  const left=decode(a.rig),right=decode(b.rig);

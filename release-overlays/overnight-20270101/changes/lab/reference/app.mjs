@@ -35,7 +35,7 @@ function list(reset=false){
  $('#component').innerHTML=`<section class="box folio"><span class="stamp">${esc(kind)} / ${part+1} of ${collection.length}</span>
  <h2>${esc(name)}</h2>${diagram(art)}<small>Concept sketch · confirm connections with your instrument’s drawing.</small>
  <p>${esc(text)}</p><h3>At the bench</h3><p>${esc(test)}</p>
- <div class="actions"><a class="btn primary" href="${url}">${esc(label)} →</a><a href="/luthier-hub/${article}/">Read the full guide</a></div></section>`
+ <div class="actions"><a class="btn primary" href="${url}">${esc(label)} →</a><a href="/luthier-hub/${article}/">Read the full guide</a><a href="/verified/">Check a certificate →</a></div></section>`
 }
 function makers(){
  const items=Object.fromEntries(all.map(p=>[p.id,profileTitle(p)]));

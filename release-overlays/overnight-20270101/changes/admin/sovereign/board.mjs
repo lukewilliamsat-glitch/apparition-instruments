@@ -12,7 +12,7 @@ export async function mountAdminWorkspace({document,auth}){
  const root=document.querySelector('#desk'),events=new AbortController(),{signal}=events;
  let data=empty(),rev=null,dirty=false,tab='summary',focus='',session=null,locked=false,busy=false,queue=[],timer;
  let index=[],position=0,chosen='';
- const planner=workspace({show,board:()=>data,available:()=>tab==='production'&&!locked&&!busy,authorise:()=>refresh()});
+ const planner=workspace({show,request:(...args)=>request(...args),board:()=>data,available:()=>tab==='production'&&!locked&&!busy,authorise:()=>refresh()});
  const warn=e=>{if((dirty||planner.dirty)&&!locked){e.preventDefault();e.returnValue=''}};
  const lock=()=>{
   if(locked)return;
@@ -71,7 +71,8 @@ export async function mountAdminWorkspace({document,auth}){
  root.addEventListener('input',e=>{
   if(['match','progress'].includes(e.target.name)){position=0;chosen='';match();return}
   if(e.target.name==='search')for(const row of root.querySelectorAll('.row'))row.hidden=!row.textContent.toLowerCase().includes(e.target.value.trim().toLowerCase());
-  if(tab==='finance')preview()
+  if(tab==='finance')preview();
+  if(tab==='production')planner.inputChanged(e.target)
  },{signal});
  root.addEventListener('change',e=>{if(e.target.name==='filter'){focus=e.target.value;show()}},{signal});
  const change=fn=>{
@@ -102,7 +103,7 @@ export async function mountAdminWorkspace({document,auth}){
  }
  actions(root,{
   ...planner.handlers,
-  tab(k){tab=k;focus=k==='support'?'active':'';show();$('[data-key="'+k+'"]',root)?.focus()},
+  tab(k){if(tab==='production'&&!planner.acknowledge('tab'))return;tab=k;focus=k==='support'?'active':'';show();$('[data-key="'+k+'"]',root)?.focus()},
   inspect(id){chosen=id;match();$('#build-view h3')?.focus()},
   range(n){position=Number(n);chosen='';match();$('#chains button[data-do=inspect]')?.focus()},
   history(id){tab='history';chosen=id;show();$('#build-view h3')?.focus()},
@@ -123,12 +124,14 @@ export async function mountAdminWorkspace({document,auth}){
    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),20000);tell('Customer card prepared. Check the guide and dates before sharing.')
   },
   async open(){
+   if(tab==='production'&&!planner.acknowledge('open'))return;
    if(dirty&&!confirm('Replace unsaved edits with the shared board?'))return;
    const rows=await request('ai_lab_board?select=revision,payload&id=eq.1');
    if(!Array.isArray(rows)||rows.length>1||rows.length&&!Number.isSafeInteger(rows[0].revision))throw Error('Unable to read the board.');
    data=validate(rows[0]?.payload??empty());rev=rows[0]?.revision||0;dirty=false;show();tell('Shared board opened.')
   },
   async save(){
+   if(tab==='production'&&!planner.acknowledge('save'))return;
    const next=await request('rpc/ai_lab_commit',{expected:rev,content:data});
    if(next!==rev+1)throw Error('Save unconfirmed. Keep a private copy.');
    rev=next;dirty=false;show();tell('Saved revision '+next)

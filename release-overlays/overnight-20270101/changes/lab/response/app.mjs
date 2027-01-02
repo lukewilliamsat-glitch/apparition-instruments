@@ -1,4 +1,5 @@
 
+import {readings} from '../projects/gaps.mjs';
 import {$,esc,actions,device,btn,num,input,select,tell,download} from '../ui.mjs';
 import {connect,table,csv} from '../connect.mjs';
 import {profiles,modeList,modes} from '../../circuit-forge/iv/profiles.mjs';
@@ -11,6 +12,9 @@ const labels=Object.fromEntries(Object.entries(profiles).map(([k,p])=>[k,p.brand
 const tolerances={r:'DCR',l:'Inductance',c:'Winding',cable:'Cable',volPot:'Volume pot',tonePot:'Tone pot',cap:'Tone cap'};
 const blank=()=>({bass:null,treble:null,level:null});
 let pair=ctx.pair||fixture(),notes={a:blank(),b:blank()},shelf;
+if(ctx.config?.measurements&&!decode(location.hash)){
+ for(const key of ['a','b'])notes[key]=heightRecord(ctx.config.measurements[key])
+}
 let side=pair.side?'b':'a',tol={...errors},measured=null,match=true,goal='clear',point=200,rows,chart,a,b,reading,recs;
 try{shelf=device('pickup-data',[],isShelf)}catch{}
 root.innerHTML=`<div class="workbench">
@@ -123,7 +127,7 @@ function refresh(p=pair,t=tol,m=measured,aligned=match){
  $('#legend').textContent=reading?'Measured · dotted':'Band · B spread';
  $('#residual').textContent=reading?m.length+' readings · '+reading.count+' log-spaced comparison points · '+reading.rmse.toFixed(2)+' dB RMS difference · '+reading.offset.toFixed(2)+' dB subtracted. Log interpolation between readings only.':'No sweep loaded.';
  $('#model').textContent='A · '+peak(a)+' / B · '+peak(b.nominal)+(pair.a.volume&&pair.b.volume?'':' · A volume is at zero.');
- $('#links').innerHTML=`<a class="btn" href="/lab/signal/${hash}">Signal Forge</a><a class="btn" href="/listening-room/${hash}">Listen</a><a class="btn" href="/lab/build/${hash}">Plan parts</a>${btn('export','Export curves')}${ctx.button||''}`;
+ $('#links').innerHTML=`<a class="btn" href="/lab/signal/${hash}">Signal Forge</a><a class="btn" href="/listening-room/${hash}">Listen</a><a class="btn" href="/lab/harness/${hash}">Full harness</a><a class="btn" href="/lab/build/${hash}">Plan parts</a>${btn('export','Export curves')}${ctx.button||''}`;
  numbers();ideas();compare()
 }
 function library(){
@@ -181,7 +185,7 @@ actions(root,{
  checkpoint(){
   adopt();
   const label=k=>k.toUpperCase()+' · bass / treble '+(notes[k].bass??'—')+' / '+(notes[k].treble??'—')+' mm · '+(notes[k].level??'—')+' dBFS';
-  ctx.save({rig:encode(pair),tuning:pair.tuning},'Pickup response',label('a')+'. '+label('b')+'. B · '+peak(b.nominal))
+  ctx.save({rig:encode(pair),tuning:pair.tuning,measurements:readings(pair,notes)},'Pickup response',label('a')+'. '+label('b')+'. B · '+peak(b.nominal))
  }
 });
 editor();

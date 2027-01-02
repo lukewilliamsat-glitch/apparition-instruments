@@ -14,7 +14,7 @@ const text=(s,n=100)=>typeof s==='string'&&s.trim().length>0&&s.length<=n&&!/[\u
 const id=s=>typeof s==='string'&&/^[a-f0-9-]{36}$/.test(s);
 const day=s=>typeof s==='string'&&/^20\d{2}-\d\d-\d\d$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().startsWith(s);
 const int=(n,lo=0,hi=10000000)=>Number.isSafeInteger(n)&&n>=lo&&n<=hi;
-const exact=(p,s)=>p&&typeof p==='object'&&!Array.isArray(p)&&Object.keys(p).sort().join(' ' )===s.split(' ').sort().join(' ');
+const exact=(p,s)=>p&&typeof p==='object'&&!Array.isArray(p)&&Object.keys(p).length===s.split(' ').length&&s.split(' ').every(k=>Object.hasOwn(p,k));
 const unique=a=>new Set(a).size===a.length;
 const half=(value,divisor)=>{
  const d=BigInt(divisor);

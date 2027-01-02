@@ -1,3 +1,4 @@
+import {description} from '../harness/spec.mjs';
 import {$,esc,select,input,num,btn,uid,tell,actions,device,fail,download,printPage} from '../ui.mjs';
 import {validBook,tasks} from '../service-model.mjs';
 import {starter,stages,packs,version,readFile,merge,append,bounds,names,compare,retune} from './model.mjs';
@@ -57,10 +58,11 @@ function open(){
  function workspace(p){
   const latest=p.history[0],v=latest.config,n=p.history.length;
   const g=guitars.find(x=>x.id===p.service);
-  const destinations=[['/lab/response/','Response lab','Model pickups, cable and load'],['/lab/signal/'+v.rig,'Signal Forge','Edit the two circuit branches'],['/listening-room/'+v.rig,'Listening Room','Hear the current A/B study'],['/workshop/studio/?guitar='+({lp:'les-paul',st:'strat',te:'tele',pr:'prs'}[v.family]||'')+'&t='+v.tuning,'Guitar Studio','Start from this layout and tuning'],['/lab/layout/','Fretboard','Draw the neck and compare tension'],['/lab/audio/','Audio lab','Measure your recordings'],['/lab/build/','Parts plan','Check controls and fit'],['/lab/aftercare/?job=harness&layout='+v.family,'Installation','Open a clean harness checklist']];
+  const destinations=[['/lab/response/','Response lab','Model pickups, cable and load'],['/lab/signal/'+v.rig,'Signal Forge','Edit the two circuit branches'],['/listening-room/'+v.rig,'Listening Room','Hear the current A/B study'],['/workshop/studio/?guitar='+({lp:'les-paul',st:'strat',te:'tele',pr:'prs'}[v.family]||'')+'&t='+v.tuning,'Guitar Studio','Start from this layout and tuning'],['/lab/layout/','Fretboard','Draw the neck and compare tension'],['/lab/audio/','Audio lab','Measure your recordings'],['/lab/harness/',v.harness?'Resume harness':'Full harness','Plan both pickups and hardware'],['/lab/build/','Parts plan','Check controls and fit'],['/lab/aftercare/?job=harness&layout='+v.family,'Installation','Open a clean harness checklist']];
   const compareMenu=menu(p.history,h=>'V'+(n-p.history.indexOf(h))+' · '+h.label);
   return `<section class="box folio"><div class="line"><span class="stamp">Latest · V${n} · ${stages[latest.stage]}</span>${btn('export','Export project')}</div>
   <h2>${esc(p.name)}</h2><p>${esc(layouts[v.family])} · ${esc(labels[v.tuning])} · ${v.frets} frets · ${v.bass===v.treble?v.bass:v.bass+' / '+v.treble}″ · ${esc(v.set)}</p>
+  ${v.harness?`<p class="mint">Harness · ${esc(description(v.harness))}</p><small>The harness follows the latest A/B values. Recheck fit and listings after a change. Switching to active pickups detaches the passive plan from the new version.</small>`:''}
   ${incoming?`<div class="note"><p>A pickup comparison is ready. Adding it keeps this guitar’s earlier versions.</p>${btn('accept','Save incoming A/B study',p.id,'primary')}</div>`:''}
   <div class="tools-grid">${destinations.map(([href,label,note])=>`<a href="${esc(href)}"><b>${label} ↗</b><small>${note}</small></a>`).join('')}</div>
   ${v.studio?'<div class="actions rule">'+btn('studio','Open attached Studio wiring','','primary')+'</div>':''}
@@ -127,7 +129,7 @@ function open(){
  });
  for(const action of ['click','submit'])root.addEventListener(action,e=>{
   const key=(action==='submit'?e.target:e.target.closest('button[data-do]'))?.dataset?.do;
-  if(key&&['create','vault','fromStudio','attach','accept','restore','rename','remove','receive'].includes(key)&&!warn()){e.preventDefault();e.stopImmediatePropagation()}
+  if(key&&['create','vault','fromStudio','attach','accept','restore','rename','remove','receive','combine'].includes(key)&&!warn()){e.preventDefault();e.stopImmediatePropagation()}
  },true);
  actions(root,{
   ...remote.handlers,

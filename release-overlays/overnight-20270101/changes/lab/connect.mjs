@@ -29,7 +29,7 @@ export function connect(){
   storage.save(append(storage.data,p.id,r));
   const n=storage.data.find(row=>row.id===p.id).history.length;
   host.querySelector('b').nextElementSibling.textContent=' · V'+n+' · '+r.label;
-  tell('Version '+n+' saved on this device. Open Projects to sync it.')
+  tell('Version '+n+' saved on this device. Open Projects to sync it.');return true
  }
  return {config,pair:decode(location.hash)||(config?decode(config.rig):null),project:p,save,button:p?btn('checkpoint','Save project version'):''}
 }
