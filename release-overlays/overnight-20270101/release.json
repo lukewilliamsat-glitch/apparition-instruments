@@ -1,7 +1,7 @@
 {
   "base": "0220ca2356d5c6bfed08e17036664d7733d2471d487d813502cfa30de8ddcaaf",
   "base_tag": "R245",
-  "candidate": "953c6a5870cf0f1b6549d6cce5af6edafd5e99ec5319ab99caed3119885e832e",
+  "candidate": "9693ec685f61d854af92fb2efe03dc6bde332ef3413f35cf76e851afbd79b64a",
   "files": {
     "account/collection.mjs": {
       "after": "791f7451331aa24c1112bbf6a1928590372fedf0e150c615bddc7e9518efccbb",
@@ -21,6 +21,16 @@
     "admin/application.mjs": {
       "after": "1c3a6053722307553a147f57fa882c88b8d846e110c727145e1b7f5d1dcef815",
       "before": "feacc17e2dd245e61dbbc60d85c8eda69d1f7587b53a2a33ef495f6879e9ee7b",
+      "operation": "replace"
+    },
+    "admin/dominion/operations.mjs": {
+      "after": "8ae26e897cd295db630c0ecc8dd01fcdc2fa5d1f80c041043e7ccebcce844046",
+      "before": "7a920fdd021764570d427ce3a306fa3f0a0d38d4954b98a219c44f8f4ccc931a",
+      "operation": "replace"
+    },
+    "admin/marketplace/workspace.mjs": {
+      "after": "4f9a53e1054f1ebf978e2938ccaaf0f6360afa1efc820e4aa6e18eacbea6c228",
+      "before": "5ff032ec867b067c95606cf336eb83e187928843544e17701b95fef956d10c8a",
       "operation": "replace"
     },
     "admin/sovereign/bags.mjs": {
@@ -1164,5 +1174,5 @@
       "operation": "replace"
     }
   },
-  "tag": "R267"
+  "tag": "R268"
 }
